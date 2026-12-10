@@ -1,0 +1,80 @@
+name: SDK probe
+
+# Dumps the public API surface of the Apple SDKs on the runner (ActivityKit,
+# WidgetKit, SwiftUI, AppIntents, ImagePlayground, Vision) so that the code
+# is written against the real SDK, not against memory.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/sdk-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [xcode-27, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dump SDK info
+        run: |
+          set -x
+          OUT="probe/${{ matrix.runner }}"
+          mkdir -p "$OUT"
+          {
+            sw_vers
+            xcodebuild -version
+            ls -d /Applications/Xcode*.app
+            xcrun --sdk iphoneos --show-sdk-version
+            xcrun --sdk iphoneos --show-sdk-path
+            python3 --version
+            which xcodegen || echo "no xcodegen"
+            brew --version | head -1
+          } > "$OUT/env.txt" 2>&1
+          xcrun simctl list devices available > "$OUT/simulators.txt" 2>&1 || true
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          for fw in ActivityKit WidgetKit AppIntents ImagePlayground SwiftUI SwiftUICore Vision CoreMotion; do
+            find "$SDK/System/Library/Frameworks/$fw.framework" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" 2>/dev/null | head -1 > "$OUT/$fw.path"
+            f=$(cat "$OUT/$fw.path")
+            [ -n "$f" ] && cp "$f" "$OUT/$fw.swiftinterface"
+          done
+          ls -la "$OUT"
+      - name: Grep highlights
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          {
+            echo "== ActivityKit request/alert/style/state =="
+            grep -nE "func request\(|struct AlertConfiguration|AlertSound|enum ActivityStyle|case (standard|transient|pending|active|ended|dismissed|stale)|staleDate|relevanceScore|ActivityAuthorizationInfo|activityStateUpdates|activities:" "$OUT/ActivityKit.swiftinterface" | head -120
+            echo "== WidgetKit DynamicIsland / activity =="
+            grep -nE "DynamicIsland|keylineTint|contentMargins|ActivityConfiguration|activityFamily|ActivityFamily|supplementalActivityFamilies|isActivityFullscreen|activityBackgroundTint|activitySystemActionForegroundColor|ActivityViewContext|isStale|widgetURL|LimitedWidth|limitedWidth" "$OUT/WidgetKit.swiftinterface" | head -150
+            echo "== SwiftUI timer / clock hand =="
+            grep -nE "timerInterval|clockHandRotation|ClockHandRotation|TimeDataSource|ImageRenderer" "$OUT/SwiftUI.swiftinterface" "$OUT/SwiftUICore.swiftinterface" | head -80
+            echo "== AppIntents LiveActivityIntent =="
+            grep -nE "LiveActivityIntent|protocol AppShortcutsProvider|ForegroundContinuableIntent|supportedModes|openAppWhenRun" "$OUT/AppIntents.swiftinterface" | head -60
+            echo "== ImagePlayground =="
+            grep -nE "imagePlaygroundSheet|ImageCreator|supportsImagePlayground|ImagePlaygroundConcept|ImagePlaygroundStyle|deprecated" "$OUT/ImagePlayground.swiftinterface" "$OUT/SwiftUI.swiftinterface" | head -80
+            echo "== Vision =="
+            grep -nE "GenerateForegroundInstanceMask|RecognizeAnimals|DetectAnimalBodyPose|DetectFaceLandmarks" "$OUT/Vision.swiftinterface" | head -60
+          } > "$OUT/highlights.txt" 2>&1
+          cat "$OUT/highlights.txt"
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-probe-${{ matrix.runner }}
+          path: probe
+      - name: Publish to branch ci-probe-${{ matrix.runner }}
+        run: |
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          BR="ci-probe-${{ matrix.runner }}"
+          git checkout --orphan "$BR"
+          git rm -rf --cached . > /dev/null
+          git add -f probe
+          git commit -m "SDK probe ${{ matrix.runner }}" > /dev/null
+          git push -f origin "$BR"
