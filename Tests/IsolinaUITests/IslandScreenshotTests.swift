@@ -31,10 +31,14 @@ final class IslandScreenshotTests: XCTestCase {
         pause(3)
         dismissSystemAlerts()
         XCUIDevice.shared.press(.home)
-        pause(3)
         let model = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? "unknown"
+        // Two runs gave two widths: the island may still be animating. Shots
+        // over 9 seconds show when it settles.
+        for i in 1...6 {
+            pause(1.5)
+            shot("geometry-\(model)-\(i)")
+        }
         shot("00-geometry")
-        shot("geometry-\(model)")
         app.terminate()
     }
 
