@@ -62,25 +62,7 @@ struct DiagnosticsView: View {
             } header: {
                 Text("Live tests")
             } footer: {
-                Text("A–F: blinking squares, never digits. G and H: a pink square that blinks once a second. I shows digits on purpose.")
-            }
-
-            Section {
-                if let model = islandModel {
-                    VStack(spacing: 14) {
-                        IslandMock(.compact, model: model)
-                        IslandMock(.expanded, model: model)
-                            .scaleEffect(0.8)
-                            .frame(height: 150)
-                    }
-                    .frame(maxWidth: .infinity)
-                    // The real animator, as in the Live Activity.
-                    .environment(\.petLivePreview, false)
-                }
-            } header: {
-                Text("Island drawn with timer masks")
-            } footer: {
-                Text("The same views as the Live Activity, drawn by the app: the pet must show here too.")
+                Text("Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows the same test, where A, B and D must blink.")
             }
 
             Section {
@@ -126,13 +108,6 @@ struct DiagnosticsView: View {
 
     private var timer: Text {
         Text(timerInterval: start...start.addingTimeInterval(TimerMaskSchedule.timerSpan), countsDown: false)
-    }
-
-    private var islandModel: PetIslandModel? {
-        let pet = BuiltInPets.definition(id: AppSettings.current.petID) ?? BuiltInPets.nuvola
-        guard let art = BuiltInPets.artwork(id: pet.id) else { return nil }
-        return PetIslandModel(artwork: art, animation: .idle, name: pet.name, caption: PetText.caption(.idle),
-                              togetherLabel: PetText.together, mode: .timer, epoch: start, startedAt: start)
     }
 
     private func fontRow(_ period: Int) -> some View {

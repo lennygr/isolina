@@ -181,16 +181,6 @@
         }
       }
     },
-    "A–F: blinking squares, never digits. G and H: a pink square that blinks once a second. I shows digits on purpose.": {
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A–F: quadrati che lampeggiano, mai cifre. G e H: un quadrato rosa che lampeggia una volta al secondo. I mostra cifre apposta."
-          }
-        }
-      }
-    },
     "Back at %@": {
       "localizations": {
         "it": {
@@ -441,12 +431,12 @@
         }
       }
     },
-    "Island drawn with timer masks": {
+    "Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows the same test, where A, B and D must blink.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isola disegnata con le maschere timer"
+            "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra lo stesso test, dove A, B e D devono lampeggiare."
           }
         }
       }
@@ -987,16 +977,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
-          }
-        }
-      }
-    },
-    "The same views as the Live Activity, drawn by the app: the pet must show here too.": {
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le stesse viste della Live Activity, disegnate dall'app: anche qui il pet deve vedersi."
           }
         }
       }
