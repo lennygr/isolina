@@ -19,6 +19,11 @@ step animation at 1 fps with no code running. P must divide 10 (2, 5, 10) so
 that cycles never glitch when the minutes change. The fonts know nothing
 about pets: they work with any sprite.
 
+IsolinaPulseNotP is the inverse: digit d is a full square when d % P != 0.
+A frame masked by IsolinaPulseP started at t and, inside that, by
+IsolinaPulseNotP started at t + 1/4 s is visible for a quarter of a second
+every P seconds: 4 x P frames play at 4 fps.
+
 Usage: python3 make_pulse_fonts.py --out Shared/Fonts
 """
 from __future__ import annotations
@@ -58,8 +63,8 @@ def empty() -> object:
     return TTGlyphPen(None).glyph()
 
 
-def build(period: int, out_dir: str) -> str:
-    family = f"IsolinaPulse{period}"
+def build(period: int, out_dir: str, inverted: bool = False) -> str:
+    family = f"IsolinaPulse{'Not' if inverted else ''}{period}"
     order = [".notdef", "blank"] + [f"d{i}" for i in range(10)]
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(order)
@@ -71,7 +76,7 @@ def build(period: int, out_dir: str) -> str:
     glyphs = {".notdef": empty(), "blank": empty()}
     metrics = {".notdef": (0, 0), "blank": (0, 0)}
     for i in range(10):
-        on = i % period == 0
+        on = (i % period == 0) != inverted
         glyphs[f"d{i}"] = square() if on else empty()
         metrics[f"d{i}"] = (UPM, 0)
     fb.setupGlyf(glyphs)
@@ -100,8 +105,9 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    for p in PERIODS:
-        print("wrote", build(p, args.out))
+    for inverted in (False, True):
+        for p in PERIODS:
+            print("wrote", build(p, args.out, inverted))
 
 
 if __name__ == "__main__":

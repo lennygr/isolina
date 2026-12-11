@@ -10,7 +10,7 @@ import UIKit
 /// extension shows its own check under the expanded island.
 struct DiagnosticsView: View {
     @Environment(PetActivityController.self) private var controller
-    @State private var checks = PulseFonts.checks
+    @State private var checks = PulseFonts.checks + PulseFonts.fastChecks
     @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
     @AppStorage(AppSettings.Key.fpsProbe) private var fpsProbe = false
     private let side: CGFloat = 24
@@ -25,6 +25,11 @@ struct DiagnosticsView: View {
                 LabeledContent("Animation") {
                     if PetAnimators.timerAvailable { Text("Available") } else { Text("Not available") }
                 }
+                LabeledContent {
+                    if PulseFonts.fastAvailable { Text("Available") } else { Text("Not available") }
+                } label: {
+                    Text(verbatim: "4 fps")
+                }
             } header: {
                 Text("This iPhone")
             }
@@ -37,11 +42,12 @@ struct DiagnosticsView: View {
             } header: {
                 Text("Smoother animation (test)")
             } footer: {
-                Text("While it is on, the island shows a test instead of the pet: on the left a stopwatch with tenths of a second, on the right five coloured squares. Close the app and watch: if the tenths run smoothly and the red square flickers fast, the pet can move at 5 frames per second. Turn it off to get the pet back.")
+                Text("While it is on, the island shows a test instead of the pet: on the left a stopwatch, on the right a red square and four coloured ones. Close the app and watch: if the four coloured squares light up one after the other within every second, lively animations move at 4 frames per second. Turn it off to get the pet back.")
             }
 
             Section {
                 ForEach(TimerMaskSchedule.fontPeriods, id: \.self) { fontRow($0) }
+                ForEach(TimerMaskSchedule.fontPeriods, id: \.self) { fontRow($0, inverted: true) }
             } header: {
                 Text("Mask fonts (app)")
             } footer: {
@@ -111,7 +117,7 @@ struct DiagnosticsView: View {
         .navigationTitle(Text("Diagnostics"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            checks = PulseFonts.checks
+            checks = PulseFonts.checks + PulseFonts.fastChecks
             controller.refresh()
         }
     }
@@ -122,12 +128,13 @@ struct DiagnosticsView: View {
         Text(timerInterval: start...start.addingTimeInterval(TimerMaskSchedule.timerSpan), countsDown: false)
     }
 
-    private func fontRow(_ period: Int) -> some View {
-        let name = TimerMaskSchedule.fontName(period: period)
-        let file = TimerMaskSchedule.fontFileName(period: period)
-        let check = checks.first { $0.period == period } ?? PulseFonts.check(period: period)
-        let family = "IsolinaPulse\(period)"
-        let before = LaunchFontReport.before.first { $0.period == period }
+    private func fontRow(_ period: Int, inverted: Bool = false) -> some View {
+        let name = TimerMaskSchedule.fontName(period: period, inverted: inverted)
+        let file = TimerMaskSchedule.fontFileName(period: period, inverted: inverted)
+        let check = checks.first { $0.period == period && $0.inverted == inverted }
+            ?? PulseFonts.check(period: period, inverted: inverted)
+        let family = "IsolinaPulse\(inverted ? "Not" : "")\(period)"
+        let before = LaunchFontReport.before.first { $0.period == period && $0.inverted == inverted }
         let registration = LaunchFontReport.registrations.first { $0.file == file }
         return VStack(alignment: .leading, spacing: 3) {
             HStack {

@@ -1061,12 +1061,12 @@
         }
       }
     },
-    "While it is on, the island shows a test instead of the pet: on the left a stopwatch with tenths of a second, on the right five coloured squares. Close the app and watch: if the tenths run smoothly and the red square flickers fast, the pet can move at 5 frames per second. Turn it off to get the pet back.": {
+    "While it is on, the island shows a test instead of the pet: on the left a stopwatch, on the right a red square and four coloured ones. Close the app and watch: if the four coloured squares light up one after the other within every second, lively animations move at 4 frames per second. Turn it off to get the pet back.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quando è attiva, l'isola mostra una prova al posto del pet: a sinistra un cronometro con i decimi di secondo, a destra cinque quadratini colorati. Chiudi l'app e guarda: se i decimi scorrono fluidi e il quadratino rosso sfarfalla veloce, il pet può muoversi a 5 fotogrammi al secondo. Spegnila per riavere il pet."
+            "value": "Quando è attiva, l'isola mostra una prova al posto del pet: a sinistra un cronometro, a destra un quadratino rosso e quattro colorati. Chiudi l'app e guarda: se i quattro quadratini colorati si accendono uno dopo l'altro in ogni secondo, le animazioni vivaci vanno a 4 fotogrammi al secondo. Spegnila per riavere il pet."
           }
         }
       }

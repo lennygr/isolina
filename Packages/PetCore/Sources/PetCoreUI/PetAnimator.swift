@@ -2,7 +2,7 @@ import Foundation
 import PetCore
 import SwiftUI
 
-/// What an animator needs: one frame per second of the cycle.
+/// What an animator needs: `fps` frames per second of the cycle.
 public struct PetAnimationInput {
     public var frames: [CGImage]
     /// Display size in points.
@@ -11,15 +11,36 @@ public struct PetAnimationInput {
     public var epoch: Date
     /// Frame shown when not animating.
     public var stillFrame: Int
+    /// 1, or `TimerMaskSchedule.fastRate` for fast clips.
+    public var fps: Int
 
-    public init(frames: [CGImage], size: CGSize, epoch: Date, stillFrame: Int = 0) {
+    public init(frames: [CGImage], size: CGSize, epoch: Date, stillFrame: Int = 0, fps: Int = 1) {
         self.frames = frames
         self.size = size
         self.epoch = epoch
         self.stillFrame = stillFrame
+        self.fps = fps
     }
 
     public var cycle: Int { frames.count }
+
+    /// A fast clip the timer masks can play at 4 fps.
+    public var isFast: Bool {
+        frames.count > 1 && fps == TimerMaskSchedule.fastRate && TimerMaskSchedule.isFastAnimatable(frames: frames.count)
+    }
+
+    /// The same animation at 1 fps: the first frame of every second.
+    public var wholeSeconds: PetAnimationInput {
+        guard fps > 1 else { return self }
+        var copy = self
+        copy.frames = stride(from: 0, to: frames.count, by: fps).map { frames[$0] }
+        copy.stillFrame = stillFrame / fps
+        copy.fps = 1
+        return copy
+    }
+
+    /// `self`, or `wholeSeconds` where 4 fps cannot play (inverted pulse fonts missing).
+    public var playable: PetAnimationInput { fps > 1 && !PulseFonts.fastAvailable ? wholeSeconds : self }
 }
 
 /// Draws an animated pet without running code (Live Activities only re-render
@@ -73,7 +94,7 @@ public struct PetSpriteView: View {
 
     public var body: some View {
         if livePreview {
-            LiveFrameView(input: input, animated: mode != .still && PetAnimators.timerAvailable)
+            LiveFrameView(input: input.playable, animated: mode != .still && PetAnimators.timerAvailable)
         } else {
             PetAnimators.animator(for: mode).makeView(input)
         }
@@ -93,9 +114,9 @@ struct LiveFrameView: View {
                                                                             : input.frames.first,
                            size: input.size)
         } else {
-            TimelineView(.periodic(from: input.epoch, by: 1)) { context in
-                let step = TimerMaskSchedule.step(at: context.date, epoch: input.epoch, cycle: n)
-                PixelImageView(input.frames[step], size: input.size)
+            TimelineView(.periodic(from: input.epoch, by: 1 / Double(max(1, input.fps)))) { context in
+                let i = TimerMaskSchedule.frame(at: context.date, epoch: input.epoch, frames: n, fps: input.fps)
+                PixelImageView(input.frames[i], size: input.size)
             }
         }
     }

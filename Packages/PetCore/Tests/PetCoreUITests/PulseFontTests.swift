@@ -5,8 +5,8 @@ import Testing
 import PetCore
 
 /// Checks the generated mask fonts (Tools/fontgen/make_pulse_fonts.py):
-/// every digit is one em wide and is a full square iff digit % period == 0,
-/// separators are invisible and zero-width.
+/// every digit is one em wide and is a full square iff digit % period == 0
+/// (iff not, in the inverted fonts), separators are invisible and zero-width.
 @Suite("Pulse fonts")
 struct PulseFontTests {
     static var fontsDirectory: URL {
@@ -19,14 +19,15 @@ struct PulseFontTests {
         return url.appendingPathComponent("Shared/Fonts", isDirectory: true)
     }
 
-    func loadFont(period: Int, size: CGFloat) throws -> CTFont {
-        let url = Self.fontsDirectory.appendingPathComponent(TimerMaskSchedule.fontFileName(period: period))
+    func loadFont(period: Int, inverted: Bool = false, size: CGFloat) throws -> CTFont {
+        let url = Self.fontsDirectory.appendingPathComponent(TimerMaskSchedule.fontFileName(period: period,
+                                                                                            inverted: inverted))
         try #require(FileManager.default.fileExists(atPath: url.path),
                      "missing \(url.path): run Tools/fontgen/make_pulse_fonts.py --out Shared/Fonts")
         let descriptors = try #require(CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor])
         let descriptor = try #require(descriptors.first)
         let font = CTFontCreateWithFontDescriptor(descriptor, size, nil)
-        #expect(CTFontCopyPostScriptName(font) as String == TimerMaskSchedule.fontName(period: period))
+        #expect(CTFontCopyPostScriptName(font) as String == TimerMaskSchedule.fontName(period: period, inverted: inverted))
         return font
     }
 
@@ -50,20 +51,20 @@ struct PulseFontTests {
         return abs(box.width - size) < 0.5 && abs(box.height - size) < 0.5
     }
 
-    @Test(arguments: TimerMaskSchedule.fontPeriods)
-    func digitsPulseOncePerPeriod(period: Int) throws {
+    @Test(arguments: [false, true], TimerMaskSchedule.fontPeriods)
+    func digitsPulseOncePerPeriod(inverted: Bool, period: Int) throws {
         let size: CGFloat = 40
-        let font = try loadFont(period: period, size: size)
+        let font = try loadFont(period: period, inverted: inverted, size: size)
         for d in 0..<10 {
             let g = glyph(font, Unicode.Scalar(UInt8(48 + d)))
             #expect(g != 0, "digit \(d) has no glyph")
             #expect(abs(advance(font, g) - size) < 0.01, "digit \(d) must be one em wide")
-            let opaque = TimerMaskSchedule.pulseIsOpaque(elapsedSeconds: d, period: period)
-            #expect(isSquare(font, g, size: size) == opaque, "digit \(d), period \(period)")
+            let opaque = TimerMaskSchedule.pulseIsOpaque(elapsedSeconds: d, period: period, inverted: inverted)
+            #expect(isSquare(font, g, size: size) == opaque, "digit \(d), period \(period), inverted \(inverted)")
             if !opaque { #expect(CTFontCreatePathForGlyph(font, g, nil).map { $0.isEmpty } ?? true) }
         }
         // Arabic-Indic digits behave like ASCII ones (timers follow the locale).
-        #expect(isSquare(font, glyph(font, "\u{0660}"), size: size))
+        #expect(isSquare(font, glyph(font, "\u{0660}"), size: size) == !inverted)
         for sep in [":", ".", ",", " ", "\u{202F}", "\u{200F}"] as [Unicode.Scalar] {
             let g = glyph(font, sep)
             #expect(g != 0, "separator U+\(String(sep.value, radix: 16)) missing")

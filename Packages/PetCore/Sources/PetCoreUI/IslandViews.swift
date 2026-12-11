@@ -22,6 +22,8 @@ public struct PetIslandModel {
     public var bodyPixels: PixelSize
     public var facePixels: PixelSize
     public var badgePixels: PixelSize
+    /// Frames per second of `body` and `face`.
+    public var fps: Int
 
     public init(artwork: PetArtwork, animation: PetAnimationKind, name: String, caption: String,
                 togetherLabel: String, footnote: String? = nil, mode: PetAnimationMode, epoch: Date,
@@ -42,18 +44,19 @@ public struct PetIslandModel {
         let badgeFrames = PetBadges.frames(animation.badge)
         badge = SpriteImage.cgImages(badgeFrames, palette: PetBadges.palette)
         bodyPixels = artwork.frameSize
+        fps = clip.fps
         facePixels = PixelSize(width: clip.face.width, height: clip.face.height)
         badgePixels = PixelSize(width: badgeFrames.first?.width ?? 12, height: badgeFrames.first?.height ?? 12)
     }
 
     public func bodyInput(pointsPerPixel s: CGFloat) -> PetAnimationInput {
         PetAnimationInput(frames: body, size: CGSize(width: CGFloat(bodyPixels.width) * s,
-                                                     height: CGFloat(bodyPixels.height) * s), epoch: epoch)
+                                                     height: CGFloat(bodyPixels.height) * s), epoch: epoch, fps: fps)
     }
 
     public func faceInput(pointsPerPixel s: CGFloat) -> PetAnimationInput {
         PetAnimationInput(frames: face, size: CGSize(width: CGFloat(facePixels.width) * s,
-                                                     height: CGFloat(facePixels.height) * s), epoch: epoch)
+                                                     height: CGFloat(facePixels.height) * s), epoch: epoch, fps: fps)
     }
 
     public func badgeInput(pointsPerPixel s: CGFloat) -> PetAnimationInput {

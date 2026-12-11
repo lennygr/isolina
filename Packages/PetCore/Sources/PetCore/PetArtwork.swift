@@ -1,20 +1,23 @@
 import Foundation
 
-/// One animation: a frame per second of the cycle.
+/// One animation: `fps` frames per second of the cycle.
 public struct PetAnimationClip: Hashable, Sendable {
     public let kind: PetAnimationKind
-    /// One frame per step; the Live Activity plays one step per second.
+    /// One frame per step; the Live Activity plays `fps` steps per second.
     public let frames: [PixelSprite]
     /// Region of the frames that shows the face (minimal presentation).
     public let face: PixelRect
+    /// 1, or `TimerMaskSchedule.fastRate`: 4 frames for every second of the cycle.
+    public let fps: Int
 
-    public init(kind: PetAnimationKind, frames: [PixelSprite], face: PixelRect) {
+    public init(kind: PetAnimationKind, frames: [PixelSprite], face: PixelRect, fps: Int = 1) {
         self.kind = kind
         self.frames = frames
         self.face = face
+        self.fps = max(1, fps)
     }
 
-    public var cycleSeconds: Int { frames.count }
+    public var cycleSeconds: Int { frames.count / fps }
     public var faceFrames: [PixelSprite] { frames.map { $0.cropped(to: face) } }
 }
 

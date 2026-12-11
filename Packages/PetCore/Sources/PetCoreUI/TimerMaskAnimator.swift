@@ -5,12 +5,13 @@ import SwiftUI
 /// Public-API animator (App Store safe): every frame is a layer masked by a
 /// `Text(timerInterval:)` drawn with a generic "pulse" font in which only one
 /// digit value in `period` is an opaque square. Each layer's timer is shifted
-/// so that exactly one layer is opaque at any second. ~1 fps, no code running.
+/// so that exactly one layer is opaque at any second. ~1 fps, no code running;
+/// fast clips add an inverted mask per frame and play at 4 fps.
 public struct TimerMaskAnimator: PetAnimator {
     public init() {}
 
     @MainActor public func makeView(_ input: PetAnimationInput) -> AnyView {
-        AnyView(TimerMaskSpriteView(input: input))
+        AnyView(TimerMaskSpriteView(input: input.playable))
     }
 }
 
@@ -19,9 +20,28 @@ struct TimerMaskSpriteView: View {
 
     var body: some View {
         let n = input.frames.count
-        if n > 1, TimerMaskSchedule.isAnimatable(cycle: n) {
-            // The opaque square must cover the frame with margin on every side.
-            let cell = (max(input.size.width, input.size.height) * 1.25).rounded(.up)
+        // The opaque square must cover the frame with margin on every side.
+        let cell = (max(input.size.width, input.size.height) * 1.25).rounded(.up)
+        if input.isFast {
+            // 4 fps: frame i opens with the pulse timer and closes a quarter of
+            // a second later with the inverted one.
+            let cycle = n / TimerMaskSchedule.fastRate
+            ZStack {
+                ForEach(0..<n, id: \.self) { i in
+                    let starts = TimerMaskSchedule.fastTimerStarts(epoch: input.epoch, index: i, frames: n)
+                    PixelImageView(input.frames[i], size: input.size)
+                        .mask {
+                            PulseMask(start: starts.on, period: cycle)
+                                .frame(width: cell, height: cell)
+                        }
+                        .mask {
+                            PulseMask(start: starts.off, period: cycle, inverted: true)
+                                .frame(width: cell, height: cell)
+                        }
+                }
+            }
+            .frame(width: input.size.width, height: input.size.height)
+        } else if n > 1, input.fps == 1, TimerMaskSchedule.isAnimatable(cycle: n) {
             ZStack {
                 ForEach(0..<n, id: \.self) { step in
                     PixelImageView(input.frames[step], size: input.size)
@@ -54,17 +74,20 @@ struct TimerMaskSpriteView: View {
 public struct PulseMask: View {
     let start: Date
     let period: Int
+    let inverted: Bool
 
-    public init(start: Date, period: Int) {
+    /// `inverted`: opaque exactly when the plain mask is not.
+    public init(start: Date, period: Int, inverted: Bool = false) {
         self.start = start
         self.period = period
+        self.inverted = inverted
     }
 
     public var body: some View {
         GeometryReader { geo in
             let s = max(geo.size.width, geo.size.height)
             Text(start, style: .timer)
-                .font(.custom(TimerMaskSchedule.fontName(period: period), fixedSize: s))
+                .font(.custom(TimerMaskSchedule.fontName(period: period, inverted: inverted), fixedSize: s))
                 .frame(width: s * 9, height: s, alignment: .trailing)
                 .multilineTextAlignment(.trailing)
                 .offset(x: -s * 8)

@@ -17,7 +17,7 @@ struct IsolinaApp: App {
     init() {
         // `UIAppFonts` should have registered them already (error 105); if iOS
         // refused a file, the error says why.
-        LaunchFontReport.before = PulseFonts.checks
+        LaunchFontReport.before = PulseFonts.checks + PulseFonts.fastChecks
         LaunchFontReport.registrations = PulseFonts.registerBundled(in: .main)
     }
 
