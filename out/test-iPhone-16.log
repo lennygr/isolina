@@ -1,0 +1,82 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -destination id=3147EF29-F1C9-4AF9-B5D0-5837B05A3E95 -derivedDataPath build/dd "-only-testing:IsolinaUITests/IslandScreenshotTests/testGeometry" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PetCore: /Users/runner/work/isolina/isolina/Packages/PetCore
+
+2026-12-11 10:09:14.522 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:09:26.523619+0000 IsolinaUITests-Runner[4560:21844] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-11 10:09:32.780.
+Test Suite 'IsolinaUITests.xctest' started at 2026-12-11 10:09:32.781.
+Test Suite 'IslandScreenshotTests' started at 2026-12-11 10:09:32.781.
+Test Case '-[IsolinaUITests.IslandScreenshotTests testGeometry]' started.
+    t =     0.01s Start Test at 2026-12-11 10:09:32.786
+    t =     0.29s Set Up
+    t =     0.32s Open com.leonardo.isolina
+    t =     0.32s     Launch com.leonardo.isolina
+2026-12-11 10:09:38.014 xcodebuild[4045:18264] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 10:09:38.014 xcodebuild[4045:18264] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[4560]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6jePPY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109b38310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6jePPY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109b6c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-11 10:09:38.222 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     6.99s         Setting up automation session
+    t =    10.47s         Wait for com.leonardo.isolina to idle
+    t =    15.98s Waiting 2.0s for Alert (First Match) to exist
+    t =    17.00s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    17.00s         Checking existence of `Alert (First Match)`
+    t =    17.13s Get number of matches for: Descendants matching type Button
+    t =    17.18s Tap Button (Element at index 1)
+    t =    17.18s     Wait for com.apple.springboard to idle
+    t =    17.18s     Find the Button (Element at index 1)
+    t =    17.24s     Check for interrupting elements affecting "Allow" Button
+    t =    17.34s     Synthesize event
+    t =    17.79s     Wait for com.apple.springboard to idle
+    t =    19.04s Waiting 2.0s for Alert (First Match) to exist
+    t =    20.07s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    20.07s         Checking existence of `Alert (First Match)`
+    t =    20.12s         Capturing element debug description
+    t =    21.04s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    21.04s         Checking existence of `Alert (First Match)`
+    t =    21.09s         Capturing element debug description
+    t =    21.09s     Checking existence of `Alert (First Match)`
+    t =    21.14s Collecting debug information to assist test failure triage
+    t =    21.14s     Requesting snapshot of accessibility hierarchy for app with pid 3828
+    t =    21.24s Pressing Home button
+    t =    24.03s Added attachment named 'geometry-iPhone17,3-1'
+    t =    25.79s Added attachment named 'geometry-iPhone17,3-2'
+    t =    27.51s Added attachment named 'geometry-iPhone17,3-3'
+    t =    29.26s Added attachment named 'geometry-iPhone17,3-4'
+    t =    31.01s Added attachment named 'geometry-iPhone17,3-5'
+    t =    32.78s Added attachment named 'geometry-iPhone17,3-6'
+    t =    33.02s Added attachment named '00-geometry'
+    t =    33.03s Terminate com.leonardo.isolina:4607
+2026-12-11 10:10:05.841 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:10:05.844 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:10:05.851 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    34.10s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testGeometry]' passed (34.243 seconds).
+Test Suite 'IslandScreenshotTests' passed at 2026-12-11 10:10:07.029.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.243 (34.249) seconds
+Test Suite 'IsolinaUITests.xctest' passed at 2026-12-11 10:10:07.030.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.243 (34.249) seconds
+Test Suite 'Selected tests' passed at 2026-12-11 10:10:07.030.
+	 Executed 1 test, with 0 failures (0 unexpected) in 34.243 (34.251) seconds
+2026-12-11 10:10:07.078 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:10:07.079 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:10:07.085 xcodebuild[4045:18264] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 10:10:07.496 xcodebuild[4045:18264] [MT] IDETestOperationsObserverDebug: 54.491 elapsed -- Testing started completed.
+2026-12-11 10:10:07.496 xcodebuild[4045:18264] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 10:10:07.496 xcodebuild[4045:18264] [MT] IDETestOperationsObserverDebug: 54.491 sec, +54.491 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/isolina/isolina/build/dd/Logs/Test/Test-Isolina-2026.12.11_10-09-12-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

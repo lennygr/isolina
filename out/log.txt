@@ -1,0 +1,22 @@
+created Isolina iPhone-16 (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-16: test exit 0 iPhone17,3
+created Isolina iPhone-16-Plus (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-16-Plus: test exit 0 iPhone17,4
+created Isolina iPhone-16-Pro (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-16-Pro: test exit 0 iPhone17,1
+created Isolina iPhone-16-Pro-Max (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-16-Pro-Max: test exit 0 iPhone17,2
+created Isolina iPhone-17 (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-17: test exit 0 iPhone18,3
+created Isolina iPhone-17-Pro (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-17-Pro: test exit 0 iPhone18,1
+created Isolina iPhone-17-Pro-Max (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-17-Pro-Max: test exit 0 iPhone18,2
+created Isolina iPhone-Air (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-Air: test exit 0 iPhone18,4
+created Isolina iPhone-18-Pro (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-18-Pro: test exit 0 iPhone19,2
+created Isolina iPhone-18-Pro-Max (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+iPhone-18-Pro-Max: test exit 0 iPhone19,3
+created Isolina iPhone-Duo (com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4)
+iPhone-Duo: test exit 65 iPhone19,4
