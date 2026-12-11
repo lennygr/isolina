@@ -42,6 +42,24 @@ public struct PetRecipe: Codable, Hashable, Sendable {
         case name = "n", species = "s", body = "b", ears = "e", tail = "t", eyes = "y", cheeks = "c"
         case mouth = "m", pattern = "p", wings = "w", colors = "k", accessories = "a"
     }
+
+    /// Missing keys take the defaults: saved pets survive new parts.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = PetRecipe(name: "", species: .other)
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? d.name
+        species = try c.decodeIfPresent(PetSpecies.self, forKey: .species) ?? d.species
+        body = try c.decodeIfPresent(PetBody.self, forKey: .body) ?? d.body
+        ears = try c.decodeIfPresent(PetEars.self, forKey: .ears) ?? d.ears
+        tail = try c.decodeIfPresent(PetTail.self, forKey: .tail) ?? d.tail
+        eyes = try c.decodeIfPresent(PetEyes.self, forKey: .eyes) ?? d.eyes
+        cheeks = try c.decodeIfPresent(PetCheeks.self, forKey: .cheeks) ?? d.cheeks
+        mouth = try c.decodeIfPresent(PetMouth.self, forKey: .mouth) ?? d.mouth
+        pattern = try c.decodeIfPresent(PetPattern.self, forKey: .pattern) ?? d.pattern
+        wings = try c.decodeIfPresent(PetWings.self, forKey: .wings) ?? d.wings
+        colors = try c.decodeIfPresent(PetColors.self, forKey: .colors) ?? d.colors
+        accessories = try c.decodeIfPresent([PetAccessory].self, forKey: .accessories) ?? d.accessories
+    }
 }
 
 /// Colours of a recipe, `0xRRGGBB`. Outline, shades and blush are derived.
@@ -67,6 +85,17 @@ public struct PetColors: Codable, Hashable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case fur = "f", secondary = "s", accent = "a", eye = "e", feature = "x", item = "i"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = PetColors()
+        fur = try c.decodeIfPresent(UInt32.self, forKey: .fur) ?? d.fur
+        secondary = try c.decodeIfPresent(UInt32.self, forKey: .secondary) ?? d.secondary
+        accent = try c.decodeIfPresent(UInt32.self, forKey: .accent) ?? d.accent
+        eye = try c.decodeIfPresent(UInt32.self, forKey: .eye) ?? d.eye
+        feature = try c.decodeIfPresent(UInt32.self, forKey: .feature) ?? d.feature
+        item = try c.decodeIfPresent(UInt32.self, forKey: .item) ?? d.item
     }
 }
 
