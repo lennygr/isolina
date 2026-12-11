@@ -24,10 +24,12 @@ final class IslandScreenshotTests: XCTestCase {
     @MainActor
     func testGeometry() throws {
         let app = XCUIApplication()
-        app.launchArguments = base + ["-settings.walk", "NO", "-uiTestAutoStart", "YES",
-                                      "-uiTestGeometryProbe", "YES"]
+        // No scheduled successor: its alert would make iOS ask for notifications.
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestAutoStart", "YES", "-uiTestGeometryProbe", "YES"]
         app.launch()
         pause(3)
+        dismissSystemAlerts()
         XCUIDevice.shared.press(.home)
         pause(3)
         let model = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? "unknown"
@@ -45,6 +47,7 @@ final class IslandScreenshotTests: XCTestCase {
         app.launchArguments = base + ["-settings.diagnostics", "YES", "-uiTestAutoStart", "YES"]
         app.launch()
         pause(4)
+        dismissSystemAlerts()
         shot("01-home")
         pause(0.6)
         shot("01-home-b")
@@ -110,6 +113,22 @@ final class IslandScreenshotTests: XCTestCase {
             app.swipeUp()
             pause(1)
             shot("0\(i)-diagnostics")
+        }
+    }
+
+    /// Permission alerts (notifications) are drawn by SpringBoard and block
+    /// the Home button: answer them with their last button ("Allow").
+    @MainActor
+    private func dismissSystemAlerts() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<3 {
+            let alert = springboard.alerts.firstMatch
+            guard alert.waitForExistence(timeout: 2) else { return }
+            let buttons = alert.buttons
+            let count = buttons.count
+            if count == 0 { return }
+            buttons.element(boundBy: count - 1).tap()
+            pause(1)
         }
     }
 
