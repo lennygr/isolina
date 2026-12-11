@@ -1,0 +1,50 @@
+{
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone7"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "17.99"
+    "versionMin" => "17.0"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "framebufferMask" => "A6AC96E7-C5D3-47A6-8967-A8B2D02F1C66"
+  "mainScreenHeight" => 2556
+  "mainScreenHeightDPI" => 460
+  "mainScreenScale" => 3
+  "mainScreenWidth" => 1179
+  "mainScreenWidthDPI" => 460
+  "minRuntimeVersion" => "17.0"
+  "modelIdentifier" => "iPhone15,4"
+  "pairByDefaultForRuntimeVersions" => {
+    "versionMax" => "17.99"
+    "versionMin" => "17.0"
+  }
+  "productClass" => "D37"
+  "sensorBarImage" => "sensor_bar_class_04"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.aot" => true
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.touch-screen" => true
+    "com.apple.pearl-id" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.deviceIdentity" => true
+    "com.apple.display.ambient-overlay" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.location.nearby-interaction" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}

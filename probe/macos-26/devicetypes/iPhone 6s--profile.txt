@@ -1,0 +1,47 @@
+{
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "12.4"
+    "versionMin" => "9.0"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "mainScreenHeight" => 1334
+  "mainScreenHeightDPI" => 326
+  "mainScreenScale" => 2
+  "mainScreenWidth" => 750
+  "mainScreenWidthDPI" => 326
+  "maxRuntimeVersion" => "15.255.255"
+  "minRuntimeVersion" => "9.0"
+  "modelIdentifier" => "iPhone8,1"
+  "pairByDefaultForRuntimeVersions" => {
+    "versionMax" => "10.3"
+    "versionMin" => "9.0"
+  }
+  "productClass" => "N71"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+    2 => "i386"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.touch-screen" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.hid.touch-pressure" => true
+    "com.apple.touch-id" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}

@@ -1,0 +1,265 @@
+== ActivityKit request/alert/style/state ==
+25:public enum ActivityStyle {
+26:  case standard
+27:  case transient
+46:  public static func request(attributes: Attributes, contentState: ActivityKit.Activity<Attributes>.ContentState, pushType: ActivityKit.PushType? = nil) throws -> ActivityKit.Activity<Attributes>
+52:  public static func request(attributes: Attributes, content: ActivityKit.ActivityContent<ActivityKit.Activity<Attributes>.ContentState>, pushType: ActivityKit.PushType? = nil) throws -> ActivityKit.Activity<Attributes>
+59:  public static func request(attributes: Attributes, content: ActivityKit.ActivityContent<ActivityKit.Activity<Attributes>.ContentState>, pushType: ActivityKit.PushType? = nil, style: ActivityKit.ActivityStyle) throws -> ActivityKit.Activity<Attributes>
+66:  public static func request(attributes: Attributes, content: ActivityKit.ActivityContent<ActivityKit.Activity<Attributes>.ContentState>, pushType: ActivityKit.PushType? = nil, style: ActivityKit.ActivityStyle, alertConfiguration: ActivityKit.AlertConfiguration, start: Foundation.Date) throws -> ActivityKit.Activity<Attributes>
+73:  public static func request(attributes: Attributes, content: ActivityKit.ActivityContent<ActivityKit.Activity<Attributes>.ContentState>, pushType: ActivityKit.PushType? = nil, style: ActivityKit.ActivityStyle, alertConfiguration: ActivityKit.AlertConfiguration, startDate: Foundation.Date) throws -> ActivityKit.Activity<Attributes>
+74:  public static var activities: [ActivityKit.Activity<Attributes>] {
+84:  public var activityStateUpdates: ActivityKit.Activity<Attributes>.ActivityStateUpdates {
+383:  case pending
+384:  case active
+385:  case ended
+386:  case dismissed
+392:  case stale
+408:  public let staleDate: Foundation.Date?
+409:  public let relevanceScore: Swift.Double
+410:  public init(state: State, staleDate: Foundation.Date?, relevanceScore: Swift.Double = 0.0)
+434:public struct AlertConfiguration : Swift.Equatable, Swift.Sendable {
+437:  public var sound: ActivityKit.AlertConfiguration.AlertSound
+438:  public init(title: Foundation.LocalizedStringResource, body: Foundation.LocalizedStringResource, sound: ActivityKit.AlertConfiguration.AlertSound)
+439:  public struct AlertSound : Swift.Equatable, Swift.Sendable {
+440:    public static var `default`: ActivityKit.AlertConfiguration.AlertSound {
+443:    public static func named(_ name: Swift.String) -> ActivityKit.AlertConfiguration.AlertSound
+444:    public static func == (a: ActivityKit.AlertConfiguration.AlertSound, b: ActivityKit.AlertConfiguration.AlertSound) -> Swift.Bool
+464:final public class ActivityAuthorizationInfo {
+467:    public func makeAsyncIterator() -> ActivityKit.ActivityAuthorizationInfo.ActivityEnablementUpdates.Iterator
+488:    public typealias AsyncIterator = ActivityKit.ActivityAuthorizationInfo.ActivityEnablementUpdates.Iterator
+503:    public func makeAsyncIterator() -> ActivityKit.ActivityAuthorizationInfo.FrequentPushEnablementUpdates.Iterator
+524:    public typealias AsyncIterator = ActivityKit.ActivityAuthorizationInfo.FrequentPushEnablementUpdates.Iterator
+543:  final public let activityEnablementUpdates: ActivityKit.ActivityAuthorizationInfo.ActivityEnablementUpdates
+549:  final public let frequentPushEnablementUpdates: ActivityKit.ActivityAuthorizationInfo.FrequentPushEnablementUpdates
+== WidgetKit DynamicIsland / activity ==
+305:public struct ActivityViewContext<Attributes> where Attributes : ActivityKit.ActivityAttributes {
+313:  public let isStale: Swift.Bool
+321:public struct DynamicIslandMode : Swift.Equatable {
+322:  public static let expanded: WidgetKit.DynamicIslandMode
+323:  public static let compactLeading: WidgetKit.DynamicIslandMode
+324:  public static let compactTrailing: WidgetKit.DynamicIslandMode
+325:  public static let minimal: WidgetKit.DynamicIslandMode
+326:  public static func == (a: WidgetKit.DynamicIslandMode, b: WidgetKit.DynamicIslandMode) -> Swift.Bool
+334:public struct DynamicIsland {
+335:  public init<Expanded, CompactLeading, CompactTrailing, Minimal>(@WidgetKit.DynamicIslandExpandedContentBuilder expanded: @escaping () -> WidgetKit.DynamicIslandExpandedContent<Expanded>, @SwiftUICore.ViewBuilder compactLeading: @escaping () -> CompactLeading, @SwiftUICore.ViewBuilder compactTrailing: @escaping () -> CompactTrailing, @SwiftUICore.ViewBuilder minimal: @escaping () -> Minimal) where Expanded : SwiftUICore.View, CompactLeading : SwiftUICore.View, CompactTrailing : SwiftUICore.View, Minimal : SwiftUICore.View
+336:  public func widgetURL(_ url: Foundation.URL?) -> WidgetKit.DynamicIsland
+337:  public func keylineTint(_ color: SwiftUICore.Color?) -> WidgetKit.DynamicIsland
+338:  public func contentMargins(_ edges: SwiftUICore.Edge.Set = .all, _ length: Swift.Double, for mode: WidgetKit.DynamicIslandMode) -> WidgetKit.DynamicIsland
+368:@_Concurrency.MainActor @preconcurrency public struct ActivityConfiguration<Attributes> : SwiftUI.WidgetConfiguration where Attributes : ActivityKit.ActivityAttributes {
+369:  @_Concurrency.MainActor @preconcurrency public init<Content>(for attributesType: Attributes.Type, @SwiftUICore.ViewBuilder content: @escaping (WidgetKit.ActivityViewContext<Attributes>) -> Content, dynamicIsland: @escaping (WidgetKit.ActivityViewContext<Attributes>) -> WidgetKit.DynamicIsland) where Content : SwiftUICore.View
+379:  public typealias Body = @_opaqueReturnTypeOf("$s9WidgetKit21ActivityConfigurationV4bodyQrvp", 0) __<Attributes>
+414:  public var isActivityFullscreen: Swift.Bool {
+430:public struct DynamicIslandExpandedContent<Content> where Content : SwiftUICore.View {
+442:@_functionBuilder public struct DynamicIslandExpandedContentBuilder {
+443:  @_alwaysEmitIntoClient public static func buildPartialBlock<C>(first: WidgetKit.DynamicIslandExpandedRegion<C>) -> WidgetKit.DynamicIslandExpandedContent<some SwiftUICore.View> where C : SwiftUICore.View {
+444:        DynamicIslandExpandedContent {
+449:  @_alwaysEmitIntoClient public static func buildPartialBlock<C>(first: WidgetKit.DynamicIslandExpandedContent<C>) -> WidgetKit.DynamicIslandExpandedContent<some SwiftUICore.View> where C : SwiftUICore.View {
+453:  @_alwaysEmitIntoClient public static func buildPartialBlock<C0, C1>(accumulated: WidgetKit.DynamicIslandExpandedContent<C0>, next: WidgetKit.DynamicIslandExpandedRegion<C1>) -> WidgetKit.DynamicIslandExpandedContent<some SwiftUICore.View> where C0 : SwiftUICore.View, C1 : SwiftUICore.View {
+454:        DynamicIslandExpandedContent {
+460:  @_alwaysEmitIntoClient public static func buildPartialBlock<C0, C1>(accumulated: WidgetKit.DynamicIslandExpandedContent<C0>, next: WidgetKit.DynamicIslandExpandedContent<C1>) -> WidgetKit.DynamicIslandExpandedContent<some SwiftUICore.View> where C0 : SwiftUICore.View, C1 : SwiftUICore.View {
+461:        DynamicIslandExpandedContent {
+607:  @_Concurrency.MainActor @preconcurrency public func widgetURL(_ url: Foundation.URL?) -> some SwiftUICore.View
+642:  @_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public func contentMarginsDisabled() -> some SwiftUI.WidgetConfiguration {
+644:            return _contentMarginsDisabled()
+652:  @_Concurrency.MainActor @preconcurrency public func _contentMarginsDisabled() -> some SwiftUI.WidgetConfiguration
+740:public enum ActivityFamily : Swift.Equatable {
+750:extension WidgetKit.ActivityFamily : Swift.Codable, Swift.CustomStringConvertible, Swift.RawRepresentable {
+767:  @_Concurrency.MainActor @preconcurrency public func supplementalActivityFamilies(_ families: [WidgetKit.ActivityFamily]) -> some SwiftUI.WidgetConfiguration
+777:  public var activityFamily: WidgetKit.ActivityFamily {
+789:  public static var defaultValue: Swift.Set<WidgetKit.ActivityFamily> {
+798:  public typealias Value = Swift.Set<WidgetKit.ActivityFamily>
+807:  public var supportedActivityFamilies: Swift.Set<WidgetKit.ActivityFamily> {
+829:public struct DynamicIslandExpandedRegionVerticalPlacement : Swift.Equatable {
+830:  public static let `default`: WidgetKit.DynamicIslandExpandedRegionVerticalPlacement
+831:  public static let belowIfTooWide: WidgetKit.DynamicIslandExpandedRegionVerticalPlacement
+832:  public static func == (a: WidgetKit.DynamicIslandExpandedRegionVerticalPlacement, b: WidgetKit.DynamicIslandExpandedRegionVerticalPlacement) -> Swift.Bool
+840:public struct DynamicIslandExpandedRegionPosition {
+847:  public static let leading: WidgetKit.DynamicIslandExpandedRegionPosition
+854:  public static let trailing: WidgetKit.DynamicIslandExpandedRegionPosition
+861:  public static let center: WidgetKit.DynamicIslandExpandedRegionPosition
+868:  public static let bottom: WidgetKit.DynamicIslandExpandedRegionPosition
+876:public struct DynamicIslandExpandedRegion<Content> where Content : SwiftUICore.View {
+877:  public init(_ position: WidgetKit.DynamicIslandExpandedRegionPosition, priority: Swift.Double = 0, @SwiftUICore.ViewBuilder content: () -> Content)
+887:  public func contentMargins(_ edges: SwiftUICore.Edge.Set = .all, _ length: Swift.Double) -> WidgetKit.DynamicIslandExpandedRegion<Content>
+896:  @_Concurrency.MainActor @preconcurrency public func dynamicIsland(verticalPlacement: WidgetKit.DynamicIslandExpandedRegionVerticalPlacement) -> some SwiftUICore.View
+1145:  case dynamicIsland(WidgetKit.ActivityPreviewViewKind.DynamicIslandPreviewViewState)
+1146:  @preconcurrency public enum DynamicIslandPreviewViewState : Swift.Sendable {
+1150:    public static func == (a: WidgetKit.ActivityPreviewViewKind.DynamicIslandPreviewViewState, b: WidgetKit.ActivityPreviewViewKind.DynamicIslandPreviewViewState) -> Swift.Bool
+1164:  public func previewContext(_ contentState: Self.ContentState, isStale: Swift.Bool = false, viewKind: WidgetKit.ActivityPreviewViewKind) -> some SwiftUICore.View
+1330:  @_Concurrency.MainActor @preconcurrency public func activityBackgroundTint(_ color: SwiftUICore.Color?) -> some SwiftUICore.View
+1347:  @_Concurrency.MainActor @preconcurrency public func activitySystemActionForegroundColor(_ color: SwiftUICore.Color?) -> some SwiftUICore.View
+1693:extension WidgetKit.ActivityConfiguration : Swift.Sendable {}
+1710:extension WidgetKit.ActivityFamily : Swift.Hashable {}
+1724:extension WidgetKit.ActivityPreviewViewKind.DynamicIslandPreviewViewState : Swift.Equatable {}
+1731:extension WidgetKit.ActivityPreviewViewKind.DynamicIslandPreviewViewState : Swift.Hashable {}
+== SwiftUI timer / clock hand ==
+probe/macos-26/SwiftUI.swiftinterface:1241:  nonisolated public init(timerInterval: Swift.ClosedRange<Foundation.Date>, countsDown: Swift.Bool = true, @SwiftUICore.ViewBuilder label: () -> Label, @SwiftUICore.ViewBuilder currentValueLabel: () -> CurrentValueLabel)
+probe/macos-26/SwiftUI.swiftinterface:1245:  nonisolated public init(timerInterval: Swift.ClosedRange<Foundation.Date>, countsDown: Swift.Bool = true, @SwiftUICore.ViewBuilder label: () -> Label)
+probe/macos-26/SwiftUI.swiftinterface:1249:  nonisolated public init(timerInterval: Swift.ClosedRange<Foundation.Date>, countsDown: Swift.Bool = true)
+probe/macos-26/SwiftUI.swiftinterface:5403:extension SwiftUICore.ImageRenderer {
+probe/macos-26/SwiftUICore.swiftinterface:7497:  public init(timerInterval: Swift.ClosedRange<Foundation.Date>, pauseTime: Foundation.Date? = nil, countsDown: Swift.Bool = true, showsHours: Swift.Bool = true)
+probe/macos-26/SwiftUICore.swiftinterface:7515:  @_semantics("swiftui.localized.appendInterpolation_@_specifier") public mutating func appendInterpolation(timerInterval: Swift.ClosedRange<Foundation.Date>, pauseTime: Foundation.Date? = nil, countsDown: Swift.Bool = true, showsHours: Swift.Bool = true)
+probe/macos-26/SwiftUICore.swiftinterface:13925:public struct TimeDataSource<Value> {
+probe/macos-26/SwiftUICore.swiftinterface:13928:extension SwiftUICore.TimeDataSource : Swift.Sendable where Value : Swift.Sendable {
+probe/macos-26/SwiftUICore.swiftinterface:13931:extension SwiftUICore.TimeDataSource {
+probe/macos-26/SwiftUICore.swiftinterface:13932:  public static var currentDate: SwiftUICore.TimeDataSource<Foundation.Date> {
+probe/macos-26/SwiftUICore.swiftinterface:13935:  public static func durationOffset(to date: Foundation.Date) -> SwiftUICore.TimeDataSource<Swift.Duration>
+probe/macos-26/SwiftUICore.swiftinterface:13936:  public static func dateRange(startingAt date: Foundation.Date) -> SwiftUICore.TimeDataSource<Swift.Range<Foundation.Date>>
+probe/macos-26/SwiftUICore.swiftinterface:13937:  public static func dateRange(endingAt date: Foundation.Date) -> SwiftUICore.TimeDataSource<Swift.Range<Foundation.Date>>
+probe/macos-26/SwiftUICore.swiftinterface:13944:  public init<V, F>(_ source: SwiftUICore.TimeDataSource<V>, format: F) where V == F.FormatInput, F : Foundation.DiscreteFormatStyle, F.FormatOutput == Foundation.AttributedString
+probe/macos-26/SwiftUICore.swiftinterface:13946:  @_disfavoredOverload public init<V, F>(_ source: SwiftUICore.TimeDataSource<V>, format: F) where V == F.FormatInput, F : Foundation.DiscreteFormatStyle, F.FormatOutput == Swift.String
+probe/macos-26/SwiftUICore.swiftinterface:13950:  @_semantics("swiftui.localized.appendInterpolation_@_specifier") public mutating func appendInterpolation<V, F>(_ source: SwiftUICore.TimeDataSource<V>, format: F) where V == F.FormatInput, F : Foundation.DiscreteFormatStyle, F.FormatOutput == Foundation.AttributedString
+probe/macos-26/SwiftUICore.swiftinterface:13952:  @_disfavoredOverload @_semantics("swiftui.localized.appendInterpolation_@_specifier") public mutating func appendInterpolation<V, F>(_ source: SwiftUICore.TimeDataSource<V>, format: F) where V == F.FormatInput, F : Foundation.DiscreteFormatStyle, F.FormatOutput == Swift.String
+probe/macos-26/SwiftUICore.swiftinterface:16273:final public class ImageRenderer<Content> : Combine.ObservableObject where Content : SwiftUICore.View {
+probe/macos-26/SwiftUICore.swiftinterface:16323:extension SwiftUICore.ImageRenderer : Observation.Observable {
+probe/macos-26/SwiftUICore.swiftinterface:16326:extension SwiftUICore.ImageRenderer : Swift.Sendable {
+== AppIntents LiveActivityIntent ==
+555:  @available(macOS, deprecated: 26.0, message: "Please provide 'supportedModes' instead")
+556:  @available(iOS, deprecated: 26.0, message: "Please provide 'supportedModes' instead")
+557:  @available(watchOS, deprecated: 26.0, message: "Please provide 'supportedModes' instead")
+558:  @available(tvOS, deprecated: 26.0, message: "Please provide 'supportedModes' instead")
+559:  @available(visionOS, deprecated: 26.0, message: "Please provide 'supportedModes' instead")
+560:  static var openAppWhenRun: Swift.Bool { get }
+562:  static var supportedModes: AppIntents.IntentModes { get }
+583:  public static var openAppWhenRun: Swift.Bool {
+808:public protocol LiveActivityIntent : AppIntents.SystemIntent {
+810:@available(iOS, introduced: 16.1, deprecated: 17.0, message: "Use LiveActivityIntent instead.")
+1291:@available(macOS, introduced: 13.3, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1292:@available(iOS, introduced: 16.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1293:@available(watchOS, introduced: 9.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1294:@available(tvOS, introduced: 16.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1300:public protocol ForegroundContinuableIntent : AppIntents.AppIntent {
+1302:@available(macOS, introduced: 13.3, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1303:@available(iOS, introduced: 16.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1304:@available(watchOS, introduced: 9.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1305:@available(tvOS, introduced: 16.4, deprecated: 26.0, message: "Please include '.foreground(.dynamic)' in the 'supportedModes' of your app intent instead")
+1311:extension AppIntents.ForegroundContinuableIntent {
+2174:public protocol AppShortcutsProvider : Swift.Sendable {
+2662:  public static var openAppWhenRun: Swift.Bool {
+2675:  public static var openAppWhenRun: Swift.Bool {
+4246:  public static var supportedModes: AppIntents.IntentModes {
+9388:  public static var openAppWhenRun: Swift.Bool {
+9976:  public static var openAppWhenRun: Swift.Bool {
+10292:@attached(memberAttribute) @attached(extension, conformances: AppIntents.AppIntent, AppIntents.AssistantSchemaIntent, AppIntents.ShowInAppSearchResultsIntent, AppIntents.OpenIntent, AppIntents.DeleteIntent, AppIntents.AudioPlaybackIntent, AppIntents.AudioRecordingIntent, AppIntents.LiveActivityIntent, AppIntents.URLRepresentableIntent, names: named(__assistantSchemaIntent)) public macro AppIntent<T>(schema: T) = #externalMacro(module: "AppIntentsMacros", type: "AppIntentMacro") where T : AppIntents.AssistantSchemas.Intent
+== ImagePlayground ==
+probe/macos-26/ImagePlayground.swiftinterface:21:  @_Concurrency.MainActor @preconcurrency public func imagePlaygroundSheet(isPresented: SwiftUICore.Binding<Swift.Bool>, concepts: [ImagePlayground.ImagePlaygroundConcept] = [], sourceImage: SwiftUICore.Image? = nil, onCompletion: @escaping (Foundation.URL) -> Swift.Void, onCancellation: (() -> Swift.Void)? = nil) -> some SwiftUICore.View
+probe/macos-26/ImagePlayground.swiftinterface:26:  @_Concurrency.MainActor @preconcurrency public func imagePlaygroundSheet(isPresented: SwiftUICore.Binding<Swift.Bool>, concepts: [ImagePlayground.ImagePlaygroundConcept] = [], sourceImageURL: Foundation.URL, onCompletion: @escaping (_ url: Foundation.URL) -> Swift.Void, onCancellation: (() -> Swift.Void)? = nil) -> some SwiftUICore.View
+probe/macos-26/ImagePlayground.swiftinterface:31:  @_Concurrency.MainActor @preconcurrency public func imagePlaygroundSheet(isPresented: SwiftUICore.Binding<Swift.Bool>, concept: Swift.String, sourceImageURL: Foundation.URL, onCompletion: @escaping (_ url: Foundation.URL) -> Swift.Void, onCancellation: (() -> Swift.Void)? = nil) -> some SwiftUICore.View
+probe/macos-26/ImagePlayground.swiftinterface:36:  @_Concurrency.MainActor @preconcurrency public func imagePlaygroundSheet(isPresented: SwiftUICore.Binding<Swift.Bool>, concept: Swift.String, sourceImage: SwiftUICore.Image? = nil, onCompletion: @escaping (_ url: Foundation.URL) -> Swift.Void, onCancellation: (() -> Swift.Void)? = nil) -> some SwiftUICore.View
+probe/macos-26/ImagePlayground.swiftinterface:41:  nonisolated public func imagePlaygroundGenerationStyle(_ style: ImagePlayground.ImagePlaygroundStyle, in allowedStyles: [ImagePlayground.ImagePlaygroundStyle] = ImagePlaygroundStyle.all) -> some SwiftUICore.View
+probe/macos-26/ImagePlayground.swiftinterface:48:  @available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:49:  @available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:50:  @available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:60:  public var imagePlaygroundAllowedGenerationStyles: [ImagePlayground.ImagePlaygroundStyle] {
+probe/macos-26/ImagePlayground.swiftinterface:63:  public var imagePlaygroundSelectedGenerationStyle: ImagePlayground.ImagePlaygroundStyle {
+probe/macos-26/ImagePlayground.swiftinterface:66:  @available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:67:  @available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:68:  @available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use imagePlaygroundOptions(_:) that takes ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:88:  @_Concurrency.MainActor @preconcurrency public var allowedGenerationStyles: [ImagePlayground.ImagePlaygroundStyle] {
+probe/macos-26/ImagePlayground.swiftinterface:95:  @_Concurrency.MainActor @preconcurrency public var selectedGenerationStyle: ImagePlayground.ImagePlaygroundStyle {
+probe/macos-26/ImagePlayground.swiftinterface:106:  @available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use options that takes a ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:107:  @available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use options that takes a ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:108:  @available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use options that takes a ImagePlaygroundOptions.Personalization instead.")
+probe/macos-26/ImagePlayground.swiftinterface:120:  @_Concurrency.MainActor @preconcurrency public var concepts: [ImagePlayground.ImagePlaygroundConcept] {
+probe/macos-26/ImagePlayground.swiftinterface:167:extension ImagePlayground.ImageCreator {
+probe/macos-26/ImagePlayground.swiftinterface:181:    public static var allCases: [ImagePlayground.ImageCreator.Error] {
+probe/macos-26/ImagePlayground.swiftinterface:190:    public static func == (a: ImagePlayground.ImageCreator.Error, b: ImagePlayground.ImageCreator.Error) -> Swift.Bool
+probe/macos-26/ImagePlayground.swiftinterface:194:    public typealias AllCases = [ImagePlayground.ImageCreator.Error]
+probe/macos-26/ImagePlayground.swiftinterface:204:public struct ImagePlaygroundConcept {
+probe/macos-26/ImagePlayground.swiftinterface:205:  public static func text(_ text: Swift.String) -> ImagePlayground.ImagePlaygroundConcept
+probe/macos-26/ImagePlayground.swiftinterface:206:  public static func extracted(from text: Swift.String, title: Swift.String? = nil) -> ImagePlayground.ImagePlaygroundConcept
+probe/macos-26/ImagePlayground.swiftinterface:207:  public static func drawing(_ drawing: PencilKit.PKDrawing) -> ImagePlayground.ImagePlaygroundConcept
+probe/macos-26/ImagePlayground.swiftinterface:208:  public static func image(_ image: CoreGraphics.CGImage) -> ImagePlayground.ImagePlaygroundConcept
+probe/macos-26/ImagePlayground.swiftinterface:209:  public static func image(_ url: Foundation.URL) -> ImagePlayground.ImagePlaygroundConcept?
+probe/macos-26/ImagePlayground.swiftinterface:211:  internal static func extracted(from text: Swift.String) -> ImagePlayground.ImagePlaygroundConcept
+probe/macos-26/ImagePlayground.swiftinterface:216:public struct ImagePlaygroundStyle : Swift.Codable, Swift.Equatable, Swift.Hashable, Swift.Identifiable, Swift.Sendable {
+probe/macos-26/ImagePlayground.swiftinterface:217:  public static let animation: ImagePlayground.ImagePlaygroundStyle
+probe/macos-26/ImagePlayground.swiftinterface:218:  public static let illustration: ImagePlayground.ImagePlaygroundStyle
+probe/macos-26/ImagePlayground.swiftinterface:219:  public static let sketch: ImagePlayground.ImagePlaygroundStyle
+probe/macos-26/ImagePlayground.swiftinterface:223:  public static let externalProvider: ImagePlayground.ImagePlaygroundStyle
+probe/macos-26/ImagePlayground.swiftinterface:224:  public static var all: [ImagePlayground.ImagePlaygroundStyle] {
+probe/macos-26/ImagePlayground.swiftinterface:228:  public static func == (a: ImagePlayground.ImagePlaygroundStyle, b: ImagePlayground.ImagePlaygroundStyle) -> Swift.Bool
+probe/macos-26/ImagePlayground.swiftinterface:242:  public var supportsImagePlayground: Swift.Bool {
+probe/macos-26/ImagePlayground.swiftinterface:264:@available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:265:@available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:266:@available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:274:  @available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:277:  @available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:278:  @available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:294:final public class ImageCreator : Swift.Sendable {
+probe/macos-26/ImagePlayground.swiftinterface:299:  final public let availableStyles: [ImagePlayground.ImagePlaygroundStyle]
+probe/macos-26/ImagePlayground.swiftinterface:300:  final public func images(for concepts: [ImagePlayground.ImagePlaygroundConcept], style: ImagePlayground.ImagePlaygroundStyle, limit: Swift.Int) -> some _Concurrency.AsyncSequence<ImagePlayground.ImageCreator.CreatedImage, any Swift.Error>
+probe/macos-26/ImagePlayground.swiftinterface:303:  final public func images(for concepts: [ImagePlayground.ImagePlaygroundConcept], style: ImagePlayground.ImagePlaygroundStyle, options: ImagePlayground.ImagePlaygroundOptions, limit: Swift.Int) -> some _Concurrency.AsyncSequence<ImagePlayground.ImageCreator.CreatedImage, any Swift.Error>
+probe/macos-26/ImagePlayground.swiftinterface:332:extension ImagePlayground.ImageCreator.Error : Swift.Equatable {}
+probe/macos-26/ImagePlayground.swiftinterface:336:extension ImagePlayground.ImageCreator.Error : Swift.Hashable {}
+probe/macos-26/ImagePlayground.swiftinterface:349:@available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:350:@available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:351:@available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:355:@available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:356:@available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:357:@available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:361:@available(iOS, introduced: 18.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:362:@available(macOS, introduced: 15.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/ImagePlayground.swiftinterface:363:@available(visionOS, introduced: 2.4, deprecated: 26.4, message: "Use the ImagePlaygroundOptions.Personalization type.")
+probe/macos-26/SwiftUI.swiftinterface:81:  @available(iOS, introduced: 13.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:82:  @available(macOS, introduced: 10.15, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:83:  @available(tvOS, introduced: 13.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:84:  @available(watchOS, introduced: 6, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:85:  @available(visionOS, introduced: 1.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:89:  @available(iOS, introduced: 13.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:90:  @available(macOS, introduced: 10.15, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:91:  @available(tvOS, introduced: 13.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:92:  @available(watchOS, introduced: 6, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:93:  @available(visionOS, introduced: 1.0, deprecated: 100000.0, renamed: "accessibilityValue(_:)")
+probe/macos-26/SwiftUI.swiftinterface:192:  @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:193:  @available(macOS, introduced: 10.15, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:194:  @available(tvOS, introduced: 13.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:195:  @available(watchOS, introduced: 6.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:196:  @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:198:  @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:199:  @available(macOS, introduced: 10.15, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:200:  @available(tvOS, introduced: 13.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:201:  @available(watchOS, introduced: 6.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:202:  @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+probe/macos-26/SwiftUI.swiftinterface:208:  @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Renamed TextField.init(_:value:formatter:onEditingChanged:). Use View.onSubmit(of:_:) for functionality previously provided by the onCommit parameter. Use FocusState<T> and View.focused(_:equals:) for functionality previously provided by the onEditingChanged parameter.")
+grep: stdout: Broken pipe
+== Vision ==
+462:  case detectAnimalBodyPose(Vision.DetectAnimalBodyPoseRequest, [Vision.AnimalBodyPoseObservation])
+467:  case detectFaceLandmarks(Vision.DetectFaceLandmarksRequest, [Vision.FaceObservation])
+479:  case generateForegroundInstanceMask(Vision.GenerateForegroundInstanceMaskRequest, Vision.InstanceMaskObservation?)
+483:  case recognizeAnimals(Vision.RecognizeAnimalsRequest, [Vision.RecognizedObjectObservation])
+882:public struct DetectAnimalBodyPoseRequest : Vision.ImageProcessingRequest {
+886:    public static func < (a: Vision.DetectAnimalBodyPoseRequest.Revision, b: Vision.DetectAnimalBodyPoseRequest.Revision) -> Swift.Bool
+887:    public static func == (a: Vision.DetectAnimalBodyPoseRequest.Revision, b: Vision.DetectAnimalBodyPoseRequest.Revision) -> Swift.Bool
+895:  public init(_ revision: Vision.DetectAnimalBodyPoseRequest.Revision? = nil)
+903:  public let revision: Vision.DetectAnimalBodyPoseRequest.Revision
+904:  public static let supportedRevisions: [Vision.DetectAnimalBodyPoseRequest.Revision]
+909:  public static func == (a: Vision.DetectAnimalBodyPoseRequest, b: Vision.DetectAnimalBodyPoseRequest) -> Swift.Bool
+1850:public struct DetectFaceLandmarksRequest : Vision.ImageProcessingRequest {
+1854:    public static func < (a: Vision.DetectFaceLandmarksRequest.Revision, b: Vision.DetectFaceLandmarksRequest.Revision) -> Swift.Bool
+1855:    public static func == (a: Vision.DetectFaceLandmarksRequest.Revision, b: Vision.DetectFaceLandmarksRequest.Revision) -> Swift.Bool
+1863:  public init(_ revision: Vision.DetectFaceLandmarksRequest.Revision? = nil)
+1866:  public let revision: Vision.DetectFaceLandmarksRequest.Revision
+1867:  public static let supportedRevisions: [Vision.DetectFaceLandmarksRequest.Revision]
+1872:  public static func == (a: Vision.DetectFaceLandmarksRequest, b: Vision.DetectFaceLandmarksRequest) -> Swift.Bool
+1991:public struct GenerateForegroundInstanceMaskRequest : Vision.ImageProcessingRequest {
+1995:    public static func < (a: Vision.GenerateForegroundInstanceMaskRequest.Revision, b: Vision.GenerateForegroundInstanceMaskRequest.Revision) -> Swift.Bool
+1996:    public static func == (a: Vision.GenerateForegroundInstanceMaskRequest.Revision, b: Vision.GenerateForegroundInstanceMaskRequest.Revision) -> Swift.Bool
+2004:  public init(_ revision: Vision.GenerateForegroundInstanceMaskRequest.Revision? = nil)
+2006:  public let revision: Vision.GenerateForegroundInstanceMaskRequest.Revision
+2007:  public static let supportedRevisions: [Vision.GenerateForegroundInstanceMaskRequest.Revision]
+2012:  public static func == (a: Vision.GenerateForegroundInstanceMaskRequest, b: Vision.GenerateForegroundInstanceMaskRequest) -> Swift.Bool
+2292:  case detectAnimalBodyPoseRequest(Vision.DetectAnimalBodyPoseRequest.Revision)
+2297:  case detectFaceLandmarksRequest(Vision.DetectFaceLandmarksRequest.Revision)
+2309:  case generateForegroundInstanceMaskRequest(Vision.GenerateForegroundInstanceMaskRequest.Revision)
+2313:  case recognizeAnimalsRequest(Vision.RecognizeAnimalsRequest.Revision)
+2379:extension Vision.VNDetectAnimalBodyPoseRequest {
+2530:public struct RecognizeAnimalsRequest : Vision.ImageProcessingRequest {
+2534:    public static func < (a: Vision.RecognizeAnimalsRequest.Revision, b: Vision.RecognizeAnimalsRequest.Revision) -> Swift.Bool
+2535:    public static func == (a: Vision.RecognizeAnimalsRequest.Revision, b: Vision.RecognizeAnimalsRequest.Revision) -> Swift.Bool
+2543:  public init(_ revision: Vision.RecognizeAnimalsRequest.Revision? = nil)
+2554:  public var supportedAnimals: [Vision.RecognizeAnimalsRequest.Animal] {
+2558:  public let revision: Vision.RecognizeAnimalsRequest.Revision
+2559:  public static let supportedRevisions: [Vision.RecognizeAnimalsRequest.Revision]
+2564:  public static func == (a: Vision.RecognizeAnimalsRequest, b: Vision.RecognizeAnimalsRequest) -> Swift.Bool
+3332:extension Vision.RecognizeAnimalsRequest.Animal : Swift.RawRepresentable {}

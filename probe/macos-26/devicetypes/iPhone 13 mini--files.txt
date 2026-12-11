@@ -1,0 +1,8 @@
+51C7C897-7BB5-4A78-A961-D382E90D9C5F.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_03.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13 mini.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

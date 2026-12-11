@@ -1,0 +1,149 @@
+{
+  "capabilities" => {
+    "720p" => true
+    "accelerometer" => true
+    "accessibility" => true
+    "applicationInstallation" => true
+    "arm64" => true
+    "armv6" => true
+    "armv7" => true
+    "armv7s" => true
+    "ArtworkTraits" => {
+      "ArtworkDeviceIdiom" => "phone"
+      "ArtworkDeviceProductDescription" => "iPhone XS"
+      "ArtworkDeviceScaleFactor" => 3
+      "ArtworkDeviceSubType" => 2436
+      "ArtworkDisplayGamut" => "P3"
+      "ArtworkDynamicDisplayMode" => "0"
+      "CompatibleDeviceFallback" => "iPhone10,3"
+      "DevicePerformanceMemoryClass" => 3
+      "GraphicsFeatureSetClass" => "MTL5,1"
+      "GraphicsFeatureSetFallbacks" => "MTL4,1:MTL3,2:MTL3,1:MTL2,2:MTL1,2:GLES2,0"
+    }
+    "ASTC" => true
+    "bluetooth" => true
+    "bluetooth-le" => true
+    "cellular-data" => true
+    "contains-cellular-radio" => true
+    "device-name" => "iPhone Simulator"
+    "DeviceCornerRadius" => 39
+    "DeviceSupports3DImagery" => true
+    "DeviceSupports3DMaps" => true
+    "DeviceSupportsAdaptiveMapsUI" => true
+    "DeviceSupportsHiResBuildings" => true
+    "displayGamut" => "P3"
+    "displayport" => true
+    "encrypted-data-partition" => true
+    "FloatingLiveAppOverlay" => false
+    "full-6" => true
+    "gamekit" => true
+    "gas-gauge-battery" => true
+    "GPSCapability" => true
+    "graphicsFeatureSetClass" => "MTL5,1"
+    "graphicsFeatureSetFallbacks" => "MTL4,1:MTL3,2:MTL3,1:MTL2,2:MTL1,2:GLES2,0"
+    "hardware-keyboard" => true
+    "HasThinBezel" => true
+    "HEVCDecoder8bitSupported" => true
+    "HEVCDecoder10bitSupported" => true
+    "HEVCDecoder12bitSupported" => true
+    "HEVCEncodingCapability" => true
+    "hide-non-default-apps" => false
+    "hidpi" => true
+    "HomeButtonType" => 2
+    "homescreen-wallpaper" => true
+    "idiom" => "phone"
+    "international-settings" => true
+    "ipad" => false
+    "IsLargeFormatPhone" => true
+    "load-thumbnails-while-scrolling" => true
+    "location-services" => true
+    "magnetometer" => true
+    "MainScreenClass" => 15
+    "marketing-name" => "iPhone XS"
+    "memoryClass" => 3
+    "metal" => true
+    "microphone" => true
+    "MLEHW" => false
+    "modelIdentifier" => "iPhone11,2"
+    "ModelNumber" => "A1920"
+    "multitasking" => true
+    "opengles-1" => true
+    "opengles-2" => true
+    "pearl-id" => true
+    "peer-peer" => true
+    "PiPOverlay" => false
+    "PiPPinned" => false
+    "RegulatoryModelNumber" => "A1920"
+    "ringer-switch" => true
+    "ScreenDimensionsCapability" => {
+      "main-screen-class" => 15
+      "main-screen-height" => 2436
+      "main-screen-orientation" => 0
+      "main-screen-pitch" => 458
+      "main-screen-scale" => 3
+      "main-screen-width" => 1125
+    }
+    "screenrecorder" => true
+    "shoebox" => true
+    "sms" => false
+    "software-dimming-alpha" => 0
+    "stand-alone-contacts" => true
+    "subtype" => 2436
+    "SupportsForceTouch" => true
+    "telephony" => true
+    "touch-id" => false
+    "unified-ipod" => true
+    "watch-companion" => true
+    "wifi" => true
+  }
+  "iconState" => {
+    "buttonBar" => [
+      0 => "com.apple.mobilephone"
+      1 => "com.apple.mobilemail"
+      2 => "com.apple.mobilesafari"
+      3 => "com.apple.mobileipod"
+    ]
+    "iconLists" => [
+      0 => [
+        0 => "com.apple.mobileslideshow"
+        1 => "com.apple.MobileAddressBook"
+        2 => "com.apple.Preferences"
+        3 => "com.apple.gamecenter"
+        4 => "com.apple.MobileSMS"
+        5 => "com.apple.mobilecal"
+        6 => "com.apple.camera"
+        7 => "com.apple.youtube"
+        8 => "com.apple.stocks"
+        9 => "com.apple.Maps"
+        10 => "com.apple.weather"
+        11 => "com.apple.mobilenotes"
+        12 => "com.apple.reminders"
+        13 => "com.apple.mobiletimer"
+        14 => {
+          "displayName" => "Newsstand"
+          "iconLists" => [
+            0 => [
+            ]
+          ]
+          "listType" => "newsstand"
+        }
+      ]
+      1 => [
+        0 => "com.apple.videos"
+        1 => "com.apple.MobileStore"
+        2 => "com.apple.AppStore"
+        3 => {
+          "defaultDisplayName" => "Utilities"
+          "iconLists" => [
+            0 => [
+              0 => "com.apple.calculator"
+              1 => "com.apple.compass"
+              2 => "com.apple.VoiceMemos"
+            ]
+          ]
+        }
+        4 => "com.apple.nike"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "capabilities" => {
+    "720p" => true
+    "accelerometer" => true
+    "accessibility" => true
+    "always-on-time" => true
+    "applicationInstallation" => true
+    "arm64" => true
+    "armv6" => true
+    "armv7" => true
+    "armv7s" => true
+    "ArtworkTraits" => {
+      "ArtworkDeviceIdiom" => "phone"
+      "ArtworkDeviceProductDescription" => "iPhone 16 Pro"
+      "ArtworkDeviceScaleFactor" => 3
+      "ArtworkDeviceSubType" => 2622
+      "ArtworkDisplayGamut" => "P3"
+      "ArtworkDynamicDisplayMode" => "0"
+      "CompatibleDeviceFallback" => "iPhone16,1"
+      "DevicePerformanceMemoryClass" => 8
+      "GraphicsFeatureSetClass" => "APPLE9"
+      "GraphicsFeatureSetFallbacks" => "APPLE8:APPLE7:APPLE6:APPLE5:APPLE4:APPLE3:APPLE3v1:APPLE2:APPLE1:GLES2,0"
+    }
+    "ASTC" => true
+    "bluetooth" => true
+    "bluetooth-le" => true
+    "cellular-data" => true
+    "contains-cellular-radio" => true
+    "device-name" => "iPhone Simulator"
+    "DeviceCornerRadius" => 62
+    "DeviceSupports3DImagery" => true
+    "DeviceSupports3DMaps" => true
+    "DeviceSupportsAdaptiveMapsUI" => true
+    "DeviceSupportsAdvancedMapRendering" => true
+    "DeviceSupportsDynamicIsland" => true
+    "DeviceSupportsElton" => false
+    "DeviceSupportsEnhancedMultitasking" => false
+    "DeviceSupportsHiResBuildings" => true
+    "DeviceSupportsSingleDisplayEnhancedMultitasking" => false
+    "displayGamut" => "P3"
+    "displayport" => true
+    "encrypted-data-partition" => true
+    "FloatingLiveAppOverlay" => false
+    "full-6" => true
+    "gamekit" => true
+    "gas-gauge-battery" => true
+    "GPSCapability" => true
+    "graphicsFeatureSetClass" => "APPLE9"
+    "graphicsFeatureSetFallbacks" => "APPLE8:APPLE7:APPLE6:APPLE5:APPLE4:APPLE3:APPLE3v1:APPLE2:APPLE1:GLES2,0"
+    "hardware-keyboard" => true
+    "HasThinBezel" => true
+    "HEVCDecoder8bitSupported" => true
+    "HEVCDecoder10bitSupported" => true
+    "HEVCDecoder12bitSupported" => true
+    "HEVCEncodingCapability" => true
+    "hide-non-default-apps" => false
+    "hidpi" => true
+    "HomeButtonType" => 2
+    "homescreen-wallpaper" => true
+    "idiom" => "phone"
+    "international-settings" => true
+    "ipad" => false
+    "IsLargeFormatPhone" => true
+    "load-thumbnails-while-scrolling" => true
+    "location-services" => true
+    "magnetometer" => true
+    "MainScreenClass" => 18
+    "marketing-name" => "iPhone 16 Pro"
+    "memoryClass" => 8
+    "metal" => true
+    "microphone" => true
+    "MLEHW" => false
+    "modelIdentifier" => "iPhone17,1"
+    "ModelNumber" => "A3083"
+    "multitasking" => true
+    "opengles-1" => true
+    "opengles-2" => true
+    "OysterCapability" => false
+    "pearl-id" => true
+    "peer-peer" => true
+    "PiPOverlay" => false
+    "PiPPinned" => false
+    "RegulatoryModelNumber" => "A3083"
+    "reverse-zoom" => false
+    "ringer-switch" => false
+    "RingerButtonCapability" => true
+    "ScreenDimensionsCapability" => {
+      "main-screen-class" => 36
+      "main-screen-height" => 2622
+      "main-screen-orientation" => 0
+      "main-screen-pitch" => 460
+      "main-screen-scale" => 3
+      "main-screen-width" => 1206
+    }
+    "screenrecorder" => true
+    "shoebox" => true
+    "sms" => true
+    "software-dimming-alpha" => 0
+    "stand-alone-contacts" => true
+    "subtype" => 2622
+    "SupportsForceTouch" => false
+    "telephony" => true
+    "ThinningProductType" => "iPhone17,1"
+    "touch-id" => false
+    "unified-ipod" => true
+    "watch-companion" => true
+    "wifi" => true
+  }
+  "iconState" => {
+    "buttonBar" => [
+      0 => "com.apple.mobilephone"
+      1 => "com.apple.mobilemail"
+      2 => "com.apple.mobilesafari"
+      3 => "com.apple.mobileipod"
+    ]
+    "iconLists" => [
+      0 => [
+        0 => "com.apple.mobileslideshow"
+        1 => "com.apple.MobileAddressBook"
+        2 => "com.apple.Preferences"
+        3 => "com.apple.gamecenter"
+        4 => "com.apple.MobileSMS"
+        5 => "com.apple.mobilecal"
+        6 => "com.apple.camera"
+        7 => "com.apple.youtube"
+        8 => "com.apple.stocks"
+        9 => "com.apple.Maps"
+        10 => "com.apple.weather"
+        11 => "com.apple.mobilenotes"
+        12 => "com.apple.reminders"
+        13 => "com.apple.mobiletimer"
+        14 => {
+          "displayName" => "Newsstand"
+          "iconLists" => [
+            0 => [
+            ]
+          ]
+          "listType" => "newsstand"
+        }
+      ]
+      1 => [
+        0 => "com.apple.videos"
+        1 => "com.apple.MobileStore"
+        2 => "com.apple.AppStore"
+        3 => {
+          "defaultDisplayName" => "Utilities"
+          "iconLists" => [
+            0 => [
+              0 => "com.apple.calculator"
+              1 => "com.apple.compass"
+              2 => "com.apple.VoiceMemos"
+            ]
+          ]
+        }
+        4 => "com.apple.nike"
+      ]
+    ]
+  }
+}

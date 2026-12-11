@@ -1,0 +1,8 @@
+B1DBC15F-5F9C-45C7-8C3D-4A3D5602CCFC.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_04.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14 Plus.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,8 @@
+92FAD0AB-92B1-4B31-8139-CA5C342FA022.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_02.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone Xs Max.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,50 @@
+{
+  "aliases" => [
+    0 => "iPhone XR"
+    1 => "iPhone Xr"
+    2 => "iPhone Xʀ"
+  ]
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone6"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "12.4"
+    "versionMin" => "12.0"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "framebufferMask" => "CF4D2A10-AD99-4D36-9EBF-60624FCB23A1"
+  "mainScreenHeight" => 1792
+  "mainScreenHeightDPI" => 326
+  "mainScreenScale" => 2
+  "mainScreenWidth" => 828
+  "mainScreenWidthDPI" => 326
+  "maxRuntimeVersion" => "18.99"
+  "minRuntimeVersion" => "12.0"
+  "modelIdentifier" => "iPhone11,8"
+  "productClass" => "N841"
+  "sensorBarImage" => "sensor_bar_class_01"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.touch-screen" => true
+    "com.apple.pearl-id" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.deviceIdentity" => true
+    "com.apple.display.ambient-overlay" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "aliases" => [
+    0 => "iPhone 11 Pro"
+  ]
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone2"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "13.99"
+    "versionMin" => "13.0"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "framebufferMask" => "CF2CF315-9771-445B-92C3-7F621428FAE8"
+  "mainScreenHeight" => 2436
+  "mainScreenHeightDPI" => 458
+  "mainScreenScale" => 3
+  "mainScreenWidth" => 1125
+  "mainScreenWidthDPI" => 458
+  "minRuntimeVersion" => "13.0"
+  "modelIdentifier" => "iPhone12,3"
+  "pairByDefaultForRuntimeVersions" => {
+    "versionMax" => "13.99"
+    "versionMin" => "13.0"
+  }
+  "productClass" => "D421"
+  "sensorBarImage" => "sensor_bar_class_02"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.touch-screen" => true
+    "com.apple.pearl-id" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.deviceIdentity" => true
+    "com.apple.display.ambient-overlay" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.location.nearby-interaction" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}

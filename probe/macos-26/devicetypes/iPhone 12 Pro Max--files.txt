@@ -1,0 +1,8 @@
+capabilities.plist
+en.lproj
+FD5FF41B-8FF7-4AFC-8F61-A8EC5F8E72FA.pdf
+profile.plist
+sensor_bar_class_05.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12 Pro Max.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings
