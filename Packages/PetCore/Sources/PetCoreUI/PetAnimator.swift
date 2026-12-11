@@ -29,16 +29,22 @@ public protocol PetAnimator {
 }
 
 public enum PetAnimators {
-    /// The animator for `mode`; unavailable modes fall back to the timer.
+    /// False when the pulse fonts are missing in this process: the timer
+    /// masks would become digit-shaped holes, so the pet stands still instead.
+    /// Still is better than invisible.
+    public static var timerAvailable: Bool { PulseFonts.allAvailable }
+
+    /// The animator for `mode`; unavailable modes fall back to the timer, and
+    /// the timer to a still pose.
     public static func animator(for mode: PetAnimationMode) -> any PetAnimator {
         switch mode {
-        case .timer: return TimerMaskAnimator()
+        case .timer: return timerAvailable ? TimerMaskAnimator() : StaticPoseAnimator()
         case .still: return StaticPoseAnimator()
         case .smooth:
             #if SMOOTH_PRIVATE_API
             if let animator = ArcMaskAnimator.makeIfAvailable() { return animator }
             #endif
-            return TimerMaskAnimator()
+            return timerAvailable ? TimerMaskAnimator() : StaticPoseAnimator()
         }
     }
 
@@ -52,10 +58,13 @@ public enum PetAnimators {
     }
 }
 
-/// Animated sprite using the animator of `mode`.
+/// Animated sprite using the animator of `mode`. Inside the app (environment
+/// `petLivePreview`) the frames are driven by code instead, at the same
+/// seconds as in the island: apps can run code, Live Activities cannot.
 public struct PetSpriteView: View {
     let input: PetAnimationInput
     let mode: PetAnimationMode
+    @Environment(\.petLivePreview) private var livePreview
 
     public init(_ input: PetAnimationInput, mode: PetAnimationMode) {
         self.input = input
@@ -63,6 +72,43 @@ public struct PetSpriteView: View {
     }
 
     public var body: some View {
-        PetAnimators.animator(for: mode).makeView(input)
+        if livePreview {
+            LiveFrameView(input: input, animated: mode != .still && PetAnimators.timerAvailable)
+        } else {
+            PetAnimators.animator(for: mode).makeView(input)
+        }
+    }
+}
+
+/// The island's frames played by a `TimelineView` (in-app previews).
+struct LiveFrameView: View {
+    let input: PetAnimationInput
+    let animated: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        let n = input.frames.count
+        if !animated || reduceMotion || n <= 1 {
+            PixelImageView(input.frames.indices.contains(input.stillFrame) ? input.frames[input.stillFrame]
+                                                                            : input.frames.first,
+                           size: input.size)
+        } else {
+            TimelineView(.periodic(from: input.epoch, by: 1)) { context in
+                let step = TimerMaskSchedule.step(at: context.date, epoch: input.epoch, cycle: n)
+                PixelImageView(input.frames[step], size: input.size)
+            }
+        }
+    }
+}
+
+private struct PetLivePreviewKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+public extension EnvironmentValues {
+    /// True in the app: pet sprites animate with code, not with timer masks.
+    var petLivePreview: Bool {
+        get { self[PetLivePreviewKey.self] }
+        set { self[PetLivePreviewKey.self] = newValue }
     }
 }

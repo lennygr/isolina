@@ -27,7 +27,8 @@ struct TimerMaskSpriteView: View {
                     PixelImageView(input.frames[step], size: input.size)
                         .mask {
                             PulseMask(start: TimerMaskSchedule.timerStart(epoch: input.epoch, step: step, cycle: n),
-                                      period: n, cell: cell)
+                                      period: n)
+                                .frame(width: cell, height: cell)
                         }
                 }
             }
@@ -40,8 +41,41 @@ struct TimerMaskSpriteView: View {
     }
 }
 
-/// A timer whose last digit is a full square once every `period` seconds.
+/// A timer whose last digit is a full square once every `period` seconds,
+/// filling the proposed square.
+///
+/// Layout of the pattern known to work in the system renderer of widgets and
+/// Live Activities (Bryce Bostwick, "WidgetAnimation", MIT): `Text(date,
+/// style: .timer)` in a frame nine cells wide, trailing aligned and shifted so
+/// that the last character lands on the cell, inside a clipped GeometryReader.
+/// The system lays live timers out at the full width it is offered, so the
+/// text is not sized with `.fixedSize()`: version 1 did that, and on device
+/// its masked frames did not show in the real Dynamic Island.
 public struct PulseMask: View {
+    let start: Date
+    let period: Int
+
+    public init(start: Date, period: Int) {
+        self.start = start
+        self.period = period
+    }
+
+    public var body: some View {
+        GeometryReader { geo in
+            let s = max(geo.size.width, geo.size.height)
+            Text(start, style: .timer)
+                .font(.custom(TimerMaskSchedule.fontName(period: period), fixedSize: s))
+                .frame(width: s * 9, height: s, alignment: .trailing)
+                .multilineTextAlignment(.trailing)
+                .offset(x: -s * 8)
+        }
+        .clipped()
+        .accessibilityHidden(true)
+    }
+}
+
+/// Version 1 of the mask, kept only for the side-by-side test in Diagnostics.
+public struct LegacyPulseMask: View {
     let start: Date
     let period: Int
     let cell: CGFloat
@@ -59,7 +93,6 @@ public struct PulseMask: View {
             .lineLimit(1)
             .fixedSize()
             .contentTransition(.identity)
-            // Only the last character (units of the seconds) stays in the cell.
             .frame(width: cell, height: cell, alignment: .trailing)
             .environment(\.layoutDirection, .leftToRight)
             .environment(\.locale, Locale(identifier: "en_US_POSIX"))

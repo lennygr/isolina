@@ -55,6 +55,7 @@ extension PetIslandModel {
         self.init(artwork: resolved.artwork, animation: state.animation, name: attributes.petName,
                   caption: PetText.caption(state.animation), togetherLabel: PetText.together,
                   footnote: attributes.showsDiagnostics ? PetText.source(resolved.source) : nil,
-                  mode: state.mode, epoch: state.epoch, startedAt: attributes.startedAt, isStale: isStale)
+                  mode: state.mode, epoch: state.epoch, startedAt: attributes.startedAt, isStale: isStale,
+                  showsDebug: attributes.showsDiagnostics)
     }
 }

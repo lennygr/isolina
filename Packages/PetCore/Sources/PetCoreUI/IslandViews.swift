@@ -14,6 +14,8 @@ public struct PetIslandModel {
     public var epoch: Date
     public var startedAt: Date
     public var isStale: Bool
+    /// Diagnostics: draws the font check and live tests under the expanded island.
+    public var showsDebug: Bool
     public var body: [CGImage]
     public var face: [CGImage]
     public var badge: [CGImage]
@@ -23,7 +25,7 @@ public struct PetIslandModel {
 
     public init(artwork: PetArtwork, animation: PetAnimationKind, name: String, caption: String,
                 togetherLabel: String, footnote: String? = nil, mode: PetAnimationMode, epoch: Date,
-                startedAt: Date, isStale: Bool = false) {
+                startedAt: Date, isStale: Bool = false, showsDebug: Bool = false) {
         let clip = artwork.clip(animation)
         self.name = name
         self.caption = caption
@@ -34,6 +36,7 @@ public struct PetIslandModel {
         self.epoch = epoch.flooredToSecond
         self.startedAt = startedAt
         self.isStale = isStale
+        self.showsDebug = showsDebug
         body = SpriteImage.cgImages(clip.frames, palette: artwork.palette)
         face = SpriteImage.cgImages(clip.faceFrames, palette: artwork.palette)
         let badgeFrames = PetBadges.frames(animation.badge)
@@ -150,6 +153,76 @@ public struct IslandExpandedBottom: View {
                     .font(.system(.caption2, design: .rounded))
                     .foregroundStyle(Theme.sky.opacity(0.8))
             }
+            if model.showsDebug {
+                PulseDebugRow(epoch: model.epoch)
+            }
+        }
+    }
+}
+
+/// Diagnostics under the expanded island: whether the process drawing the
+/// Live Activity has the pulse fonts, and four live tests that should all
+/// blink once a second. A: `Text(timerInterval:)` + pulse font, no mask.
+/// B: `Text(date, style: .timer)` + pulse font, no mask. C: mask version 1.
+/// D: current mask.
+public struct PulseDebugRow: View {
+    let epoch: Date
+
+    public init(epoch: Date) { self.epoch = epoch }
+
+    public var body: some View {
+        let check = PulseFonts.check(period: 2)
+        let side: CGFloat = 14
+        let start = epoch.flooredToSecond.addingTimeInterval(-60)
+        HStack(spacing: 6) {
+            Text(verbatim: check.isAvailable ? "font ✓" : "font ✗ \(check.resolved)")
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            box("A", side: side) {
+                timerCell(side: side) {
+                    Text(timerInterval: start...start.addingTimeInterval(TimerMaskSchedule.timerSpan), countsDown: false)
+                        .font(.custom(check.requested, fixedSize: side))
+                }
+            }
+            box("B", side: side) {
+                timerCell(side: side) {
+                    Text(start, style: .timer)
+                        .font(.custom(check.requested, fixedSize: side))
+                }
+            }
+            box("C", side: side) {
+                Theme.pink.frame(width: side, height: side)
+                    .mask { LegacyPulseMask(start: start, period: 2, cell: side) }
+            }
+            box("D", side: side) {
+                Theme.pink.frame(width: side, height: side)
+                    .mask { PulseMask(start: start, period: 2).frame(width: side, height: side) }
+            }
+        }
+        .font(.system(size: 9, weight: .semibold, design: .monospaced))
+        .foregroundStyle(Theme.sky)
+    }
+
+    /// Same layout as `PulseMask`, with the timer drawn as content.
+    private func timerCell<T: View>(side: CGFloat, @ViewBuilder text: () -> T) -> some View {
+        let label = text()
+        return GeometryReader { _ in
+            label
+                .frame(width: side * 9, height: side, alignment: .trailing)
+                .multilineTextAlignment(.trailing)
+                .offset(x: -side * 8)
+        }
+        .frame(width: side, height: side)
+        .clipped()
+    }
+
+    private func box<Content: View>(_ label: String, side: CGFloat, @ViewBuilder content: () -> Content) -> some View {
+        VStack(spacing: 1) {
+            content()
+                .foregroundStyle(Theme.pink)
+                .frame(width: side, height: side)
+                .overlay(Rectangle().stroke(Theme.sky.opacity(0.6), lineWidth: 0.5))
+            Text(verbatim: label)
         }
     }
 }
