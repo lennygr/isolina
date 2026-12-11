@@ -59,6 +59,21 @@ struct RigGoldenTests {
         #expect(checked * PetRenderStyle.allCases.count == RigGoldens.styles.count)
     }
 
+    /// The island's face is cut out of the drawn frame (margin included).
+    @Test func styledCropKeepsThePixels() throws {
+        let art = PetRig.artwork(try #require(StarterPets.recipe(id: "scintilla")), kinds: [.idle])
+        let clip = art.clip(.idle)
+        let frame = PetStyleRenderer.render(clip.frames[0], palette: art.palette, style: .claySticker, roles: .rig)
+        let rect = PixelRect(x: clip.face.x * 4, y: clip.face.y * 4, width: clip.face.width * 4 + 8,
+                             height: clip.face.height * 4 + 8)
+        let cut = frame.cropped(to: rect)
+        #expect(cut.width == rect.width && cut.height == rect.height)
+        for (x, y) in [(0, 0), (rect.width - 1, rect.height - 1), (rect.width / 2, rect.height / 2)] {
+            let a = ((rect.y + y) * frame.width + rect.x + x) * 4, b = (y * cut.width + x) * 4
+            #expect(Array(frame.rgba[a..<(a + 4)]) == Array(cut.rgba[b..<(b + 4)]))
+        }
+    }
+
     /// Clips play with the timer masks: 1 fps cycles of 2, 5 or 10 frames,
     /// 4 fps clips of 8, 20 or 40.
     @Test func starterArtworkIsAnimatable() {
