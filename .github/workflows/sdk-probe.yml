@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [xcode-27, macos-26]
+        runner: [xcode-27]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -77,6 +77,10 @@ jobs:
             XCT=$(find "$DEV/Platforms/iPhoneOS.platform" -path "*XCTest.framework/Headers" -type d | head -1)
             echo "$XCT"
             grep -rnE "pressForDuration|pressButton:|XCUIDeviceButton|- \(XCUIScreenshot \*\)screenshot|coordinateWithNormalizedOffset|attachmentWithScreenshot|XCTAttachmentLifetime|initWithBundleIdentifier|thenDragToCoordinate|launchArguments|waitForExistenceWithTimeout" "$XCT" | head -60
+            echo "== XCUIAutomation =="
+            XCA=$(find "$DEV/Platforms/iPhoneOS.platform" -path "*XCUIAutomation.framework/Headers" -type d | head -1)
+            echo "$XCA"
+            grep -rnE "pressForDuration|- \(void\)pressButton:|XCUIDeviceButtonHome|XCUIDeviceButtonLock|@property \(readonly\) XCUIDevice|sharedDevice|\(XCUIScreenshot \*\)screenshot|coordinateWithNormalizedOffset|initWithBundleIdentifier|thenDragToCoordinate|launchArguments|waitForExistenceWithTimeout|mainScreen|- \(void\)tap;|swipeDown|- \(void\)activate|- \(void\)terminate|staticTexts|PNGRepresentation" "$XCA" | head -60
           } > "$OUT/headers.txt" 2>&1
           {
             xcrun simctl list runtimes
@@ -92,6 +96,8 @@ jobs:
                 plutil -p "$p" > "$OUT/devicetypes/$n--$(basename "$p" .plist).txt" 2>&1 || true
               done
               ls -R "$t/Contents/Resources" > "$OUT/devicetypes/$n--files.txt" 2>&1 || true
+              mkdir -p "$OUT/devicetypes/pdf/$n"
+              cp "$t"/Contents/Resources/*.pdf "$OUT/devicetypes/pdf/$n/" 2>/dev/null || true
             done
           done
           {
