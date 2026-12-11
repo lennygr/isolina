@@ -1,0 +1,11 @@
+# Generated
+*.xcodeproj/
+Shared/Fonts/
+build/
+.build/
+.swiftpm/
+DerivedData/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

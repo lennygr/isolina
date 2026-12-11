@@ -1,0 +1,73 @@
+import Foundation
+
+/// One animation: a frame per second of the cycle.
+public struct PetAnimationClip: Hashable, Sendable {
+    public let kind: PetAnimationKind
+    /// One frame per step; the Live Activity plays one step per second.
+    public let frames: [PixelSprite]
+    /// Region of the frames that shows the face (minimal presentation).
+    public let face: PixelRect
+
+    public init(kind: PetAnimationKind, frames: [PixelSprite], face: PixelRect) {
+        self.kind = kind
+        self.frames = frames
+        self.face = face
+    }
+
+    public var cycleSeconds: Int { frames.count }
+    public var faceFrames: [PixelSprite] { frames.map { $0.cropped(to: face) } }
+}
+
+/// Everything needed to draw a pet.
+public struct PetArtwork: Hashable, Sendable {
+    public let palette: [RGBA]
+    public let frameSize: PixelSize
+    public let clips: [PetAnimationKind: PetAnimationClip]
+
+    public init(palette: [RGBA], frameSize: PixelSize, clips: [PetAnimationKind: PetAnimationClip]) {
+        self.palette = palette
+        self.frameSize = frameSize
+        self.clips = clips
+    }
+
+    /// The clip for `kind`, falling back to idle (and then to any clip).
+    public func clip(_ kind: PetAnimationKind) -> PetAnimationClip {
+        if let c = clips[kind] { return c }
+        if let c = clips[.idle] { return c }
+        if let c = clips.values.sorted(by: { $0.kind.rawValue < $1.kind.rawValue }).first { return c }
+        let empty = PixelSprite(width: frameSize.width, height: frameSize.height)
+        return PetAnimationClip(kind: .idle, frames: [empty],
+                                face: PixelRect(x: 0, y: 0, width: frameSize.width, height: frameSize.height))
+    }
+
+    public var availableAnimations: [PetAnimationKind] {
+        PetAnimationKind.allCases.filter { clips[$0] != nil }
+    }
+}
+
+extension PetArtwork {
+    /// Builds an artwork from a generated pixel-art sheet.
+    public init(sheet: PixelArtSheet) {
+        var clips: [PetAnimationKind: PetAnimationClip] = [:]
+        let blank = PixelSprite(width: sheet.frameSize.width, height: sheet.frameSize.height)
+        for (name, clip) in sheet.clips {
+            guard let kind = PetAnimationKind(rawValue: name) else { continue }
+            let frames = clip.steps.map { sheet.frames[$0] ?? blank }
+            clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: clip.face)
+        }
+        self.init(palette: sheet.palette, frameSize: sheet.frameSize, clips: clips)
+    }
+}
+
+/// Generic badge animations.
+public enum PetBadges {
+    public static var palette: [RGBA] { BuiltInArt.badges.palette }
+
+    public static func frames(_ kind: PetBadgeKind) -> [PixelSprite] {
+        let sheet = BuiltInArt.badges
+        let names = sheet.clips[kind.rawValue] ?? sheet.clips[PetBadgeKind.heart.rawValue] ?? []
+        let blank = PixelSprite(width: sheet.size.width, height: sheet.size.height)
+        let frames = names.map { sheet.frames[$0] ?? blank }
+        return frames.isEmpty ? [blank] : frames
+    }
+}
