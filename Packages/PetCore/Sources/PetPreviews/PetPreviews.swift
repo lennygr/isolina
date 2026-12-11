@@ -190,12 +190,12 @@ enum PetPreviewsTool {
                 passed = false
                 continue
             }
-            let expected = TimerMaskSchedule.step(at: now, epoch: epoch, cycle: n)
+            // The timers read the clock while rendering: either end of the render is right.
+            let expected = [now, Date()].map { TimerMaskSchedule.step(at: $0, epoch: epoch, cycle: n) }
             let match = bestMatch(got, frames: frames, size: size)
             seen.append(match)
-            if match != expected && !(match >= 0 && sameLook(frames[match], frames[expected], size: size)) {
-                passed = false
-            }
+            let ok = expected.contains { match == $0 || (match >= 0 && sameLook(frames[match], frames[$0], size: size)) }
+            if !ok { passed = false }
             if let big = render(PixelImageView(got, size: CGSize(width: 96, height: 96)).padding(6)
                 .background(Color.black), scale: 2) {
                 shots.append(big)
@@ -222,12 +222,14 @@ enum PetPreviewsTool {
                 passed = false
                 continue
             }
-            let expected = TimerMaskSchedule.frame(at: now, epoch: epoch, frames: n, fps: TimerMaskSchedule.fastRate)
+            // The timers read the clock while rendering: either end of the render is right.
+            let expected = [now, Date()].map {
+                TimerMaskSchedule.frame(at: $0, epoch: epoch, frames: n, fps: TimerMaskSchedule.fastRate)
+            }
             let match = bestMatch(got, frames: frames, size: size)
             seen.append(match)
-            if match != expected && !(match >= 0 && sameLook(frames[match], frames[expected], size: size)) {
-                passed = false
-            }
+            let ok = expected.contains { match == $0 || (match >= 0 && sameLook(frames[match], frames[$0], size: size)) }
+            if !ok { passed = false }
             if let big = render(PixelImageView(got, size: CGSize(width: 96, height: 96)).padding(6)
                 .background(Color.black), scale: 2) {
                 shots.append(big)
