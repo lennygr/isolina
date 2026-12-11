@@ -194,16 +194,19 @@ struct DiagnosticsView: View {
 /// Model identifier and screen of this iPhone (the simulator reports the
 /// model it simulates).
 enum DeviceInfo {
-    static var modelIdentifier: String {
-        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
-            return simulated + " (simulator)"
-        }
+    static var isSimulator: Bool { ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] != nil }
+
+    /// "iPhone18,1" (the simulated model in the simulator).
+    static var model: String {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return simulated }
         var info = utsname()
         uname(&info)
         return withUnsafeBytes(of: info.machine) { raw in
             String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self)
         }
     }
+
+    static var modelIdentifier: String { isSimulator ? model + " (simulator)" : model }
 
     @MainActor static var screen: String {
         guard let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen else { return "?" }
