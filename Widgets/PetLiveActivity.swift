@@ -29,9 +29,9 @@ struct PetLiveActivity: Widget {
                     IslandExpandedBottom(model)
                 }
             } compactLeading: {
-                CompactLeadingSlot(model: model)
+                if context.attributes.geometryProbe != true { CompactLeadingSlot(model: model) }
             } compactTrailing: {
-                CompactTrailingSlot(model: model)
+                if context.attributes.geometryProbe != true { CompactTrailingSlot(model: model) }
             } minimal: {
                 MinimalSlot(model: model)
             }

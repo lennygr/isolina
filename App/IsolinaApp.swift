@@ -31,9 +31,9 @@ struct IsolinaApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task {
+                    // UI tests: a fresh activity at every launch (replaces the previous one).
                     if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) {
-                        controller.refresh()
-                        if controller.current == nil { await controller.start() }
+                        await controller.start()
                     }
                     await controller.appBecameActive()
                 }

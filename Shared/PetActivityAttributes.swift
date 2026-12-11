@@ -32,4 +32,7 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
     var art: EncodedSpritePack?
     /// Shows which channel drew the pet (diagnostics).
     var showsDiagnostics: Bool
+    /// UI tests only: empty compact views, so the simulator draws the island
+    /// at its resting size and CI can measure it.
+    var geometryProbe: Bool? = nil
 }

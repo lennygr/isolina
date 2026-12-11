@@ -1,8 +1,9 @@
 name: Island geometry
 
-# One-off measurement: boots one simulator per iPhone model with a Dynamic
-# Island, screenshots the home screen and measures the idle island
-# (Tools/ci/measure_island.py). Results go to the `ci-geometry` branch.
+# Measures the resting Dynamic Island on every iPhone model with an island.
+# The simulator leaves the idle island out of screenshots, so the UI test
+# `testGeometry` starts a Live Activity with empty compact views: the island
+# is then drawn at its resting size. Results go to the `ci-geometry` branch.
 on:
   workflow_dispatch:
   push:
@@ -16,36 +17,57 @@ permissions:
 jobs:
   measure:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@v4
 
-      - name: Screenshot and measure each model
+      - name: Mask fonts and Xcode project
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --disable-pip-version-check "fonttools==4.69.1"
+          .venv/bin/python Tools/fontgen/make_pulse_fonts.py --out Shared/Fonts
+          brew install xcodegen 2>&1 | tail -n 1
+          xcodegen generate
+
+      - name: Build for testing
+        run: |
+          mkdir -p out
+          xcodebuild build-for-testing -project Isolina.xcodeproj -scheme Isolina \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 20
+
+      - name: Screenshot the resting island on each model
         run: |
           set +e
-          mkdir -p out shots
-          RUNTIME=$(python3 Tools/ci/pick_simulator.py --runtime)
-          echo "runtime: $RUNTIME" | tee out/log.txt
+          rm -rf "$HOME/isolina-sim" && mkdir -p "$HOME/isolina-sim"
           for TYPE in iPhone-16 iPhone-16-Plus iPhone-16-Pro iPhone-16-Pro-Max iPhone-17 iPhone-17-Pro \
                       iPhone-17-Pro-Max iPhone-Air iPhone-18-Pro iPhone-18-Pro-Max iPhone-Duo; do
-            UDID=$(xcrun simctl create "geo $TYPE" "com.apple.CoreSimulator.SimDeviceType.$TYPE" "$RUNTIME" 2>>out/log.txt)
+            UDID=$(python3 Tools/ci/pick_simulator.py --device-type "$TYPE" --strict 2>>out/log.txt)
             if [ -z "$UDID" ]; then echo "skip $TYPE" | tee -a out/log.txt; continue; fi
             xcrun simctl boot "$UDID"
             xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
-            sleep 25
-            xcrun simctl io "$UDID" screenshot "shots/$TYPE.png" 2>>out/log.txt
-            echo "$TYPE $(xcrun simctl getenv "$UDID" SIMULATOR_MODEL_IDENTIFIER 2>/dev/null)" | tee -a out/models.txt
+            xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina \
+              -destination "id=$UDID" -derivedDataPath build/dd \
+              -only-testing:IsolinaUITests/IslandScreenshotTests/testGeometry \
+              CODE_SIGNING_ALLOWED=NO > "out/test-$TYPE.log" 2>&1
+            echo "$TYPE: test exit $? $(xcrun simctl getenv "$UDID" SIMULATOR_MODEL_IDENTIFIER 2>/dev/null)" \
+              | tee -a out/log.txt
             xcrun simctl shutdown "$UDID"
             xcrun simctl delete "$UDID"
           done
-          python3 Tools/ci/measure_island.py --crop out shots/*.png | tee out/island.json
+          ls -la "$HOME/isolina-sim"
+          python3 Tools/ci/measure_island.py --crop out "$HOME"/isolina-sim/geometry-*.png | tee out/island.json
 
       - name: Publish to the ci-geometry branch
         if: always()
         run: |
+          for f in out/test-*.log; do [ -f "$f" ] && tail -c 20000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done
           git config user.name "isolina-ci"
           git config user.email "isolina-ci@users.noreply.github.com"
           git checkout --orphan ci-geometry

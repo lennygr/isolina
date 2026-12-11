@@ -158,8 +158,10 @@ final class PetActivityController {
         let needsEmbedded = settings.artChannel == .embedded || (settings.artChannel == .auto && builtIn == nil)
         var pack: EncodedSpritePack?
         if needsEmbedded { pack = try? SpriteCodec.encodeFitting(art) }
+        let probe = defaults.bool(forKey: AppSettings.Key.uiTestGeometryProbe)
         return PetActivityAttributes(petID: pet.id, petName: pet.name, petVersion: pet.version, startedAt: startedAt,
-                                     channel: settings.artChannel, art: pack, showsDiagnostics: settings.diagnostics)
+                                     channel: settings.artChannel, art: pack, showsDiagnostics: settings.diagnostics,
+                                     geometryProbe: probe ? true : nil)
     }
 
     private func scheduleFollowUps(after start: Date, attributes: PetActivityAttributes,

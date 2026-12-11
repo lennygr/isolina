@@ -2,9 +2,10 @@
 """Prints the UDID of an iPhone simulator on the newest iOS runtime.
 
 --device-type T  create a simulator of type T (e.g. iPhone-17-Pro) on the
-                 newest iOS runtime that supports it; if that fails, fall back
-                 to the best existing iPhone (newest iOS, "Pro" preferred).
---runtime        print only the identifier of the newest iOS runtime."""
+                 newest iOS runtime that supports it (some runtimes serve a
+                 single model); if that fails, fall back to the best existing
+                 iPhone (newest iOS, "Pro" preferred).
+--strict         with --device-type: no fallback, exit 1 instead."""
 import json
 import re
 import subprocess
@@ -30,14 +31,21 @@ def ios_runtimes():
 
 def create(device_type):
     identifier = device_type if device_type.startswith(TYPE_PREFIX) else TYPE_PREFIX + device_type
+    errors = []
     for version, runtime, types in ios_runtimes():
         if types and identifier not in types:
             continue
         name = f"Isolina {identifier[len(TYPE_PREFIX):]}"
-        udid = subprocess.check_output(["xcrun", "simctl", "create", name, identifier, runtime]).decode().strip()
-        print(f"created {name} ({runtime})", file=sys.stderr)
-        return udid
-    raise RuntimeError(f"no iOS runtime supports {identifier}")
+        try:
+            udid = subprocess.check_output(["xcrun", "simctl", "create", name, identifier, runtime],
+                                           stderr=subprocess.PIPE).decode().strip()
+        except subprocess.CalledProcessError as error:
+            errors.append(f"{runtime}: {error.stderr.decode(errors='replace').strip()[-200:]}")
+            continue
+        if udid:
+            print(f"created {name} ({runtime})", file=sys.stderr)
+            return udid
+    raise RuntimeError(f"no iOS runtime can host {identifier}: {errors}")
 
 
 def best_existing():
@@ -62,13 +70,13 @@ def best_existing():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args[:1] == ["--runtime"]:
-        print(ios_runtimes()[0][1])
-    elif args[:1] == ["--device-type"] and len(args) > 1:
+    if args[:1] == ["--device-type"] and len(args) > 1:
         try:
             print(create(args[1]))
         except Exception as error:
             print(f"cannot create {args[1]}: {error}", file=sys.stderr)
+            if "--strict" in args:
+                sys.exit(1)
             print(best_existing())
     else:
         print(best_existing())

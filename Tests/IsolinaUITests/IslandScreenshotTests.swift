@@ -6,6 +6,8 @@ import XCTest
 /// the app cannot be launched: what matters are the pictures.
 final class IslandScreenshotTests: XCTestCase {
     private var outDir: URL?
+    private let base = ["-settings.onboardingDone", "YES", "-settings.wakeNotification", "NO",
+                        "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
 
     override func setUpWithError() throws {
         continueAfterFailure = true
@@ -16,21 +18,30 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// The island at its resting size, for measuring: the simulator leaves the
+    /// idle island out of screenshots, so the app starts an activity with empty
+    /// compact views (`geometryProbe`) and the island is drawn without growing.
+    @MainActor
+    func testGeometry() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-uiTestAutoStart", "YES",
+                                      "-uiTestGeometryProbe", "YES"]
+        app.launch()
+        pause(3)
+        XCUIDevice.shared.press(.home)
+        pause(3)
+        let model = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? "unknown"
+        shot("00-geometry")
+        shot("geometry-\(model)")
+        app.terminate()
+    }
+
     @MainActor
     func testIslandScreenshots() throws {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let base = ["-settings.onboardingDone", "YES", "-settings.wakeNotification", "NO",
-                    "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
 
-        // 1. Island geometry: app open, idle island, no walking pet.
+        // 1. The app with the walking pet, starting a fresh Live Activity.
         let app = XCUIApplication()
-        app.launchArguments = base + ["-settings.walk", "NO"]
-        app.launch()
-        pause(3)
-        shot("00-geometry")
-        app.terminate()
-
-        // 2. The app with the walking pet, starting a Live Activity.
         app.launchArguments = base + ["-settings.diagnostics", "YES", "-uiTestAutoStart", "YES"]
         app.launch()
         pause(4)
@@ -41,10 +52,10 @@ final class IslandScreenshotTests: XCTestCase {
         pause(1)
         shot("02-previews")
 
-        // 3. Diagnostics (fonts, live tests, activities).
+        // 2. Diagnostics (fonts, live tests, activities).
         openDiagnostics(app)
 
-        // 4. The real island, compact: the app goes to the background.
+        // 3. The real island, compact: the app goes to the background.
         XCUIDevice.shared.press(.home)
         pause(3)
         for i in 1...3 {
@@ -52,7 +63,7 @@ final class IslandScreenshotTests: XCTestCase {
             pause(1)
         }
 
-        // 5. Expanded: long press on the island.
+        // 4. Expanded: long press on the island.
         springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034)).press(forDuration: 1.2)
         pause(1.5)
         for i in 1...3 {
@@ -60,7 +71,7 @@ final class IslandScreenshotTests: XCTestCase {
             pause(1)
         }
 
-        // 6. Lock Screen look: Notification Center lists the Live Activity.
+        // 5. Lock Screen look: Notification Center lists the Live Activity.
         XCUIDevice.shared.press(.home)
         pause(1.5)
         let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.002))

@@ -92,8 +92,13 @@ def measure(path, crop_dir=None):
     x1 = cx
     while x1 + 1 < w and black(x1 + 1, ym):
         x1 += 1
+    # With content inside the island (a compact activity) the run from the
+    # centre stops at the first sprite: also report the outermost black pixels
+    # of the row (sprites are never pure black, the wallpaper rarely is).
+    blacks = [x for x in range(w) if black(x, ym)]
     return {"file": path, "screen": [w, h],
-            "island": {"x": x0, "y": y0, "width": x1 - x0 + 1, "height": y1 - y0 + 1}}
+            "island": {"x": x0, "y": y0, "width": x1 - x0 + 1, "height": y1 - y0 + 1},
+            "row_extent": {"x": blacks[0], "width": blacks[-1] - blacks[0] + 1}}
 
 
 if __name__ == "__main__":
