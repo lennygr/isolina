@@ -1,0 +1,161 @@
+name: CI
+
+# One macOS job: mask fonts -> PetCore tests -> previews -> XcodeGen ->
+# simulator tests -> unsigned archive -> .ipa. Outputs (ipa, previews, logs)
+# are also pushed to the `ci-output` branch.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".github/workflows/sdk-probe.yml"
+  workflow_dispatch:
+    inputs:
+      smooth_private_api:
+        description: "Compile ArcMaskAnimator (private API: NEVER for the App Store)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test, IPA, previews
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      ISOLINA_FONTS_DIR: ${{ github.workspace }}/Shared/Fonts
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          mkdir -p build/logs
+          { sw_vers; xcodebuild -version; swift --version; python3 --version; } 2>&1 | tee build/logs/toolchain.txt
+
+      - name: Cache SwiftPM build
+        uses: actions/cache@v4
+        with:
+          path: Packages/PetCore/.build
+          key: spm-${{ runner.os }}-${{ hashFiles('Packages/PetCore/Package.swift') }}-${{ github.sha }}
+          restore-keys: |
+            spm-${{ runner.os }}-${{ hashFiles('Packages/PetCore/Package.swift') }}-
+
+      - name: Mask fonts (fontTools)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --disable-pip-version-check "fonttools==4.69.1"
+          .venv/bin/python Tools/fontgen/make_pulse_fonts.py --out Shared/Fonts
+          ls -la Shared/Fonts
+
+      - name: Generated pixel art is up to date
+        run: |
+          .venv/bin/python Tools/art/make_builtin_pets.py --out build/NuvolaArt.check.swift
+          diff -u Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift build/NuvolaArt.check.swift
+
+      - name: PetCore tests
+        id: spm
+        continue-on-error: true
+        run: swift test --package-path Packages/PetCore 2>&1 | tee build/logs/swift-test.log
+
+      - name: Previews (ImageRenderer)
+        id: previews
+        continue-on-error: true
+        run: |
+          swift run --package-path Packages/PetCore PetPreviews --fonts Shared/Fonts --out build/previews \
+            2>&1 | tee build/logs/previews.log
+
+      - name: Generate Xcode project (XcodeGen)
+        run: |
+          brew install xcodegen 2>&1 | tail -n 3
+          xcodegen --version
+          xcodegen generate
+
+      - name: Build and test on simulator
+        id: simtest
+        continue-on-error: true
+        run: |
+          UDID=$(python3 Tools/ci/pick_simulator.py)
+          xcodebuild test -project Isolina.xcodeproj -scheme Isolina -destination "id=$UDID" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-test.log
+
+      - name: Archive (unsigned)
+        id: archive
+        continue-on-error: true
+        run: |
+          EXTRA=()
+          if [ "${{ inputs.smooth_private_api }}" = "true" ]; then
+            EXTRA+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) SMOOTH_PRIVATE_API")
+          fi
+          xcodebuild archive -project Isolina.xcodeproj -scheme Isolina -configuration Release \
+            -destination "generic/platform=iOS" -archivePath build/Isolina.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" ${EXTRA[@]+"${EXTRA[@]}"} \
+            2>&1 | tee build/logs/xcodebuild-archive.log
+
+      - name: Package IPA
+        id: ipa
+        if: steps.archive.outcome == 'success'
+        run: Tools/ci/package_ipa.sh build/Isolina.xcarchive build/Isolina.ipa 2>&1 | tee build/logs/package-ipa.log
+
+      - name: Upload IPA
+        if: steps.ipa.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Isolina-ipa
+          path: build/Isolina.ipa
+
+      - name: Upload previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: build/previews
+          if-no-files-found: ignore
+
+      - name: Publish outputs to the ci-output branch
+        if: always()
+        run: |
+          set +e
+          OUT=ci-output
+          rm -rf "$OUT" && mkdir -p "$OUT/logs"
+          [ -f build/Isolina.ipa ] && cp build/Isolina.ipa "$OUT/"
+          [ -d build/previews ] && cp -R build/previews "$OUT/previews"
+          for f in build/logs/*; do tail -c 400000 "$f" > "$OUT/logs/$(basename "$f")"; done
+          grep -hE "error:|: error|fatal error|failed|FAILED|✘|recorded an issue" build/logs/*.log 2>/dev/null \
+            | sort | uniq | head -400 > "$OUT/logs/errors.txt"
+          grep -hE "warning:" build/logs/*.log 2>/dev/null | sort | uniq -c | sort -rn | head -300 > "$OUT/logs/warnings.txt"
+          {
+            echo "# CI output"
+            echo
+            echo "- commit: $GITHUB_SHA"
+            echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- swift test: ${{ steps.spm.outcome }}"
+            echo "- previews: ${{ steps.previews.outcome }}"
+            echo "- simulator tests: ${{ steps.simtest.outcome }}"
+            echo "- archive: ${{ steps.archive.outcome }}"
+            echo "- ipa: ${{ steps.ipa.outcome }}"
+          } > "$OUT/README.md"
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          git checkout --orphan ci-output
+          git rm -rf --cached . > /dev/null
+          git add -f "$OUT"
+          git commit -m "CI output for $GITHUB_SHA" > /dev/null
+          git push -f origin ci-output
+
+      - name: Verdict
+        if: always()
+        run: |
+          echo "swift test: ${{ steps.spm.outcome }} | previews: ${{ steps.previews.outcome }} | simulator tests: ${{ steps.simtest.outcome }} | archive: ${{ steps.archive.outcome }} | ipa: ${{ steps.ipa.outcome }}"
+          [ "${{ steps.spm.outcome }}" = success ] && [ "${{ steps.simtest.outcome }}" = success ] \
+            && [ "${{ steps.ipa.outcome }}" = success ]

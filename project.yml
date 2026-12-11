@@ -1,0 +1,89 @@
+# XcodeGen spec: the .xcodeproj is generated (never edited by hand).
+#   brew install xcodegen && xcodegen generate
+name: Isolina
+options:
+  bundleIdPrefix: com.leonardo
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    LOCALIZATION_PREFERS_STRING_CATALOGS: "YES"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+packages:
+  PetCore:
+    path: Packages/PetCore
+targets:
+  Isolina:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - package: PetCore
+        product: PetCore
+      - package: PetCore
+        product: PetCoreUI
+      - target: IsolinaWidgets
+    settings:
+      base:
+        PRODUCT_NAME: Isolina
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.isolina
+        INFOPLIST_FILE: Config/App-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/Isolina.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  IsolinaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+    dependencies:
+      - package: PetCore
+        product: PetCore
+      - package: PetCore
+        product: PetCoreUI
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_NAME: IsolinaWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.isolina.widgets
+        INFOPLIST_FILE: Config/Widgets-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/IsolinaWidgets.entitlements
+  IsolinaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/IsolinaTests
+      - path: Shared/PetActivityAttributes.swift
+      - path: Shared/AppGroup.swift
+      - path: Shared/PetArtResolver.swift
+    dependencies:
+      - package: PetCore
+        product: PetCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.isolina.tests
+schemes:
+  Isolina:
+    build:
+      targets:
+        Isolina: all
+        IsolinaTests: [test]
+    test:
+      config: Debug
+      targets:
+        - IsolinaTests
+    archive:
+      config: Release
