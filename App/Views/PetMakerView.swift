@@ -49,7 +49,7 @@ struct PetMakerView: View {
                             .pickerStyle(.segmented)
                         }
                         chips(Text("Species"), PetSpecies.allCases.filter { $0 != .other }, PetNames.species,
-                              selected: recipe.species) { pet.recipe.species = $0 }
+                              selected: recipe.species) { setSpecies($0) }
                         parts(Text("Body"), PetBody.allCases, PetNames.body, \.body)
                         parts(Text("Ears"), PetEars.allCases, PetNames.ears, \.ears)
                         parts(Text("Tail"), PetTail.allCases, PetNames.tail, \.tail)
@@ -323,6 +323,24 @@ struct PetMakerView: View {
             }
             .scrollIndicators(.hidden)
         }
+    }
+
+    /// A species dresses the pet like its starter (the parts only: name,
+    /// colours and accessories stay).
+    private func setSpecies(_ species: PetSpecies) {
+        var next = recipe
+        next.species = species
+        if let starter = StarterPets.recipes.first(where: { $0.recipe.species == species })?.recipe {
+            next.body = starter.body
+            next.ears = starter.ears
+            next.tail = starter.tail
+            next.eyes = starter.eyes
+            next.cheeks = starter.cheeks
+            next.mouth = starter.mouth
+            next.pattern = starter.pattern
+            next.wings = starter.wings
+        }
+        pet.recipe = next
     }
 
     // MARK: Save
