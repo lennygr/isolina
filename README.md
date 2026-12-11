@@ -75,16 +75,19 @@ arriva a 8 ore.
 Con l'app aperta iOS nasconde la nostra Live Activity, quindi il pet esce dall'isola vera,
 si siede accanto, passa sotto e si nasconde dall'altra parte (60 fps). Non esiste un'API per
 la posizione dell'isola: il workflow `island-geometry` la misura nel simulatore iOS 27.2.
-Il simulatore non disegna l'isola a riposo negli screenshot, quindi la misura è fatta con
-un'attività dalle viste compatte vuote: l'isola a riposo potrebbe essere qualche punto più
-stretta e la passeggiata tiene un margine.
+Il simulatore disegna l'isola solo mentre ospita un'attività: la sonda ne avvia una con le
+viste compatte vuote. Altezza e distanza dall'alto sono misurate su ogni modello. La larghezza
+a riposo (376 px) è stata colta su iPhone 17 Pro e 17 Pro Max un attimo prima che l'attività
+allargasse l'isola a 418 px; sugli altri modelli è dedotta togliendo gli stessi 42 px alla
+larghezza assestata, e la passeggiata tiene un margine.
 
-| Modello | Larghezza × altezza (px @3x) | Dall'alto (px) |
+| Modello | Isola a riposo (px @3x) | Dall'alto (px) |
 |---|---|---|
-| iPhone 16, 16 Plus | 417–418 × 110 | 34 |
-| iPhone 16 Pro, 16 Pro Max, 17, 17 Pro, 17 Pro Max | 418 × 110 | 42 |
-| iPhone Air | 418 × 110 | 60 |
-| iPhone 18 Pro, 18 Pro Max | 326 × 110 | 42 |
+| iPhone 17 Pro, 17 Pro Max | 376 × 110 (osservata) | 42 |
+| iPhone 16 Pro, 16 Pro Max, 17 | 376 × 110 (dedotta) | 42 |
+| iPhone 16, 16 Plus | 375–376 × 110 (dedotta) | 34 |
+| iPhone Air | 376 × 110 (dedotta) | 60 |
+| iPhone 18 Pro, 18 Pro Max | 284 × 110 (dedotta) | 42 |
 
 iPhone 14 Pro/15/15 Pro (e Max/Plus) usano i valori di 16/16 Plus (stesso schermo, non
 misurati: il simulatore iOS 27 non li ha). iPhone Duo non è misurato: niente passeggiata.
