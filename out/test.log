@@ -1,0 +1,67 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -destination id=791A7A00-44C5-4399-A41B-22B318A6D67B -derivedDataPath build/dd "-only-testing:IsolinaUITests/IslandScreenshotTests/testFpsProbe" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PetCore: /Users/runner/work/isolina/isolina/Packages/PetCore
+
+2026-12-11 13:52:42.353 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:53:10.862634+0000 IsolinaUITests-Runner[6440:25633] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-11 13:53:30.496.
+Test Suite 'IsolinaUITests.xctest' started at 2026-12-11 13:53:30.497.
+Test Suite 'IslandScreenshotTests' started at 2026-12-11 13:53:30.498.
+Test Case '-[IsolinaUITests.IslandScreenshotTests testFpsProbe]' started.
+    t =     0.06s Start Test at 2026-12-11 13:53:30.562
+    t =     0.21s Set Up
+    t =     0.22s Open com.leonardo.isolina
+    t =     0.23s     Launch com.leonardo.isolina
+2026-12-11 13:53:31.949 xcodebuild[4905:21152] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 13:53:31.949 xcodebuild[4905:21152] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[6440]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.O34FSW/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104fd0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.O34FSW/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107e9c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-11 13:53:32.227 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     8.39s         Setting up automation session
+    t =    16.33s         Wait for com.leonardo.isolina to idle
+    t =    24.03s Waiting 2.0s for Alert (First Match) to exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    25.04s         Checking existence of `Alert (First Match)`
+    t =    25.55s         Capturing element debug description
+    t =    26.04s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    26.04s         Checking existence of `Alert (First Match)`
+    t =    26.16s         Capturing element debug description
+    t =    26.16s     Checking existence of `Alert (First Match)`
+    t =    26.28s Collecting debug information to assist test failure triage
+    t =    26.28s     Requesting snapshot of accessibility hierarchy for app with pid 4128
+    t =    26.62s Pressing Home button
+    t =    31.64s Added attachment named 'fps-1'
+    t =    47.12s Added attachment named 'fps-2'
+    t =    47.15s Terminate com.leonardo.isolina:7060
+2026-12-11 13:54:17.986 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:54:17.992 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:54:18.005 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    50.22s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testFpsProbe]' passed (52.433 seconds).
+Test Suite 'IslandScreenshotTests' passed at 2026-12-11 13:54:22.994.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.433 (52.496) seconds
+Test Suite 'IsolinaUITests.xctest' passed at 2026-12-11 13:54:22.995.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.433 (52.497) seconds
+Test Suite 'Selected tests' passed at 2026-12-11 13:54:22.995.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.433 (52.500) seconds
+2026-12-11 13:54:23.450 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:54:23.478 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:54:23.487 xcodebuild[4905:21152] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 13:54:23.928 xcodebuild[4905:21152] [MT] IDETestOperationsObserverDebug: 103.752 elapsed -- Testing started completed.
+2026-12-11 13:54:23.928 xcodebuild[4905:21152] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 13:54:23.928 xcodebuild[4905:21152] [MT] IDETestOperationsObserverDebug: 103.752 sec, +103.752 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/isolina/isolina/build/dd/Logs/Test/Test-Isolina-2026.12.11_13-52-39-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

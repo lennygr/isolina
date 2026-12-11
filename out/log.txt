@@ -1,0 +1,4 @@
+created Isolina iPhone-17-Pro (com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+test exit 0
+recorder exit 0
+-rw-r--r--@ 1 runner  staff  50632544 Dec 11 13:54 build/screen.mp4
