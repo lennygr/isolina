@@ -126,7 +126,7 @@ HEART_M = [".hh.hh.", "hhhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."]
 HEART_5 = ["hh.hh", "hhhhh", ".hhh.", "..h.."]
 SPARK = [".y.", "yyy", ".y."]
 SPARK_L = ["..y..", "..y..", "yyyyy", "..y..", "..y.."]
-Z_S = ["zzzz", "..z.", ".z..", "zzzz"]
+Z_S = ["zzzz", "...z", "..z.", ".z..", "zzzz"]
 Z_L = ["zzzzz", "...z.", "..z..", ".z...", "zzzzz"]
 
 
@@ -166,13 +166,11 @@ def loaf(z: int = 0, breathe: bool = False) -> Canvas:
     c.set(10, ey + 2, "m"); c.set(11, ey + 2, "m")
     c.set(10, ey + 3, "o"); c.set(11, ey + 3, "o")
     # zzz
-    zs = {
-        0: [],
-        1: [(Z_S, 20, 14)],
-        2: [(Z_S, 22, 10), (Z_S, 19, 15)],
-        3: [(Z_L, 24, 5), (Z_S, 21, 11)],
-        4: [(Z_L, 26, 1), (Z_S, 23, 7)],
-    }[z]
+    # Two z's drift up-right on a 5-frame loop, spawned two frames apart, so the
+    # clip loops seamlessly. Each one is either fully inside LOAF_CROP or fully
+    # outside it, so the face crop never shows stray strokes.
+    path = [(Z_S, 21, 14), (Z_S, 25, 8), (Z_L, 26, 2), (Z_L, 27, 0)]
+    zs = [path[a] for a in ((z, (z + 3) % 5)) if a < len(path)]
     for g, x, y in zs:
         c.stamp(g, x, y)
     return c
@@ -235,14 +233,14 @@ def badges() -> tuple[dict[str, Canvas], dict[str, list[str]]]:
     b: dict[str, Canvas] = {}
     b["heart_s"] = badge(HEART_5, 4, 4)
     b["heart_l"] = badge(HEART_M, 3, 3)
-    b["z_0"] = badge(Z_S, 1, 7, outline=False)
-    b["z_1"] = badge(Z_S, 3, 5, outline=False)
-    b["z_2"] = badge(Z_S, 5, 2, outline=False)
-    b["z_2"].stamp(Z_S, 1, 7)
-    b["z_3"] = badge(Z_L, 6, 0, outline=False)
-    b["z_3"].stamp(Z_S, 2, 5)
-    b["z_4"] = badge(Z_L, 7, 0, outline=False)
-    b["z_4"].stamp(Z_S, 2, 6)
+    # Same two-z drift as the sleep frames, shrunk to the badge.
+    zpath = [(Z_S, 1, 7), (Z_S, 2, 5), (Z_L, 6, 1), (Z_L, 7, 0)]
+    for i in range(5):
+        zb = Canvas(12, 12)
+        for a in (i, (i + 3) % 5):
+            if a < len(zpath):
+                zb.stamp(*zpath[a])
+        b[f"z_{i}"] = zb
     b["spark_0"] = badge(SPARK_L, 1, 1, outline=False)
     b["spark_0"].stamp(SPARK, 7, 7)
     b["spark_1"] = badge(SPARK, 2, 7, outline=False)
