@@ -3,13 +3,15 @@ import PetCoreUI
 import SwiftUI
 import UIKit
 
-/// Where the Dynamic Island is. iOS has no public API for it, so the island
-/// is looked up by model. Sizes are native pixels measured by CI (workflow
-/// `island-geometry`, iOS 27.2 simulator, `Tools/ci/measure_island.py`). The
-/// simulator leaves the resting island out of screenshots, so it is measured
-/// active with empty compact views: the resting island may be a few points
-/// narrower, and the walk keeps margins for that. Pixels / native scale also
-/// covers Display Zoom.
+/// Where the Dynamic Island is. iOS has no public API for it, so the resting
+/// island is looked up by model, in native pixels (pixels / native scale also
+/// covers Display Zoom). Measured by CI in the iOS 27.2 simulator (workflow
+/// `island-geometry`, `Tools/ci/measure_island.py`): height and distance from
+/// the top on every model. The simulator draws the island only while an
+/// activity is in it; the resting width (376 px) was caught on iPhone 17 Pro
+/// and 17 Pro Max just before an activity with empty compact views widened it
+/// to 418 px. On the other models the width is that settled width minus the
+/// same 42 px (inferred): the walk keeps a margin for that.
 struct IslandGeometry: Equatable {
     /// Island in points, in portrait window coordinates.
     var rect: CGRect
@@ -21,16 +23,16 @@ struct IslandGeometry: Equatable {
     }
 
     static let byModel: [String: Pixels] = [
-        "iPhone17,3": Pixels(width: 417, height: 110, top: 34), // iPhone 16
-        "iPhone17,4": Pixels(width: 418, height: 110, top: 34), // iPhone 16 Plus
-        "iPhone17,1": Pixels(width: 418, height: 110, top: 42), // iPhone 16 Pro
-        "iPhone17,2": Pixels(width: 418, height: 110, top: 42), // iPhone 16 Pro Max
-        "iPhone18,3": Pixels(width: 418, height: 110, top: 42), // iPhone 17
-        "iPhone18,1": Pixels(width: 418, height: 110, top: 42), // iPhone 17 Pro
-        "iPhone18,2": Pixels(width: 418, height: 110, top: 42), // iPhone 17 Pro Max
-        "iPhone18,4": Pixels(width: 418, height: 110, top: 60), // iPhone Air
-        "iPhone19,2": Pixels(width: 326, height: 110, top: 42), // iPhone 18 Pro
-        "iPhone19,3": Pixels(width: 326, height: 110, top: 42), // iPhone 18 Pro Max
+        "iPhone17,3": Pixels(width: 375, height: 110, top: 34), // iPhone 16 (width inferred)
+        "iPhone17,4": Pixels(width: 376, height: 110, top: 34), // iPhone 16 Plus (width inferred)
+        "iPhone17,1": Pixels(width: 376, height: 110, top: 42), // iPhone 16 Pro (width inferred)
+        "iPhone17,2": Pixels(width: 376, height: 110, top: 42), // iPhone 16 Pro Max (width inferred)
+        "iPhone18,3": Pixels(width: 376, height: 110, top: 42), // iPhone 17 (width inferred)
+        "iPhone18,1": Pixels(width: 376, height: 110, top: 42), // iPhone 17 Pro
+        "iPhone18,2": Pixels(width: 376, height: 110, top: 42), // iPhone 17 Pro Max
+        "iPhone18,4": Pixels(width: 376, height: 110, top: 60), // iPhone Air (width inferred)
+        "iPhone19,2": Pixels(width: 284, height: 110, top: 42), // iPhone 18 Pro (width inferred)
+        "iPhone19,3": Pixels(width: 284, height: 110, top: 42), // iPhone 18 Pro Max (width inferred)
     ]
 
     /// Older models the iOS 27 simulator no longer runs, with the same screen
@@ -116,7 +118,7 @@ enum WalkPath {
     }
 
     /// Inside the island, hidden behind the black pill drawn by iOS: 9 pt in
-    /// from the measured edge, in case the resting island is narrower.
+    /// from the edge, in case an inferred width is a little off.
     static func hidden(_ side: Side, island r: CGRect) -> CGPoint {
         let inset = size / 2 + 9
         return CGPoint(x: side == .right ? r.maxX - inset : r.minX + inset, y: r.midY)
