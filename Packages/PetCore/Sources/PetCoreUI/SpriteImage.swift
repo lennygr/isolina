@@ -41,12 +41,17 @@ public enum SpriteImage {
     /// (`shouldInterpolate`, honoured by `PixelImageView`).
     public static func cgImage(_ frame: StyledFrame) -> CGImage? {
         var bytes = frame.rgba
-        for i in stride(from: 0, to: bytes.count, by: 4) {
-            let a = UInt16(bytes[i + 3])
-            guard a < 255 else { continue }
-            bytes[i] = UInt8(UInt16(bytes[i]) * a / 255)
-            bytes[i + 1] = UInt8(UInt16(bytes[i + 1]) * a / 255)
-            bytes[i + 2] = UInt8(UInt16(bytes[i + 2]) * a / 255)
+        bytes.withUnsafeMutableBufferPointer { bytes in
+            var i = 0
+            while i < bytes.count {
+                let a = UInt16(bytes[i + 3])
+                if a < 255 {
+                    bytes[i] = UInt8(UInt16(bytes[i]) * a / 255)
+                    bytes[i + 1] = UInt8(UInt16(bytes[i + 1]) * a / 255)
+                    bytes[i + 2] = UInt8(UInt16(bytes[i + 2]) * a / 255)
+                }
+                i += 4
+            }
         }
         guard let provider = CGDataProvider(data: Data(bytes) as CFData) else { return nil }
         return CGImage(width: frame.width, height: frame.height, bitsPerComponent: 8, bitsPerPixel: 32,
@@ -67,6 +72,36 @@ public enum SpriteImage {
             cache[sprite] = img
             return img
         }
+    }
+}
+
+extension SpriteImage {
+    /// The frames of a clip and their `face` crops, each pose drawn once: the
+    /// face is cut out of the drawn frame (with the style's margin around it)
+    /// instead of being drawn again.
+    public static func clipImages(_ sprites: [PixelSprite], face: PixelRect, palette: [RGBA], style: PetRenderStyle,
+                                  roles: StyleRoles) -> (body: [CGImage], face: [CGImage]) {
+        guard style != .pixelKawaii else {
+            return (cgImages(sprites, palette: palette), cgImages(sprites.map { $0.cropped(to: face) }, palette: palette))
+        }
+        let scale = PetStyleRenderer.scale(style), margin = PetStyleRenderer.margin(style)
+        let rect = PixelRect(x: face.x * scale, y: face.y * scale, width: face.width * scale + 2 * margin,
+                             height: face.height * scale + 2 * margin)
+        var cache: [PixelSprite: (body: CGImage, face: CGImage)] = [:]
+        var body: [CGImage] = [], faces: [CGImage] = []
+        for sprite in sprites {
+            if let hit = cache[sprite] {
+                body.append(hit.body)
+                faces.append(hit.face)
+                continue
+            }
+            let frame = PetStyleRenderer.render(sprite, palette: palette, style: style, roles: roles)
+            guard let whole = cgImage(frame), let cut = cgImage(frame.cropped(to: rect)) else { continue }
+            cache[sprite] = (whole, cut)
+            body.append(whole)
+            faces.append(cut)
+        }
+        return (body, faces)
     }
 }
 

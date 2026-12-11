@@ -166,7 +166,7 @@ struct HomeView: View {
                     ForEach(art.availableAnimations, id: \.self) { kind in
                         Button { select(kind) } label: {
                             VStack(spacing: 6) {
-                                PixelImageView(store.images(pet, kind).first, size: CGSize(width: 48, height: 48))
+                                PixelImageView(store.thumbnail(pet, kind), size: CGSize(width: 48, height: 48))
                                 Text(verbatim: PetText.animationName(kind))
                                     .font(.caption.weight(.bold))
                                     .foregroundStyle(Theme.plum)

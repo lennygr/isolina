@@ -17,6 +17,7 @@ final class PetLibraryStore {
     @ObservationIgnored private var fileURL: URL?
     @ObservationIgnored private var artCache: [CacheKey: PetArtwork] = [:]
     @ObservationIgnored private var imageCache: [CacheKey: [CGImage]] = [:]
+    @ObservationIgnored private var faceCache: [CacheKey: [CGImage]] = [:]
 
     /// Exact cache key: a recipe pet is redrawn whenever its recipe changes.
     private struct CacheKey: Hashable {
@@ -24,7 +25,8 @@ final class PetLibraryStore {
         var recipe: PetRecipe?
         var style: PetRenderStyle?
         var kind: PetAnimationKind?
-        var face = false
+        /// Thumbnails: the first frame only.
+        var thumbnail = false
     }
 
     private init() {
@@ -88,24 +90,39 @@ final class PetLibraryStore {
 
     /// The frames of `kind` drawn in the pet's style.
     func images(_ entry: PetLibrary.Entry, _ kind: PetAnimationKind) -> [CGImage] {
-        let key = CacheKey(id: entry.id, recipe: entry.recipe, style: entry.style, kind: kind)
-        if let hit = imageCache[key] { return hit }
-        let art = artwork(entry)
-        let images = SpriteImage.cgImages(art.clip(kind).frames, palette: art.palette, style: entry.style,
-                                          roles: art.roles)
-        if imageCache.count > 400 { imageCache.removeAll() }
-        imageCache[key] = images
-        return images
+        islandImages(entry, kind).body
     }
 
-    /// Body and face frames of `kind` for the island presentations.
+    /// Body and face frames of `kind` for the island presentations (each pose drawn once).
     func islandImages(_ entry: PetLibrary.Entry, _ kind: PetAnimationKind) -> (body: [CGImage], face: [CGImage]) {
-        let key = CacheKey(id: entry.id, recipe: entry.recipe, style: entry.style, kind: kind, face: true)
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, style: entry.style, kind: kind)
+        if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = artwork(entry)
-        let face = imageCache[key] ?? SpriteImage.cgImages(art.clip(kind).faceFrames, palette: art.palette,
-                                                           style: entry.style, roles: art.roles)
-        if imageCache.count > 400 { imageCache.removeAll() }
-        imageCache[key] = face
-        return (images(entry, kind), face)
+        let clip = art.clip(kind)
+        let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
+                                           roles: art.roles)
+        if imageCache.count > 200 {
+            imageCache.removeAll()
+            faceCache.removeAll()
+        }
+        imageCache[key] = drawn.body
+        faceCache[key] = drawn.face
+        return drawn
+    }
+
+    /// The first frame of `kind` only (grids and pickers): a whole clip
+    /// already drawn is reused, otherwise only that frame is drawn.
+    func thumbnail(_ entry: PetLibrary.Entry, _ kind: PetAnimationKind) -> CGImage? {
+        let clipKey = CacheKey(id: entry.id, recipe: entry.recipe, style: entry.style, kind: kind)
+        if let hit = imageCache[clipKey]?.first { return hit }
+        var key = clipKey
+        key.thumbnail = true
+        if let hit = imageCache[key]?.first { return hit }
+        let art = artwork(entry)
+        guard let first = art.clip(kind).frames.first,
+              let image = SpriteImage.cgImages([first], palette: art.palette, style: entry.style,
+                                               roles: art.roles).first else { return nil }
+        imageCache[key] = [image]
+        return image
     }
 }

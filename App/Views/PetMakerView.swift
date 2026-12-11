@@ -385,10 +385,10 @@ final class ThumbnailCache {
         if let last = lastClip, last.key == key { return (last.art, last.body, last.face) }
         let art = PetRig.artwork(recipe, kinds: [kind])
         let clip = art.clip(kind)
-        let body = SpriteImage.cgImages(clip.frames, palette: art.palette, style: style, roles: art.roles)
-        let face = SpriteImage.cgImages(clip.faceFrames, palette: art.palette, style: style, roles: art.roles)
-        lastClip = (key, art, body, face)
-        return (art, body, face)
+        let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: style,
+                                           roles: art.roles)
+        lastClip = (key, art, drawn.body, drawn.face)
+        return (art, drawn.body, drawn.face)
     }
 
     func image(_ recipe: PetRecipe, face: Bool) -> CGImage? {

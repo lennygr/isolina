@@ -123,7 +123,7 @@ struct LibraryView: View {
         let active = entry.id == petID
         return Button { selected = entry } label: {
             VStack(spacing: 6) {
-                PixelImageView(store.images(entry, .idle).first, size: CGSize(width: 64, height: 64))
+                PixelImageView(store.thumbnail(entry, .idle), size: CGSize(width: 64, height: 64))
                     .frame(height: 70)
                 Text(verbatim: entry.name)
                     .font(.subheadline.weight(.bold))

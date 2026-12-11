@@ -41,10 +41,10 @@ public struct PetIslandModel {
         self.isStale = isStale
         self.showsDebug = showsDebug
         // `images`: the clip already drawn (the app caches them).
-        body = images?.body ?? SpriteImage.cgImages(clip.frames, palette: artwork.palette, style: style,
-                                                    roles: artwork.roles)
-        face = images?.face ?? SpriteImage.cgImages(clip.faceFrames, palette: artwork.palette, style: style,
-                                                    roles: artwork.roles)
+        let drawn = images ?? SpriteImage.clipImages(clip.frames, face: clip.face, palette: artwork.palette,
+                                                     style: style, roles: artwork.roles)
+        body = drawn.body
+        face = drawn.face
         let badgeFrames = PetBadges.frames(animation.badge)
         badge = SpriteImage.cgImages(badgeFrames, palette: PetBadges.palette)
         bodyPixels = artwork.frameSize
