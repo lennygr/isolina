@@ -61,6 +61,16 @@
         }
       }
     },
+    "Accessories": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessori"
+          }
+        }
+      }
+    },
     "Activity data only": {
       "localizations": {
         "it": {
@@ -81,12 +91,32 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti"
+          }
+        }
+      }
+    },
     "Always up there": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Sempre lassù"
+          }
+        }
+      }
+    },
+    "Angel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angelo"
           }
         }
       }
@@ -191,12 +221,82 @@
         }
       }
     },
+    "Beak": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Becco"
+          }
+        }
+      }
+    },
+    "Bear cub": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orsetto"
+          }
+        }
+      }
+    },
+    "Belly": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pancino"
+          }
+        }
+      }
+    },
+    "Belly and spots": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pancia e macchie"
+          }
+        }
+      }
+    },
+    "Big": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grandi"
+          }
+        }
+      }
+    },
     "Big stretch": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Si stiracchia"
+          }
+        }
+      }
+    },
+    "Body": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corpo"
+          }
+        }
+      }
+    },
+    "Bow": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiocco"
           }
         }
       }
@@ -231,12 +331,92 @@
         }
       }
     },
+    "Bunny": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coniglietto"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
+          }
+        }
+      }
+    },
+    "Cap": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cappellino"
+          }
+        }
+      }
+    },
     "Change language": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Cambia lingua"
+          }
+        }
+      }
+    },
+    "Cheeks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guance"
+          }
+        }
+      }
+    },
+    "Choose %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli %@"
+          }
+        }
+      }
+    },
+    "Chubby": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paffuto"
+          }
+        }
+      }
+    },
+    "Clay sticker": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clay/sticker"
+          }
+        }
+      }
+    },
+    "Colours": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colori"
           }
         }
       }
@@ -271,12 +451,32 @@
         }
       }
     },
+    "Crown": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coroncina"
+          }
+        }
+      }
+    },
     "Cuddles": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Coccole"
+          }
+        }
+      }
+    },
+    "Curl": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricciolo"
           }
         }
       }
@@ -301,12 +501,52 @@
         }
       }
     },
+    "Delete": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
+          }
+        }
+      }
+    },
+    "Delete %@?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare %@?"
+          }
+        }
+      }
+    },
     "Diagnostics": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostica"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        }
+      }
+    },
+    "Dots": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntini"
           }
         }
       }
@@ -341,6 +581,46 @@
         }
       }
     },
+    "Ears": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orecchie"
+          }
+        }
+      }
+    },
+    "Ears and cheeks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orecchie e guance"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica"
+          }
+        }
+      }
+    },
+    "Egg": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovetto"
+          }
+        }
+      }
+    },
     "End all Live Activities": {
       "localizations": {
         "it": {
@@ -351,12 +631,72 @@
         }
       }
     },
+    "Eyes": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhi"
+          }
+        }
+      }
+    },
+    "Fang": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentino"
+          }
+        }
+      }
+    },
+    "Favourite": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferito"
+          }
+        }
+      }
+    },
+    "Favourites": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferiti"
+          }
+        }
+      }
+    },
+    "Fluffy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soffice"
+          }
+        }
+      }
+    },
     "Fonts and animation": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Font e animazione"
+          }
+        }
+      }
+    },
+    "Fox": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volpe"
           }
         }
       }
@@ -381,6 +721,76 @@
         }
       }
     },
+    "Frog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranocchia"
+          }
+        }
+      }
+    },
+    "Fur": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelo"
+          }
+        }
+      }
+    },
+    "Fur pattern": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manto"
+          }
+        }
+      }
+    },
+    "Hamster": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criceto"
+          }
+        }
+      }
+    },
+    "Headphones": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuffie"
+          }
+        }
+      }
+    },
+    "Heart blush": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuoricini"
+          }
+        }
+      }
+    },
+    "Heart glasses": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhiali a cuore"
+          }
+        }
+      }
+    },
     "Hello": {
       "localizations": {
         "it": {
@@ -397,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ciao! Sono %@"
+          }
+        }
+      }
+    },
+    "Horn, beak and wings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corno, becco e ali"
           }
         }
       }
@@ -461,6 +881,16 @@
         }
       }
     },
+    "Kitten": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gattino"
+          }
+        }
+      }
+    },
     "Language": {
       "localizations": {
         "it": {
@@ -477,6 +907,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Più tardi"
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libreria"
+          }
+        }
+      }
+    },
+    "Little dragon": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draghetto"
+          }
+        }
+      }
+    },
+    "Little ghost": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fantasmino"
           }
         }
       }
@@ -571,6 +1031,46 @@
         }
       }
     },
+    "Make a new pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un nuovo pet"
+          }
+        }
+      }
+    },
+    "Make it my pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendilo il mio pet"
+          }
+        }
+      }
+    },
+    "Mane": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criniera"
+          }
+        }
+      }
+    },
+    "Mask": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mascherina"
+          }
+        }
+      }
+    },
     "Mask fonts (app)": {
       "localizations": {
         "it": {
@@ -581,12 +1081,62 @@
         }
       }
     },
+    "Mochi": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mochi"
+          }
+        }
+      }
+    },
     "Model": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Modello"
+          }
+        }
+      }
+    },
+    "Mouse": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topolino"
+          }
+        }
+      }
+    },
+    "Mouth": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bocca"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
+          }
+        }
+      }
+    },
+    "Name your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dai un nome al tuo pet"
           }
         }
       }
@@ -611,6 +1161,16 @@
         }
       }
     },
+    "New pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo pet"
+          }
+        }
+      }
+    },
     "Next": {
       "localizations": {
         "it": {
@@ -627,6 +1187,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessuna Live Activity"
+          }
+        }
+      }
+    },
+    "No pets here yet.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun pet qui."
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna"
           }
         }
       }
@@ -691,6 +1271,46 @@
         }
       }
     },
+    "Other": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro"
+          }
+        }
+      }
+    },
+    "Oval": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovali"
+          }
+        }
+      }
+    },
+    "Patch": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macchia grande"
+          }
+        }
+      }
+    },
+    "Penguin": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinguino"
+          }
+        }
+      }
+    },
     "Pet": {
       "localizations": {
         "it": {
@@ -711,6 +1331,26 @@
         }
       }
     },
+    "Pixel kawaii": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixel kawaii"
+          }
+        }
+      }
+    },
+    "Plain": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinta unita"
+          }
+        }
+      }
+    },
     "Preview": {
       "localizations": {
         "it": {
@@ -727,6 +1367,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy: Isolina non raccoglie dati. Tutto resta su questo iPhone.\nPixel art e codice: Isolina. Font maschera generati con fontTools."
+          }
+        }
+      }
+    },
+    "Puff": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pompon"
+          }
+        }
+      }
+    },
+    "Puppy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cagnolino"
           }
         }
       }
@@ -781,6 +1441,36 @@
         }
       }
     },
+    "Red panda": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panda rosso"
+          }
+        }
+      }
+    },
+    "Round": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tondo"
+          }
+        }
+      }
+    },
+    "Round blush": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomelli tondi"
+          }
+        }
+      }
+    },
     "Run": {
       "localizations": {
         "it": {
@@ -791,12 +1481,32 @@
         }
       }
     },
+    "Save": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        }
+      }
+    },
     "Says hi": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Ti saluta"
+          }
+        }
+      }
+    },
+    "Scarf": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sciarpa"
           }
         }
       }
@@ -861,6 +1571,26 @@
         }
       }
     },
+    "Slim": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snello"
+          }
+        }
+      }
+    },
+    "Smile": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorriso"
+          }
+        }
+      }
+    },
     "Smooth (experimental)": {
       "localizations": {
         "it": {
@@ -921,6 +1651,66 @@
         }
       }
     },
+    "Socks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calzini"
+          }
+        }
+      }
+    },
+    "Soft blush": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rossore tenue"
+          }
+        }
+      }
+    },
+    "Soft pastel": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pastello morbido"
+          }
+        }
+      }
+    },
+    "Sparkly": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillanti"
+          }
+        }
+      }
+    },
+    "Species": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specie"
+          }
+        }
+      }
+    },
+    "Spots": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macchiolina"
+          }
+        }
+      }
+    },
     "StandBy": {
       "localizations": {
         "it": {
@@ -951,12 +1741,42 @@
         }
       }
     },
+    "Stripes": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strisce"
+          }
+        }
+      }
+    },
+    "Style": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stile"
+          }
+        }
+      }
+    },
     "Sweet dreams": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Fa la nanna"
+          }
+        }
+      }
+    },
+    "Tail": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coda"
           }
         }
       }
@@ -1011,12 +1831,42 @@
         }
       }
     },
+    "This is your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È il tuo pet"
+          }
+        }
+      }
+    },
+    "Tiny": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccina"
+          }
+        }
+      }
+    },
     "Together": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Insieme da"
+          }
+        }
+      }
+    },
+    "Unicorn": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unicorno"
           }
         }
       }
@@ -1067,6 +1917,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quando è attiva, l'isola mostra una prova al posto del pet: a sinistra un cronometro, a destra un quadratino rosso e quattro colorati. Chiudi l'app e guarda: se i quattro quadratini colorati si accendono uno dopo l'altro in ogni secondo, le animazioni vivaci vanno a 4 fotogrammi al secondo. Spegnila per riavere il pet."
+          }
+        }
+      }
+    },
+    "Wide": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larga"
+          }
+        }
+      }
+    },
+    "Wings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ali"
           }
         }
       }
@@ -1157,6 +2027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "grafica: segnaposto"
+          }
+        }
+      }
+    },
+    "art: recipe": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "grafica: ricetta"
           }
         }
       }

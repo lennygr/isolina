@@ -8,13 +8,16 @@ public struct PetStageView: View {
     let pixels: PixelSize
     let pointsPerPixel: CGFloat
     let epoch: Date
+    let framesPerSecond: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    public init(frames: [CGImage], pixels: PixelSize, pointsPerPixel: CGFloat, epoch: Date = .now) {
+    public init(frames: [CGImage], pixels: PixelSize, pointsPerPixel: CGFloat, epoch: Date = .now,
+                framesPerSecond: Double = 2) {
         self.frames = frames
         self.pixels = pixels
         self.pointsPerPixel = pointsPerPixel
         self.epoch = epoch
+        self.framesPerSecond = framesPerSecond
     }
 
     public var body: some View {
@@ -24,7 +27,7 @@ public struct PetStageView: View {
         } else {
             TimelineView(.animation) { context in
                 let t = context.date.timeIntervalSince(epoch)
-                let index = Int((t * 2).rounded(.down)) % frames.count
+                let index = Int((t * framesPerSecond).rounded(.down)) % frames.count
                 let breathe = sin(t * 2 * .pi / 2.4)
                 PixelImageView(frames[max(0, index)], size: size)
                     .scaleEffect(x: 1 - 0.015 * breathe, y: 1 + 0.025 * breathe, anchor: .bottom)

@@ -13,6 +13,7 @@ enum LaunchFontReport {
 struct IsolinaApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var controller = PetActivityController.shared
+    @State private var library = PetLibraryStore.shared
 
     init() {
         // `UIAppFonts` should have registered them already (error 105); if iOS
@@ -25,6 +26,7 @@ struct IsolinaApp: App {
         WindowGroup {
             RootView()
                 .environment(controller)
+                .environment(library)
                 .fontDesign(.rounded)
                 .tint(Theme.rose)
         }

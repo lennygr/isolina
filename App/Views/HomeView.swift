@@ -5,6 +5,7 @@ import UIKit
 
 struct HomeView: View {
     @Environment(PetActivityController.self) private var controller
+    @Environment(PetLibraryStore.self) private var store
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
     @AppStorage(AppSettings.Key.mode) private var mode: PetAnimationMode = .timer
     @State private var animation: PetAnimationKind = .idle
@@ -14,8 +15,8 @@ struct HomeView: View {
     @State private var working = false
     @State private var epoch = Date()
 
-    private var pet: PetDefinition { BuiltInPets.definition(id: petID) ?? BuiltInPets.nuvola }
-    private var art: PetArtwork { BuiltInPets.artwork(id: pet.id) ?? PetArtResolver.placeholder }
+    private var pet: PetLibrary.Entry { store.entryOrDefault(id: petID) }
+    private var art: PetArtwork { store.artwork(pet) }
     private var shown: PetAnimationKind { cheering ? .happy : animation }
     private var inIsland: Bool { controller.current != nil }
 
@@ -68,8 +69,10 @@ struct HomeView: View {
                 .fill(RadialGradient(colors: [Color.white.opacity(0.9), Theme.pink.opacity(0.0)], center: .center,
                                      startRadius: 10, endRadius: 150))
                 .frame(width: 280, height: 280)
-            PetStageView(frames: art.images(shown), pixels: art.frameSize, pointsPerPixel: 6, epoch: epoch)
-                .id(shown)
+            PetStageView(frames: store.images(pet, shown), pixels: art.frameSize,
+                         pointsPerPixel: 6, epoch: epoch,
+                         framesPerSecond: art.clip(shown).fps > 1 ? Double(art.clip(shown).fps) : 2)
+                .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)")
             ForEach(hearts) { FloatingHeart(spark: $0) }
         }
         .frame(height: 250)
@@ -163,7 +166,7 @@ struct HomeView: View {
                     ForEach(art.availableAnimations, id: \.self) { kind in
                         Button { select(kind) } label: {
                             VStack(spacing: 6) {
-                                PixelImageView(art.images(kind).first, size: CGSize(width: 48, height: 48))
+                                PixelImageView(store.images(pet, kind).first, size: CGSize(width: 48, height: 48))
                                 Text(verbatim: PetText.animationName(kind))
                                     .font(.caption.weight(.bold))
                                     .foregroundStyle(Theme.plum)
@@ -186,7 +189,8 @@ struct HomeView: View {
     private var previewModel: PetIslandModel {
         PetIslandModel(artwork: art, animation: shown, name: pet.name, caption: PetText.caption(shown),
                        togetherLabel: PetText.together, mode: mode, epoch: epoch,
-                       startedAt: controller.togetherSince ?? epoch)
+                       startedAt: controller.togetherSince ?? epoch, style: pet.style,
+                       images: store.islandImages(pet, shown))
     }
 
     private func select(_ kind: PetAnimationKind) {

@@ -7,11 +7,14 @@ struct RootView: View {
     @State private var showOnboarding = !UserDefaults.standard.bool(forKey: AppSettings.Key.onboardingDone)
     @AppStorage(AppSettings.Key.walk) private var walk = true
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
+    @Environment(PetLibraryStore.self) private var store
 
     var body: some View {
         TabView {
             HomeView()
                 .tabItem { Label("Pet", systemImage: "pawprint.fill") }
+            LibraryView()
+                .tabItem { Label("Library", systemImage: "square.grid.2x2.fill") }
             SettingsView(showOnboarding: $showOnboarding)
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
         }
@@ -19,7 +22,7 @@ struct RootView: View {
         .environment(\.petLivePreview, true)
         .overlay {
             if walk && !showOnboarding {
-                IslandWalkOverlay(pet: BuiltInPets.definition(id: petID) ?? BuiltInPets.nuvola)
+                IslandWalkOverlay(pet: store.entryOrDefault(id: petID))
             }
         }
         // The status bar would sit right where the pet walks.

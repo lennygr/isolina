@@ -62,16 +62,16 @@ struct IslandGeometry: Equatable {
 /// comes out of the real Dynamic Island, sits next to it, walks under it to
 /// the other side and hides again. 60 fps, purely decorative, no touches.
 struct IslandWalkOverlay: View {
-    let pet: PetDefinition
+    let pet: PetLibrary.Entry
+    @Environment(PetLibraryStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var epoch = Date()
 
     var body: some View {
         GeometryReader { geo in
-            if let island = IslandGeometry.current(windowWidth: geo.size.width),
-               let art = BuiltInPets.artwork(id: pet.id) {
-                let sit = SpriteImage.cgImages(art.clip(.idle).frames, palette: art.palette)
-                let hop = SpriteImage.cgImages(art.clip(.happy).frames, palette: art.palette)
+            if let island = IslandGeometry.current(windowWidth: geo.size.width) {
+                let sit = store.images(pet, .idle)
+                let hop = store.images(pet, .happy)
                 if reduceMotion {
                     sprite(sit.first, flipped: false)
                         .position(WalkPath.seat(.right, island: island.rect))
