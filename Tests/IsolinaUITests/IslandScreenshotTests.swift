@@ -110,13 +110,64 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Library: a rig pet in the clay style becomes the pet; the running
+    /// activity switches with an update, then the island shows it.
+    @MainActor
+    func testLibrarySwitch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestAutoStart", "YES"]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        let tab = app.tabBars.buttons["Libreria"]
+        guard tab.waitForExistence(timeout: 5) else {
+            shot("40-no-library")
+            return
+        }
+        tab.tap()
+        pause(1.5)
+        shot("40-library")
+        app.buttons["Draghetto"].firstMatch.tap()
+        pause(1)
+        let card = app.buttons["Scintilla"].firstMatch
+        guard card.waitForExistence(timeout: 3) else {
+            shot("41-no-card")
+            return
+        }
+        card.tap()
+        pause(1.5)
+        app.buttons["Clay/sticker"].firstMatch.tap()
+        pause(1.5)
+        shot("41-detail")
+        app.buttons["Scegli Scintilla"].firstMatch.tap()
+        pause(2)
+        app.swipeUp()
+        pause(1)
+        shot("42-detail-island")
+
+        XCUIDevice.shared.press(.home)
+        pause(3)
+        for i in 1...3 {
+            shot("43-compact-\(i)")
+            pause(1)
+        }
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034)).press(forDuration: 1.2)
+        pause(1.5)
+        for i in 1...2 {
+            shot("44-expanded-\(i)")
+            pause(1)
+        }
+    }
+
     @MainActor
     private func openDiagnostics(_ app: XCUIApplication) {
-        let tab = app.tabBars.buttons.element(boundBy: 1)
+        let tab = app.tabBars.buttons["Impostazioni"]
         if tab.waitForExistence(timeout: 3) {
             tab.tap()
         } else {
-            app.buttons["Impostazioni"].firstMatch.tap()
+            app.tabBars.buttons.element(boundBy: 2).tap()
         }
         pause(1)
         let link = app.descendants(matching: .any).matching(identifier: "diagnostics.link").firstMatch
