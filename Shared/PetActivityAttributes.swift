@@ -35,4 +35,7 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
     /// UI tests only: empty compact views, so the simulator draws the island
     /// at its resting size and CI can measure it.
     var geometryProbe: Bool? = nil
+    /// Diagnostics and CI: the compact island shows the frame-rate probe
+    /// (`FpsProbeViews`) instead of the pet.
+    var fpsProbe: Bool? = nil
 }

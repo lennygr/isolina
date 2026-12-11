@@ -12,6 +12,7 @@ struct DiagnosticsView: View {
     @Environment(PetActivityController.self) private var controller
     @State private var checks = PulseFonts.checks
     @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
+    @AppStorage(AppSettings.Key.fpsProbe) private var fpsProbe = false
     private let side: CGFloat = 24
     private let period = 2
 
@@ -26,6 +27,17 @@ struct DiagnosticsView: View {
                 }
             } header: {
                 Text("This iPhone")
+            }
+
+            Section {
+                Toggle("Smoothness test in the island", isOn: $fpsProbe)
+                    .onChange(of: fpsProbe) {
+                        Task { await controller.start(animation: controller.current?.animation ?? .idle) }
+                    }
+            } header: {
+                Text("Smoother animation (test)")
+            } footer: {
+                Text("While it is on, the island shows a test instead of the pet: on the left a stopwatch with tenths of a second, on the right five coloured squares. Close the app and watch: if the tenths run smoothly and the red square flickers fast, the pet can move at 5 frames per second. Turn it off to get the pet back.")
             }
 
             Section {

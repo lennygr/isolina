@@ -74,6 +74,34 @@ public struct PulseMask: View {
     }
 }
 
+/// Like `PulseMask`, but the last digit is the tenths of a stopwatch
+/// (`SystemFormatStyle.Stopwatch`, public since iOS 18): it changes ten times
+/// a second if the system renderer honours sub-second precision. The pulse
+/// fonts already fit: separators are empty and have no width. Under test
+/// (`fpsProbe`): no animator uses it yet.
+public struct TenthsPulseMask: View {
+    let start: Date
+    let period: Int
+
+    public init(start: Date, period: Int) {
+        self.start = start
+        self.period = period
+    }
+
+    public var body: some View {
+        GeometryReader { geo in
+            let s = max(geo.size.width, geo.size.height)
+            Text(.currentDate, format: .stopwatch(startingAt: start, maxPrecision: .milliseconds(100)))
+                .font(.custom(TimerMaskSchedule.fontName(period: period), fixedSize: s))
+                .frame(width: s * 9, height: s, alignment: .trailing)
+                .multilineTextAlignment(.trailing)
+                .offset(x: -s * 8)
+        }
+        .clipped()
+        .accessibilityHidden(true)
+    }
+}
+
 /// Version 1 of the mask, kept only for the side-by-side test in Diagnostics.
 public struct LegacyPulseMask: View {
     let start: Date

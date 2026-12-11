@@ -1,0 +1,86 @@
+name: Fps probe
+
+# Can the Dynamic Island animate faster than 1 fps? The UI test
+# `testFpsProbe` starts a Live Activity whose compact views show sub-second
+# timers (`Widgets/FpsProbeViews.swift`); the simulator screen is recorded
+# meanwhile and `Tools/ci/measure_fps.py` counts the changes per second.
+# Results go to the `ci-fps` branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fps-probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mask fonts and Xcode project
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --disable-pip-version-check "fonttools==4.69.1"
+          # Analysis only: a failure here must not stop the build.
+          .venv/bin/pip install --quiet --disable-pip-version-check imageio-ffmpeg numpy pillow \
+            || echo "analysis packages not installed"
+          .venv/bin/python --version
+          .venv/bin/python Tools/fontgen/make_pulse_fonts.py --out Shared/Fonts
+          brew install xcodegen 2>&1 | tail -n 1
+          xcodegen generate
+
+      - name: Build for testing
+        run: |
+          mkdir -p out
+          xcodebuild build-for-testing -project Isolina.xcodeproj -scheme Isolina \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 20
+
+      - name: Record the island while the probe runs (iPhone 17 Pro)
+        run: |
+          set +e
+          rm -rf "$HOME/isolina-sim" && mkdir -p "$HOME/isolina-sim"
+          UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro --strict 2>>out/log.txt)
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force build/screen.mp4 > out/record.log 2>&1 &
+          REC=$!
+          sleep 3
+          xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina \
+            -destination "id=$UDID" -derivedDataPath build/dd \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testFpsProbe \
+            CODE_SIGNING_ALLOWED=NO > out/test.log 2>&1
+          echo "test exit $?" | tee -a out/log.txt
+          kill -INT "$REC"
+          wait "$REC"
+          echo "recorder exit $?" | tee -a out/log.txt
+          ls -la build/screen.mp4 | tee -a out/log.txt
+          cp "$HOME"/isolina-sim/fps-*.png out/ 2>/dev/null
+          xcrun simctl shutdown "$UDID"
+
+      - name: Measure
+        run: |
+          .venv/bin/python -I Tools/ci/measure_fps.py build/screen.mp4 --out out 2>&1 | tee out/measure.log
+
+      - name: Publish to the ci-fps branch
+        if: always()
+        run: |
+          [ -f out/test.log ] && tail -c 20000 out/test.log > out/test.tail && mv out/test.tail out/test.log
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          git checkout --orphan ci-fps
+          git rm -rf --cached . > /dev/null
+          git add -f out
+          git commit -m "Fps probe for $GITHUB_SHA" > /dev/null
+          git push -f origin ci-fps

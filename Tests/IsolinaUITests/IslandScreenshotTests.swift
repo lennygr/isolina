@@ -42,6 +42,25 @@ final class IslandScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    /// Frame-rate probe: the compact island shows sub-second timers
+    /// (`fpsProbe`) while the workflow `fps-probe` records the screen and
+    /// counts how often they change. Not run by the main CI.
+    @MainActor
+    func testFpsProbe() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestAutoStart", "YES", "-diagnostics.fpsProbe", "YES"]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        XCUIDevice.shared.press(.home)
+        pause(4)
+        shot("fps-1")
+        pause(15)
+        shot("fps-2")
+        app.terminate()
+    }
+
     @MainActor
     func testIslandScreenshots() throws {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")

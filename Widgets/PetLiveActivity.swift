@@ -29,9 +29,17 @@ struct PetLiveActivity: Widget {
                     IslandExpandedBottom(model)
                 }
             } compactLeading: {
-                if context.attributes.geometryProbe != true { CompactLeadingSlot(model: model) }
+                if context.attributes.fpsProbe == true {
+                    FpsProbeLeading(epoch: context.state.epoch)
+                } else if context.attributes.geometryProbe != true {
+                    CompactLeadingSlot(model: model)
+                }
             } compactTrailing: {
-                if context.attributes.geometryProbe != true { CompactTrailingSlot(model: model) }
+                if context.attributes.fpsProbe == true {
+                    FpsProbeTrailing(epoch: context.state.epoch)
+                } else if context.attributes.geometryProbe != true {
+                    CompactTrailingSlot(model: model)
+                }
             } minimal: {
                 MinimalSlot(model: model)
             }

@@ -19,6 +19,8 @@ struct AppSettings: Sendable {
         static let uiTestAutoStart = "uiTestAutoStart"
         /// UI tests (CI): Live Activity with empty compact views (island measure).
         static let uiTestGeometryProbe = "uiTestGeometryProbe"
+        /// Diagnostics and CI: the compact island shows the frame-rate probe.
+        static let fpsProbe = "diagnostics.fpsProbe"
     }
 
     var petID: String

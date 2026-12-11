@@ -871,6 +871,26 @@
         }
       }
     },
+    "Smoother animation (test)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animazione più fluida (prova)"
+          }
+        }
+      }
+    },
+    "Smoothness test in the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova fluidità nell'isola"
+          }
+        }
+      }
+    },
     "Snack": {
       "localizations": {
         "it": {
@@ -1037,6 +1057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "While it is on, the island shows a test instead of the pet: on the left a stopwatch with tenths of a second, on the right five coloured squares. Close the app and watch: if the tenths run smoothly and the red square flickers fast, the pet can move at 5 frames per second. Turn it off to get the pet back.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando è attiva, l'isola mostra una prova al posto del pet: a sinistra un cronometro con i decimi di secondo, a destra cinque quadratini colorati. Chiudi l'app e guarda: se i decimi scorrono fluidi e il quadratino rosso sfarfalla veloce, il pet può muoversi a 5 fotogrammi al secondo. Spegnila per riavere il pet."
           }
         }
       }
