@@ -18,6 +18,9 @@ enum PetPreviewsTool {
         .dance: "Balla", .wave: "Ti saluta", .stretch: "Si stiracchia",
     ]
 
+    /// Pets with every clip and presentation in the previews.
+    static let detailed: Set<String> = ["nuvola", "miele", "bubu"]
+
     @MainActor static func main() {
         var fontsDir = "Shared/Fonts"
         var outDir = "build/previews"
@@ -31,18 +34,22 @@ enum PetPreviewsTool {
         }
         let out = URL(fileURLWithPath: outDir, isDirectory: true)
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-        for p in TimerMaskSchedule.fontPeriods {
-            let url = URL(fileURLWithPath: fontsDir).appendingPathComponent(TimerMaskSchedule.fontFileName(period: p))
-            var error: Unmanaged<CFError>?
-            if !CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) {
-                print("::warning::font registration failed for \(url.path): \(String(describing: error?.takeRetainedValue()))")
+        for inverted in [false, true] {
+            for p in TimerMaskSchedule.fontPeriods {
+                let file = TimerMaskSchedule.fontFileName(period: p, inverted: inverted)
+                let url = URL(fileURLWithPath: fontsDir).appendingPathComponent(file)
+                var error: Unmanaged<CFError>?
+                if !CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) {
+                    print("::warning::font registration failed for \(url.path): \(String(describing: error?.takeRetainedValue()))")
+                }
             }
         }
 
         var markdown = ["# Isolina: anteprime", "", "Generate dalla CI con `PetPreviews` (ImageRenderer, macOS).", ""]
         var maskReport: [String] = []
 
-        for pet in BuiltInPets.all {
+        // Every clip and presentation of a few pets; every pet in every style below.
+        for pet in BuiltInPets.all where detailed.contains(pet.id) {
             guard let art = BuiltInPets.artwork(id: pet.id) else { continue }
             markdown += ["## \(pet.name)", ""]
             for kind in art.availableAnimations {
@@ -58,14 +65,14 @@ enum PetPreviewsTool {
                 .padding(8)
                 .background(Color.black)
                 if let img = render(strip, scale: 4) { writePNG(img, out, "\(base)_frames.png") }
-                // GIF at the real Live Activity pace (1 frame per second).
+                // GIF at the real Live Activity pace (1 or 4 frames per second).
                 var gifFrames: [CGImage] = []
                 for f in frames {
                     let v = PixelImageView(f, size: CGSize(width: 64, height: 64)).padding(8).background(Color.black)
                     if let img = render(v, scale: 3) { gifFrames.append(img) }
                 }
-                writeGIF(gifFrames, delay: 1.0, out, "\(base).gif")
-                markdown.append("**\(kind.rawValue)** (\(clip.cycleSeconds) s)")
+                writeGIF(gifFrames, delay: 1.0 / Double(clip.fps), out, "\(base).gif")
+                markdown.append("**\(kind.rawValue)** (\(clip.cycleSeconds) s, \(clip.fps) fps)")
                 markdown.append("")
                 markdown.append("![\(kind.rawValue)](\(base).gif) ![\(kind.rawValue)](\(base)_frames.png)")
                 markdown.append("")
@@ -90,13 +97,69 @@ enum PetPreviewsTool {
 
                 // Proof of the timer-mask engine: render the real TimerMask view
                 // and compare it with the frame the schedule says is visible.
-                if frames.count > 1, TimerMaskSchedule.isAnimatable(cycle: frames.count) {
+                if clip.fps == TimerMaskSchedule.fastRate, TimerMaskSchedule.isFastAnimatable(frames: frames.count) {
+                    let check = fastMaskCheck(frames: frames)
+                    maskReport.append("\(base) (4 fps): \(check.passed ? "PASS" : "FAIL") \(check.detail)")
+                    if !check.shots.isEmpty { writeGIF(check.shots, delay: 0.25, out, "\(base)_timermask.gif") }
+                } else if frames.count > 1, TimerMaskSchedule.isAnimatable(cycle: frames.count) {
                     let check = timerMaskCheck(frames: frames)
                     maskReport.append("\(base): \(check.passed ? "PASS" : "FAIL") \(check.detail)")
                     if !check.shots.isEmpty { writeGIF(check.shots, delay: 1.0, out, "\(base)_timermask.gif") }
                 }
             }
         }
+
+        // Every pet in every style: a sheet per style (first frame of every
+        // animation) and a GIF per pet with the three styles side by side.
+        markdown += ["## Tutti i pet in tutti gli stili", ""]
+        for style in PetRenderStyle.allCases {
+            let sheet = VStack(alignment: .leading, spacing: 4) {
+                ForEach(BuiltInPets.all) { pet in
+                    if let art = BuiltInPets.artwork(id: pet.id) {
+                        HStack(spacing: 4) {
+                            Text(verbatim: pet.name)
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundStyle(Color.white)
+                                .frame(width: 84, alignment: .leading)
+                            ForEach(PetAnimationKind.allCases, id: \.self) { kind in
+                                let frame = art.clip(kind).frames[0]
+                                let image = SpriteImage.cgImages([frame], palette: art.palette, style: style,
+                                                                 roles: art.roles).first
+                                PixelImageView(image, size: CGSize(width: 64, height: 64))
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(10)
+            .background(Color(red: 0.13, green: 0.12, blue: 0.18))
+            if let img = render(sheet, scale: 2) { writePNG(img, out, "styles_\(style.rawValue).png") }
+            markdown += ["### \(style.rawValue)", "", "![\(style.rawValue)](styles_\(style.rawValue).png)", ""]
+        }
+        markdown += ["### Animazioni nei tre stili (happy, al ritmo dell'isola)", ""]
+        var gifs: [String] = []
+        for pet in BuiltInPets.all {
+            guard let art = BuiltInPets.artwork(id: pet.id) else { continue }
+            let clip = art.clip(.happy)
+            let styled = PetRenderStyle.allCases.map {
+                SpriteImage.cgImages(clip.frames, palette: art.palette, style: $0, roles: art.roles)
+            }
+            var shots: [CGImage] = []
+            for i in clip.frames.indices {
+                let row = HStack(spacing: 10) {
+                    ForEach(styled.indices, id: \.self) { s in
+                        PixelImageView(styled[s].indices.contains(i) ? styled[s][i] : nil,
+                                       size: CGSize(width: 96, height: 96))
+                    }
+                }
+                .padding(8)
+                .background(Color.black)
+                if let img = render(row, scale: 2) { shots.append(img) }
+            }
+            writeGIF(shots, delay: 1.0 / Double(clip.fps), out, "\(pet.id)_styles.gif")
+            gifs.append("![\(pet.name)](\(pet.id)_styles.gif)")
+        }
+        markdown += [gifs.joined(separator: " "), ""]
 
         markdown += ["## Motore TimerMask (render reale con il font maschera)", ""]
         markdown += maskReport.map { "- \($0)" }
@@ -143,6 +206,50 @@ enum PetPreviewsTool {
             }
         }
         return (passed, "(atteso 0..\(n - 1), visto \(seen))", shots)
+    }
+
+    /// The 4 fps engine: renders the real TimerMask view (two masks per frame)
+    /// in the middle of each quarter of a second, with an epoch that makes
+    /// frame k current, and compares it with the frames.
+    @MainActor static func fastMaskCheck(frames: [CGImage]) -> (passed: Bool, detail: String, shots: [CGImage]) {
+        let n = frames.count
+        let size = CGSize(width: 32, height: 32)
+        var passed = true
+        var seen: [Int] = []
+        var shots: [CGImage] = []
+        for k in 0..<n {
+            waitForQuarter(k % TimerMaskSchedule.fastRate)
+            let now = Date()
+            let epoch = now.flooredToSecond.addingTimeInterval(-Double(k / TimerMaskSchedule.fastRate))
+            let input = PetAnimationInput(frames: frames, size: size, epoch: epoch, fps: TimerMaskSchedule.fastRate)
+            guard let got = render(PetSpriteView(input, mode: .timer), scale: 2) else {
+                passed = false
+                continue
+            }
+            let expected = TimerMaskSchedule.frame(at: now, epoch: epoch, frames: n, fps: TimerMaskSchedule.fastRate)
+            var match = -1
+            for (i, f) in frames.enumerated() {
+                if let want = render(PixelImageView(f, size: size), scale: 2), samePixels(got, want) {
+                    match = i
+                    break
+                }
+            }
+            seen.append(match)
+            if match != expected && !(match >= 0 && frames[match] === frames[expected]) { passed = false }
+            if let big = render(PixelImageView(got, size: CGSize(width: 96, height: 96)).padding(6)
+                .background(Color.black), scale: 2) {
+                shots.append(big)
+            }
+        }
+        return (passed, "(atteso 0..\(n - 1), visto \(seen))", shots)
+    }
+
+    /// Sleeps until 0.1 s into quarter `q` of a wall-clock second.
+    static func waitForQuarter(_ q: Int) {
+        let f = Date().timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1)
+        var wait = Double(q) / 4 + 0.1 - f
+        if wait < 0 { wait += 1 }
+        Thread.sleep(forTimeInterval: wait)
     }
 
     static func waitForEarlySecond() {
