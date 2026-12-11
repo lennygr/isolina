@@ -75,12 +75,11 @@ final class PetActivityController {
             return
         }
         let settings = AppSettings.current
-        let pet = BuiltInPets.definition(id: settings.petID) ?? BuiltInPets.nuvola
+        let pet = activePet
         let now = Date()
         let chainStart = current != nil ? (defaults.object(forKey: Key.chainStart) as? Date ?? now) : now
         let attributes = makeAttributes(pet: pet, settings: settings, startedAt: chainStart)
-        let state = PetActivityAttributes.ContentState(animation: animation, mode: settings.mode,
-                                                       epoch: now.flooredToSecond)
+        let state = makeState(animation: animation, epoch: now)
         let previous = Set(activities.map(\.id))
         do {
             let id = try ActivityService.request(attributes: attributes, state: state)
@@ -110,9 +109,26 @@ final class PetActivityController {
 
     func setAnimation(_ kind: PetAnimationKind) async {
         guard let current else { return }
-        let state = PetActivityAttributes.ContentState(animation: kind, mode: AppSettings.current.mode,
-                                                       epoch: Date().flooredToSecond)
+        await ActivityService.update(id: current.id, state: makeState(animation: kind, epoch: Date()))
+        refresh()
+    }
+
+    /// The active pet changed (or its style): the island switches at once,
+    /// with an update instead of a new activity.
+    func petChanged() async {
+        refresh()
+        guard let current else { return }
+        let state = makeState(animation: current.animation, epoch: Date())
         await ActivityService.update(id: current.id, state: state)
+        // The scheduled successor carries the pet too: schedule it again.
+        if let pending, let lastStart = defaults.object(forKey: Key.lastStart) as? Date {
+            await ActivityService.end(ids: [pending.id])
+            let settings = AppSettings.current
+            let chainStart = defaults.object(forKey: Key.chainStart) as? Date ?? lastStart
+            let attributes = makeAttributes(pet: activePet, settings: settings, startedAt: chainStart)
+            await scheduleFollowUps(after: lastStart, attributes: attributes, state: state, petName: activePet.name,
+                                    settings: settings)
+        }
         refresh()
     }
 
@@ -145,22 +161,40 @@ final class PetActivityController {
 
     // MARK: - Private
 
-    private func makeAttributes(pet: PetDefinition, settings: AppSettings, startedAt: Date) -> PetActivityAttributes {
-        let builtIn = BuiltInPets.artwork(id: pet.id)
-        let art = builtIn ?? PetArtResolver.placeholder
-        // Channel a: keep the App Group copy fresh (built-in pets too, so the
-        // channel can be tested from the diagnostics).
-        if settings.artChannel != .embedded, let store = SharedPetStore(writable: true),
-           let full = try? SpriteCodec.encode(art) {
-            try? store.save(full, petID: pet.id)
-        }
-        // Channel b: when asked, or when nothing else could draw the pet.
-        let needsEmbedded = settings.artChannel == .embedded || (settings.artChannel == .auto && builtIn == nil)
+    /// The pet chosen in the library (Nuvola if it was deleted).
+    private var activePet: PetLibrary.Entry {
+        PetLibraryStore.shared.entryOrDefault(id: AppSettings.current.petID)
+    }
+
+    private func makeState(animation: PetAnimationKind, epoch: Date) -> PetActivityAttributes.ContentState {
+        let pet = activePet
+        return PetActivityAttributes.ContentState(
+            animation: animation, mode: AppSettings.current.mode, epoch: epoch.flooredToSecond,
+            pet: PetPayload(id: pet.id, name: pet.name, style: pet.style,
+                            // The name already travels once: not again inside the recipe.
+                            recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe }))
+    }
+
+    private func makeAttributes(pet: PetLibrary.Entry, settings: AppSettings, startedAt: Date) -> PetActivityAttributes {
         var pack: EncodedSpritePack?
-        if needsEmbedded { pack = try? SpriteCodec.encodeFitting(art) }
+        // Rig pets travel as their recipe in the state; sheet pets (Nuvola) as before.
+        if pet.recipe == nil {
+            let builtIn = BuiltInPets.artwork(id: pet.id)
+            let art = builtIn ?? PetArtResolver.placeholder
+            // Channel a: keep the App Group copy fresh (built-in pets too, so the
+            // channel can be tested from the diagnostics).
+            if settings.artChannel != .embedded, let store = SharedPetStore(writable: true),
+               let full = try? SpriteCodec.encode(art) {
+                try? store.save(full, petID: pet.id)
+            }
+            // Channel b: when asked, or when nothing else could draw the pet.
+            let needsEmbedded = settings.artChannel == .embedded || (settings.artChannel == .auto && builtIn == nil)
+            if needsEmbedded { pack = try? SpriteCodec.encodeFitting(art) }
+        }
         let probe = defaults.bool(forKey: AppSettings.Key.uiTestGeometryProbe)
         let fpsProbe = defaults.bool(forKey: AppSettings.Key.fpsProbe)
-        return PetActivityAttributes(petID: pet.id, petName: pet.name, petVersion: pet.version, startedAt: startedAt,
+        let version = BuiltInPets.definition(id: pet.id)?.version ?? 1
+        return PetActivityAttributes(petID: pet.id, petName: pet.name, petVersion: version, startedAt: startedAt,
                                      channel: settings.artChannel, art: pack, showsDiagnostics: settings.diagnostics,
                                      geometryProbe: probe ? true : nil, fpsProbe: fpsProbe ? true : nil)
     }

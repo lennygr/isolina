@@ -44,6 +44,7 @@ enum PetText {
         case .appGroup: String(localized: "art: App Group")
         case .embedded: String(localized: "art: activity data")
         case .placeholder: String(localized: "art: placeholder")
+        case .recipe: String(localized: "art: recipe")
         }
     }
 }
@@ -51,11 +52,11 @@ enum PetText {
 extension PetIslandModel {
     /// The model drawn by the Live Activity for `attributes` + `state`.
     init(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState, isStale: Bool) {
-        let resolved = PetArtResolver.resolve(attributes)
-        self.init(artwork: resolved.artwork, animation: state.animation, name: attributes.petName,
+        let resolved = PetArtResolver.resolve(attributes, state: state)
+        self.init(artwork: resolved.artwork, animation: state.animation, name: state.pet?.name ?? attributes.petName,
                   caption: PetText.caption(state.animation), togetherLabel: PetText.together,
                   footnote: attributes.showsDiagnostics ? PetText.source(resolved.source) : nil,
                   mode: state.mode, epoch: state.epoch, startedAt: attributes.startedAt, isStale: isStale,
-                  showsDebug: attributes.showsDiagnostics)
+                  showsDebug: attributes.showsDiagnostics, style: state.pet?.style ?? .pixelKawaii)
     }
 }

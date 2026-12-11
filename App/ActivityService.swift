@@ -17,7 +17,8 @@ enum ActivityService {
 
     static func snapshots() -> [PetActivitySnapshot] {
         Activity<PetActivityAttributes>.activities.map {
-            PetActivitySnapshot(id: $0.id, state: $0.activityState, petID: $0.attributes.petID,
+            PetActivitySnapshot(id: $0.id, state: $0.activityState,
+                                petID: $0.content.state.pet?.id ?? $0.attributes.petID,
                                 animation: $0.content.state.animation)
         }
     }

@@ -12,6 +12,20 @@ enum ArtChannel: String, Codable, CaseIterable, Hashable, Sendable {
     case embedded
 }
 
+/// The pet drawn by the Live Activity. Rig pets travel as their recipe (a few
+/// hundred bytes): they need neither the App Group nor a sprite pack.
+struct PetPayload: Codable, Hashable, Sendable {
+    var id: String
+    var name: String
+    var style: PetRenderStyle
+    /// Nil for sheet pets (Nuvola), drawn from the built-in art.
+    var recipe: PetRecipe?
+
+    enum CodingKeys: String, CodingKey {
+        case id = "i", name = "n", style = "s", recipe = "r"
+    }
+}
+
 /// Static data of the pet's Live Activity. Static + dynamic data must stay
 /// under 4 KB (see `IsolinaTests`).
 struct PetActivityAttributes: ActivityAttributes, Sendable {
@@ -20,6 +34,9 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
         var mode: PetAnimationMode
         /// Whole-second phase shared by every timer mask.
         var epoch: Date
+        /// The pet in the island: switching pet is an update, not a new
+        /// activity. Nil: the pet of the attributes (older activities).
+        var pet: PetPayload? = nil
     }
 
     var petID: String
