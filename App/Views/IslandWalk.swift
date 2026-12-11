@@ -3,13 +3,13 @@ import PetCoreUI
 import SwiftUI
 import UIKit
 
-/// Where the Dynamic Island is. iOS has no public API for it, so the island is
-/// looked up by the screen's native width, which tells the iPhone families
-/// apart (Apple simulator profiles: 1179 = 14 Pro, 15, 15 Pro, 16; 1206 = 16 Pro,
-/// 17, 17 Pro, 18 Pro; 1260 = Air; 1290 = 14 Pro Max, 15 Plus, 15 Pro Max,
-/// 16 Plus; 1320 = 16 Pro Max, 17 Pro Max, 18 Pro Max). Sizes are in native
-/// pixels, measured on simulator screenshots in CI (Tools/ci/measure_island.py),
-/// so Display Zoom is handled by dividing by the native scale.
+/// Where the Dynamic Island is. iOS has no public API for it, so the island
+/// is looked up by model. Sizes are native pixels measured by CI (workflow
+/// `island-geometry`, iOS 27.2 simulator, `Tools/ci/measure_island.py`). The
+/// simulator leaves the resting island out of screenshots, so it is measured
+/// active with empty compact views: the resting island may be a few points
+/// narrower, and the walk keeps margins for that. Pixels / native scale also
+/// covers Display Zoom.
 struct IslandGeometry: Equatable {
     /// Island in points, in portrait window coordinates.
     var rect: CGRect
@@ -20,20 +20,35 @@ struct IslandGeometry: Equatable {
         var top: CGFloat
     }
 
-    static let byNativeWidth: [Int: Pixels] = [
-        1179: Pixels(width: 377, height: 112, top: 34),
-        1206: Pixels(width: 377, height: 112, top: 42),
-        1260: Pixels(width: 377, height: 112, top: 42),
-        1290: Pixels(width: 377, height: 112, top: 34),
-        1320: Pixels(width: 377, height: 112, top: 42),
+    static let byModel: [String: Pixels] = [
+        "iPhone17,3": Pixels(width: 417, height: 110, top: 34), // iPhone 16
+        "iPhone17,4": Pixels(width: 418, height: 110, top: 34), // iPhone 16 Plus
+        "iPhone17,1": Pixels(width: 418, height: 110, top: 42), // iPhone 16 Pro
+        "iPhone17,2": Pixels(width: 418, height: 110, top: 42), // iPhone 16 Pro Max
+        "iPhone18,3": Pixels(width: 418, height: 110, top: 42), // iPhone 17
+        "iPhone18,1": Pixels(width: 418, height: 110, top: 42), // iPhone 17 Pro
+        "iPhone18,2": Pixels(width: 418, height: 110, top: 42), // iPhone 17 Pro Max
+        "iPhone18,4": Pixels(width: 418, height: 110, top: 60), // iPhone Air
+        "iPhone19,2": Pixels(width: 326, height: 110, top: 42), // iPhone 18 Pro
+        "iPhone19,3": Pixels(width: 326, height: 110, top: 42), // iPhone 18 Pro Max
+    ]
+
+    /// Older models the iOS 27 simulator no longer runs, with the same screen
+    /// as a measured model (assumed, not measured).
+    static let sameAs: [String: String] = [
+        "iPhone15,2": "iPhone17,3", // iPhone 14 Pro
+        "iPhone15,4": "iPhone17,3", // iPhone 15
+        "iPhone16,1": "iPhone17,3", // iPhone 15 Pro
+        "iPhone15,3": "iPhone17,4", // iPhone 14 Pro Max
+        "iPhone15,5": "iPhone17,4", // iPhone 15 Plus
+        "iPhone16,2": "iPhone17,4", // iPhone 15 Pro Max
     ]
 
     @MainActor static func current(windowWidth: CGFloat) -> IslandGeometry? {
-        guard UIDevice.current.userInterfaceIdiom == .phone else { return nil }
-        let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen
-        guard let screen else { return nil }
-        let native = screen.nativeBounds.size
-        guard let px = byNativeWidth[Int(min(native.width, native.height).rounded())] else { return nil }
+        guard UIDevice.current.userInterfaceIdiom == .phone,
+              let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen else { return nil }
+        let model = DeviceInfo.model
+        guard let px = byModel[model] ?? sameAs[model].flatMap({ byModel[$0] }) else { return nil }
         let scale = screen.nativeScale
         let size = CGSize(width: px.width / scale, height: px.height / scale)
         return IslandGeometry(rect: CGRect(x: (windowWidth - size.width) / 2, y: px.top / scale,
@@ -96,13 +111,15 @@ enum WalkPath {
 
     /// Sitting next to the island, vertically centred on it.
     static func seat(_ side: Side, island r: CGRect) -> CGPoint {
-        let dx = size / 2 + 8
+        let dx = size / 2 + 4
         return CGPoint(x: side == .right ? r.maxX + dx : r.minX - dx, y: r.midY)
     }
 
-    /// Inside the island (hidden behind the black pill drawn by iOS).
+    /// Inside the island, hidden behind the black pill drawn by iOS: 9 pt in
+    /// from the measured edge, in case the resting island is narrower.
     static func hidden(_ side: Side, island r: CGRect) -> CGPoint {
-        CGPoint(x: side == .right ? r.maxX - size / 2 - 4 : r.minX + size / 2 + 4, y: r.midY)
+        let inset = size / 2 + 9
+        return CGPoint(x: side == .right ? r.maxX - inset : r.minX + inset, y: r.midY)
     }
 
     static func pose(at t: Double, island r: CGRect) -> Pose {
