@@ -191,15 +191,11 @@ enum PetPreviewsTool {
                 continue
             }
             let expected = TimerMaskSchedule.step(at: now, epoch: epoch, cycle: n)
-            var match = -1
-            for (i, f) in frames.enumerated() {
-                if let want = render(PixelImageView(f, size: size), scale: 2), samePixels(got, want) {
-                    match = i
-                    break
-                }
-            }
+            let match = bestMatch(got, frames: frames, size: size)
             seen.append(match)
-            if match != expected && !(match >= 0 && frames[match] === frames[expected]) { passed = false }
+            if match != expected && !(match >= 0 && sameLook(frames[match], frames[expected], size: size)) {
+                passed = false
+            }
             if let big = render(PixelImageView(got, size: CGSize(width: 96, height: 96)).padding(6)
                 .background(Color.black), scale: 2) {
                 shots.append(big)
@@ -227,15 +223,11 @@ enum PetPreviewsTool {
                 continue
             }
             let expected = TimerMaskSchedule.frame(at: now, epoch: epoch, frames: n, fps: TimerMaskSchedule.fastRate)
-            var match = -1
-            for (i, f) in frames.enumerated() {
-                if let want = render(PixelImageView(f, size: size), scale: 2), samePixels(got, want) {
-                    match = i
-                    break
-                }
-            }
+            let match = bestMatch(got, frames: frames, size: size)
             seen.append(match)
-            if match != expected && !(match >= 0 && frames[match] === frames[expected]) { passed = false }
+            if match != expected && !(match >= 0 && sameLook(frames[match], frames[expected], size: size)) {
+                passed = false
+            }
             if let big = render(PixelImageView(got, size: CGSize(width: 96, height: 96)).padding(6)
                 .background(Color.black), scale: 2) {
                 shots.append(big)
@@ -298,11 +290,34 @@ enum PetPreviewsTool {
         return buf
     }
 
-    static func samePixels(_ a: CGImage, _ b: CGImage) -> Bool {
-        guard a.width == b.width, a.height == b.height else { return false }
+    /// Channel values that differ by more than 24 (nil: different sizes).
+    static func pixelDiff(_ a: CGImage, _ b: CGImage) -> Int? {
+        guard a.width == b.width, a.height == b.height else { return nil }
         let pa = rgba(a), pb = rgba(b)
         var diff = 0
         for i in 0..<pa.count where abs(Int(pa[i]) - Int(pb[i])) > 24 { diff += 1 }
-        return diff <= pa.count / 200
+        return diff
+    }
+
+    /// The frame closest to `got` (rig poses can differ by a pixel or two, so
+    /// the first frame within tolerance is not enough); -1 if none is close.
+    @MainActor static func bestMatch(_ got: CGImage, frames: [CGImage], size: CGSize) -> Int {
+        var best = -1
+        var bestDiff = Int.max
+        for (i, f) in frames.enumerated() {
+            guard let want = render(PixelImageView(f, size: size), scale: 2),
+                  let diff = pixelDiff(got, want), diff < bestDiff else { continue }
+            best = i
+            bestDiff = diff
+        }
+        return bestDiff <= got.width * got.height * 4 / 200 ? best : -1
+    }
+
+    /// Two frames that render alike (repeated poses).
+    @MainActor static func sameLook(_ a: CGImage, _ b: CGImage, size: CGSize) -> Bool {
+        if a === b { return true }
+        guard let ra = render(PixelImageView(a, size: size), scale: 2),
+              let rb = render(PixelImageView(b, size: size), scale: 2) else { return false }
+        return pixelDiff(ra, rb) == 0
     }
 }
