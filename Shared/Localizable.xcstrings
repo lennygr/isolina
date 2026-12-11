@@ -1,0 +1,996 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ is back!": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è di nuovo qui! ✨"
+          }
+        }
+      }
+    },
+    "%@ is napping 💤": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fa la nanna 💤"
+          }
+        }
+      }
+    },
+    "%@ will stay in the island for up to 8 hours, then come back by itself.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ resterà nell'isola fino a 8 ore, poi tornerà da sé."
+          }
+        }
+      }
+    },
+    "A bit sleepy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha un po' di sonno"
+          }
+        }
+      }
+    },
+    "A tiny pet that lives in your Dynamic Island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cucciolo minuscolo che vive nella tua Dynamic Island."
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
+          }
+        }
+      }
+    },
+    "Activity data only": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo dati dell'attività"
+          }
+        }
+      }
+    },
+    "After 8 hours": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo 8 ore"
+          }
+        }
+      }
+    },
+    "Always up there": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre lassù"
+          }
+        }
+      }
+    },
+    "Animated": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animata"
+          }
+        }
+      }
+    },
+    "Animated: about one frame per second, using only public APIs. Still: one pose, saves a little battery.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animata: circa un fotogramma al secondo, solo con API pubbliche. Ferma: una sola posa, risparmia un po' di batteria."
+          }
+        }
+      }
+    },
+    "Animation": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animazione"
+          }
+        }
+      }
+    },
+    "App Group": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Group"
+          }
+        }
+      }
+    },
+    "App Group only": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo App Group"
+          }
+        }
+      }
+    },
+    "At home with you": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A casa con te"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatico"
+          }
+        }
+      }
+    },
+    "Back at %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna alle %@"
+          }
+        }
+      }
+    },
+    "Big stretch": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si stiracchia"
+          }
+        }
+      }
+    },
+    "Bring %@ home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta %@ a casa"
+          }
+        }
+      }
+    },
+    "Bring home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta a casa"
+          }
+        }
+      }
+    },
+    "Bring the pet home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riporta il pet a casa"
+          }
+        }
+      }
+    },
+    "Change language": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia lingua"
+          }
+        }
+      }
+    },
+    "Comes back by itself": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna da sé"
+          }
+        }
+      }
+    },
+    "Could not schedule the return: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile programmare il ritorno: %@"
+          }
+        }
+      }
+    },
+    "Could not start the Live Activity: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile avviare l'Attività in tempo reale: %@"
+          }
+        }
+      }
+    },
+    "Cuddles": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coccole"
+          }
+        }
+      }
+    },
+    "Dance": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ballo"
+          }
+        }
+      }
+    },
+    "Dancing": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balla"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostica"
+          }
+        }
+      }
+    },
+    "Double tap to cuddle": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca due volte per le coccole"
+          }
+        }
+      }
+    },
+    "Dynamic Island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Island"
+          }
+        }
+      }
+    },
+    "End all Live Activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina tutte le attività"
+          }
+        }
+      }
+    },
+    "Free signing may break the App Group: the pet then travels inside the Live Activity data.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La firma gratuita può rompere l'App Group: in quel caso il pet viaggia dentro i dati dell'Attività in tempo reale."
+          }
+        }
+      }
+    },
+    "Fresh from a nap, back in the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo un pisolino, di nuovo nell'isola."
+          }
+        }
+      }
+    },
+    "Hello": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciao"
+          }
+        }
+      }
+    },
+    "Hi! I'm %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciao! Sono %@"
+          }
+        }
+      }
+    },
+    "How it looks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come appare"
+          }
+        }
+      }
+    },
+    "In the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nell'isola"
+          }
+        }
+      }
+    },
+    "In the island until %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nell'isola fino alle %@"
+          }
+        }
+      }
+    },
+    "Isolina speaks English and Italian: pick the language in the iOS Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolina parla italiano e inglese: scegli la lingua nelle Impostazioni di iOS."
+          }
+        }
+      }
+    },
+    "Joy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gioia"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più tardi"
+          }
+        }
+      }
+    },
+    "Live Activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività in tempo reale"
+          }
+        }
+      }
+    },
+    "Live Activities are off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività in tempo reale disattivate"
+          }
+        }
+      }
+    },
+    "Live Activities are off for Isolina: turn them on in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Attività in tempo reale di Isolina sono disattivate: attivale in Impostazioni."
+          }
+        }
+      }
+    },
+    "Lock Screen": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermata di blocco"
+          }
+        }
+      }
+    },
+    "Long press": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione prolungata"
+          }
+        }
+      }
+    },
+    "Long press the island to see %@ up close. No needs, no guilt: just cuddles.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuta l'isola per vedere %@ da vicino. Niente bisogni, niente sensi di colpa: solo coccole."
+          }
+        }
+      }
+    },
+    "Looking at you": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti guarda"
+          }
+        }
+      }
+    },
+    "Loves you": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti vuole bene"
+          }
+        }
+      }
+    },
+    "Nap": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nanna"
+          }
+        }
+      }
+    },
+    "Narrow island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isola stretta"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti"
+          }
+        }
+      }
+    },
+    "Not at night (22–8)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non di notte (22–8)"
+          }
+        }
+      }
+    },
+    "Not available": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponibile"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivate"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attive"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Impostazioni"
+          }
+        }
+      }
+    },
+    "Open Settings › Isolina and turn on Live Activities, then come back here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Impostazioni › Isolina, attiva le Attività in tempo reale e torna qui."
+          }
+        }
+      }
+    },
+    "Pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet"
+          }
+        }
+      }
+    },
+    "Pet pixels": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixel del pet"
+          }
+        }
+      }
+    },
+    "Privacy: Isolina collects no data. Everything stays on this iPhone.\nPixel art and code: Isolina. Mask fonts generated with fontTools.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy: Isolina non raccoglie dati. Tutto resta su questo iPhone.\nPixel art e codice: Isolina. Font maschera generati con fontTools."
+          }
+        }
+      }
+    },
+    "Purr": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fusa"
+          }
+        }
+      }
+    },
+    "Purring softly": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fa le fusa"
+          }
+        }
+      }
+    },
+    "Put %@ in the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti %@ nell'isola"
+          }
+        }
+      }
+    },
+    "Puts your pet back in the Dynamic Island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimette il tuo pet nella Dynamic Island."
+          }
+        }
+      }
+    },
+    "Ready?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronti?"
+          }
+        }
+      }
+    },
+    "Run": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corsa"
+          }
+        }
+      }
+    },
+    "Says hi": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti saluta"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Show the welcome again": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rivedi il benvenuto"
+          }
+        }
+      }
+    },
+    "Show where the pixels come from": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra da dove arrivano i pixel"
+          }
+        }
+      }
+    },
+    "Sleepy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sbadiglio"
+          }
+        }
+      }
+    },
+    "Smooth (experimental)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluida (sperimentale)"
+          }
+        }
+      }
+    },
+    "Snack": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merenda"
+          }
+        }
+      }
+    },
+    "Snack time": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merenda!"
+          }
+        }
+      }
+    },
+    "So happy!": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Che felicità!"
+          }
+        }
+      }
+    },
+    "StandBy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StandBy"
+          }
+        }
+      }
+    },
+    "Still": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferma"
+          }
+        }
+      }
+    },
+    "Stretch": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiracchiata"
+          }
+        }
+      }
+    },
+    "Sweet dreams": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fa la nanna"
+          }
+        }
+      }
+    },
+    "Takes your pet out of the Dynamic Island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fa uscire il tuo pet dalla Dynamic Island."
+          }
+        }
+      }
+    },
+    "Tap to wake %@ up: back in the island in a blink.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per svegliare %@: torna nell'isola in un attimo."
+          }
+        }
+      }
+    },
+    "Tell me when it falls asleep": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisami quando si addormenta"
+          }
+        }
+      }
+    },
+    "Together": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insieme da"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione"
+          }
+        }
+      }
+    },
+    "Wake the pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sveglia il pet"
+          }
+        }
+      }
+    },
+    "What is %@ doing?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "Wink": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhiolino"
+          }
+        }
+      }
+    },
+    "With other activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con altre attività"
+          }
+        }
+      }
+    },
+    "Your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo pet"
+          }
+        }
+      }
+    },
+    "Zoomies!": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di corsa!"
+          }
+        }
+      }
+    },
+    "art: App Group": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "grafica: App Group"
+          }
+        }
+      }
+    },
+    "art: activity data": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "grafica: dati attività"
+          }
+        }
+      }
+    },
+    "art: built-in": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "grafica: integrata"
+          }
+        }
+      }
+    },
+    "art: placeholder": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "grafica: segnaposto"
+          }
+        }
+      }
+    },
+    "iOS removes Live Activities after 8 hours. Isolina asks iOS to bring the pet back right away, and opening the app gives it 8 more hours.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS toglie le Attività in tempo reale dopo 8 ore. Isolina chiede a iOS di far tornare subito il pet, e aprendo l'app ottiene altre 8 ore."
+          }
+        }
+      }
+    },
+    "then back at %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poi torna alle %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

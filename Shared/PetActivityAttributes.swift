@@ -1,0 +1,35 @@
+import ActivityKit
+import Foundation
+import PetCore
+
+/// Where the widget takes the pet's pixels from.
+enum ArtChannel: String, Codable, CaseIterable, Hashable, Sendable {
+    /// Built-in art, then the App Group, then the data inside the activity.
+    case auto
+    /// Only the shared App Group container (channel a).
+    case appGroup
+    /// Only the sprite pack travelling inside the activity (channel b).
+    case embedded
+}
+
+/// Static data of the pet's Live Activity. Static + dynamic data must stay
+/// under 4 KB (see `IsolinaTests`).
+struct PetActivityAttributes: ActivityAttributes, Sendable {
+    struct ContentState: Codable, Hashable, Sendable {
+        var animation: PetAnimationKind
+        var mode: PetAnimationMode
+        /// Whole-second phase shared by every timer mask.
+        var epoch: Date
+    }
+
+    var petID: String
+    var petName: String
+    var petVersion: Int
+    /// When the pet first entered the island ("together for...").
+    var startedAt: Date
+    var channel: ArtChannel
+    /// Sprite pack (channel b). Nil when the widget can find the art elsewhere.
+    var art: EncodedSpritePack?
+    /// Shows which channel drew the pet (diagnostics).
+    var showsDiagnostics: Bool
+}

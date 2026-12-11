@@ -1,0 +1,51 @@
+@preconcurrency import ActivityKit
+import Foundation
+import PetCore
+
+/// A Live Activity as seen by the UI (Sendable, unlike `Activity`).
+struct PetActivitySnapshot: Identifiable, Hashable, Sendable {
+    let id: String
+    let state: ActivityState
+    let petID: String
+    let animation: PetAnimationKind
+}
+
+/// Thin wrapper around ActivityKit. `Activity` objects never leave these
+/// functions: callers only see ids and snapshots.
+enum ActivityService {
+    static var isEnabled: Bool { ActivityAuthorizationInfo().areActivitiesEnabled }
+
+    static func snapshots() -> [PetActivitySnapshot] {
+        Activity<PetActivityAttributes>.activities.map {
+            PetActivitySnapshot(id: $0.id, state: $0.activityState, petID: $0.attributes.petID,
+                                animation: $0.content.state.animation)
+        }
+    }
+
+    /// Starts a Live Activity now.
+    static func request(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) throws -> String {
+        try Activity.request(attributes: attributes, content: ActivityContent(state: state, staleDate: nil),
+                             pushType: nil).id
+    }
+
+    /// Asks the system to start a Live Activity at `date`, even with the app
+    /// in the background (iOS 26).
+    static func schedule(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState,
+                         at date: Date, alert: AlertConfiguration) throws -> String {
+        try Activity.request(attributes: attributes, content: ActivityContent(state: state, staleDate: nil),
+                             pushType: nil, style: .standard, alertConfiguration: alert, start: date).id
+    }
+
+    static func update(id: String, state: PetActivityAttributes.ContentState) async {
+        for activity in Activity<PetActivityAttributes>.activities where activity.id == id {
+            await activity.update(ActivityContent(state: state, staleDate: nil))
+        }
+    }
+
+    /// Ends the activities with `ids` (all of them when nil), pending ones included.
+    static func end(ids: Set<String>?) async {
+        for activity in Activity<PetActivityAttributes>.activities where ids?.contains(activity.id) ?? true {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+}
