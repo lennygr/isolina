@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.wakeNotification) private var wakeNotification = true
     @AppStorage(AppSettings.Key.artChannel) private var artChannel: ArtChannel = .auto
     @AppStorage(AppSettings.Key.diagnostics) private var diagnostics = false
+    @AppStorage(AppSettings.Key.walk) private var walk = true
 
     private var signature: String {
         "\(mode.rawValue)|\(autoRestart)|\(quietHours)|\(wakeNotification)|\(artChannel.rawValue)|\(diagnostics)"
@@ -26,10 +27,18 @@ struct SettingsView: View {
                             Text(modeName(mode)).tag(mode)
                         }
                     }
+                    Toggle("Walks around the island", isOn: $walk)
                 } header: {
                     Text("In the island")
                 } footer: {
-                    Text("Animated: about one frame per second, using only public APIs. Still: one pose, saves a little battery.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        if !PetAnimators.timerAvailable {
+                            Text("Animation not available on this iPhone: the pet stays still.")
+                                .foregroundStyle(Theme.rose)
+                        }
+                        Text("Animated: about one frame per second, using only public APIs. Still: one pose, saves a little battery.")
+                        Text("With the app open, the pet walks around the real Dynamic Island.")
+                    }
                 }
 
                 Section {
@@ -52,6 +61,12 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        DiagnosticsView()
+                    } label: {
+                        Text("Fonts and animation")
+                    }
+                    .accessibilityIdentifier("diagnostics.link")
                     LabeledContent("Live Activities") {
                         if controller.activitiesEnabled { Text("On") } else { Text("Off") }
                     }

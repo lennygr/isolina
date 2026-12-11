@@ -121,6 +121,16 @@
         }
       }
     },
+    "Animation not available on this iPhone: the pet stays still.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animazione non disponibile su questo iPhone: il pet resta fermo."
+          }
+        }
+      }
+    },
     "App Group": {
       "localizations": {
         "it": {
@@ -157,6 +167,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatico"
+          }
+        }
+      }
+    },
+    "Available": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibile"
+          }
+        }
+      }
+    },
+    "A–F: blinking squares, never digits. G and H: a pink square that blinks once a second. I shows digits on purpose.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A–F: quadrati che lampeggiano, mai cifre. G e H: un quadrato rosa che lampeggia una volta al secondo. I mostra cifre apposta."
           }
         }
       }
@@ -311,12 +341,32 @@
         }
       }
     },
+    "Each font must answer with its own name. Error 105 means it was already registered at launch, which is fine.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni font deve rispondere con il proprio nome. L'errore 105 vuol dire che era già registrato all'avvio: va bene così."
+          }
+        }
+      }
+    },
     "End all Live Activities": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Termina tutte le attività"
+          }
+        }
+      }
+    },
+    "Fonts and animation": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font e animazione"
           }
         }
       }
@@ -391,6 +441,16 @@
         }
       }
     },
+    "Island drawn with timer masks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isola disegnata con le maschere timer"
+          }
+        }
+      }
+    },
     "Isolina speaks English and Italian: pick the language in the iOS Settings.": {
       "localizations": {
         "it": {
@@ -461,6 +521,16 @@
         }
       }
     },
+    "Live tests": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test dal vivo"
+          }
+        }
+      }
+    },
     "Lock Screen": {
       "localizations": {
         "it": {
@@ -511,6 +581,26 @@
         }
       }
     },
+    "Mask fonts (app)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font delle maschere (app)"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello"
+          }
+        }
+      }
+    },
     "Nap": {
       "localizations": {
         "it": {
@@ -537,6 +627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avanti"
+          }
+        }
+      }
+    },
+    "No Live Activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna Live Activity"
           }
         }
       }
@@ -621,6 +721,16 @@
         }
       }
     },
+    "Preview": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteprima"
+          }
+        }
+      }
+    },
     "Privacy: Isolina collects no data. Everything stays on this iPhone.\nPixel art and code: Isolina. Mask fonts generated with fontTools.": {
       "localizations": {
         "it": {
@@ -701,12 +811,32 @@
         }
       }
     },
+    "Screen": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Shift change after 8 hours: starts %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio turno dopo 8 ore: parte alle %@"
           }
         }
       }
@@ -851,6 +981,36 @@
         }
       }
     },
+    "The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
+          }
+        }
+      }
+    },
+    "The same views as the Live Activity, drawn by the app: the pet must show here too.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le stesse viste della Live Activity, disegnate dall'app: anche qui il pet deve vedersi."
+          }
+        }
+      }
+    },
+    "This iPhone": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo iPhone"
+          }
+        }
+      }
+    },
     "Together": {
       "localizations": {
         "it": {
@@ -881,6 +1041,16 @@
         }
       }
     },
+    "Walks around the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passeggia intorno all'isola"
+          }
+        }
+      }
+    },
     "What is %@ doing?": {
       "localizations": {
         "it": {
@@ -907,6 +1077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Con altre attività"
+          }
+        }
+      }
+    },
+    "With the app open, the pet walks around the real Dynamic Island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con l'app aperta, il pet passeggia intorno alla vera Dynamic Island."
           }
         }
       }
@@ -967,6 +1147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "grafica: segnaposto"
+          }
+        }
+      }
+    },
+    "iOS": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS"
           }
         }
       }

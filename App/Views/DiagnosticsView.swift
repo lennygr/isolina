@@ -1,0 +1,239 @@
+import ActivityKit
+import CoreText
+import PetCore
+import PetCoreUI
+import SwiftUI
+import UIKit
+
+/// Why the pet might not show: are the pulse fonts usable in the app process,
+/// and which way of drawing a timer with them works on this iPhone. The widget
+/// extension shows its own check under the expanded island.
+struct DiagnosticsView: View {
+    @Environment(PetActivityController.self) private var controller
+    @State private var checks = PulseFonts.checks
+    @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
+    private let side: CGFloat = 24
+    private let period = 2
+
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent("iOS") { Text(verbatim: UIDevice.current.systemVersion) }
+                LabeledContent("Model") { Text(verbatim: DeviceInfo.modelIdentifier) }
+                LabeledContent("Screen") { Text(verbatim: DeviceInfo.screen) }
+                LabeledContent("Animation") {
+                    if PetAnimators.timerAvailable { Text("Available") } else { Text("Not available") }
+                }
+            } header: {
+                Text("This iPhone")
+            }
+
+            Section {
+                ForEach(TimerMaskSchedule.fontPeriods, id: \.self) { fontRow($0) }
+            } header: {
+                Text("Mask fonts (app)")
+            } footer: {
+                Text("Each font must answer with its own name. Error 105 means it was already registered at launch, which is fine.")
+            }
+
+            Section {
+                testRow("A", "timerInterval · custom(size:)") { timer.font(.custom(name, size: side)) }
+                testRow("B", "timerInterval · custom(fixedSize:)") { timer.font(.custom(name, fixedSize: side)) }
+                testRow("C", "timerInterval · Font(CTFont)") {
+                    timer.font(Font(CTFontCreateWithName(name as CFString, side, nil)))
+                }
+                testRow("D", "timerInterval · Font(UIFont)") {
+                    if let ui = UIFont(name: name, size: side) {
+                        // UIFont is toll-free bridged to CTFont.
+                        timer.font(Font(unsafeBitCast(ui, to: CTFont.self)))
+                    } else {
+                        Text(verbatim: "UIFont nil").font(.caption)
+                    }
+                }
+                testRow("E", "timerInterval · monospacedDigit") {
+                    timer.font(.custom(name, size: side).monospacedDigit())
+                }
+                testRow("F", "Text(date, style: .timer)") {
+                    Text(start, style: .timer).font(.custom(name, size: side))
+                }
+                maskRow("G", "mask v1") { LegacyPulseMask(start: start, period: period, cell: side) }
+                maskRow("H", "mask v2") { PulseMask(start: start, period: period).frame(width: side, height: side) }
+                testRow("I", "system font (reference)") { timer.font(.system(size: side * 0.8)) }
+            } header: {
+                Text("Live tests")
+            } footer: {
+                Text("A–F: blinking squares, never digits. G and H: a pink square that blinks once a second. I shows digits on purpose.")
+            }
+
+            Section {
+                if let model = islandModel {
+                    VStack(spacing: 14) {
+                        IslandMock(.compact, model: model)
+                        IslandMock(.expanded, model: model)
+                            .scaleEffect(0.8)
+                            .frame(height: 150)
+                    }
+                    .frame(maxWidth: .infinity)
+                    // The real animator, as in the Live Activity.
+                    .environment(\.petLivePreview, false)
+                }
+            } header: {
+                Text("Island drawn with timer masks")
+            } footer: {
+                Text("The same views as the Live Activity, drawn by the app: the pet must show here too.")
+            }
+
+            Section {
+                if controller.activities.isEmpty {
+                    Text("No Live Activities")
+                }
+                ForEach(controller.activities) { activity in
+                    LabeledContent {
+                        Text(verbatim: "\(activity.state)")
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: String(activity.id.prefix(8)))
+                                .font(.caption.monospaced())
+                            if activity.state == .pending, let at = controller.returnsAt {
+                                Text("Shift change after 8 hours: starts \(at, format: .dateTime.hour().minute())")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+                LabeledContent("App Group") {
+                    if let id = controller.appGroupID { Text(verbatim: id) } else { Text("Not available") }
+                }
+            } header: {
+                Text("Live Activities")
+            } footer: {
+                Text("The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data.")
+            }
+        }
+        .accessibilityIdentifier("diagnostics.fonts")
+        .scrollContentBackground(.hidden)
+        .background(CandyBackground())
+        .navigationTitle(Text("Diagnostics"))
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            checks = PulseFonts.checks
+            controller.refresh()
+        }
+    }
+
+    private var name: String { TimerMaskSchedule.fontName(period: period) }
+
+    private var timer: Text {
+        Text(timerInterval: start...start.addingTimeInterval(TimerMaskSchedule.timerSpan), countsDown: false)
+    }
+
+    private var islandModel: PetIslandModel? {
+        let pet = BuiltInPets.definition(id: AppSettings.current.petID) ?? BuiltInPets.nuvola
+        guard let art = BuiltInPets.artwork(id: pet.id) else { return nil }
+        return PetIslandModel(artwork: art, animation: .idle, name: pet.name, caption: PetText.caption(.idle),
+                              togetherLabel: PetText.together, mode: .timer, epoch: start, startedAt: start)
+    }
+
+    private func fontRow(_ period: Int) -> some View {
+        let name = TimerMaskSchedule.fontName(period: period)
+        let file = TimerMaskSchedule.fontFileName(period: period)
+        let check = checks.first { $0.period == period } ?? PulseFonts.check(period: period)
+        let family = "IsolinaPulse\(period)"
+        let before = LaunchFontReport.before.first { $0.period == period }
+        let registration = LaunchFontReport.registrations.first { $0.file == file }
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack {
+                Text(verbatim: name).font(.subheadline.monospaced().weight(.semibold))
+                Spacer()
+                Image(systemName: check.isAvailable ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                    .foregroundStyle(check.isAvailable ? Color.green : Color.red)
+            }
+            line("UIFont(name:size:)", UIFont(name: name, size: 17)?.fontName ?? "nil")
+            line("CTFont", check.resolved)
+            line("familyNames", UIFont.familyNames.contains(family) ? "✓ \(family)" : "✗ \(family)")
+            line("glyphs 0/1", check.glyphsOK ? "✓" : "✗")
+            line("launch", before.map { $0.isAvailable ? "✓" : "✗ \($0.resolved)" } ?? "—")
+            line("register", registration.map { describe($0) } ?? "—")
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func describe(_ registration: PulseFonts.Registration) -> String {
+        guard let code = registration.errorCode else { return "✓ registered now" }
+        return "\(registration.ok ? "✓" : "✗") \(code) \(registration.errorText ?? "")"
+    }
+
+    private func line(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(verbatim: label).foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            Text(verbatim: value).multilineTextAlignment(.trailing)
+        }
+        .font(.caption.monospaced())
+    }
+
+    /// One live test: the last digit alone (as the masks use it), then the
+    /// whole timer, both in pink.
+    private func testRow<Content: View>(_ letter: String, _ title: String,
+                                        @ViewBuilder content: () -> Content) -> some View {
+        let label = content()
+        return HStack(spacing: 12) {
+            Text(verbatim: letter).font(.headline.monospaced())
+            GeometryReader { _ in
+                label
+                    .frame(width: side * 9, height: side, alignment: .trailing)
+                    .multilineTextAlignment(.trailing)
+                    .offset(x: -side * 8)
+            }
+            .frame(width: side, height: side)
+            .clipped()
+            .overlay(Rectangle().stroke(Theme.sky.opacity(0.7), lineWidth: 0.5))
+            label
+                .lineLimit(1)
+                .frame(width: side * 4, height: side, alignment: .leading)
+                .clipped()
+            Text(verbatim: title).font(.caption2.monospaced()).foregroundStyle(.secondary)
+        }
+        .foregroundStyle(Theme.pink)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(letter) \(title)"))
+    }
+
+    private func maskRow<MaskContent: View>(_ letter: String, _ title: String,
+                                      @ViewBuilder shape: () -> MaskContent) -> some View {
+        let maskView = shape()
+        return HStack(spacing: 12) {
+            Text(verbatim: letter).font(.headline.monospaced())
+            Theme.pink
+                .frame(width: side, height: side)
+                .mask { maskView }
+                .overlay(Rectangle().stroke(Theme.sky.opacity(0.7), lineWidth: 0.5))
+            Text(verbatim: title).font(.caption2.monospaced()).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(letter) \(title)"))
+    }
+}
+
+/// Model identifier and screen of this iPhone (the simulator reports the
+/// model it simulates).
+enum DeviceInfo {
+    static var modelIdentifier: String {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
+            return simulated + " (simulator)"
+        }
+        var info = utsname()
+        uname(&info)
+        return withUnsafeBytes(of: info.machine) { raw in
+            String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self)
+        }
+    }
+
+    @MainActor static var screen: String {
+        guard let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen else { return "?" }
+        let px = screen.nativeBounds.size
+        let pt = screen.bounds.size
+        return "\(Int(px.width))×\(Int(px.height)) px · \(Int(pt.width))×\(Int(pt.height)) pt"
+    }
+}

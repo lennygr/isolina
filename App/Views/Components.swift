@@ -86,3 +86,16 @@ extension PetArtwork {
         SpriteImage.cgImages(clip(kind).frames, palette: palette)
     }
 }
+
+/// Marks island drawings made by the app, as opposed to the real island.
+struct PreviewBadge: View {
+    var body: some View {
+        Text("Preview")
+            .font(.caption2.weight(.heavy))
+            .textCase(.uppercase)
+            .foregroundStyle(Theme.rose)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(Theme.rose.opacity(0.14)))
+    }
+}

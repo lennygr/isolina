@@ -1,10 +1,25 @@
 import PetCoreUI
 import SwiftUI
 
+/// Pulse font state of the app process at launch (Diagnostics): before and
+/// after an explicit registration with CoreText.
+@MainActor
+enum LaunchFontReport {
+    static var before: [PulseFonts.Check] = []
+    static var registrations: [PulseFonts.Registration] = []
+}
+
 @main
 struct IsolinaApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var controller = PetActivityController.shared
+
+    init() {
+        // `UIAppFonts` should have registered them already (error 105); if iOS
+        // refused a file, the error says why.
+        LaunchFontReport.before = PulseFonts.checks
+        LaunchFontReport.registrations = PulseFonts.registerBundled(in: .main)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -15,7 +30,13 @@ struct IsolinaApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                Task { await controller.appBecameActive() }
+                Task {
+                    if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) {
+                        controller.refresh()
+                        if controller.current == nil { await controller.start() }
+                    }
+                    await controller.appBecameActive()
+                }
             }
         }
     }

@@ -8,9 +8,12 @@ struct IslandPreviewsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("How it looks")
-                .font(.title3.weight(.bold))
-                .foregroundStyle(Theme.plum)
+            HStack(spacing: 8) {
+                Text("How it looks")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.plum)
+                PreviewBadge()
+            }
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: 18) {
                     preview(.compact) { Text("Dynamic Island") }

@@ -47,6 +47,7 @@ struct OnboardingView: View {
             let model = PetIslandModel(artwork: art, animation: .love, name: pet.name,
                                        caption: PetText.caption(.love), togetherLabel: PetText.together,
                                        mode: .timer, epoch: epoch, startedAt: epoch)
+            PreviewBadge()
             IslandMock(.compact, model: model)
             IslandMock(.expanded, model: model)
                 .scaleEffect(0.85)
