@@ -70,6 +70,25 @@ l'isola espansa mostra i test A–D.
 L'attività «in attesa» è voluta: è il pet successivo, programmato per quando quella attuale
 arriva a 8 ore.
 
+### Passeggiata: misure dell'isola
+
+Con l'app aperta iOS nasconde la nostra Live Activity, quindi il pet esce dall'isola vera,
+si siede accanto, passa sotto e si nasconde dall'altra parte (60 fps). Non esiste un'API per
+la posizione dell'isola: il workflow `island-geometry` la misura nel simulatore iOS 27.2.
+Il simulatore non disegna l'isola a riposo negli screenshot, quindi la misura è fatta con
+un'attività dalle viste compatte vuote: l'isola a riposo potrebbe essere qualche punto più
+stretta e la passeggiata tiene un margine.
+
+| Modello | Larghezza × altezza (px @3x) | Dall'alto (px) |
+|---|---|---|
+| iPhone 16, 16 Plus | 417–418 × 110 | 34 |
+| iPhone 16 Pro, 16 Pro Max, 17, 17 Pro, 17 Pro Max | 418 × 110 | 42 |
+| iPhone Air | 418 × 110 | 60 |
+| iPhone 18 Pro, 18 Pro Max | 326 × 110 | 42 |
+
+iPhone 14 Pro/15/15 Pro (e Max/Plus) usano i valori di 16/16 Plus (stesso schermo, non
+misurati: il simulatore iOS 27 non li ha). iPhone Duo non è misurato: niente passeggiata.
+
 ## Note tecniche
 
 - Nessuna API privata nella build: `ArcMaskAnimator` esiste solo con il flag `SMOOTH_PRIVATE_API` (spento; `clockHandRotationEffect` non è nell'SDK pubblico).
