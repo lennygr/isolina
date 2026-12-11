@@ -101,7 +101,8 @@ jobs:
           UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
           xcrun simctl boot "$UDID" 2>/dev/null
           xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
-          xcodebuild test -project Isolina.xcodeproj -scheme Isolina -destination "id=$UDID" \
+          # Release, like the .ipa: the widget draws the soft styles in time.
+          xcodebuild test -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination "id=$UDID" \
             -only-testing:IsolinaUITests -skip-testing:IsolinaUITests/IslandScreenshotTests/testFpsProbe \
             -resultBundlePath build/UITests.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-uitest.log
