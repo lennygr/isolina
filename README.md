@@ -31,8 +31,9 @@ L'`.ipa`, le anteprime e i log sono negli artifact del run e nel branch `ci-outp
 
 1. Scarica `Isolina.ipa` (artifact del run o branch `ci-output`).
 2. Apri Sideloadly, collega l'iPhone, trascina l'`.ipa`, inserisci l'Apple ID, avvia.
-3. Sull'iPhone: Impostazioni › Generali › VPN e gestione dispositivi › autorizza lo sviluppatore.
-4. Con un Apple ID gratuito l'app scade dopo 7 giorni: reinstallala con Sideloadly.
+3. Solo la prima volta: Impostazioni › Privacy e sicurezza › Modalità sviluppatore › attiva (l'iPhone si riavvia).
+4. Sull'iPhone: Impostazioni › Generali › VPN e gestione dispositivi › autorizza lo sviluppatore.
+5. Con un Apple ID gratuito l'app scade dopo 7 giorni: reinstallala con Sideloadly.
 
 ## Note tecniche
 
