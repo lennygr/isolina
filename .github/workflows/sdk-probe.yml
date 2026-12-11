@@ -63,6 +63,49 @@ jobs:
             grep -nE "GenerateForegroundInstanceMask|RecognizeAnimals|DetectAnimalBodyPose|DetectFaceLandmarks" "$OUT/Vision.swiftinterface" | head -60
           } > "$OUT/highlights.txt" 2>&1
           cat "$OUT/highlights.txt"
+      - name: C/ObjC headers and simulator geometry
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          DEV=$(xcode-select -p)
+          {
+            echo "== CoreText =="
+            grep -nE "CTFontManagerRegisterFontsForURL|CTFontManagerRegisterGraphicsFont|CTFontManagerCreateFontDescriptorsFromURL|kCTFontManagerErrorAlreadyRegistered|CTFontCopyPostScriptName|CTFontCreateWithName\(|CTFontGetGlyphsForCharacters|CTFontGetAdvancesForGlyphs|CTFontGetBoundingRectsForGlyphs" "$SDK/System/Library/Frameworks/CoreText.framework/Headers/"*.h | head -40
+            echo "== UIKit UIFont / UIDevice =="
+            grep -nE "familyNames|fontNamesForFamilyName|fontWithName:|isReduceMotionEnabled" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIFont.h" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIAccessibility.h" | head
+            echo "== XCTest =="
+            XCT=$(find "$DEV/Platforms/iPhoneOS.platform" -path "*XCTest.framework/Headers" -type d | head -1)
+            echo "$XCT"
+            grep -rnE "pressForDuration|pressButton:|XCUIDeviceButton|- \(XCUIScreenshot \*\)screenshot|coordinateWithNormalizedOffset|attachmentWithScreenshot|XCTAttachmentLifetime|initWithBundleIdentifier|thenDragToCoordinate|launchArguments|waitForExistenceWithTimeout" "$XCT" | head -60
+          } > "$OUT/headers.txt" 2>&1
+          {
+            xcrun simctl list runtimes
+            xcrun simctl list devicetypes | grep -iE "iphone"
+          } > "$OUT/devicetypes.txt" 2>&1
+          mkdir -p "$OUT/devicetypes"
+          for d in /Library/Developer/CoreSimulator/Profiles/DeviceTypes "$DEV/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes"; do
+            [ -d "$d" ] || continue
+            echo "dir $d" >> "$OUT/devicetypes.txt"
+            for t in "$d"/iPhone*.simdevicetype; do
+              n=$(basename "$t" .simdevicetype)
+              for p in "$t"/Contents/Resources/*.plist; do
+                plutil -p "$p" > "$OUT/devicetypes/$n--$(basename "$p" .plist).txt" 2>&1 || true
+              done
+              ls -R "$t/Contents/Resources" > "$OUT/devicetypes/$n--files.txt" 2>&1 || true
+            done
+          done
+          {
+            for c in $(find /Library/Developer "$DEV/.." -maxdepth 6 -name "*.devicechrome" -type d 2>/dev/null | head -80); do
+              echo "== $c"
+              find "$c" -maxdepth 3 -type f | head -20
+              find "$c" -maxdepth 3 -type f \( -name "*.json" -o -name "*.plist" \) -exec grep -ilE "sensor|island|cutout|aperture" {} \; 2>/dev/null | head
+            done
+          } > "$OUT/chrome.txt" 2>&1
+          for j in $(find /Library/Developer "$DEV/.." -maxdepth 8 -path "*.devicechrome/*" -name "chrome.json" 2>/dev/null | grep -iE "phone1[4-9]|phone2|island" | head -12); do
+            cp "$j" "$OUT/devicetypes/chrome-$(basename "$(dirname "$(dirname "$(dirname "$j")")")").json" 2>/dev/null || true
+          done
+          ls "$OUT/devicetypes" | head -100
+          cat "$OUT/headers.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
