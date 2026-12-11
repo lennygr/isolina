@@ -87,7 +87,34 @@ jobs:
         run: |
           UDID=$(python3 Tools/ci/pick_simulator.py)
           xcodebuild test -project Isolina.xcodeproj -scheme Isolina -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-test.log
+            -skip-testing:IsolinaUITests CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-test.log
+
+      # The real Dynamic Island in the simulator (compact, expanded, Lock Screen
+      # look) and the in-app Diagnostics, as screenshots in ci-output/sim.
+      - name: Island screenshots (UI test, iPhone 17 Pro simulator)
+        id: uitest
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set +e
+          rm -rf "$HOME/isolina-sim" build/sim && mkdir -p "$HOME/isolina-sim" build/sim
+          UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          xcrun simctl boot "$UDID" 2>/dev/null
+          xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
+          xcodebuild test -project Isolina.xcodeproj -scheme Isolina -destination "id=$UDID" \
+            -only-testing:IsolinaUITests -resultBundlePath build/UITests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-uitest.log
+          status=${PIPESTATUS[0]}
+          cp -R "$HOME/isolina-sim/." build/sim/
+          if [ -z "$(ls -A build/sim)" ]; then
+            xcrun xcresulttool export attachments --path build/UITests.xcresult --output-path build/sim 2>&1 | tail -n 5
+          fi
+          xcrun simctl io "$UDID" screenshot build/sim/99-final.png
+          [ -f build/sim/00-geometry.png ] && python3 Tools/ci/measure_island.py build/sim/00-geometry.png | tee build/sim/island.json
+          # Diagnostics pages at half size (text stays readable).
+          for f in build/sim/0[1-7]*.png; do [ -f "$f" ] && sips -Z 1311 "$f" > /dev/null; done
+          ls -la build/sim
+          exit $status
 
       - name: Archive (unsigned)
         id: archive
@@ -130,6 +157,7 @@ jobs:
           rm -rf "$OUT" && mkdir -p "$OUT/logs"
           [ -f build/Isolina.ipa ] && cp build/Isolina.ipa "$OUT/"
           [ -d build/previews ] && cp -R build/previews "$OUT/previews"
+          [ -d build/sim ] && cp -R build/sim "$OUT/sim"
           for f in build/logs/*; do tail -c 400000 "$f" > "$OUT/logs/$(basename "$f")"; done
           grep -hE "error:|: error|fatal error|failed|FAILED|✘|recorded an issue" build/logs/*.log 2>/dev/null \
             | sort | uniq | head -400 > "$OUT/logs/errors.txt"
@@ -142,6 +170,7 @@ jobs:
             echo "- swift test: ${{ steps.spm.outcome }}"
             echo "- previews: ${{ steps.previews.outcome }}"
             echo "- simulator tests: ${{ steps.simtest.outcome }}"
+            echo "- island screenshots: ${{ steps.uitest.outcome }}"
             echo "- archive: ${{ steps.archive.outcome }}"
             echo "- ipa: ${{ steps.ipa.outcome }}"
           } > "$OUT/README.md"

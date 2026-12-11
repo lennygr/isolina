@@ -75,15 +75,30 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: "YES"
         PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.isolina.tests
+  IsolinaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/IsolinaUITests
+    dependencies:
+      - target: Isolina
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: com.leonardo.isolina.uitests
+        TEST_TARGET_NAME: Isolina
+        SWIFT_VERSION: "5.0"
 schemes:
   Isolina:
     build:
       targets:
         Isolina: all
         IsolinaTests: [test]
+        IsolinaUITests: [test]
     test:
       config: Debug
       targets:
         - IsolinaTests
+        - IsolinaUITests
     archive:
       config: Release

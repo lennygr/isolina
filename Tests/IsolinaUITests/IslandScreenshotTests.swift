@@ -1,0 +1,120 @@
+import XCTest
+
+/// Screenshots of the real Dynamic Island and of the in-app Diagnostics,
+/// taken in the simulator by CI. PNGs go to `$SIMULATOR_HOST_HOME/isolina-sim`
+/// (the runner's home) and to the test attachments. The test only fails if
+/// the app cannot be launched: what matters are the pictures.
+final class IslandScreenshotTests: XCTestCase {
+    private var outDir: URL?
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        if let home = ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] {
+            let dir = URL(fileURLWithPath: home).appendingPathComponent("isolina-sim")
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            outDir = dir
+        }
+    }
+
+    @MainActor
+    func testIslandScreenshots() throws {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let base = ["-settings.onboardingDone", "YES", "-settings.wakeNotification", "NO",
+                    "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
+
+        // 1. Island geometry: app open, idle island, no walking pet.
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO"]
+        app.launch()
+        pause(3)
+        shot("00-geometry")
+        app.terminate()
+
+        // 2. The app with the walking pet, starting a Live Activity.
+        app.launchArguments = base + ["-settings.diagnostics", "YES", "-uiTestAutoStart", "YES"]
+        app.launch()
+        pause(4)
+        shot("01-home")
+        pause(0.6)
+        shot("01-home-b")
+        app.swipeUp()
+        pause(1)
+        shot("02-previews")
+
+        // 3. Diagnostics (fonts, live tests, activities).
+        openDiagnostics(app)
+
+        // 4. The real island, compact: the app goes to the background.
+        XCUIDevice.shared.press(.home)
+        pause(3)
+        for i in 1...3 {
+            shot("10-compact-\(i)")
+            pause(1)
+        }
+
+        // 5. Expanded: long press on the island.
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034)).press(forDuration: 1.2)
+        pause(1.5)
+        for i in 1...3 {
+            shot("20-expanded-\(i)")
+            pause(1)
+        }
+
+        // 6. Lock Screen look: Notification Center lists the Live Activity.
+        XCUIDevice.shared.press(.home)
+        pause(1.5)
+        let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.002))
+        top.press(forDuration: 0.1,
+                  thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.7)))
+        pause(2)
+        for i in 1...3 {
+            shot("30-lock-\(i)")
+            pause(1)
+        }
+    }
+
+    @MainActor
+    private func openDiagnostics(_ app: XCUIApplication) {
+        let tab = app.tabBars.buttons.element(boundBy: 1)
+        if tab.waitForExistence(timeout: 3) {
+            tab.tap()
+        } else {
+            app.buttons["Impostazioni"].firstMatch.tap()
+        }
+        pause(1)
+        let link = app.descendants(matching: .any).matching(identifier: "diagnostics.link").firstMatch
+        var tries = 0
+        while !(link.exists && link.isHittable) && tries < 10 {
+            app.swipeUp()
+            tries += 1
+        }
+        guard link.exists else {
+            shot("03-settings-no-link")
+            return
+        }
+        link.tap()
+        pause(2)
+        shot("03-diagnostics")
+        for i in 4...7 {
+            app.swipeUp()
+            pause(1)
+            shot("0\(i)-diagnostics")
+        }
+    }
+
+    @MainActor
+    private func shot(_ name: String) {
+        let screenshot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = outDir {
+            try? screenshot.pngRepresentation.write(to: dir.appendingPathComponent(name + ".png"))
+        }
+    }
+
+    private func pause(_ seconds: TimeInterval) {
+        Thread.sleep(forTimeInterval: seconds)
+    }
+}

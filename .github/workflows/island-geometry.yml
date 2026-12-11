@@ -1,0 +1,55 @@
+name: Island geometry
+
+# One-off measurement: boots one simulator per iPhone model with a Dynamic
+# Island, screenshots the home screen and measures the idle island
+# (Tools/ci/measure_island.py). Results go to the `ci-geometry` branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/island-geometry.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Screenshot and measure each model
+        run: |
+          set +e
+          mkdir -p out shots
+          RUNTIME=$(python3 Tools/ci/pick_simulator.py --runtime)
+          echo "runtime: $RUNTIME" | tee out/log.txt
+          for TYPE in iPhone-16 iPhone-16-Plus iPhone-16-Pro iPhone-16-Pro-Max iPhone-17 iPhone-17-Pro \
+                      iPhone-17-Pro-Max iPhone-Air iPhone-18-Pro iPhone-18-Pro-Max iPhone-Duo; do
+            UDID=$(xcrun simctl create "geo $TYPE" "com.apple.CoreSimulator.SimDeviceType.$TYPE" "$RUNTIME" 2>>out/log.txt)
+            if [ -z "$UDID" ]; then echo "skip $TYPE" | tee -a out/log.txt; continue; fi
+            xcrun simctl boot "$UDID"
+            xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
+            sleep 25
+            xcrun simctl io "$UDID" screenshot "shots/$TYPE.png" 2>>out/log.txt
+            echo "$TYPE $(xcrun simctl getenv "$UDID" SIMULATOR_MODEL_IDENTIFIER 2>/dev/null)" | tee -a out/models.txt
+            xcrun simctl shutdown "$UDID"
+            xcrun simctl delete "$UDID"
+          done
+          python3 Tools/ci/measure_island.py --crop out shots/*.png | tee out/island.json
+
+      - name: Publish to the ci-geometry branch
+        if: always()
+        run: |
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          git checkout --orphan ci-geometry
+          git rm -rf --cached . > /dev/null
+          git add -f out
+          git commit -m "Island geometry for $GITHUB_SHA" > /dev/null
+          git push -f origin ci-geometry
