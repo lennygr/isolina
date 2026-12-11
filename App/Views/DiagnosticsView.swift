@@ -10,6 +10,7 @@ import UIKit
 /// extension shows its own check under the expanded island.
 struct DiagnosticsView: View {
     @Environment(PetActivityController.self) private var controller
+    @Environment(PetLibraryStore.self) private var library
     @State private var checks = PulseFonts.checks + PulseFonts.fastChecks
     @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
     @AppStorage(AppSettings.Key.fpsProbe) private var fpsProbe = false
@@ -104,6 +105,9 @@ struct DiagnosticsView: View {
                 }
                 LabeledContent("App Group") {
                     if let id = controller.appGroupID { Text(verbatim: id) } else { Text("Not available") }
+                }
+                LabeledContent("Library") {
+                    Text(verbatim: library.lastError.map { "\(library.location): \($0)" } ?? library.location)
                 }
             } header: {
                 Text("Live Activities")
