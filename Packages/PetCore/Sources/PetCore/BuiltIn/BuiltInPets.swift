@@ -13,16 +13,23 @@ public enum BuiltInPets {
         version: 1
     )
 
-    public static var all: [PetDefinition] { [nuvola] }
+    /// Recipe pets drawn by the rig.
+    public static let starters: [PetDefinition] = StarterPets.recipes.map {
+        StarterPets.definition(id: $0.id, recipe: $0.recipe)
+    }
+
+    public static var all: [PetDefinition] { [nuvola] + starters }
 
     public static func definition(id: String) -> PetDefinition? {
         all.first { $0.id == id }
     }
 
     public static func artwork(id: String) -> PetArtwork? {
-        switch id {
-        case nuvola.id: PetArtwork(sheet: BuiltInArt.nuvola)
-        default: nil
+        if id == nuvola.id {
+            var art = PetArtwork(sheet: BuiltInArt.nuvola)
+            art.roles = .nuvola
+            return art
         }
+        return StarterPets.recipe(id: id).map { PetRig.artwork($0) }
     }
 }

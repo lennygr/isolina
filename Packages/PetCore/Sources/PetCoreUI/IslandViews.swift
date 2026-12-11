@@ -27,7 +27,8 @@ public struct PetIslandModel {
 
     public init(artwork: PetArtwork, animation: PetAnimationKind, name: String, caption: String,
                 togetherLabel: String, footnote: String? = nil, mode: PetAnimationMode, epoch: Date,
-                startedAt: Date, isStale: Bool = false, showsDebug: Bool = false) {
+                startedAt: Date, isStale: Bool = false, showsDebug: Bool = false,
+                style: PetRenderStyle = .pixelKawaii) {
         let clip = artwork.clip(animation)
         self.name = name
         self.caption = caption
@@ -39,8 +40,8 @@ public struct PetIslandModel {
         self.startedAt = startedAt
         self.isStale = isStale
         self.showsDebug = showsDebug
-        body = SpriteImage.cgImages(clip.frames, palette: artwork.palette)
-        face = SpriteImage.cgImages(clip.faceFrames, palette: artwork.palette)
+        body = SpriteImage.cgImages(clip.frames, palette: artwork.palette, style: style, roles: artwork.roles)
+        face = SpriteImage.cgImages(clip.faceFrames, palette: artwork.palette, style: style, roles: artwork.roles)
         let badgeFrames = PetBadges.frames(animation.badge)
         badge = SpriteImage.cgImages(badgeFrames, palette: PetBadges.palette)
         bodyPixels = artwork.frameSize

@@ -7,7 +7,8 @@ struct BuiltInArtTests {
     @Test(arguments: BuiltInPets.all)
     func everyClipIsAnimatable(pet: PetDefinition) throws {
         let art = try #require(BuiltInPets.artwork(id: pet.id))
-        #expect(art.palette.count <= SpriteCodec.maxColors)
+        // Rig pets travel as recipes, not sprite packs: their palette may be larger.
+        #expect(art.palette.count <= SpriteCodec.maxColors || StarterPets.recipe(id: pet.id) != nil)
         #expect(art.palette.first?.a == 0, "index 0 must be transparent")
         #expect(art.clips[.idle] != nil)
         for kind in art.availableAnimations {

@@ -1,0 +1,187 @@
+import Foundation
+
+/// The animations of a rig pet: poses ported from `clips()` and
+/// `clips_fast()` in `Tools/art/rig.py`.
+extension PetRig {
+    static let foodBySpecies: [PetSpecies: RigEffect.Glyph] = [
+        .cat: .fish, .penguin: .fish, .bunny: .carrot, .hamster: .seed, .dog: .cookie, .bear: .cookie,
+        .redPanda: .berry, .frog: .berry, .unicorn: .cookie, .dragon: .berry, .ghost: .cookie, .mochi: .berry,
+    ]
+
+    /// The food the pet eats, held in front of the chest.
+    static func heldFood(_ r: PetRecipe) -> RigEffect {
+        let food = foodBySpecies[r.species] ?? .cookie
+        let width = foodGlyphs[food]?.first?.count ?? 4
+        return RigEffect(food, 16 - width / 2, 18)
+    }
+
+    /// Two z's drifting up-right on a 5-frame loop.
+    static func zDrift(_ i: Int) -> [RigEffect] {
+        let path = [RigEffect(.zS, 23, 12), RigEffect(.zS, 25, 7), RigEffect(.zL, 26, 2), RigEffect(.zL, 27, 0)]
+        return [i % 5, (i + 3) % 5].compactMap { $0 < path.count ? path[$0] : nil }
+    }
+
+    /// One pose per second; cycles of 2, 5 or 10 seconds (the timer masks).
+    public static func poses(_ r: PetRecipe) -> [PetAnimationKind: [RigPose]] {
+        let held = heldFood(r)
+        let a = RigPose()
+        let b = RigPose(squash: 1, tail: 1)
+        let blink = RigPose(eyes: .closed)
+        let twitch = RigPose(ears: .twitch, tail: 2)
+        var out: [PetAnimationKind: [RigPose]] = [:]
+        out[.idle] = [a, a, b, b, a, blink, a, b, b, twitch]
+        out[.blink] = [a, a, b, b, blink]
+        out[.sleep] = (0..<5).map { i in
+            RigPose(headDY: 1, squash: i % 2, eyes: .closed, ears: .droop, tail: 1, fx: zDrift(i))
+        }
+        out[.eat] = [
+            RigPose(mouth: .open, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(squash: 1, mouth: .chomp, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(mouth: .open, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(squash: 1, eyes: .happy, mouth: .chomp, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(eyes: .happy, mouth: .smile, fx: [RigEffect(.spark, 26, 12)]),
+        ]
+        out[.run] = [
+            RigPose(dy: -1, ears: .perk, tail: 2, paws: .run1, fx: [RigEffect(.dust, 1, 28)]),
+            RigPose(squash: 1, ears: .perk, paws: .run2, fx: [RigEffect(.dust, 28, 28), RigEffect(.sweat, 26, 6)]),
+        ]
+        out[.happy] = [
+            RigPose(eyes: .happy, mouth: .open, tail: 1, fx: [RigEffect(.spark, 1, 12), RigEffect(.sparkL, 26, 9)]),
+            RigPose(dy: -2, eyes: .happy, mouth: .open, paws: .up,
+                    fx: [RigEffect(.sparkL, 0, 8), RigEffect(.spark, 27, 14)]),
+        ]
+        out[.love] = [
+            RigPose(eyes: .happy, paws: .hold, fx: [RigEffect(.heart, 2, 14)]),
+            RigPose(headDX: -1, eyes: .happy, paws: .hold, fx: [RigEffect(.heart, 2, 10), RigEffect(.heartXS, 27, 13)]),
+            RigPose(squash: 1, eyes: .heart, paws: .hold, fx: [RigEffect(.heartXS, 1, 6), RigEffect(.heart, 26, 9)]),
+            RigPose(headDX: 1, eyes: .happy, paws: .hold,
+                    fx: [RigEffect(.heart, 2, 3), RigEffect(.heartXS, 27, 5), RigEffect(.heartXS, 1, 14)]),
+            RigPose(squash: 1, eyes: .heart, paws: .hold, fx: [RigEffect(.heartXS, 28, 1), RigEffect(.heart, 1, 10)]),
+        ]
+        out[.tired] = [
+            RigPose(headDY: 1, eyes: .half, ears: .droop),
+            RigPose(headDY: 1, squash: 1, eyes: .half, ears: .droop),
+            RigPose(headDY: 1, eyes: .closed, mouth: .yawn, ears: .droop, paws: .hold),
+            RigPose(headDY: 1, squash: 1, eyes: .half, ears: .droop, fx: [RigEffect(.sweat, 25, 6)]),
+            RigPose(headDY: 2, squash: 1, eyes: .closed, ears: .droop),
+        ]
+        out[.dance] = [
+            RigPose(dx: -1, headDX: -1, eyes: .happy, mouth: .open, tail: 2, paws: .left, fx: [RigEffect(.note, 26, 4)]),
+            RigPose(dx: 1, headDX: 1, eyes: .happy, mouth: .open, paws: .right, fx: [RigEffect(.note, 2, 4)]),
+        ]
+        out[.wave] = [
+            RigPose(eyes: .happy, mouth: .smile, ears: .perk, paws: .wave1),
+            RigPose(eyes: .happy, mouth: .smile, tail: 1, paws: .wave2),
+        ]
+        out[.stretch] = [
+            a,
+            RigPose(squash: -1, eyes: .closed, ears: .perk, paws: .cheer1),
+            RigPose(dy: -1, squash: -1, eyes: .closed, mouth: .yawn, ears: .perk, paws: .cheer2),
+            RigPose(squash: 1, eyes: .happy, mouth: .smile, tail: 1),
+            a,
+        ]
+        return out
+    }
+
+    /// Four poses per second, 8-frame loops (2 s) for the lively animations.
+    /// The calm ones (idle, blink, sleep, tired, stretch) are not here.
+    public static func fastPoses(_ r: PetRecipe) -> [PetAnimationKind: [RigPose]] {
+        let held = heldFood(r)
+        var out: [PetAnimationKind: [RigPose]] = [:]
+        let run = [
+            RigPose(dy: -1, ears: .perk, tail: 2, paws: .run1, fx: [RigEffect(.dust, 1, 28)]),
+            RigPose(squash: 1, tail: 1, paws: .run1, fx: [RigEffect(.dust, 0, 27)]),
+            RigPose(dy: -1, ears: .perk, paws: .run2, fx: [RigEffect(.dust, 27, 28)]),
+            RigPose(squash: 1, tail: 1, paws: .run2, fx: [RigEffect(.dust, 28, 27), RigEffect(.sweat, 26, 6)]),
+        ]
+        out[.run] = run + run
+        let sp = [RigEffect(.spark, 1, 12), RigEffect(.sparkL, 26, 9), RigEffect(.sparkL, 0, 8), RigEffect(.spark, 27, 14)]
+        out[.happy] = [
+            RigPose(squash: 1, eyes: .happy, mouth: .smile, fx: [sp[0]]),
+            RigPose(dy: -1, squash: -1, eyes: .happy, mouth: .open, tail: 1, paws: .up, fx: [sp[0], sp[1]]),
+            RigPose(dy: -2, eyes: .happy, mouth: .open, tail: 2, paws: .up, fx: [sp[1]]),
+            RigPose(dy: -1, eyes: .happy, mouth: .open, tail: 1, paws: .cheer1, fx: [sp[2]]),
+            RigPose(squash: 1, eyes: .happy, mouth: .smile, fx: [sp[2], sp[3]]),
+            RigPose(dy: -1, squash: -1, eyes: .happy, mouth: .open, tail: 1, paws: .up, fx: [sp[3]]),
+            RigPose(dy: -2, eyes: .happy, mouth: .open, tail: 2, paws: .up, fx: [sp[0]]),
+            RigPose(dy: -1, eyes: .happy, mouth: .open, tail: 1, paws: .cheer1, fx: [sp[1]]),
+        ]
+        let dance = [
+            RigPose(dx: -1, headDX: -1, eyes: .happy, mouth: .open, tail: 2, paws: .left, fx: [RigEffect(.note, 26, 5)]),
+            RigPose(squash: 1, eyes: .happy, mouth: .smile, tail: 1, paws: .up, fx: [RigEffect(.note, 26, 3)]),
+            RigPose(dx: 1, headDX: 1, eyes: .happy, mouth: .open, paws: .right, fx: [RigEffect(.note, 2, 5)]),
+            RigPose(squash: 1, eyes: .wink, mouth: .smile, tail: 1, paws: .up, fx: [RigEffect(.note, 2, 3)]),
+        ]
+        out[.dance] = dance + dance
+        out[.wave] = [
+            RigPose(eyes: .happy, mouth: .smile, ears: .perk, paws: .wave1),
+            RigPose(eyes: .happy, mouth: .smile, tail: 1, paws: .wave2),
+            RigPose(eyes: .happy, mouth: .open, ears: .perk, tail: 2, paws: .wave1),
+            RigPose(eyes: .happy, mouth: .smile, tail: 1, paws: .wave2),
+            RigPose(mouth: .smile, paws: .wave1),
+            RigPose(mouth: .smile, tail: 1, paws: .wave2),
+            RigPose(eyes: .wink, mouth: .smile, tail: 2, paws: .wave1),
+            RigPose(mouth: .smile, tail: 1, paws: .wave2),
+        ]
+        let crumbs = RigEffect(.dust, 21, 24)
+        out[.eat] = [
+            RigPose(mouth: .open, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(squash: 1, mouth: .chomp, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(mouth: .open, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(squash: 1, eyes: .happy, mouth: .chomp, ears: .perk, paws: .hold, fx: [held, crumbs]),
+            RigPose(mouth: .open, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(squash: 1, mouth: .chomp, ears: .perk, paws: .hold, fx: [held]),
+            RigPose(eyes: .happy, mouth: .chomp, tail: 1, fx: [crumbs]),
+            RigPose(eyes: .happy, mouth: .smile, tail: 2, fx: [RigEffect(.spark, 26, 12)]),
+        ]
+        let hearts: [[RigEffect]] = [
+            [RigEffect(.heart, 2, 14)],
+            [RigEffect(.heart, 2, 12)],
+            [RigEffect(.heart, 2, 10), RigEffect(.heartXS, 27, 14)],
+            [RigEffect(.heart, 2, 8), RigEffect(.heartXS, 27, 12)],
+            [RigEffect(.heart, 2, 6), RigEffect(.heartXS, 27, 10)],
+            [RigEffect(.heart, 2, 4), RigEffect(.heartXS, 27, 8)],
+            [RigEffect(.heart, 2, 2), RigEffect(.heartXS, 27, 6)],
+            [RigEffect(.heartXS, 27, 4), RigEffect(.heartXS, 1, 15)],
+        ]
+        out[.love] = (0..<8).map { i in
+            RigPose(headDX: i % 4 == 1 ? -1 : (i % 4 == 3 ? 1 : 0), squash: i % 2,
+                    eyes: i % 4 < 2 ? .happy : .heart, paws: .hold, fx: hearts[i])
+        }
+        return out
+    }
+
+    /// Region of the frames with the face (minimal presentation): 24x22 around the head.
+    static func faceRect(_ r: PetRecipe) -> PixelRect {
+        var pose = RigPose()
+        pose.dy += lift(r)
+        let top = RigShapes.floorDiv(Geometry(r, pose).hy, RigShapes.su) - 12
+        return PixelRect(x: 4, y: max(0, min(10, top)), width: 24, height: 22)
+    }
+
+    /// The animations of a recipe (all, or `kinds`). With `fast`, the lively ones
+    /// play at 4 fps; the others, and all of them without `fast`, at 1 fps.
+    public static func artwork(_ r: PetRecipe, fast: Bool = true, kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
+        var poses = poses(r)
+        var fps: [PetAnimationKind: Int] = [:]
+        if fast {
+            for (kind, list) in fastPoses(r) {
+                poses[kind] = list
+                fps[kind] = TimerMaskSchedule.fastRate
+            }
+        }
+        let face = faceRect(r)
+        var drawn: [RigPose: PixelSprite] = [:]
+        var clips: [PetAnimationKind: PetAnimationClip] = [:]
+        for (kind, list) in poses where kinds?.contains(kind) ?? true {
+            let frames = list.map { pose in
+                if let frame = drawn[pose] { return frame }
+                let frame = draw(r, pose)
+                drawn[pose] = frame
+                return frame
+            }
+            clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: face, fps: fps[kind] ?? 1)
+        }
+        return PetArtwork(palette: palette(r), frameSize: frameSize, clips: clips)
+    }
+}

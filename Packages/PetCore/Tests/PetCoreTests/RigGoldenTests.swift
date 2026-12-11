@@ -1,0 +1,94 @@
+import Foundation
+import Testing
+@testable import PetCore
+
+/// The Swift rig draws exactly the pixels of its prototype, `Tools/art/rig.py`
+/// (hashes from `Tools/art/make_rig_goldens.py`).
+@Suite("Rig goldens")
+struct RigGoldenTests {
+    static func fnv1a(_ chunks: [[UInt8]]) -> UInt64 {
+        var h: UInt64 = 0xCBF2_9CE4_8422_2325
+        for chunk in chunks {
+            for b in chunk {
+                h ^= UInt64(b)
+                h = h &* 0x0000_0100_0000_01B3
+            }
+        }
+        return h
+    }
+
+    static func clipSets(_ r: PetRecipe) -> [(suffix: String, poses: [PetAnimationKind: [RigPose]])] {
+        [("", PetRig.poses(r)), ("@4", PetRig.fastPoses(r))]
+    }
+
+    @Test func palettesAndFramesMatchPrototype() {
+        var checked = 0
+        for (_, r) in StarterPets.recipes {
+            let palette = PetRig.palette(r).flatMap { [$0.r, $0.g, $0.b, $0.a] }
+            #expect(RigGoldens.frames["\(r.name)/palette"] == Self.fnv1a([palette]), "\(r.name) palette")
+            checked += 1
+            for set in Self.clipSets(r) {
+                for (kind, poses) in set.poses {
+                    let key = "\(r.name)/\(kind.rawValue)\(set.suffix)"
+                    let hash = Self.fnv1a(poses.map { PetRig.draw(r, $0).pixels })
+                    #expect(RigGoldens.frames[key] == hash, "\(key)")
+                    checked += 1
+                }
+            }
+        }
+        #expect(checked == RigGoldens.frames.count)
+    }
+
+    @Test(arguments: PetRenderStyle.allCases)
+    func stylesMatchPrototype(style: PetRenderStyle) {
+        var checked = 0
+        for (_, r) in StarterPets.recipes {
+            let palette = PetRig.palette(r)
+            for set in Self.clipSets(r) {
+                for (kind, poses) in set.poses {
+                    let key = "\(r.name)/\(kind.rawValue)\(set.suffix)/\(style.rawValue)"
+                    let frame = PetStyleRenderer.render(PetRig.draw(r, poses[0]), palette: palette, style: style,
+                                                        roles: .rig)
+                    let scale = PetStyleRenderer.scale(style), margin = PetStyleRenderer.margin(style)
+                    #expect(frame.width == 32 * scale + 2 * margin && frame.height == frame.width)
+                    #expect(RigGoldens.styles[key] == Self.fnv1a([frame.rgba]), "\(key)")
+                    checked += 1
+                }
+            }
+        }
+        #expect(checked * PetRenderStyle.allCases.count == RigGoldens.styles.count)
+    }
+
+    /// Clips play with the timer masks: 1 fps cycles of 2, 5 or 10 frames,
+    /// 4 fps clips of 8, 20 or 40.
+    @Test func starterArtworkIsAnimatable() {
+        for (id, r) in StarterPets.recipes {
+            let art = PetRig.artwork(r)
+            #expect(art.availableAnimations == PetAnimationKind.allCases, "\(id)")
+            for kind in PetAnimationKind.allCases {
+                let clip = art.clip(kind)
+                if clip.fps == 1 {
+                    #expect(TimerMaskSchedule.isAnimatable(cycle: clip.frames.count), "\(id) \(kind)")
+                } else {
+                    #expect(clip.fps == TimerMaskSchedule.fastRate)
+                    #expect(TimerMaskSchedule.isFastAnimatable(frames: clip.frames.count), "\(id) \(kind)")
+                }
+                let f = clip.face
+                #expect(f.x >= 0 && f.y >= 0 && f.x + f.width <= 32 && f.y + f.height <= 32)
+            }
+            let slow = PetRig.artwork(r, fast: false)
+            #expect(slow.clips.values.allSatisfy { $0.fps == 1 })
+            let one = PetRig.artwork(r, kinds: [.love])
+            #expect(Array(one.clips.keys) == [.love])
+        }
+    }
+
+    /// A recipe is all the Live Activity needs: it must stay small.
+    @Test func recipesAreSmall() throws {
+        for (id, r) in StarterPets.recipes {
+            let data = try JSONEncoder().encode(r)
+            #expect(data.count < 400, "\(id): \(data.count) bytes")
+            #expect(try JSONDecoder().decode(PetRecipe.self, from: data) == r)
+        }
+    }
+}

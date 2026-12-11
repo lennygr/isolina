@@ -36,9 +36,42 @@ public enum SpriteImage {
             return img
         }
     }
+
+    /// A frame of a render style. Unlike pixel sprites it is drawn smoothed
+    /// (`shouldInterpolate`, honoured by `PixelImageView`).
+    public static func cgImage(_ frame: StyledFrame) -> CGImage? {
+        var bytes = frame.rgba
+        for i in stride(from: 0, to: bytes.count, by: 4) {
+            let a = UInt16(bytes[i + 3])
+            guard a < 255 else { continue }
+            bytes[i] = UInt8(UInt16(bytes[i]) * a / 255)
+            bytes[i + 1] = UInt8(UInt16(bytes[i + 1]) * a / 255)
+            bytes[i + 2] = UInt8(UInt16(bytes[i + 2]) * a / 255)
+        }
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData) else { return nil }
+        return CGImage(width: frame.width, height: frame.height, bitsPerComponent: 8, bitsPerPixel: 32,
+                       bytesPerRow: frame.width * 4,
+                       space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+                       bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                       provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+
+    /// `sprites` drawn in `style`; `roles` says which palette indices are outline, fur, eyes, shine.
+    public static func cgImages(_ sprites: [PixelSprite], palette: [RGBA], style: PetRenderStyle,
+                                roles: StyleRoles) -> [CGImage] {
+        guard style != .pixelKawaii else { return cgImages(sprites, palette: palette) }
+        var cache: [PixelSprite: CGImage] = [:]
+        return sprites.compactMap { sprite in
+            if let hit = cache[sprite] { return hit }
+            let img = cgImage(PetStyleRenderer.render(sprite, palette: palette, style: style, roles: roles))
+            cache[sprite] = img
+            return img
+        }
+    }
 }
 
-/// A crisp, nearest-neighbour scaled pixel image.
+/// A crisp, nearest-neighbour scaled pixel image (smoothed when the image
+/// asks for it: the soft render styles).
 public struct PixelImageView: View {
     let image: CGImage?
     let size: CGSize
@@ -52,7 +85,7 @@ public struct PixelImageView: View {
         if let image {
             Image(decorative: image, scale: 1)
                 .resizable()
-                .interpolation(.none)
+                .interpolation(image.shouldInterpolate ? .high : .none)
                 .frame(width: size.width, height: size.height)
         } else {
             Color.clear.frame(width: size.width, height: size.height)

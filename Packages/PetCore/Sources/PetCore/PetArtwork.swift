@@ -26,6 +26,8 @@ public struct PetArtwork: Hashable, Sendable {
     public let palette: [RGBA]
     public let frameSize: PixelSize
     public let clips: [PetAnimationKind: PetAnimationClip]
+    /// Which palette indices the render styles treat as outline, fur, eyes and shine.
+    public var roles: StyleRoles = .rig
 
     public init(palette: [RGBA], frameSize: PixelSize, clips: [PetAnimationKind: PetAnimationClip]) {
         self.palette = palette
