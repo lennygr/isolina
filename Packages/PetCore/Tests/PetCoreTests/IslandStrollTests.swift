@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics // CGRect/CGPoint members on Apple platforms
+#endif
 import Testing
 @testable import PetCore
 

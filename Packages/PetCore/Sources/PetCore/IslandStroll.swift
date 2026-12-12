@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics // CGRect/CGPoint members on Apple platforms
+#endif
 
 /// The wandering pet (app open): it comes out of the Dynamic Island, walks
 /// around it and does something next to it (looks at it, dances, naps, waves,
