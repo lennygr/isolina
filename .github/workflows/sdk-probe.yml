@@ -112,6 +112,28 @@ jobs:
           done
           ls "$OUT/devicetypes" | head -100
           cat "$OUT/headers.txt"
+      - name: Memory, logging and window headers
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          {
+            echo "== mach task_info =="
+            grep -nE "define TASK_VM_INFO[^_]|phys_footprint|task_vm_info_data_t|TASK_VM_INFO_COUNT" "$SDK/usr/include/mach/task_info.h" | head -20
+            grep -nE "^kern_return_t task_info|^extern$|task_info$" "$SDK/usr/include/mach/task.h" | head -8
+            grep -nE "mach_task_self" "$SDK/usr/include/mach/mach_init.h" | head -5
+            echo "== os/proc.h =="
+            grep -nE "os_proc_available_memory" "$SDK/usr/include/os/proc.h"
+            echo "== os Logger =="
+            f=$(find "$SDK/usr/lib/swift/os.swiftmodule" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" | head -1)
+            echo "$f"
+            grep -nE "public struct Logger|public func notice\(|public init\(subsystem: Swift.String, category: Swift.String\)" "$f" | head
+            echo "== Concurrency ContinuousClock =="
+            f=$(find "$SDK/usr/lib/swift/_Concurrency.swiftmodule" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" | head -1)
+            grep -nE "public struct ContinuousClock|public func measure" "$f" | head
+            echo "== UIKit safe area / screen =="
+            grep -nE "safeAreaInsets;|nativeScale;|nativeBounds;" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIView.h" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h" | head
+          } > "$OUT/memory.txt" 2>&1
+          cat "$OUT/memory.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
