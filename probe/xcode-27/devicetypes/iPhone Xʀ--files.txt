@@ -1,0 +1,8 @@
+capabilities.plist
+CF4D2A10-AD99-4D36-9EBF-60624FCB23A1.pdf
+en.lproj
+profile.plist
+sensor_bar_class_01.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone Xʀ.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

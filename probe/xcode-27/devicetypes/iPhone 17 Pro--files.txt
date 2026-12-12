@@ -1,0 +1,8 @@
+4E5532ED-1470-47D1-BDF4-7AA90C26957A.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_04.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 17 Pro.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,43 @@
+== mach task_info ==
+344:#define TASK_VM_INFO            22
+369:	mach_vm_size_t  phys_footprint;
+376:	int64_t ledger_phys_footprint_peak;
+411:typedef struct task_vm_info     task_vm_info_data_t;
+413:#define TASK_VM_INFO_COUNT      ((mach_msg_type_number_t) \
+414:	        (sizeof (task_vm_info_data_t) / sizeof (natural_t)))
+418:#define TASK_VM_INFO_REV7_COUNT TASK_VM_INFO_COUNT
+431:#define TASK_VM_INFO_REV0_COUNT /* doesn't include phys_footprint */ \
+77:extern
+92:extern
+103:extern
+116:extern
+130:extern
+144:extern
+146:kern_return_t task_info
+158:extern
+80:extern __swift_nonisolated_unsafe mach_port_t      mach_task_self_;
+81:#define mach_task_self() mach_task_self_
+82:#define current_task()  mach_task_self()
+== os/proc.h ==
+46: * @function os_proc_available_memory
+87:size_t os_proc_available_memory(void);
+== os Logger ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/os.swiftmodule/arm64e-apple-ios.swiftinterface
+1624:public struct Logger : @unchecked Swift::Sendable {
+1652:  @_transparent @_optimize(none) @_semantics("oslog.requires_constant_arguments") public func notice(_ message: os::OSLogMessage) {
+== Concurrency ContinuousClock ==
+1734:  public func measure(_ work: () throws -> Swift::Void) rethrows -> Self.Instant.Duration
+1737:  @_alwaysEmitIntoClient nonisolated(nonsending) public func measure(_ work: nonisolated(nonsending) () async throws -> Swift::Void) async rethrows -> Self.Instant.Duration {
+1746:  @_alwaysEmitIntoClient public func measure(isolation: isolated (any _Concurrency::Actor)? = #isolation, _ work: () async throws -> Swift::Void) async rethrows -> Self.Instant.Duration {
+1764:public struct ContinuousClock : Swift::Sendable {
+== UIKit safe area / screen ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h:294:@property (nonatomic,readonly) UIEdgeInsets safeAreaInsets API_AVAILABLE(ios(11.0), tvos(11.0)) API_UNAVAILABLE(watchos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h:83:@property(nonatomic,readonly) CGFloat nativeScale  API_AVAILABLE(ios(8.0));  // Native scale factor of the physical screen
+69:UIKIT_EXTERN const UIBackgroundTaskIdentifier UIBackgroundTaskInvalid  API_AVAILABLE(ios(4.0)) API_UNAVAILABLE(watchos);
+142:- (UIBackgroundTaskIdentifier)beginBackgroundTaskWithName:(nullable NSString *)taskName expirationHandler:(void(^ __nullable NS_SWIFT_UI_ACTOR)(void))handler API_AVAILABLE(ios(7.0)) NS_REQUIRES_SUPER NS_SWIFT_NONISOLATED;
+143:- (void)endBackgroundTask:(UIBackgroundTaskIdentifier)identifier API_AVAILABLE(ios(4.0)) NS_REQUIRES_SUPER NS_SWIFT_NONISOLATED;
+42:@property (nonatomic, readonly) NSArray<UIWindow *> *windows;
+45:@property (nonatomic, readonly, strong, nullable) UIWindow *keyWindow API_AVAILABLE(ios(15.0)) API_UNAVAILABLE(watchos);
+== os module map (proc.h) ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/include/Darwin_sys.modulemap:98:    header "sys/proc.h"
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/include/Darwin.modulemap:123:      header "os/proc.h"

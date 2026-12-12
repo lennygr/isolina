@@ -1,0 +1,44 @@
+{
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone13"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "99.99"
+    "versionMin" => "26.3"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "framebufferMask" => "9A0C207C-B633-46E3-ACF9-D32963533173"
+  "minRuntimeVersion" => "26.3"
+  "modelIdentifier" => "iPhone18,5"
+  "productClass" => "V159"
+  "representedModelIdentifiers" => [
+    0 => "iPhone18,5"
+  ]
+  "sensorBarImage" => "sensor_bar_class_03"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.staccato" => true
+    "com.apple.hid.touch-screen" => true
+    "com.apple.pearl-id" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.display.resizableScene" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.deviceIdentity" => true
+    "com.apple.display.ambient-overlay" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}

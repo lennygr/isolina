@@ -1,0 +1,8 @@
+C97EA923-E28B-451F-9811-98D8F88F27C2.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_04.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings
