@@ -131,7 +131,12 @@ jobs:
             f=$(find "$SDK/usr/lib/swift/_Concurrency.swiftmodule" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" | head -1)
             grep -nE "public struct ContinuousClock|public func measure" "$f" | head
             echo "== UIKit safe area / screen =="
-            grep -nE "safeAreaInsets;|nativeScale;|nativeBounds;" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIView.h" "$SDK/System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h" | head
+            UIK="$SDK/System/Library/Frameworks/UIKit.framework/Headers"
+            grep -nE "UIEdgeInsets safeAreaInsets|CGFloat nativeScale|CGRect nativeBounds" "$UIK/UIView.h" "$UIK/UIScreen.h" | head
+            grep -nE "beginBackgroundTaskWithName|endBackgroundTask:|UIBackgroundTaskInvalid" "$UIK/UIApplication.h" | head
+            grep -nE "NSArray<UIWindow \*> \*windows|keyWindow" "$UIK/UIWindowScene.h" | head
+            echo "== os module map (proc.h) =="
+            grep -rnE "proc.h" "$SDK/usr/include/os/"*.modulemap "$SDK/usr/include/"*.modulemap 2>/dev/null | head
           } > "$OUT/memory.txt" 2>&1
           cat "$OUT/memory.txt"
       - name: Upload
