@@ -41,10 +41,14 @@ def sitting(eyes: str = "open", tail: str = "a", dy: int = 0, squash: bool = Fal
     hy = 13.5 + dy + (1 if squash else 0)          # head centre y
     by = 25.0 + dy                                   # body centre y
     # tail (behind the body)
+    ta = [(20.5, 28.0), (24.5, 27.5), (26.5, 25.0), (26.8, 21.5), (25.8, 19.5)]
+    tb = [(20.5, 28.0), (24.8, 27.8), (27.3, 25.6), (28.3, 22.4), (28.4, 20.0)]
     if tail == "a":
-        tpts = [(20.5, 28.0), (24.5, 27.5), (26.5, 25.0), (26.8, 21.5), (25.8, 19.5)]
+        tpts = ta
+    elif tail == "m":  # halfway: smoother sway at 4 fps
+        tpts = [((xa + xb) / 2, (ya + yb) / 2) for (xa, ya), (xb, yb) in zip(ta, tb)]
     else:
-        tpts = [(20.5, 28.0), (24.8, 27.8), (27.3, 25.6), (28.3, 22.4), (28.4, 20.0)]
+        tpts = tb
     tpts = [(x, y + dy) for x, y in tpts]
     tmask = thick_path(tpts, 1.25)
     part(c, tmask, "w")
@@ -130,7 +134,12 @@ Z_S = ["zzzz", "...z", "..z.", ".z..", "zzzz"]
 Z_L = ["zzzzz", "...z.", "..z..", ".z...", "zzzzz"]
 
 
-def loaf(z: int = 0, breathe: bool = False) -> Canvas:
+Z_PATH = [(Z_S, 21, 14), (Z_S, 25, 8), (Z_L, 26, 2), (Z_L, 27, 0)]
+# 4 fps: the same rise in half-second steps (two z's, 2.5 s loop).
+Z_PATH_FAST = [(Z_S, 21, 14), (Z_S, 21, 11), (Z_S, 25, 8), (Z_S, 25, 6), (Z_L, 26, 2), (Z_L, 26, 1), (Z_L, 27, 0)]
+
+
+def loaf(z: int = 0, breathe: bool = False, zs: list | None = None) -> Canvas:
     """Sleeping pose: a loaf with the head resting on the left."""
     c = Canvas(W, H)
     sq = 0.4 if breathe else 0.0
@@ -169,8 +178,8 @@ def loaf(z: int = 0, breathe: bool = False) -> Canvas:
     # Two z's drift up-right on a 5-frame loop, spawned two frames apart, so the
     # clip loops seamlessly. Each one is either fully inside LOAF_CROP or fully
     # outside it, so the face crop never shows stray strokes.
-    path = [(Z_S, 21, 14), (Z_S, 25, 8), (Z_L, 26, 2), (Z_L, 27, 0)]
-    zs = [path[a] for a in ((z, (z + 3) % 5)) if a < len(path)]
+    if zs is None:
+        zs = [Z_PATH[a] for a in ((z, (z + 3) % 5)) if a < len(Z_PATH)]
     for g, x, y in zs:
         c.stamp(g, x, y)
     return c
@@ -201,6 +210,19 @@ def frames() -> dict[str, Canvas]:
     f["love_4"] = with_fx(sitting(eyes="happy", tail="b", squash=True), [(HEART_S, 28, 1), (HEART_5, 1, 10)])
     for i in range(5):
         f[f"sleep_{i}"] = loaf(z=i, breathe=(i % 2 == 1))
+    # 4 fps in-betweens: tail halfway, breathing with either tail, quick blinks.
+    f["idle_am"] = sitting(tail="m")
+    f["idle_ab"] = sitting(tail="b")
+    f["idle_bm"] = sitting(squash=True, tail="m")
+    f["idle_ba"] = sitting(squash=True, tail="a")
+    f["blink_bm"] = sitting(eyes="closed", squash=True, tail="m")
+    f["blink_am"] = sitting(eyes="closed", tail="m")
+    f["blink_ab"] = sitting(eyes="closed", tail="b")
+    f["twitch_b"] = sitting(ear="twitch", squash=True, tail="b")
+    for i in range(10):
+        s = i // 2
+        zs = [Z_PATH_FAST[a] for a in (s, (s + 5) % 10) if a < len(Z_PATH_FAST)]
+        f[f"sleepf_{i}"] = loaf(breathe=(i % 10 >= 5), zs=zs)
     return f
 
 
@@ -212,6 +234,34 @@ CLIPS = {
     "happy": ["happy_a", "happy_b"],
     "love": ["love_0", "love_1", "love_2", "love_3", "love_4"],
     "sleep": ["sleep_0", "sleep_1", "sleep_2", "sleep_3", "sleep_4"],
+}
+
+
+# Four frames per second, 20 frames (5 s) for the calm clips: breath 2.5 s,
+# tail sway, quarter-second blinks (as the rig pets). The embedded sprite pack
+# keeps the 1 fps CLIPS (its format has no frame rate).
+_BREATH = ["idle_a", "idle_am", "idle_ab", "idle_b", "idle_bm", "idle_ba"]
+_SWAY = [0, 0, 1, 1, 2, 2, 2, 1, 1, 0]
+
+
+def _calm(i: int) -> str:
+    squash = (i % 10) >= 5
+    tail = _SWAY[i % 10]
+    if not squash:
+        return ("idle_a", "idle_am", "idle_ab")[tail]
+    return ("idle_ba", "idle_bm", "idle_b")[tail]
+
+
+_IDLE_FAST = [_calm(i) for i in range(20)]
+_IDLE_FAST[7] = "blink_bm"
+_IDLE_FAST[15] = _IDLE_FAST[16] = "twitch_b"
+_BLINK_FAST = [_calm(i) for i in range(20)]
+for _i in (4, 12, 14):
+    _BLINK_FAST[_i] = {"idle_ab": "blink_ab", "idle_am": "blink_am"}[_BLINK_FAST[_i]]
+CLIPS_FAST = {
+    "idle": _IDLE_FAST,
+    "blink": _BLINK_FAST,
+    "sleep": [f"sleepf_{i % 10}" for i in range(20)],
 }
 
 

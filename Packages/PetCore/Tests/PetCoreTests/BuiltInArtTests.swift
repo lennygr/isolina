@@ -33,6 +33,21 @@ struct BuiltInArtTests {
             for step in clip.steps { #expect(sheet.frames[step] != nil, "\(name) uses missing frame \(step)") }
             #expect(PetBadgeKind(rawValue: clip.badge) != nil)
         }
+        for (name, clip) in sheet.fastClips {
+            for step in clip.steps { #expect(sheet.frames[step] != nil, "\(name) uses missing frame \(step)") }
+            #expect(sheet.clips[name]?.face == clip.face && TimerMaskSchedule.isFastAnimatable(frames: clip.steps.count))
+        }
+    }
+
+    /// Nuvola's calm clips play at 4 fps; sprite packs keep the 1 fps ones.
+    @Test func nuvolaCalmClipsAreFast() throws {
+        let fast = try #require(BuiltInPets.artwork(id: "nuvola"))
+        let slow = try #require(BuiltInPets.artwork(id: "nuvola", fast: false))
+        for kind in [PetAnimationKind.idle, .blink, .sleep] {
+            #expect(fast.clip(kind).fps == TimerMaskSchedule.fastRate && fast.clip(kind).frames.count == 20)
+            #expect(slow.clip(kind).fps == 1)
+        }
+        #expect(fast.clip(.love).fps == 1 && fast.availableAnimations == slow.availableAnimations)
     }
 
     @Test func badgesAnimateEverywhere() {

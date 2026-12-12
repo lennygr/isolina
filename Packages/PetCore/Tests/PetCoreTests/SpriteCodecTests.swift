@@ -4,7 +4,8 @@ import Testing
 
 @Suite("SpriteCodec")
 struct SpriteCodecTests {
-    let art = BuiltInPets.artwork(id: "nuvola")!
+    /// Packs carry the 1 fps clips (as the app sends them).
+    let art = BuiltInPets.artwork(id: "nuvola", fast: false)!
 
     @Test func roundTripKeepsEveryFrame() throws {
         let pack = try SpriteCodec.encode(art)

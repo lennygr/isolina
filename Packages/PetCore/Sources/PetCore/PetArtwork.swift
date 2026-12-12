@@ -52,13 +52,17 @@ public struct PetArtwork: Hashable, Sendable {
 
 extension PetArtwork {
     /// Builds an artwork from a generated pixel-art sheet.
-    public init(sheet: PixelArtSheet) {
+    /// With `fast`, the clips drawn at 4 fps replace their 1 fps version.
+    public init(sheet: PixelArtSheet, fast: Bool = true) {
         var clips: [PetAnimationKind: PetAnimationClip] = [:]
         let blank = PixelSprite(width: sheet.frameSize.width, height: sheet.frameSize.height)
-        for (name, clip) in sheet.clips {
+        for (name, slow) in sheet.clips {
             guard let kind = PetAnimationKind(rawValue: name) else { continue }
+            let quick = fast ? sheet.fastClips[name] : nil
+            let clip = quick ?? slow
             let frames = clip.steps.map { sheet.frames[$0] ?? blank }
-            clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: clip.face)
+            clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: clip.face,
+                                           fps: quick == nil ? 1 : TimerMaskSchedule.fastRate)
         }
         self.init(palette: sheet.palette, frameSize: sheet.frameSize, clips: clips)
     }

@@ -40,15 +40,19 @@ public struct PixelArtSheet: Sendable {
     public let palette: [RGBA]
     public let frameSize: PixelSize
     public let frames: [String: PixelSprite]
+    /// One step per second.
     public let clips: [String: Clip]
+    /// Four steps per second (calm clips with in-between frames), where drawn.
+    public let fastClips: [String: Clip]
 
     public init(symbols: String, palette: [UInt32], frameSize: PixelSize,
-                frames: [String: [String]], clips: [String: Clip]) {
+                frames: [String: [String]], clips: [String: Clip], fastClips: [String: Clip] = [:]) {
         let table = PixelGridDecoder.lookup(symbols: symbols)
         self.palette = palette.map(RGBA.init(hex:))
         self.frameSize = frameSize
         self.frames = frames.mapValues { PixelGridDecoder.sprite(rows: $0, size: frameSize, table: table) }
         self.clips = clips
+        self.fastClips = fastClips
     }
 }
 

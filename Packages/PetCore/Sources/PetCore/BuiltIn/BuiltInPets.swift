@@ -24,12 +24,13 @@ public enum BuiltInPets {
         all.first { $0.id == id }
     }
 
-    public static func artwork(id: String) -> PetArtwork? {
+    /// Without `fast`, every clip at 1 fps: what a sprite pack can carry.
+    public static func artwork(id: String, fast: Bool = true) -> PetArtwork? {
         if id == nuvola.id {
-            var art = PetArtwork(sheet: BuiltInArt.nuvola)
+            var art = PetArtwork(sheet: BuiltInArt.nuvola, fast: fast)
             art.roles = .nuvola
             return art
         }
-        return StarterPets.recipe(id: id).map { PetRig.artwork($0) }
+        return StarterPets.recipe(id: id).map { PetRig.artwork($0, fast: fast) }
     }
 }

@@ -197,7 +197,8 @@ final class PetActivityController {
         var pack: EncodedSpritePack?
         // Rig pets travel as their recipe in the state; sheet pets (Nuvola) as before.
         if pet.recipe == nil {
-            let builtIn = BuiltInPets.artwork(id: pet.id)
+            // Sprite packs have no frame rate: the 1 fps clips.
+            let builtIn = BuiltInPets.artwork(id: pet.id, fast: false)
             let art = builtIn ?? PetArtResolver.placeholder
             // Channel a: keep the App Group copy fresh (built-in pets too, so the
             // channel can be tested from the diagnostics).

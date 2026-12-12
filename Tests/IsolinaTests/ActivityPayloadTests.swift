@@ -6,7 +6,8 @@ import Testing
 /// sprite pack travels inside the attributes (channel b).
 @Suite("Live Activity payload")
 struct ActivityPayloadTests {
-    let art = BuiltInPets.artwork(id: "nuvola")!
+    /// Packs carry the 1 fps clips (as the app sends them).
+    let art = BuiltInPets.artwork(id: "nuvola", fast: false)!
 
     func worstCaseAttributes() throws -> PetActivityAttributes {
         let pack = try SpriteCodec.encodeFitting(art)
