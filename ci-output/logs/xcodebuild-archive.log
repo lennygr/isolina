@@ -1,0 +1,590 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild archive -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination generic/platform=iOS -archivePath build/Isolina.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PetCore: /Users/runner/work/isolina/isolina/Packages/PetCore
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (6 targets)
+    Target 'Isolina' in project 'Isolina'
+        ➜ Explicit dependency on target 'IsolinaWidgets' in project 'Isolina'
+        ➜ Explicit dependency on target 'PetCore-product' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCoreUI-product' in project 'PetCore'
+    Target 'IsolinaWidgets' in project 'Isolina'
+        ➜ Explicit dependency on target 'PetCore-product' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCoreUI-product' in project 'PetCore'
+    Target 'PetCoreUI-product' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCoreUI' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCore' in project 'PetCore'
+    Target 'PetCoreUI' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCore' in project 'PetCore'
+    Target 'PetCore-product' in project 'PetCore'
+        ➜ Explicit dependency on target 'PetCore' in project 'PetCore'
+    Target 'PetCore' in project 'PetCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build /Users/runner/work/isolina/isolina/Shared/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/isolina/isolina/App/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build /Users/runner/work/isolina/isolina/Shared/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 4d61d94296da1ff69581b3624c747936
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/XCBuildData/4d61d94296da1ff69581b3624c747936.xcbuilddata
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/PrecompiledHeaders
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/PrecompiledHeaders
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina-4120f6b1bfc50e88cb46aeec15b0957a-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina-4120f6b1bfc50e88cb46aeec15b0957a-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/ExplicitPrecompiledModules
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/EagerLinkingTBDs/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos
+
+ClangStatCache /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.modulemap (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.modulemap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.DependencyStaticMetadataFileList (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.DependencyMetadataFileList (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI_const_extract_protocols.json (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.SwiftFileList (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.SwiftConstValuesFileList (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.LinkFileList (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI-OutputFileMap.json (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/Objects-normal/arm64/PetCoreUI-OutputFileMap.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/GeneratedModuleMaps-iphoneos/PetCoreUI.modulemap /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.modulemap (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCoreUI-t.build/PetCoreUI.modulemap /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/GeneratedModuleMaps-iphoneos
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.modulemap (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.modulemap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.DependencyStaticMetadataFileList (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.DependencyMetadataFileList (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftFileList (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftConstValuesFileList (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.LinkFileList (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-OutputFileMap.json (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-OutputFileMap.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/GeneratedModuleMaps-iphoneos/PetCore.modulemap /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.modulemap (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/PetCore.modulemap /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/GeneratedModuleMaps-iphoneos
+
+SymLink /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PetCoreUI.o ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/PetCoreUI.o (in target 'PetCoreUI' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    /bin/ln -sfh ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/PetCoreUI.o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PetCoreUI.o
+
+SymLink /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PetCore.o ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/PetCore.o (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Packages/PetCore
+    /bin/ln -sfh ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/PetCore.o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PetCore.o
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets_const_extract_protocols.json (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.SwiftFileList (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.SwiftConstValuesFileList (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.LinkFileList (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets-OutputFileMap.json (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/Objects-normal/arm64/IsolinaWidgets-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.DependencyStaticMetadataFileList (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.DependencyMetadataFileList (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-project-headers.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-own-target-headers.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-generated-files.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-all-target-headers.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-all-non-framework-target-headers.hmap (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/IsolinaWidgets.build/IsolinaWidgets-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina_const_extract_protocols.json (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.SwiftFileList (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.SwiftConstValuesFileList (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.LinkFileList (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina-OutputFileMap.json (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Objects-normal/arm64/Isolina-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.DependencyStaticMetadataFileList (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.DependencyMetadataFileList (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-project-headers.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-own-target-headers.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-generated-files.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-all-target-headers.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-all-non-framework-target-headers.hmap (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/Isolina.build/Release-iphoneos/Isolina.build/Isolina-all-non-framework-target-headers.hmap
+
+SymLink /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/IsolinaWidgets.appex ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/IsolinaWidgets.appex (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    /bin/ln -sfh ../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/IsolinaWidgets.appex /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/IsolinaWidgets.appex
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/IsolinaWidgets.appex (in target 'IsolinaWidgets' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/IsolinaWidgets.appex
+
+SymLink /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/Isolina.app ../../InstallationBuildProductsLocation/Applications/Isolina.app (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    /bin/ln -sfh ../../InstallationBuildProductsLocation/Applications/Isolina.app /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/Isolina.app
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation/Applications/Isolina.app/PlugIns (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation/Applications/Isolina.app/PlugIns
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation/Applications/Isolina.app (in target 'Isolina' from project 'Isolina')
+    cd /Users/runner/work/isolina/isolina
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/InstallationBuildProductsLocation/Applications/Isolina.app
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PackageFrameworks
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/PackageFrameworks
+
+SwiftDriver PetCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PetCore -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64 -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name petcore -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-Swift.h -working-directory /Users/runner/work/isolina/isolina/Isolina.xcodeproj -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation PetCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name PetCore -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -target arm64-apple-ios26.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 6 -I /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64 -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name petcore -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-Swift.h -working-directory /Users/runner/work/isolina/isolina/Isolina.xcodeproj -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-CB9FC5Z75AKOVW5KT7YNPL52N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-3YLR2WNGMZNZPS68KT41YQV37.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-DVJ9KJPP154BNXNLTOQAPDHIQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-DSRY26PJ5IW53IBKO5MP6H0NB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrauth-AMSM43YOO8MOJ45DNT9DD62CK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-8H1KF60S101ZLQ9Q6R5DLCL2U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-9557QTNQT6GQEHOHYRC0NRFZ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-4P3C6BKKSO8XXPQBGNDK4NFAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-D8OZG4UXJFUTA3REXOYBM59S1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-1DF9G16YR4222QRJMDU3AL51L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-A88EU7TTXO83EUWNW6RVG0XPZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-158BMKDTNUETGABSIPSAL9P1P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/sys_types-CACX523C4947NY78HLJDJXGAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-AMQQFRJUI9W46H1U2SL856PNK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/string_h-F2XXDDDK9QRDD2Y5XTM1F3KHS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-E4GV75XJ8JACWCAH65DQOR56L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-7PZ06P96YPTFKG68HEQAPP82L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Darwin-7RMO2FCQV3Y83EREWAZW3I4UP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-6GNH7EZUJAX8OY4KLAE627MQL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_object-8E3A01886YDQ3M7YCYA01H9P7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-2UU4641A8KNXDZXIB0RUKQ1D1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Dispatch-12JFUDF97PRZSI0PL4EDF9L58.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-3KAE0GE7F1J6KTKE5SRB588D0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/XPC-94PIG2R56AWHH37QEWVE8BM7U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-DKQMQMJ9UNWIZC2CP6GSMXAJ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Security-EHQAE9TWVBDWQ6OTGDXMOSYCN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Foundation-EIKFE7JGQI46Z9C2MCIXBOZIT.pcm
+
+SwiftCompile normal arm64 Compiling\ BuiltInPets.swift,\ NuvolaArt.generated.swift,\ IslandStroll.swift,\ LiveActivityPolicy.swift,\ PetArtwork.swift,\ PetLibrary.swift,\ PetModels.swift,\ Pixel.swift,\ PixelArtSheet.swift,\ ProvisioningProfile.swift,\ PetRecipe.swift,\ PetRig+Clips.swift,\ PetRig.swift,\ PetStyleRenderer.swift,\ RigCanvas.swift,\ RigPalette.swift,\ StarterPets.swift,\ SpriteCodec.swift,\ TimerMaskSchedule.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/BuiltInPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/LiveActivityPolicy.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetArtwork.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetLibrary.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetModels.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Pixel.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PixelArtSheet.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/ProvisioningProfile.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRecipe.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig+Clips.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetStyleRenderer.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigCanvas.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigPalette.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/StarterPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/SpriteCodec.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/TimerMaskSchedule.swift /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-6GNH7EZUJAX8OY4KLAE627MQL.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/sys_types-CACX523C4947NY78HLJDJXGAF.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-DKQMQMJ9UNWIZC2CP6GSMXAJ7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-DSRY26PJ5IW53IBKO5MP6H0NB.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-2UU4641A8KNXDZXIB0RUKQ1D1.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-D8OZG4UXJFUTA3REXOYBM59S1.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-158BMKDTNUETGABSIPSAL9P1P.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-AMQQFRJUI9W46H1U2SL856PNK.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-4P3C6BKKSO8XXPQBGNDK4NFAY.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-DVJ9KJPP154BNXNLTOQAPDHIQ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/XPC-94PIG2R56AWHH37QEWVE8BM7U.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-3YLR2WNGMZNZPS68KT41YQV37.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-A88EU7TTXO83EUWNW6RVG0XPZ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrauth-AMSM43YOO8MOJ45DNT9DD62CK.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Dispatch-12JFUDF97PRZSI0PL4EDF9L58.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-1DF9G16YR4222QRJMDU3AL51L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-CB9FC5Z75AKOVW5KT7YNPL52N.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Foundation-EIKFE7JGQI46Z9C2MCIXBOZIT.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-E4GV75XJ8JACWCAH65DQOR56L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-7PZ06P96YPTFKG68HEQAPP82L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-3KAE0GE7F1J6KTKE5SRB588D0.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_object-8E3A01886YDQ3M7YCYA01H9P7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-9557QTNQT6GQEHOHYRC0NRFZ7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/string_h-F2XXDDDK9QRDD2Y5XTM1F3KHS.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Security-EHQAE9TWVBDWQ6OTGDXMOSYCN.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-8H1KF60S101ZLQ9Q6R5DLCL2U.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Darwin-7RMO2FCQV3Y83EREWAZW3I4UP.pcm /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-dependencies-1.json (in target 'PetCore' from project 'PetCore')
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:21:19: error: type 'IslandStroll.Pose' does not conform to protocol 'Equatable'
+ 19 |     }
+ 20 | 
+ 21 |     public struct Pose: Equatable, Sendable {
+    |                   |- error: type 'IslandStroll.Pose' does not conform to protocol 'Equatable'
+    |                   `- note: add stubs for conformance
+ 22 |         public var center: CGPoint
+    |                    `- note: stored property type 'CGPoint' does not conform to protocol 'Equatable', preventing synthesized conformance of 'IslandStroll.Pose' to 'Equatable'
+ 23 |         public var kind: PetAnimationKind
+ 24 |         /// Seconds into the clip.
+
+Swift.==:1:24: note: candidate would match if 'IslandStroll.Pose' conformed to 'RawRepresentable'
+1 | @inlinable public func == <T>(lhs: T, rhs: T) -> Bool where T : RawRepresentable, T.RawValue : Equatable
+  |                        `- note: candidate would match if 'IslandStroll.Pose' conformed to 'RawRepresentable'
+
+Swift.FloatingPoint.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to 'FloatingPoint'
+1 | protocol FloatingPoint {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to 'FloatingPoint'
+3 | 
+
+Swift.BinaryInteger.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to 'BinaryInteger'
+1 | protocol BinaryInteger {
+2 | public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to 'BinaryInteger'
+3 | 
+
+Swift._Pointer.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to '_Pointer'
+1 | protocol _Pointer {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to '_Pointer'
+3 | 
+
+Swift._Pointer.==:2:31: note: candidate would match if 'IslandStroll.Pose' conformed to '_Pointer'
+1 | protocol _Pointer {
+2 | @inlinable public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : _Pointer}
+  |                               `- note: candidate would match if 'IslandStroll.Pose' conformed to '_Pointer'
+3 | 
+
+Swift.Strideable.==:2:31: note: candidate would match if 'IslandStroll.Pose' conformed to 'Strideable'
+1 | protocol Strideable {
+2 | @inlinable public static func == (x: Self, y: Self) -> Bool}
+  |                               `- note: candidate would match if 'IslandStroll.Pose' conformed to 'Strideable'
+3 | 
+
+Swift.StringProtocol.==:2:31: note: candidate would match if 'IslandStroll.Pose' conformed to 'StringProtocol'
+1 | protocol StringProtocol {
+2 | @inlinable public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol}
+  |                               `- note: candidate would match if 'IslandStroll.Pose' conformed to 'StringProtocol'
+3 | 
+
+Swift.SIMD.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to 'SIMD'
+1 | protocol SIMD {
+2 | public static func == (a: Self, b: Self) -> Bool}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to 'SIMD'
+3 | 
+
+Foundation.AttributedStringProtocol.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to 'AttributedStringProtocol'
+1 | protocol AttributedStringProtocol {
+2 | public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to 'AttributedStringProtocol'
+3 | 
+
+Foundation._BridgedStoredNSError.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to '_BridgedStoredNSError'
+1 | protocol _BridgedStoredNSError {
+2 | public static func == (lhs: Self, rhs: Self) -> Bool}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to '_BridgedStoredNSError'
+3 | 
+
+CoreFoundation._CFObject.==:2:20: note: candidate would match if 'IslandStroll.Pose' conformed to '_CFObject'
+1 | protocol _CFObject {
+2 | public static func == (left: Self, right: Self) -> Bool}
+  |                    `- note: candidate would match if 'IslandStroll.Pose' conformed to '_CFObject'
+3 | 
+
+Swift.Equatable.==:2:13: note: protocol requires function '==' with type '(borrowing IslandStroll.Pose, borrowing IslandStroll.Pose) -> Bool'
+1 | protocol Equatable {
+2 | static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool}
+  |             `- note: protocol requires function '==' with type '(borrowing IslandStroll.Pose, borrowing IslandStroll.Pose) -> Bool'
+3 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:63:34: error: value of type 'CGRect' has no member 'maxY'
+ 61 |     // MARK: - Geometry
+ 62 | 
+ 63 |     var belowY: CGFloat { island.maxY + Self.belowGap + size / 2 }
+    |                                  `- error: value of type 'CGRect' has no member 'maxY'
+ 64 | 
+ 65 |     /// Below the island: `f` = 0 at its left end, 1 at its right end.
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:67:27: error: value of type 'CGRect' has no member 'minX'
+ 65 |     /// Below the island: `f` = 0 at its left end, 1 at its right end.
+ 66 |     func below(_ f: Double) -> CGPoint {
+ 67 |         CGPoint(x: island.minX + size / 2 + CGFloat(f) * max(0, island.width - size), y: belowY)
+    |                           `- error: value of type 'CGRect' has no member 'minX'
+ 68 |     }
+ 69 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:67:72: error: value of type 'CGRect' has no member 'width'
+ 65 |     /// Below the island: `f` = 0 at its left end, 1 at its right end.
+ 66 |     func below(_ f: Double) -> CGPoint {
+ 67 |         CGPoint(x: island.minX + size / 2 + CGFloat(f) * max(0, island.width - size), y: belowY)
+    |                                                                        `- error: value of type 'CGRect' has no member 'width'
+ 68 |     }
+ 69 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:42: error: value of type 'CGRect' has no member 'maxX'
+ 71 |     func side(right: Bool) -> CGPoint {
+ 72 |         let dx = Self.sideGap + size / 2
+ 73 |         return CGPoint(x: right ? island.maxX + dx : island.minX - dx, y: island.midY + 2)
+    |                                          `- error: value of type 'CGRect' has no member 'maxX'
+ 74 |     }
+ 75 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:61: error: value of type 'CGRect' has no member 'minX'
+ 71 |     func side(right: Bool) -> CGPoint {
+ 72 |         let dx = Self.sideGap + size / 2
+ 73 |         return CGPoint(x: right ? island.maxX + dx : island.minX - dx, y: island.midY + 2)
+    |                                                             `- error: value of type 'CGRect' has no member 'minX'
+ 74 |     }
+ 75 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:82: error: value of type 'CGRect' has no member 'midY'
+ 71 |     func side(right: Bool) -> CGPoint {
+ 72 |         let dx = Self.sideGap + size / 2
+ 73 |         return CGPoint(x: right ? island.maxX + dx : island.minX - dx, y: island.midY + 2)
+    |                                                                                  `- error: value of type 'CGRect' has no member 'midY'
+ 74 |     }
+ 75 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:78:33: error: value of type 'CGRect' has no member 'maxY'
+ 76 |     /// Inside the island (masked out), right above `x`.
+ 77 |     func inside(_ x: CGFloat) -> CGPoint {
+ 78 |         CGPoint(x: x, y: island.maxY - size / 2 - 2)
+    |                                 `- error: value of type 'CGRect' has no member 'maxY'
+ 79 |     }
+ 80 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:95:22: error: argument passed to call that takes no arguments
+ 93 |         let width = 376 / nativeScale, height = 110 / nativeScale
+ 94 |         let top = (safeTop * nativeScale - 144) / nativeScale
+ 95 |         return CGRect(x: (windowWidth - width) / 2, y: top, width: width, height: height)
+    |                      `- error: argument passed to call that takes no arguments
+ 96 |     }
+ 97 | 
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:154:30: error: referencing operator function '!=' on 'BinaryInteger' requires that 'CGPoint' conform to 'BinaryInteger'
+152 |             last = act
+153 |             let spot = self.spot(for: act, rng: &rng)
+154 |             if i > 0 || spot != here {
+    |                              `- error: referencing operator function '!=' on 'BinaryInteger' requires that 'CGPoint' conform to 'BinaryInteger'
+155 |                 segments.append(walk(from: here, to: spot))
+156 |             }
+
+Swift.BinaryInteger:1:11: note: where 'Self' = 'CGPoint'
+1 | extension BinaryInteger {
+  |           `- note: where 'Self' = 'CGPoint'
+2 |     public static func != (lhs: Self, rhs: Self) -> Bool
+3 |     public static func <= (lhs: Self, rhs: Self) -> Bool
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:158:69: error: value of type 'CGRect' has no member 'midX'
+156 |             }
+157 |             here = spot
+158 |             let facingLeft = act == .wave ? false : spot.x > island.midX
+    |                                                                     `- error: value of type 'CGRect' has no member 'midX'
+159 |             segments.append(Segment(duration: duration(of: act, rng: &rng),
+160 |                                     move: .act(act, at: spot, facingLeft: facingLeft)))
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:240:47: error: value of type 'CGRect' has no member 'midX'
+238 |         switch segment.move {
+239 |         case .hidden:
+240 |             return Pose(center: inside(island.midX), kind: kind(.idle), clipTime: u, facingLeft: false,
+    |                                               `- error: value of type 'CGRect' has no member 'midX'
+241 |                         upsideDown: false, phase: .hidden)
+242 |         case .peek(let x):
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:273:82: error: type 'CGPoint' has no member 'zero'
+271 |         let pairs = Array(zip(points, points.dropFirst()))
+272 |         let total = pairs.reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
+273 |         guard total > 0, let first = pairs.first else { return (points.first ?? .zero, 0) }
+    |                                                                                  `- error: type 'CGPoint' has no member 'zero'
+274 |         var left = k * total
+275 |         var dx = first.1.x - first.0.x
+Failed frontend command:
+
+SwiftCompile normal arm64 (in target 'PetCore' from project 'PetCore')
+    cd /Users/runner/work/isolina/isolina/Isolina.xcodeproj
+    
+
+/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/BuiltInPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/LiveActivityPolicy.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetArtwork.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetLibrary.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetModels.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Pixel.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PixelArtSheet.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/ProvisioningProfile.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRecipe.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig+Clips.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetStyleRenderer.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigCanvas.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigPalette.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/StarterPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/SpriteCodec.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/TimerMaskSchedule.swift -supplementary-output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/supplementaryOutputs-1 -emit-localized-strings -emit-localized-strings-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64 -target arm64-apple-ios26.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -I /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/Developer/Library/Frameworks -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/isolina/isolina/Isolina.xcodeproj -file-compilation-dir /Users/runner/work/isolina/isolina/Isolina.xcodeproj -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name PetCore -package-name petcore -const-gather-protocols-file /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.1 -target-sdk-version 27.1 -target-sdk-name iphoneos27.1 -in-process-plugin-server-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -parse-as-library -num-threads 3 -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/BuiltInPets.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/NuvolaArt.generated.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/IslandStroll.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/LiveActivityPolicy.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetArtwork.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetLibrary.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetModels.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/Pixel.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PixelArtSheet.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/ProvisioningProfile.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRecipe.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRig+Clips.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRig.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetStyleRenderer.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/RigCanvas.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/RigPalette.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/StarterPets.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/SpriteCodec.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/TimerMaskSchedule.o -debug-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore.swiftmodule -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/BuiltInPets.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/NuvolaArt.generated.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/IslandStroll.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/LiveActivityPolicy.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetArtwork.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetLibrary.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetModels.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/Pixel.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PixelArtSheet.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/ProvisioningProfile.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRecipe.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRig+Clips.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetRig.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetStyleRenderer.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/RigCanvas.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/RigPalette.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/StarterPets.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/SpriteCodec.o -index-unit-output-path /PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/TimerMaskSchedule.o
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/ExplicitPrecompiledModules
+
+** ARCHIVE FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 (in target 'PetCore' from project 'PetCore')
+	SwiftCompile normal arm64 Compiling\ BuiltInPets.swift,\ NuvolaArt.generated.swift,\ IslandStroll.swift,\ LiveActivityPolicy.swift,\ PetArtwork.swift,\ PetLibrary.swift,\ PetModels.swift,\ Pixel.swift,\ PixelArtSheet.swift,\ ProvisioningProfile.swift,\ PetRecipe.swift,\ PetRig+Clips.swift,\ PetRig.swift,\ PetStyleRenderer.swift,\ RigCanvas.swift,\ RigPalette.swift,\ StarterPets.swift,\ SpriteCodec.swift,\ TimerMaskSchedule.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/BuiltInPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/LiveActivityPolicy.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetArtwork.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetLibrary.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetModels.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Pixel.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PixelArtSheet.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/ProvisioningProfile.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRecipe.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig+Clips.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetStyleRenderer.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigCanvas.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigPalette.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/StarterPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/SpriteCodec.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/TimerMaskSchedule.swift /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/27.1/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-6GNH7EZUJAX8OY4KLAE627MQL.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/sys_types-CACX523C4947NY78HLJDJXGAF.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-DKQMQMJ9UNWIZC2CP6GSMXAJ7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-DSRY26PJ5IW53IBKO5MP6H0NB.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-2UU4641A8KNXDZXIB0RUKQ1D1.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-D8OZG4UXJFUTA3REXOYBM59S1.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-158BMKDTNUETGABSIPSAL9P1P.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-AMQQFRJUI9W46H1U2SL856PNK.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-4P3C6BKKSO8XXPQBGNDK4NFAY.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-DVJ9KJPP154BNXNLTOQAPDHIQ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/XPC-94PIG2R56AWHH37QEWVE8BM7U.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-3YLR2WNGMZNZPS68KT41YQV37.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-A88EU7TTXO83EUWNW6RVG0XPZ.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrauth-AMSM43YOO8MOJ45DNT9DD62CK.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Dispatch-12JFUDF97PRZSI0PL4EDF9L58.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-1DF9G16YR4222QRJMDU3AL51L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-CB9FC5Z75AKOVW5KT7YNPL52N.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Foundation-EIKFE7JGQI46Z9C2MCIXBOZIT.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-E4GV75XJ8JACWCAH65DQOR56L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-7PZ06P96YPTFKG68HEQAPP82L.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-3KAE0GE7F1J6KTKE5SRB588D0.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_object-8E3A01886YDQ3M7YCYA01H9P7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-9557QTNQT6GQEHOHYRC0NRFZ7.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/string_h-F2XXDDDK9QRDD2Y5XTM1F3KHS.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Security-EHQAE9TWVBDWQ6OTGDXMOSYCN.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-8H1KF60S101ZLQ9Q6R5DLCL2U.pcm /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Darwin-7RMO2FCQV3Y83EREWAZW3I4UP.pcm /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Intermediates.noindex/ArchiveIntermediates/Isolina/IntermediateBuildFilesPath/PetCore.build/Release-iphoneos/PetCore-t.build/Objects-normal/arm64/PetCore-dependencies-1.json (in target 'PetCore' from project 'PetCore')
+	Archiving project Isolina with scheme Isolina
+(3 failures)

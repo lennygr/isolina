@@ -1,0 +1,90 @@
+Building for debugging...
+[Planning deferred tasks]
+[1 / 1]
+[2 / 14] PetCore
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/isolina/isolina/Packages
+    
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:21:19: [1;31merror: [1;39mtype 'IslandStroll.Pose' does not conform to protocol 'Equatable'[0;0m
+ [0;36m19 |[0;0m     }
+ [0;36m20 |[0;0m 
+ [0;36m21 |[0;0m     public struct Pose: Equatable, Sendable {
+    [0;36m|[0;0m                   |- [1;31merror: [1;39mtype 'IslandStroll.Pose' does not conform to protocol 'Equatable'[0;0m
+    [0;36m|[0;0m                   `- [1;39mnote: [1;39madd stubs for conformance[0;0m
+ [0;36m22 |[0;0m         public var center: CGPoint
+    [0;36m|[0;0m                    `- [1;39mnote: [1;39mstored property type 'CGPoint' does not conform to protocol 'Equatable', preventing synthesized conformance of 'IslandStroll.Pose' to 'Equatable'[0;0m
+ [0;36m23 |[0;0m         public var kind: PetAnimationKind
+ [0;36m24 |[0;0m         /// Seconds into the clip.
+
+Swift.==:1:24: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'RawRepresentable'[0;0m
+[0;36m1 |[0;0m @inlinable public func == <T>(lhs: T, rhs: T) -> Bool where T : RawRepresentable, T.RawValue : Equatable
+  [0;36m|[0;0m                        `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'RawRepresentable'[0;0m
+
+Swift.FloatingPoint.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'FloatingPoint'[0;0m
+[0;36m1 |[0;0m protocol FloatingPoint {
+[0;36m2 |[0;0m public static func == (lhs: Self, rhs: Self) -> Bool}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'FloatingPoint'[0;0m
+[0;36m3 |[0;0m 
+
+Swift.BinaryInteger.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'BinaryInteger'[0;0m
+[0;36m1 |[0;0m protocol BinaryInteger {
+[0;36m2 |[0;0m public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'BinaryInteger'[0;0m
+[0;36m3 |[0;0m 
+
+Swift._Pointer.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_Pointer'[0;0m
+[0;36m1 |[0;0m protocol _Pointer {
+[0;36m2 |[0;0m public static func == (lhs: Self, rhs: Self) -> Bool}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_Pointer'[0;0m
+[0;36m3 |[0;0m 
+
+Swift._Pointer.==:2:31: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_Pointer'[0;0m
+[0;36m1 |[0;0m protocol _Pointer {
+[0;36m2 |[0;0m @inlinable public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : _Pointer}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_Pointer'[0;0m
+[0;36m3 |[0;0m 
+
+Swift.Strideable.==:2:31: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'Strideable'[0;0m
+[0;36m1 |[0;0m protocol Strideable {
+[0;36m2 |[0;0m @inlinable public static func == (x: Self, y: Self) -> Bool}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'Strideable'[0;0m
+[0;36m3 |[0;0m 
+
+Swift.StringProtocol.==:2:31: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'StringProtocol'[0;0m
+[0;36m1 |[0;0m protocol StringProtocol {
+[0;36m2 |[0;0m @inlinable public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'StringProtocol'[0;0m
+[0;36m3 |[0;0m 
+
+Swift.SIMD.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'SIMD'[0;0m
+[0;36m1 |[0;0m protocol SIMD {
+[0;36m2 |[0;0m public static func == (a: Self, b: Self) -> Bool}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'SIMD'[0;0m
+[0;36m3 |[0;0m 
+
+Foundation.AttributedStringProtocol.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'AttributedStringProtocol'[0;0m
+[0;36m1 |[0;0m protocol AttributedStringProtocol {
+[0;36m2 |[0;0m public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to 'AttributedStringProtocol'[0;0m
+[0;36m3 |[0;0m 
+
+Foundation._BridgedStoredNSError.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_BridgedStoredNSError'[0;0m
+[0;36m1 |[0;0m protocol _BridgedStoredNSError {
+[0;36m2 |[0;0m public static func == (lhs: Self, rhs: Self) -> Bool}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_BridgedStoredNSError'[0;0m
+[0;36m3 |[0;0m 
+
+CoreFoundation._CFObject.==:2:20: [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_CFObject'[0;0m
+[0;36m1 |[0;0m protocol _CFObject {
+[0;36m2 |[0;0m public static func == (left: Self, right: Self) -> Bool}
+  [0;36m|[0;0m                    `- [1;39mnote: [1;39mcandidate would match if 'IslandStroll.Pose' conformed to '_CFObject'[0;0m
+[0;36m3 |[0;0m 
+
+Swift.Equatable.==:2:13: [1;39mnote: [1;39mprotocol requires function '==' with type '(borrowing IslandStroll.Pose, borrowing IslandStroll.Pose) -> Bool'[0;0m
+[0;36m1 |[0;0m protocol Equatable {
+[0;36m2 |[0;0m static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool}
+  [0;36m|[0;0m             `- [1;39mnote: [1;39mprotocol requires function '==' with type '(borrowing IslandStroll.Pose, borrowing IslandStroll.Pose) -> Bool'[0;0m
+[0;36m3 |[0;0m 
+Failed frontend command:
+/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/BuiltInPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/LiveActivityPolicy.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetArtwork.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetLibrary.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PetModels.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Pixel.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/PixelArtSheet.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/ProvisioningProfile.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRecipe.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig+Clips.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetRig.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/PetStyleRenderer.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigCanvas.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/RigPalette.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Rig/StarterPets.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/SpriteCodec.swift /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/TimerMaskSchedule.swift -target arm64-apple-macos15.0 -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Products/Debug -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Products/Debug -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/isolina/isolina/Packages -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/isolina/isolina/Packages -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a34621a33692987793de5955334bf0a0a8.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Products/Debug/include -Xcc -I/Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name PetCore -package-name petcore -const-gather-protocols-file /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore.swiftdoc -emit-module-source-info-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore.swiftsourceinfo -emit-objc-header-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore-Swift.h -serialize-diagnostics-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore-primary-emit-module.dia -emit-dependencies-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore-primary-emit-module.d -parse-as-library -o /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore.swiftmodule -emit-abi-descriptor-path /Users/runner/work/isolina/isolina/Packages/PetCore/.build/out/Intermediates.noindex/PetCore.build/Debug/PetCore-t.build/Objects-normal/arm64/PetCore.abi.json
+[6 / 18] PetCore
+error: Build failed

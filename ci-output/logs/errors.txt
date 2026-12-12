@@ -1,0 +1,36 @@
+	Testing cancelled because the build failed.
+    [0;36m|[0;0m                   |- [1;31merror: [1;39mtype 'IslandStroll.Pose' does not conform to protocol 'Equatable'[0;0m
+    |                                                                                  `- error: type 'CGPoint' has no member 'zero'
+    |                                                                                  `- error: value of type 'CGRect' has no member 'midY'
+    |                                                                        `- error: value of type 'CGRect' has no member 'width'
+    |                                                                     `- error: value of type 'CGRect' has no member 'midX'
+    |                                                             `- error: value of type 'CGRect' has no member 'minX'
+    |                                               `- error: value of type 'CGRect' has no member 'midX'
+    |                                          `- error: value of type 'CGRect' has no member 'maxX'
+    |                                  `- error: value of type 'CGRect' has no member 'maxY'
+    |                                 `- error: value of type 'CGRect' has no member 'maxY'
+    |                              `- error: referencing operator function '!=' on 'BinaryInteger' requires that 'CGPoint' conform to 'BinaryInteger'
+    |                           `- error: value of type 'CGRect' has no member 'minX'
+    |                      `- error: argument passed to call that takes no arguments
+    |                   |- error: type 'IslandStroll.Pose' does not conform to protocol 'Equatable'
+** ARCHIVE FAILED **
+** TEST FAILED **
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:154:30: error: referencing operator function '!=' on 'BinaryInteger' requires that 'CGPoint' conform to 'BinaryInteger'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:158:69: error: value of type 'CGRect' has no member 'midX'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:21:19: [1;31merror: [1;39mtype 'IslandStroll.Pose' does not conform to protocol 'Equatable'[0;0m
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:21:19: error: type 'IslandStroll.Pose' does not conform to protocol 'Equatable'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:240:47: error: value of type 'CGRect' has no member 'midX'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:273:82: error: type 'CGPoint' has no member 'zero'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:63:34: error: value of type 'CGRect' has no member 'maxY'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:67:27: error: value of type 'CGRect' has no member 'minX'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:67:72: error: value of type 'CGRect' has no member 'width'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:42: error: value of type 'CGRect' has no member 'maxX'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:61: error: value of type 'CGRect' has no member 'minX'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:73:82: error: value of type 'CGRect' has no member 'midY'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:78:33: error: value of type 'CGRect' has no member 'maxY'
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/IslandStroll.swift:95:22: error: argument passed to call that takes no arguments
+error: Build failed
+error: fatalError
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/runner/work/isolina/isolina/Packages
+Testing failed:
+The following build commands failed:
