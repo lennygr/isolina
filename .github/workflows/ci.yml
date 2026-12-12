@@ -113,6 +113,11 @@ jobs:
           fi
           xcrun simctl io "$UDID" screenshot build/sim/99-final.png
           [ -f build/sim/00-geometry.png ] && python3 Tools/ci/measure_island.py build/sim/00-geometry.png | tee build/sim/island.json
+          # Widget cost (Widgets/WidgetPerf.swift): drawing time and memory of every render.
+          xcrun simctl spawn "$UDID" log show --last 40m --style compact \
+            --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
+            > build/logs/widget-perf.txt 2>&1
+          python3 Tools/ci/summarize_perf.py build/logs/widget-perf.txt | tee build/sim/widget-perf.md
           # Diagnostics pages at half size (text stays readable).
           for f in build/sim/0[1-7]*.png; do [ -f "$f" ] && sips -Z 1311 "$f" > /dev/null; done
           ls -la build/sim
@@ -175,6 +180,7 @@ jobs:
             echo "- island screenshots: ${{ steps.uitest.outcome }}"
             echo "- archive: ${{ steps.archive.outcome }}"
             echo "- ipa: ${{ steps.ipa.outcome }}"
+            echo "- $(head -1 build/sim/widget-perf.md 2>/dev/null || echo 'widget: n/a')"
           } > "$OUT/README.md"
           git config user.name "isolina-ci"
           git config user.email "isolina-ci@users.noreply.github.com"

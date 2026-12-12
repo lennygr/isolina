@@ -9,12 +9,12 @@ import WidgetKit
 struct PetLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PetActivityAttributes.self) { context in
-            LockScreenSlot(model: PetIslandModel(attributes: context.attributes, state: context.state,
-                                                 isStale: context.isStale))
+            LockScreenSlot(model: WidgetPerf.model(context.attributes, context.state, isStale: context.isStale,
+                                                   slot: "lock"))
                 .activityBackgroundTint(Color(hex: 0xFFEAF3))
                 .activitySystemActionForegroundColor(Theme.plum)
         } dynamicIsland: { context in
-            let model = PetIslandModel(attributes: context.attributes, state: context.state, isStale: context.isStale)
+            let model = WidgetPerf.model(context.attributes, context.state, isStale: context.isStale, slot: "island")
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     IslandExpandedLeading(model)

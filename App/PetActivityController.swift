@@ -2,6 +2,7 @@ import ActivityKit
 import Foundation
 import Observation
 import PetCore
+import UIKit
 
 /// Owns the pet's Live Activity: start, stop, animation changes and the 8 hour
 /// limit (scheduled successor, foreground refresh, wake notification).
@@ -130,6 +131,23 @@ final class PetActivityController {
                                     settings: settings)
         }
         refresh()
+    }
+
+    /// UI tests (CI, `uiTestPerfSweep`): a rig pet in every style, in calm and
+    /// lively clips, one update every 2.5 s, so the widget logs its drawing
+    /// time and memory. Keeps running while the test shows the island.
+    func perfSweep() async {
+        guard let current, let recipe = StarterPets.recipe(id: "scintilla") else { return }
+        let task = UIApplication.shared.beginBackgroundTask(withName: "perf-sweep", expirationHandler: nil)
+        for style in PetRenderStyle.allCases {
+            for kind in [PetAnimationKind.idle, .sleep, .run] {
+                var state = makeState(animation: kind, epoch: Date())
+                state.pet = PetPayload(id: "scintilla", name: "Scintilla", style: style, recipe: recipe)
+                await ActivityService.update(id: current.id, state: state)
+                try? await Task.sleep(for: .seconds(2.5))
+            }
+        }
+        UIApplication.shared.endBackgroundTask(task)
     }
 
     /// Settings live in the activity attributes: restart to apply them.

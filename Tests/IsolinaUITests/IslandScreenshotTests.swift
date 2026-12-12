@@ -161,6 +161,25 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Widget cost: the app cycles a rig pet through the styles and some clips
+    /// (`uiTestPerfSweep`) while the island shows it; the widget logs drawing
+    /// time and memory, collected by the workflow (`log show`).
+    @MainActor
+    func testWidgetPerf() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestAutoStart", "YES", "-uiTestPerfSweep", "YES"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        XCUIDevice.shared.press(.home)
+        for i in 1...9 {
+            pause(2.5)
+            shot("50-perf-\(i)")
+        }
+        app.terminate()
+    }
+
     @MainActor
     private func openDiagnostics(_ app: XCUIApplication) {
         let tab = app.tabBars.buttons["Impostazioni"]

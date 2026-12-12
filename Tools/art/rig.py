@@ -814,8 +814,8 @@ def clips(r: Recipe) -> dict[str, list[Pose]]:
 
 
 def clips_fast(r: Recipe) -> dict[str, list[Pose]]:
-    """Four poses per second, 8-frame loops (2 s): the quarter-second timer masks.
-    Calm animations (idle, blink, sleep, tired, stretch) stay at one per second."""
+    """Four poses per second: the quarter-second timer masks. Lively animations
+    loop over 8 frames (2 s), calm ones (idle, blink, sleep, tired, stretch) over 20 (5 s)."""
     food = FOODS_BY_SPECIES.get(r.species, "cookie")
     fw = len(FOOD_GLYPHS[food][0])
     fpos = (16 - fw // 2, 18)
@@ -873,6 +873,55 @@ def clips_fast(r: Recipe) -> dict[str, list[Pose]]:
         Pose(eyes="happy" if i % 4 < 2 else "heart", paws="hold", squash=(i % 2),
              head_dx=(-1 if i % 4 == 1 else (1 if i % 4 == 3 else 0)), fx=hearts[i])
         for i in range(8)
+    ]
+    out.update(calm_fast())
+    return out
+
+
+def z_drift_fast(i: int) -> tuple:
+    """Two z's rising every half second on a 2.5 s loop (frame `i` at 4 fps)."""
+    path = [("z_s", 23, 12), ("z_s", 24, 10), ("z_s", 25, 7), ("z_s", 25, 5), ("z_l", 26, 2), ("z_l", 26, 1),
+            ("z_l", 27, 0)]
+    s = (i // 2) % 10
+    return tuple(path[a] for a in (s, (s + 5) % 10) if a < len(path))
+
+
+def calm_fast() -> dict[str, list[Pose]]:
+    """The calm animations at four poses per second, 20 frames (5 s): slow breath
+    (2.5 s), tail sway, quarter-second blinks."""
+    breath = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1] * 2
+    sway = [0, 0, 1, 1, 2, 2, 2, 1, 1, 0] * 2
+    base = [Pose(squash=breath[i], tail=sway[i]) for i in range(20)]
+    out: dict[str, list[Pose]] = {}
+    idle = list(base)
+    idle[7] = Pose(squash=1, tail=1, eyes="closed")
+    idle[15] = idle[16] = Pose(squash=1, tail=2, ears="twitch")
+    out["idle"] = idle
+    blink = list(base)
+    for i in (4, 12, 14):
+        blink[i] = Pose(squash=breath[i], tail=sway[i], eyes="closed")
+    out["blink"] = blink
+    out["sleep"] = [Pose(eyes="closed", ears="droop", head_dy=1, squash=breath[i], tail=1, fx=z_drift_fast(i))
+                    for i in range(20)]
+    half = dict(eyes="half", ears="droop", head_dy=1)
+    nod = Pose(eyes="closed", ears="droop", head_dy=2, squash=1)
+    yawn = Pose(eyes="closed", ears="droop", head_dy=1, mouth="yawn", paws="hold")
+    out["tired"] = [
+        Pose(**half), Pose(**half), Pose(squash=1, **half), Pose(squash=1, **half),
+        Pose(**half), Pose(eyes="closed", ears="droop", head_dy=1), nod, nod,
+        nod, Pose(**half), Pose(**half), yawn,
+        yawn, yawn, Pose(squash=1, fx=(("sweat", 25, 6),), **half), Pose(squash=1, fx=(("sweat", 25, 6),), **half),
+        Pose(squash=1, fx=(("sweat", 25, 7),), **half), Pose(fx=(("sweat", 25, 8),), **half), Pose(**half),
+        Pose(**half),
+    ]
+    a = Pose()
+    reach = Pose(squash=-1, paws="cheer1", eyes="closed", ears="perk")
+    top = Pose(squash=-1, dy=-1, paws="cheer2", eyes="closed", mouth="yawn", ears="perk")
+    out["stretch"] = [
+        a, a, a, Pose(squash=1), reach, reach, top, top,
+        top, top, reach, Pose(squash=1, eyes="happy", mouth="smile", tail=1),
+        Pose(eyes="happy", mouth="smile", tail=2), Pose(squash=1, eyes="happy", mouth="smile", tail=1),
+        Pose(eyes="happy", mouth="smile"), a, a, Pose(eyes="closed"), a, a,
     ]
     return out
 

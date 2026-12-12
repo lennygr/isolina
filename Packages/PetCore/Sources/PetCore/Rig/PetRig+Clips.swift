@@ -83,8 +83,8 @@ extension PetRig {
         return out
     }
 
-    /// Four poses per second, 8-frame loops (2 s) for the lively animations.
-    /// The calm ones (idle, blink, sleep, tired, stretch) are not here.
+    /// Four poses per second: 8-frame loops (2 s) for the lively animations,
+    /// 20-frame loops (5 s) for the calm ones (idle, blink, sleep, tired, stretch).
     public static func fastPoses(_ r: PetRecipe) -> [PetAnimationKind: [RigPose]] {
         let held = heldFood(r)
         var out: [PetAnimationKind: [RigPose]] = [:]
@@ -148,6 +148,61 @@ extension PetRig {
             RigPose(headDX: i % 4 == 1 ? -1 : (i % 4 == 3 ? 1 : 0), squash: i % 2,
                     eyes: i % 4 < 2 ? .happy : .heart, paws: .hold, fx: hearts[i])
         }
+        out.merge(calmFastPoses()) { _, calm in calm }
+        return out
+    }
+
+    /// Two z's rising every half second on a 2.5 s loop (frame `i` at 4 fps).
+    static func zDriftFast(_ i: Int) -> [RigEffect] {
+        let path = [RigEffect(.zS, 23, 12), RigEffect(.zS, 24, 10), RigEffect(.zS, 25, 7), RigEffect(.zS, 25, 5),
+                    RigEffect(.zL, 26, 2), RigEffect(.zL, 26, 1), RigEffect(.zL, 27, 0)]
+        let s = (i / 2) % 10
+        return [s, (s + 5) % 10].compactMap { $0 < path.count ? path[$0] : nil }
+    }
+
+    /// The calm animations at four poses per second, 20 frames (5 s): slow
+    /// breath (2.5 s), tail sway, quarter-second blinks.
+    static func calmFastPoses() -> [PetAnimationKind: [RigPose]] {
+        let breath = Array(repeating: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], count: 2).flatMap { $0 }
+        let sway = Array(repeating: [0, 0, 1, 1, 2, 2, 2, 1, 1, 0], count: 2).flatMap { $0 }
+        let base = (0..<20).map { RigPose(squash: breath[$0], tail: sway[$0]) }
+        var out: [PetAnimationKind: [RigPose]] = [:]
+        var idle = base
+        idle[7] = RigPose(squash: 1, eyes: .closed, tail: 1)
+        idle[15] = RigPose(squash: 1, ears: .twitch, tail: 2)
+        idle[16] = idle[15]
+        out[.idle] = idle
+        var blink = base
+        for i in [4, 12, 14] {
+            blink[i] = RigPose(squash: breath[i], eyes: .closed, tail: sway[i])
+        }
+        out[.blink] = blink
+        out[.sleep] = (0..<20).map { i in
+            RigPose(headDY: 1, squash: breath[i], eyes: .closed, ears: .droop, tail: 1, fx: zDriftFast(i))
+        }
+        func half(squash: Int = 0, fx: [RigEffect] = []) -> RigPose {
+            RigPose(headDY: 1, squash: squash, eyes: .half, ears: .droop, fx: fx)
+        }
+        let nod = RigPose(headDY: 2, squash: 1, eyes: .closed, ears: .droop)
+        let yawn = RigPose(headDY: 1, eyes: .closed, mouth: .yawn, ears: .droop, paws: .hold)
+        let sweat = { (y: Int) in [RigEffect(.sweat, 25, y)] }
+        out[.tired] = [
+            half(), half(), half(squash: 1), half(squash: 1),
+            half(), RigPose(headDY: 1, eyes: .closed, ears: .droop), nod, nod,
+            nod, half(), half(), yawn,
+            yawn, yawn, half(squash: 1, fx: sweat(6)), half(squash: 1, fx: sweat(6)),
+            half(squash: 1, fx: sweat(7)), half(fx: sweat(8)), half(),
+            half(),
+        ]
+        let a = RigPose()
+        let reach = RigPose(squash: -1, eyes: .closed, ears: .perk, paws: .cheer1)
+        let top = RigPose(dy: -1, squash: -1, eyes: .closed, mouth: .yawn, ears: .perk, paws: .cheer2)
+        out[.stretch] = [
+            a, a, a, RigPose(squash: 1), reach, reach, top, top,
+            top, top, reach, RigPose(squash: 1, eyes: .happy, mouth: .smile, tail: 1),
+            RigPose(eyes: .happy, mouth: .smile, tail: 2), RigPose(squash: 1, eyes: .happy, mouth: .smile, tail: 1),
+            RigPose(eyes: .happy, mouth: .smile), a, a, RigPose(eyes: .closed), a, a,
+        ]
         return out
     }
 
@@ -159,8 +214,8 @@ extension PetRig {
         return PixelRect(x: 4, y: max(0, min(10, top)), width: 24, height: 22)
     }
 
-    /// The animations of a recipe (all, or `kinds`). With `fast`, the lively ones
-    /// play at 4 fps; the others, and all of them without `fast`, at 1 fps.
+    /// The animations of a recipe (all, or `kinds`): at 4 fps, or at 1 fps
+    /// without `fast`.
     public static func artwork(_ r: PetRecipe, fast: Bool = true, kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
         var poses = poses(r)
         var fps: [PetAnimationKind: Int] = [:]

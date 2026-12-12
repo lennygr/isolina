@@ -36,6 +36,9 @@ struct IsolinaApp: App {
                     // UI tests: a fresh activity at every launch (replaces the previous one).
                     if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) {
                         await controller.start()
+                        if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPerfSweep) {
+                            await controller.perfSweep()
+                        }
                     }
                     await controller.appBecameActive()
                 }

@@ -17,6 +17,8 @@ struct AppSettings: Sendable {
         static let walk = "settings.walk"
         /// UI tests (CI): start the Live Activity at launch.
         static let uiTestAutoStart = "uiTestAutoStart"
+        /// UI tests (CI): cycle the island through styles and clips (widget cost).
+        static let uiTestPerfSweep = "uiTestPerfSweep"
         /// UI tests (CI): Live Activity with empty compact views (island measure).
         static let uiTestGeometryProbe = "uiTestGeometryProbe"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
