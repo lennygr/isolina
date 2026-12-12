@@ -383,7 +383,7 @@ final class ThumbnailCache {
               _ style: PetRenderStyle) -> (art: PetArtwork, body: [CGImage], face: [CGImage]) {
         let key = Clip(recipe: recipe, kind: kind, style: style)
         if let last = lastClip, last.key == key { return (last.art, last.body, last.face) }
-        let art = PetRig.artwork(recipe, kinds: [kind])
+        let art = PetRig.artwork(recipe, calmFast: PetRig.calmFast(style), kinds: [kind])
         let clip = art.clip(kind)
         let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: style,
                                            roles: art.roles)

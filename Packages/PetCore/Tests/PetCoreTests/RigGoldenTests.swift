@@ -95,7 +95,16 @@ struct RigGoldenTests {
             #expect(slow.clips.values.allSatisfy { $0.fps == 1 })
             let one = PetRig.artwork(r, kinds: [.love])
             #expect(Array(one.clips.keys) == [.love])
+            // Clay: calm clips at 1 fps, the lively ones still at 4.
+            let clay = PetRig.artwork(r, calmFast: PetRig.calmFast(.claySticker))
+            for kind in PetAnimationKind.allCases {
+                let calm = PetRig.calmKinds.contains(kind)
+                #expect(clay.clip(kind).fps == (calm ? 1 : art.clip(kind).fps), "\(id) \(kind)")
+                if calm { #expect(clay.clip(kind) == slow.clip(kind), "\(id) \(kind)") }
+            }
         }
+        #expect(PetRig.calmKinds == [.idle, .blink, .sleep, .tired, .stretch])
+        #expect(PetRig.calmFast(.pixelKawaii) && PetRig.calmFast(.softPastel) && !PetRig.calmFast(.claySticker))
     }
 
     /// A recipe is all the Live Activity needs: it must stay small.

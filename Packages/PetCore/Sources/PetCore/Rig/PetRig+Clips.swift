@@ -214,13 +214,22 @@ extension PetRig {
         return PixelRect(x: 4, y: max(0, min(10, top)), width: 24, height: 22)
     }
 
+    /// The calm animations of `calmFastPoses`.
+    public static let calmKinds = Set(calmFastPoses().keys)
+
+    /// Whether the calm animations run at 4 fps in `style`. Clay (drawn 4x,
+    /// with a sticker border) keeps them at 1 fps: with them at 4 fps its
+    /// widget peaked at about 30 MB in CI, the memory limit.
+    public static func calmFast(_ style: PetRenderStyle) -> Bool { style != .claySticker }
+
     /// The animations of a recipe (all, or `kinds`): at 4 fps, or at 1 fps
-    /// without `fast`.
-    public static func artwork(_ r: PetRecipe, fast: Bool = true, kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
+    /// without `fast` (only the calm ones without `calmFast`).
+    public static func artwork(_ r: PetRecipe, fast: Bool = true, calmFast: Bool = true,
+                               kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
         var poses = poses(r)
         var fps: [PetAnimationKind: Int] = [:]
         if fast {
-            for (kind, list) in fastPoses(r) {
+            for (kind, list) in fastPoses(r) where calmFast || !calmKinds.contains(kind) {
                 poses[kind] = list
                 fps[kind] = TimerMaskSchedule.fastRate
             }

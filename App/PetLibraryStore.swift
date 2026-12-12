@@ -79,9 +79,10 @@ final class PetLibraryStore {
     // MARK: Drawings (cached: the rig draws every frame from the recipe)
 
     func artwork(_ entry: PetLibrary.Entry) -> PetArtwork {
-        let key = CacheKey(id: entry.id, recipe: entry.recipe)
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, style: entry.style)
         if let hit = artCache[key] { return hit }
-        let art = entry.recipe.map { PetRig.artwork($0) } ?? BuiltInPets.artwork(id: entry.id)
+        let art = entry.recipe.map { PetRig.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
+            ?? BuiltInPets.artwork(id: entry.id)
             ?? PetArtResolver.placeholder
         if artCache.count > 64 { artCache.removeAll() }
         artCache[key] = art
