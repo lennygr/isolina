@@ -8,6 +8,7 @@ struct HomeView: View {
     @Environment(PetLibraryStore.self) private var store
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
     @AppStorage(AppSettings.Key.mode) private var mode: PetAnimationMode = .timer
+    @AppStorage(AppSettings.Key.walk) private var walk = true
     @State private var animation: PetAnimationKind = .idle
     @State private var cheering = false
     @State private var hearts: [HeartSpark] = []
@@ -40,6 +41,8 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 32)
+                // Room under the island for the wandering pet.
+                .padding(.top, walk ? 34 : 0)
             }
             .scrollIndicators(.hidden)
             .background(CandyBackground())

@@ -15,6 +15,14 @@ import UIKit
 struct IslandGeometry: Equatable {
     /// Island in points, in portrait window coordinates.
     var rect: CGRect
+    var source: Source
+
+    enum Source: Equatable {
+        /// Measured (or inferred) for this model.
+        case table
+        /// Model not in the table: estimated from the top safe area.
+        case estimate
+    }
 
     struct Pixels: Equatable {
         var width: CGFloat
@@ -48,119 +56,177 @@ struct IslandGeometry: Equatable {
 
     @MainActor static func current(windowWidth: CGFloat) -> IslandGeometry? {
         guard UIDevice.current.userInterfaceIdiom == .phone,
-              let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen else { return nil }
+              let scene = UIApplication.shared.connectedScenes.first(where: { $0 is UIWindowScene }) as? UIWindowScene
+        else { return nil }
+        let scale = scene.screen.nativeScale
         let model = DeviceInfo.model
-        guard let px = byModel[model] ?? sameAs[model].flatMap({ byModel[$0] }) else { return nil }
-        let scale = screen.nativeScale
-        let size = CGSize(width: px.width / scale, height: px.height / scale)
-        return IslandGeometry(rect: CGRect(x: (windowWidth - size.width) / 2, y: px.top / scale,
-                                           width: size.width, height: size.height))
+        if let px = byModel[model] ?? sameAs[model].flatMap({ byModel[$0] }) {
+            let size = CGSize(width: px.width / scale, height: px.height / scale)
+            return IslandGeometry(rect: CGRect(x: (windowWidth - size.width) / 2, y: px.top / scale,
+                                               width: size.width, height: size.height), source: .table)
+        }
+        let safeTop = scene.keyWindow?.safeAreaInsets.top ?? scene.windows.first?.safeAreaInsets.top ?? 0
+        return IslandStroll.estimatedIsland(windowWidth: windowWidth, safeTop: safeTop, nativeScale: scale)
+            .map { IslandGeometry(rect: $0, source: .estimate) }
     }
 }
 
-/// "Walk mode": with the app open iOS hides our Live Activity, so the pet
-/// comes out of the real Dynamic Island, sits next to it, walks under it to
-/// the other side and hides again. 60 fps, purely decorative, no touches.
+/// "Pet giramondo": with the app open iOS hides our Live Activity, so the
+/// pet comes out of the real Dynamic Island, walks around it and does
+/// something next to it (`IslandStroll`). Tapping it gets a heart; with
+/// Reduce Motion it sits still next to the island. Diagnostics can outline
+/// where the app thinks the island is.
 struct IslandWalkOverlay: View {
     let pet: PetLibrary.Entry
+    /// The wandering pet (Settings).
+    let walks: Bool
+    /// Diagnostics: draw where the app thinks the island is.
+    let outline: Bool
     @Environment(PetLibraryStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var epoch = Date()
+    @Environment(\.displayScale) private var displayScale
+    @State private var start = Date()
+    @State private var seed = IslandWalkOverlay.initialSeed
+    @State private var reaction: Date?
+    /// Seconds the stroll stood still for earlier hearts.
+    @State private var pausedBefore: Double = 0
+    @State private var taps = 0
+
+    static let reactionLength = 1.6
+
+    /// UI tests pick the stroll; otherwise a new one at every launch.
+    static var initialSeed: UInt64 {
+        let fixed = UserDefaults.standard.integer(forKey: AppSettings.Key.uiTestWalkSeed)
+        return fixed > 0 ? UInt64(fixed) : UInt64.random(in: 1...UInt64.max)
+    }
 
     var body: some View {
         GeometryReader { geo in
             if let island = IslandGeometry.current(windowWidth: geo.size.width) {
-                let sit = store.images(pet, .idle)
-                let hop = store.images(pet, .happy)
-                if reduceMotion {
-                    sprite(sit.first, flipped: false)
-                        .position(WalkPath.seat(.right, island: island.rect))
-                } else {
-                    TimelineView(.animation) { context in
-                        let pose = WalkPath.pose(at: context.date.timeIntervalSince(epoch), island: island.rect)
-                        let frames = pose.hopping ? hop : sit
-                        let index = frames.isEmpty ? 0 : Int(pose.frameClock * (pose.hopping ? 6 : 2)) % frames.count
-                        sprite(frames.isEmpty ? nil : frames[index], flipped: pose.facingLeft)
-                            .position(pose.center)
-                    }
+                ZStack(alignment: .topLeading) {
+                    if outline { IslandOutline(rect: island.rect) }
+                    if walks { stroller(island.rect, in: geo.size) }
                 }
             }
         }
         .ignoresSafeArea()
-        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
-    private func sprite(_ image: CGImage?, flipped: Bool) -> some View {
-        PixelImageView(image, size: CGSize(width: WalkPath.size, height: WalkPath.size))
-            .scaleEffect(x: flipped ? -1 : 1, y: 1)
+    /// The pet, masked out where the island is (it disappears inside it).
+    private func stroller(_ island: CGRect, in size: CGSize) -> some View {
+        let art = store.artwork(pet)
+        // Crisp: a whole number of screen pixels per art pixel, about 128 px (42.7 pt at 3x).
+        let pixels = CGFloat(store.images(pet, .idle).first?.width ?? 32)
+        let side = pixels * max(1, (128 / pixels).rounded()) / displayScale
+        let stroll = IslandStroll(island: island, size: side, kinds: Set(art.availableAnimations), seed: seed)
+        return Group {
+            if reduceMotion {
+                TimelineView(.periodic(from: start, by: 0.25)) { context in
+                    sprite(stroll, art, at: context.date, side: side, still: true)
+                }
+            } else {
+                TimelineView(.animation) { context in
+                    sprite(stroll, art, at: context.date, side: side, still: false)
+                }
+            }
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
+        .mask { IslandCutout(island: island).fill(style: FillStyle(eoFill: true)) }
+        .sensoryFeedback(.impact(weight: .light), trigger: taps)
+    }
+
+    @ViewBuilder
+    private func sprite(_ stroll: IslandStroll, _ art: PetArtwork, at date: Date, side: CGFloat,
+                        still: Bool) -> some View {
+        let sinceTap = reaction.map { date.timeIntervalSince($0) }
+        let reacting = sinceTap.flatMap { $0 >= 0 && $0 < Self.reactionLength ? $0 : nil }
+        let paused = pausedBefore + min(Self.reactionLength, max(0, sinceTap ?? 0))
+        let pose = still ? stroll.restingPose : stroll.pose(at: date.timeIntervalSince(start) - paused)
+        if pose.visible {
+            let kind: PetAnimationKind = reacting == nil ? pose.kind : stroll.kinds.contains(.love) ? .love : .happy
+            let frames = store.images(pet, kind)
+            let clip = art.clip(kind)
+            // Walking moves at least 4 frames per second, even with 1 fps art.
+            let fps = Double(pose.phase == .walking ? max(4, clip.fps) : clip.fps)
+            let time = reacting ?? pose.clipTime
+            let index = still || frames.isEmpty ? 0 : Int(time * fps) % frames.count
+            ZStack(alignment: .topLeading) {
+                PixelImageView(frames.isEmpty ? nil : frames[index], size: CGSize(width: side, height: side))
+                    .scaleEffect(x: pose.facingLeft ? -1 : 1, y: pose.upsideDown ? -1 : 1)
+                    .contentShape(Rectangle())
+                    .onTapGesture { tapped() }
+                if let reacting {
+                    heart(after: reacting, side: side, below: pose.upsideDown, still: still)
+                }
+            }
+            .offset(x: snap(pose.center.x - side / 2), y: snap(pose.center.y - side / 2))
+        }
+    }
+
+    /// A pixel heart rising (and fading) from the pet's head.
+    private func heart(after t: Double, side: CGFloat, below: Bool, still: Bool) -> some View {
+        let size = 48 / displayScale
+        let k = still ? 0 : t / Self.reactionLength
+        let rise = CGFloat(k) * 22
+        let y = below ? side + 2 + rise : -size - 2 - rise
+        return PixelImageView(IslandWalkOverlay.heartImage, size: CGSize(width: size, height: size))
+            .opacity(still ? 1 : 1 - k * k)
+            .offset(x: snap((side - size) / 2), y: snap(y))
+            .allowsHitTesting(false)
+    }
+
+    private static let heartImage: CGImage? = PetBadges.frames(.heart).first
+        .flatMap { SpriteImage.cgImages([$0], palette: PetBadges.palette).first }
+
+    private func tapped() {
+        let now = Date()
+        if let reaction {
+            if now.timeIntervalSince(reaction) < Self.reactionLength { return }
+            pausedBefore += Self.reactionLength
+        }
+        reaction = now
+        taps += 1
+    }
+
+    /// On the screen's pixel grid: the sprite stays crisp.
+    private func snap(_ v: CGFloat) -> CGFloat {
+        (v * displayScale).rounded() / displayScale
     }
 }
 
-/// The walk, as a pure function of time (16 s loop).
-enum WalkPath {
-    static let size: CGFloat = 32
-    static let period: Double = 16
+/// Everything but the island and the screen above it: inside the island the
+/// pet is hidden even where the black outline is a little off.
+struct IslandCutout: Shape {
+    let island: CGRect
 
-    enum Side { case left, right }
-
-    struct Pose {
-        var center: CGPoint
-        var hopping: Bool
-        var facingLeft: Bool
-        var frameClock: Double
+    func path(in rect: CGRect) -> Path {
+        var path = Path(rect)
+        let band = CGRect(x: island.minX, y: rect.minY - 1, width: island.width,
+                          height: island.maxY - rect.minY + 1)
+        let radius = island.height / 2
+        path.addPath(UnevenRoundedRectangle(bottomLeadingRadius: radius, bottomTrailingRadius: radius).path(in: band))
+        return path
     }
+}
 
-    /// Sitting next to the island, vertically centred on it.
-    static func seat(_ side: Side, island r: CGRect) -> CGPoint {
-        let dx = size / 2 + 4
-        return CGPoint(x: side == .right ? r.maxX + dx : r.minX - dx, y: r.midY)
-    }
+/// Diagnostics: where the app thinks the island is. A pale fill inside and a
+/// ring just outside: when the geometry is right, the black island covers the
+/// fill and an even ring shows around it.
+struct IslandOutline: View {
+    let rect: CGRect
 
-    /// Inside the island, hidden behind the black pill drawn by iOS: 9 pt in
-    /// from the edge, in case an inferred width is a little off.
-    static func hidden(_ side: Side, island r: CGRect) -> CGPoint {
-        let inset = size / 2 + 9
-        return CGPoint(x: side == .right ? r.maxX - inset : r.minX + inset, y: r.midY)
-    }
-
-    static func pose(at t: Double, island r: CGRect) -> Pose {
-        let u = t.truncatingRemainder(dividingBy: period)
-        let below = r.maxY + size / 2 + 6
-        func mix(_ a: CGPoint, _ b: CGPoint, _ k: Double) -> CGPoint {
-            let e = k * k * (3 - 2 * k)
-            return CGPoint(x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e)
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Capsule()
+                .fill(Theme.rose.opacity(0.45))
+                .frame(width: rect.width, height: rect.height)
+                .offset(x: rect.minX, y: rect.minY)
+            Capsule()
+                .strokeBorder(Theme.rose, lineWidth: 1.5)
+                .frame(width: rect.width + 5, height: rect.height + 5)
+                .offset(x: rect.minX - 2.5, y: rect.minY - 2.5)
         }
-        func hop(_ p: CGPoint, _ k: Double, height: Double = 6) -> CGPoint {
-            CGPoint(x: p.x, y: p.y - abs(sin(k * .pi * 4)) * height)
-        }
-        switch u {
-        case ..<1.2:
-            let k = u / 1.2
-            return Pose(center: hop(mix(hidden(.right, island: r), seat(.right, island: r), k), k, height: 4),
-                        hopping: true, facingLeft: false, frameClock: u)
-        case ..<5:
-            return Pose(center: seat(.right, island: r), hopping: false, facingLeft: true, frameClock: u)
-        case ..<8.5:
-            let k = (u - 5) / 3.5
-            let start = seat(.right, island: r), end = seat(.left, island: r)
-            let p: CGPoint
-            if k < 0.2 {
-                p = mix(start, CGPoint(x: start.x, y: below), k / 0.2)
-            } else if k < 0.8 {
-                p = mix(CGPoint(x: start.x, y: below), CGPoint(x: end.x, y: below), (k - 0.2) / 0.6)
-            } else {
-                p = mix(CGPoint(x: end.x, y: below), end, (k - 0.8) / 0.2)
-            }
-            return Pose(center: hop(p, k * 3), hopping: true, facingLeft: true, frameClock: u)
-        case ..<12.5:
-            return Pose(center: seat(.left, island: r), hopping: false, facingLeft: false, frameClock: u)
-        case ..<13.7:
-            let k = (u - 12.5) / 1.2
-            return Pose(center: hop(mix(seat(.left, island: r), hidden(.left, island: r), k), k, height: 4),
-                        hopping: true, facingLeft: false, frameClock: u)
-        default:
-            return Pose(center: hidden(.right, island: r), hopping: false, facingLeft: false, frameClock: u)
-        }
+        .allowsHitTesting(false)
     }
 }

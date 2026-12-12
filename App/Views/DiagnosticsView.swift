@@ -14,6 +14,9 @@ struct DiagnosticsView: View {
     @State private var checks = PulseFonts.checks + PulseFonts.fastChecks
     @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
     @AppStorage(AppSettings.Key.fpsProbe) private var fpsProbe = false
+    @AppStorage(AppSettings.Key.walk) private var walk = true
+    @AppStorage(AppSettings.Key.islandOutline) private var islandOutline = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let side: CGFloat = 24
     private let period = 2
 
@@ -34,6 +37,8 @@ struct DiagnosticsView: View {
             } header: {
                 Text("This iPhone")
             }
+
+            wanderingPet
 
             Section {
                 Toggle("Smoothness test in the island", isOn: $fpsProbe)
@@ -157,6 +162,34 @@ struct DiagnosticsView: View {
         .padding(.vertical, 2)
     }
 
+    /// Why the wandering pet may not show: model, island found or estimated,
+    /// where it is, and an outline to compare with the real island.
+    private var wanderingPet: some View {
+        let geometry = IslandGeometry.current(windowWidth: DeviceInfo.windowWidth)
+        return Section {
+            LabeledContent("Model") { Text(verbatim: DeviceInfo.modelIdentifier) }
+            LabeledContent("Island geometry") {
+                switch geometry?.source {
+                case .table: Text("Model table")
+                case .estimate: Text("Estimated from the screen")
+                case nil: Text("Not found")
+                }
+            }
+            if let r = geometry?.rect {
+                LabeledContent("Island (points)") {
+                    Text(verbatim: String(format: "x %.1f · y %.1f · %.1f × %.1f", r.minX, r.minY, r.width, r.height))
+                }
+            }
+            LabeledContent("In Settings") { if walk { Text("Turned on") } else { Text("Turned off") } }
+            LabeledContent("Reduce Motion") { if reduceMotion { Text("Turned on") } else { Text("Turned off") } }
+            Toggle("Show island outline", isOn: $islandOutline)
+        } header: {
+            Text("Wandering pet")
+        } footer: {
+            Text("The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.")
+        }
+    }
+
     private func describe(_ registration: PulseFonts.Registration) -> String {
         guard let code = registration.errorCode else { return "✓ registered now" }
         return "\(registration.ok ? "✓" : "✗") \(code) \(registration.errorText ?? "")"
@@ -230,6 +263,12 @@ enum DeviceInfo {
     }
 
     static var modelIdentifier: String { isSimulator ? model + " (simulator)" : model }
+
+    /// Width of the app's window (portrait, full screen).
+    @MainActor static var windowWidth: CGFloat {
+        (UIApplication.shared.connectedScenes.first(where: { $0 is UIWindowScene }) as? UIWindowScene)?
+            .screen.bounds.width ?? 0
+    }
 
     @MainActor static var screen: String {
         guard let screen = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.screen else { return "?" }

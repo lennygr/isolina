@@ -131,12 +131,12 @@
         }
       }
     },
-    "Animated: about one frame per second, using only public APIs. Still: one pose, saves a little battery.": {
+    "Animated: up to four frames per second, using only public APIs. Still: one pose, saves a little battery.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Animata: circa un fotogramma al secondo, solo con API pubbliche. Ferma: una sola posa, risparmia un po' di batteria."
+            "value": "Animata: fino a quattro fotogrammi al secondo, solo con API pubbliche. Ferma: una sola posa, risparmia un po' di batteria."
           }
         }
       }
@@ -631,6 +631,16 @@
         }
       }
     },
+    "Estimated from the screen": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimata dallo schermo"
+          }
+        }
+      }
+    },
     "Eyes": {
       "localizations": {
         "it": {
@@ -831,6 +841,16 @@
         }
       }
     },
+    "In Settings": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelle impostazioni"
+          }
+        }
+      }
+    },
     "In the island": {
       "localizations": {
         "it": {
@@ -857,6 +877,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra lo stesso test, dove A, B e D devono lampeggiare."
+          }
+        }
+      }
+    },
+    "Island (points)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isola (punti)"
+          }
+        }
+      }
+    },
+    "Island geometry": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geometria dell'isola"
           }
         }
       }
@@ -1101,6 +1141,16 @@
         }
       }
     },
+    "Model table": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabella dei modelli"
+          }
+        }
+      }
+    },
     "Mouse": {
       "localizations": {
         "it": {
@@ -1227,6 +1277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non disponibile"
+          }
+        }
+      }
+    },
+    "Not found": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non trovata"
           }
         }
       }
@@ -1451,6 +1511,16 @@
         }
       }
     },
+    "Reduce Motion": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riduci movimento"
+          }
+        }
+      }
+    },
     "Round": {
       "localizations": {
         "it": {
@@ -1537,6 +1607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambio turno dopo 8 ore: parte alle %@"
+          }
+        }
+      }
+    },
+    "Show island outline": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra contorno isola"
           }
         }
       }
@@ -1811,6 +1891,16 @@
         }
       }
     },
+    "The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contorno è disegnato dove l'app pensa che sia l'isola: se combacia, l'isola nera copre il riempimento rosa e intorno resta un anello uniforme."
+          }
+        }
+      }
+    },
     "The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data.": {
       "localizations": {
         "it": {
@@ -1861,6 +1951,26 @@
         }
       }
     },
+    "Turned off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattivo"
+          }
+        }
+      }
+    },
+    "Turned on": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivo"
+          }
+        }
+      }
+    },
     "Unicorn": {
       "localizations": {
         "it": {
@@ -1891,12 +2001,22 @@
         }
       }
     },
-    "Walks around the island": {
+    "Wandering pet": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passeggia intorno all'isola"
+            "value": "Pet giramondo"
+          }
+        }
+      }
+    },
+    "Wandering pet: with the app open, the pet comes out of the Dynamic Island, walks around it and plays next to it. Tap it for a heart.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet giramondo: con l'app aperta, il pet esce dalla Dynamic Island, ci gira intorno e gioca lì vicino. Toccalo per un cuoricino."
           }
         }
       }
@@ -1957,16 +2077,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Con altre attività"
-          }
-        }
-      }
-    },
-    "With the app open, the pet walks around the real Dynamic Island.": {
-      "localizations": {
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con l'app aperta, il pet passeggia intorno alla vera Dynamic Island."
           }
         }
       }

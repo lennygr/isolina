@@ -13,8 +13,12 @@ struct AppSettings: Sendable {
         static let artChannel = "settings.artChannel"
         static let diagnostics = "settings.diagnostics"
         static let onboardingDone = "settings.onboardingDone"
-        /// The pet walks around the real Dynamic Island while the app is open.
+        /// Wandering pet: it walks around the real Dynamic Island while the app is open.
         static let walk = "settings.walk"
+        /// Diagnostics: outline where the app thinks the island is.
+        static let islandOutline = "diagnostics.islandOutline"
+        /// UI tests (CI): a fixed wandering-pet stroll (seed).
+        static let uiTestWalkSeed = "uiTestWalkSeed"
         /// UI tests (CI): start the Live Activity at launch.
         static let uiTestAutoStart = "uiTestAutoStart"
         /// UI tests (CI): cycle the island through styles and clips (widget cost).

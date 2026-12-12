@@ -118,8 +118,8 @@ jobs:
             --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
             > build/logs/widget-perf.txt 2>&1
           python3 Tools/ci/summarize_perf.py build/logs/widget-perf.txt | tee build/sim/widget-perf.md
-          # Diagnostics pages at half size (text stays readable).
-          for f in build/sim/0[1-7]*.png; do [ -f "$f" ] && sips -Z 1311 "$f" > /dev/null; done
+          # Diagnostics pages, wandering pet and widget-cost shots at half size (text stays readable).
+          for f in build/sim/0[1-7]*.png build/sim/[56]0-*.png; do [ -f "$f" ] && sips -Z 1311 "$f" > /dev/null; done
           ls -la build/sim
           exit $status
 

@@ -6,6 +6,7 @@ import PetCoreUI
 struct RootView: View {
     @State private var showOnboarding = !UserDefaults.standard.bool(forKey: AppSettings.Key.onboardingDone)
     @AppStorage(AppSettings.Key.walk) private var walk = true
+    @AppStorage(AppSettings.Key.islandOutline) private var outline = false
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
     @Environment(PetLibraryStore.self) private var store
 
@@ -21,12 +22,12 @@ struct RootView: View {
         // In the app the island previews animate with code, not with timer masks.
         .environment(\.petLivePreview, true)
         .overlay {
-            if walk && !showOnboarding {
-                IslandWalkOverlay(pet: store.entryOrDefault(id: petID))
+            if (walk || outline) && !showOnboarding {
+                IslandWalkOverlay(pet: store.entryOrDefault(id: petID), walks: walk, outline: outline)
             }
         }
         // The status bar would sit right where the pet walks.
-        .statusBarHidden(walk && !showOnboarding)
+        .statusBarHidden((walk || outline) && !showOnboarding)
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView {
                 UserDefaults.standard.set(true, forKey: AppSettings.Key.onboardingDone)

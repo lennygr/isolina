@@ -161,6 +161,23 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Wandering pet: a fixed stroll with the island outline on. The simulator
+    /// draws no island here, so the outline shows where the pet walks.
+    @MainActor
+    func testWanderingPet() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "YES", "-diagnostics.islandOutline", "YES",
+                                      "-uiTestWalkSeed", "7", "-settings.autoRestart", "NO"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        for i in 1...10 {
+            shot("60-walk-\(i)")
+            pause(1.2)
+        }
+        app.terminate()
+    }
+
     /// Widget cost: the app cycles a rig pet through the styles and some clips
     /// (`uiTestPerfSweep`) while the island shows it; the widget logs drawing
     /// time and memory, collected by the workflow (`log show`).

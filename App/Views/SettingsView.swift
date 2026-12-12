@@ -27,7 +27,7 @@ struct SettingsView: View {
                             Text(modeName(mode)).tag(mode)
                         }
                     }
-                    Toggle("Walks around the island", isOn: $walk)
+                    Toggle("Wandering pet", isOn: $walk)
                 } header: {
                     Text("In the island")
                 } footer: {
@@ -36,8 +36,8 @@ struct SettingsView: View {
                             Text("Animation not available on this iPhone: the pet stays still.")
                                 .foregroundStyle(Theme.rose)
                         }
-                        Text("Animated: about one frame per second, using only public APIs. Still: one pose, saves a little battery.")
-                        Text("With the app open, the pet walks around the real Dynamic Island.")
+                        Text("Animated: up to four frames per second, using only public APIs. Still: one pose, saves a little battery.")
+                        Text("Wandering pet: with the app open, the pet comes out of the Dynamic Island, walks around it and plays next to it. Tap it for a heart.")
                     }
                 }
 
