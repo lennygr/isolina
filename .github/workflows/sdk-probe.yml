@@ -153,6 +153,11 @@ jobs:
               cp "$f" "$OUT/PhotosUI_SwiftUI.swiftinterface"
               grep -nE "struct PhotosPicker|public init|func photosPicker|struct PhotosPickerItem|func loadTransferable|PhotosPickerSelectionBehavior|preferredItemEncoding" "$f" | head -40
             done
+            echo "== Photo pipeline helpers =="
+            grep -nE "initWithCVPixelBuffer:\(CVPixelBufferRef\)|imageWithCVPixelBuffer:\(CVPixelBufferRef\)" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIImage.h" | head -4
+            grep -nE "preparingThumbnailOfSize|UIImageJPEGRepresentation|imageOrientation;|@property.*CGImageRef CGImage" "$UIK/UIImage.h" | head -8
+            grep -nE "PHPickerConfiguration|PHPickerViewController|didFinishPicking|selectionLimit|PHPickerResult" "$SDK/System/Library/Frameworks/PhotosUI.framework/Headers/"*.h | head -12
+            grep -rnE "func loadTransferable<T>\(type: T.Type\) async throws -> T\?|struct PhotosPickerItem" "$OUT/PhotosUI_SwiftUI.swiftinterface" 2>/dev/null | head -4
             echo "== Info.plist camera key in SDK docs =="
             grep -rlE "NSCameraUsageDescription" "$SDK/System/Library/Frameworks/AVFoundation.framework/Headers" 2>/dev/null | head -3
             echo "== Vision joint / point =="
