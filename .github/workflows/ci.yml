@@ -27,7 +27,7 @@ jobs:
   build:
     name: Build, test, IPA, previews
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 120
     defaults:
       run:
         shell: bash
@@ -138,10 +138,13 @@ jobs:
       - name: Widget memory budget (20 MB)
         id: budget
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: |
           set +e
           UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          # The screenshot step's widget process drew many pets: not measured here.
+          pkill -x IsolinaWidgets
+          sleep 2
           START=$(date "+%Y-%m-%d %H:%M:%S")
           # Before every pet the test asks for a fresh widget process: this
           # watcher ends the current one and answers by renaming the request
@@ -157,15 +160,23 @@ jobs:
             done ) &
           WATCH=$!
           # One run for every pet (each xcodebuild run waits for the simulator again).
+          # The CI simulator can hang on a launch (13 minutes, then a failure): a
+          # failed pet runs once more, and xcodebuild is ended before the step's
+          # timeout so that the logs below are always collected.
+          ( sleep 1860; pkill -f "xcodebuild test-without-building" ) &
+          ALARM=$!
           xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release \
             -destination "id=$UDID" \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto \
+            -retry-tests-on-failure -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO > build/logs/xcodebuild-budget.log 2>&1
-          kill "$WATCH"
+          kill "$WATCH" "$ALARM"
           grep -E "Test Case .*(passed|failed)" build/logs/xcodebuild-budget.log
+          # Every pet must be measured: a pet that never ran is not within budget.
+          MEASURED=$(grep -oE "testBudget[A-Za-z]+\]' passed" build/logs/xcodebuild-budget.log | sort -u | wc -l | tr -d ' ')
           cp -R "$HOME/isolina-sim/." build/sim/
           xcrun simctl spawn "$UDID" log show --start "$START" --style compact \
             --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
@@ -174,8 +185,14 @@ jobs:
           xcrun simctl spawn "$UDID" log show --start "$START" --style compact \
             --predicate 'eventMessage CONTAINS "IsolinaWidgets" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memory" OR eventMessage CONTAINS[c] "kill" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "exit" OR eventMessage CONTAINS[c] "terminat")' \
             2>&1 | tail -n 400 > build/logs/widget-budget-lifecycle.txt
-          python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-budget.txt | tee build/sim/widget-budget.md
-          exit ${PIPESTATUS[0]}
+          python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-budget.txt > build/sim/widget-budget.md
+          status=$?
+          { echo "$(head -1 build/sim/widget-budget.md), pets measured: $MEASURED of 4"
+            tail -n +2 build/sim/widget-budget.md; } > build/sim/widget-budget.tmp
+          mv -f build/sim/widget-budget.tmp build/sim/widget-budget.md
+          cat build/sim/widget-budget.md
+          [ "$MEASURED" = 4 ] || status=1
+          exit $status
 
       - name: Archive (unsigned)
         id: archive
