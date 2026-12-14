@@ -230,6 +230,7 @@ final class IslandScreenshotTests: XCTestCase {
 
     @MainActor
     private func budget(pet: String, scenario: String, name: String) {
+        freshWidget()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let app = XCUIApplication()
         app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
@@ -260,6 +261,22 @@ final class IslandScreenshotTests: XCTestCase {
         pause(2.5)
         XCUIDevice.shared.press(.home)
         pause(2)
+    }
+
+    /// Asks the CI watcher (budget step) to end the widget process, so the
+    /// next drawing starts a fresh one; without the watcher it just goes on.
+    private func freshWidget() {
+        guard let dir = outDir else { return }
+        let request = dir.appendingPathComponent("kill-widget")
+        let done = dir.appendingPathComponent("widget-killed")
+        try? FileManager.default.removeItem(at: done)
+        FileManager.default.createFile(atPath: request.path, contents: nil)
+        for _ in 0..<20 where !FileManager.default.fileExists(atPath: done.path) {
+            pause(0.5)
+        }
+        try? FileManager.default.removeItem(at: done)
+        try? FileManager.default.removeItem(at: request)
+        pause(1)
     }
 
     @MainActor

@@ -27,7 +27,7 @@ jobs:
   build:
     name: Build, test, IPA, previews
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash
@@ -121,6 +121,10 @@ jobs:
             --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
             > build/logs/widget-perf.txt 2>&1
           python3 Tools/ci/summarize_perf.py build/logs/widget-perf.txt | tee build/sim/widget-perf.md
+          # Did iOS end the widget process (memory, crash)? The system's own words.
+          xcrun simctl spawn "$UDID" log show --last 40m --style compact \
+            --predicate 'eventMessage CONTAINS "IsolinaWidgets" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memory" OR eventMessage CONTAINS[c] "kill" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "exit" OR eventMessage CONTAINS[c] "terminat")' \
+            2>&1 | tail -n 400 > build/logs/widget-lifecycle.txt
           # Diagnostics pages, wandering pet and widget-cost shots at half size (text stays readable).
           for f in build/sim/0[1-7]*.png build/sim/[56]0-*.png; do [ -f "$f" ] && sips -Z 1311 "$f" > /dev/null; done
           ls -la build/sim
@@ -133,24 +137,41 @@ jobs:
       - name: Widget memory budget (20 MB)
         id: budget
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           set +e
           UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
           START=$(date "+%Y-%m-%d %H:%M:%S")
-          for t in testBudgetNuvola testBudgetClay testBudgetPastelRun; do
-            # A fresh widget process for every pet.
-            pkill -x IsolinaWidgets
-            sleep 2
-            xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release \
-              -destination "id=$UDID" -only-testing:IsolinaUITests/IslandScreenshotTests/$t \
-              CODE_SIGNING_ALLOWED=NO > "build/logs/budget-$t.log" 2>&1
-            echo "$t: $(grep -E "Test Case .*(passed|failed)" "build/logs/budget-$t.log" | tail -n 1)"
-          done
+          # Before every pet the test asks for a fresh widget process: this
+          # watcher ends the current one and answers by renaming the request
+          # (files in the shared screenshot folder; the test tidies them up).
+          SIG="$HOME/isolina-sim"
+          mkdir -p "$SIG"
+          ( while true; do
+              if [ -f "$SIG/kill-widget" ]; then
+                pkill -x IsolinaWidgets
+                mv -f "$SIG/kill-widget" "$SIG/widget-killed"
+              fi
+              sleep 0.5
+            done ) &
+          WATCH=$!
+          # One run for every pet (each xcodebuild run waits for the simulator again).
+          xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release \
+            -destination "id=$UDID" \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
+            CODE_SIGNING_ALLOWED=NO > build/logs/xcodebuild-budget.log 2>&1
+          kill "$WATCH"
+          grep -E "Test Case .*(passed|failed)" build/logs/xcodebuild-budget.log
           cp -R "$HOME/isolina-sim/." build/sim/
           xcrun simctl spawn "$UDID" log show --start "$START" --style compact \
             --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
             > build/logs/widget-budget.txt 2>&1
+          # Did iOS end the widget process (memory, crash)? The system's own words.
+          xcrun simctl spawn "$UDID" log show --start "$START" --style compact \
+            --predicate 'eventMessage CONTAINS "IsolinaWidgets" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memory" OR eventMessage CONTAINS[c] "kill" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "exit" OR eventMessage CONTAINS[c] "terminat")' \
+            2>&1 | tail -n 400 > build/logs/widget-budget-lifecycle.txt
           python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-budget.txt | tee build/sim/widget-budget.md
           exit ${PIPESTATUS[0]}
 
