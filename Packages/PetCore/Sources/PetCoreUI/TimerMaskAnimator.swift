@@ -64,12 +64,21 @@ struct TimerMaskSpriteView: View {
         } else if n > 1, input.fps == 1, TimerMaskSchedule.isAnimatable(cycle: n) {
             ZStack {
                 ForEach(0..<n, id: \.self) { step in
+                    if MaskLab.options.contains("nogeo") {
+                        LabLayer(frames: input.frames, index: step, size: input.size)
+                            .mask {
+                                FixedPulseMask(start: TimerMaskSchedule.timerStart(epoch: input.epoch, step: step,
+                                                                                   cycle: n),
+                                               period: n, side: cell)
+                            }
+                    } else {
                     LabLayer(frames: input.frames, index: step, size: input.size)
                         .mask {
                             PulseMask(start: TimerMaskSchedule.timerStart(epoch: input.epoch, step: step, cycle: n),
                                       period: n)
                                 .frame(width: cell, height: cell)
                         }
+                    }
                 }
             }
             .frame(width: input.size.width, height: input.size.height)

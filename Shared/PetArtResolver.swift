@@ -35,7 +35,7 @@ enum PetArtResolver {
     static func resolve(_ attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) -> ResolvedArt {
         guard let pet = state.pet else { return resolve(attributes) }
         if let recipe = pet.recipe {
-            let calm = PetRig.calmFast(pet.style) || attributes.lab == "r4-calm"
+            let calm = PetRig.calmFast(pet.style) || attributes.lab?.hasPrefix("r4c") == true
             let art = PetRig.artwork(recipe, calmFast: calm, kinds: [state.animation])
             return ResolvedArt(artwork: art, source: .recipe)
         }

@@ -169,6 +169,8 @@ final class PetActivityController {
             Variant(id: "r4-run-diag-trim-smin", pet: "scintilla", style: .pixelKawaii, kind: .run, diag: true),
             Variant(id: "r1-clay-diag", pet: "scintilla", style: .claySticker, kind: .idle, diag: true),
             Variant(id: "r1-clay-diag-trim-smin", pet: "scintilla", style: .claySticker, kind: .idle, diag: true),
+            Variant(id: "n1-diag-trim-smin-nogeo", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "r4c-diag-trim-smin", pet: "scintilla", style: .pixelKawaii, kind: .idle, diag: true),
             Variant(id: "seq-diag", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
             Variant(id: "seq-diag-trim-smin", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
         ]

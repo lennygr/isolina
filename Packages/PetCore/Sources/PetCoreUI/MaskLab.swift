@@ -1,4 +1,5 @@
 import CoreGraphics
+import PetCore
 import SwiftUI
 
 /// CI memory lab (branch memlab only): rendering variants of the timer-mask
@@ -80,5 +81,23 @@ struct LabLayer: View {
         } else {
             PixelImageView(frames[index], size: size)
         }
+    }
+}
+
+/// `PulseMask` without the GeometryReader: the side is known.
+struct FixedPulseMask: View {
+    let start: Date
+    let period: Int
+    let side: CGFloat
+
+    var body: some View {
+        Text(start, style: .timer)
+            .font(.custom(TimerMaskSchedule.fontName(period: period), fixedSize: side))
+            .frame(width: side * 9, height: side, alignment: .trailing)
+            .multilineTextAlignment(.trailing)
+            .offset(x: -side * 8)
+            .frame(width: side, height: side, alignment: .leading)
+            .clipped()
+            .accessibilityHidden(true)
     }
 }
