@@ -16,6 +16,7 @@ LINE = re.compile(r"render slot=(\S+) clip=(\S+) style=(\S+) fps=(\d+) frames=(\
                   r"ms=([\d.]+) footprintMB=([\d.]+) peakMB=([\d.]+)")
 # A moment after the last render: the peak then includes SwiftUI's drawing.
 AFTER = re.compile(r"after footprintMB=([\d.]+) peakMB=([\d.]+)")
+PID = re.compile(r"IsolinaWidgets\[(\d+)")
 
 
 def main() -> int:
@@ -26,16 +27,27 @@ def main() -> int:
         args = args[2:]
     rows = []
     after = []
+    # Widget process -> [first style/clip, renders, footprint max, peak max]
+    processes: dict[str, list] = {}
     with open(args[0], encoding="utf-8", errors="replace") as f:
         for line in f:
+            p = PID.search(line)
+            pid = p.group(1) if p else "?"
             m = LINE.search(line)
             if m:
                 slot, clip, style, fps, frames, unique, ms, mb, peak = m.groups()
                 rows.append((style, clip, int(fps), int(frames), int(unique), float(ms), float(mb), float(peak)))
+                proc = processes.setdefault(pid, [f"{style} {clip}", 0, 0.0, 0.0])
+                proc[1] += 1
+                proc[2] = max(proc[2], float(mb))
+                proc[3] = max(proc[3], float(peak))
                 continue
             m = AFTER.search(line)
             if m:
                 after.append((float(m.group(1)), float(m.group(2))))
+                if pid in processes:
+                    processes[pid][2] = max(processes[pid][2], float(m.group(1)))
+                    processes[pid][3] = max(processes[pid][3], float(m.group(2)))
     if not rows:
         print("widget: no perf lines (the widget did not render, or the log was not collected)")
         return 1 if budget is not None else 0
@@ -60,6 +72,11 @@ def main() -> int:
         print()
         print(f"After the renders ({len(after)}): footprint max {max(a[0] for a in after):.1f} MB, "
               f"peak max {max(a[1] for a in after):.1f} MB")
+    print()
+    print("| widget process | first drawing | renders | footprint max MB | peak MB |")
+    print("|---|---|---|---|---|")
+    for pid, (first, count, mb, peak_mb) in processes.items():
+        print(f"| {pid} | {first} | {count} | {mb:.1f} | {peak_mb:.1f} |")
     return 1 if budget is not None and peak > budget else 0
 
 

@@ -214,6 +214,54 @@ final class IslandScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    // MARK: Memory budget (CI step "Widget memory budget"): one pet per widget
+    // process (the workflow ends the previous process first), Diagnostics on,
+    // the island opened and closed with the app in the background, then the
+    // Lock Screen look. Skipped by the screenshot step.
+
+    @MainActor
+    func testBudgetNuvola() throws { budget(pet: "nuvola", scenario: "pixelKawaii/idle", name: "nuvola") }
+
+    @MainActor
+    func testBudgetClay() throws { budget(pet: "scintilla", scenario: "claySticker/idle", name: "clay") }
+
+    @MainActor
+    func testBudgetPastelRun() throws { budget(pet: "scintilla", scenario: "softPastel/run", name: "pastel-run") }
+
+    @MainActor
+    private func budget(pet: String, scenario: String, name: String) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-settings.diagnostics", "YES", "-settings.petID", pet,
+                                      "-uiTestAutoStart", "YES", "-uiTestScenario", scenario]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        XCUIDevice.shared.press(.home)
+        pause(3)
+        shot("80-budget-\(name)-compact")
+        let island = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034))
+        for i in 1...3 {
+            island.press(forDuration: 1.2)
+            pause(2.5)
+            if i == 1 { shot("81-budget-\(name)-expanded") }
+            XCUIDevice.shared.press(.home)
+            pause(2)
+        }
+        let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.002))
+        top.press(forDuration: 0.1,
+                  thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.7)))
+        pause(3)
+        shot("82-budget-\(name)-lock")
+        XCUIDevice.shared.press(.home)
+        pause(2)
+        island.press(forDuration: 1.2)
+        pause(2.5)
+        XCUIDevice.shared.press(.home)
+        pause(2)
+    }
+
     @MainActor
     private func openDiagnostics(_ app: XCUIApplication) {
         let tab = app.tabBars.buttons["Impostazioni"]

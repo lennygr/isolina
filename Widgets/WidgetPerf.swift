@@ -12,8 +12,33 @@ import PetCoreUI
 enum WidgetPerf {
     private static let log = Logger(subsystem: "com.leonardo.isolina.widgets", category: "perf")
 
-    static func model(_ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
+    /// The island and the Lock Screen draw the same model: built once, so
+    /// both share the frames' images (half the images in memory).
+    private struct Key: Equatable {
+        var id: String
+        var state: PetActivityAttributes.ContentState
+        var isStale: Bool
+    }
+    nonisolated(unsafe) private static var last: (key: Key, model: PetIslandModel)?
+
+    static func model(id: String, _ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
                       isStale: Bool, slot: String) -> PetIslandModel {
+        let key = Key(id: id, state: state, isStale: isStale)
+        lock.lock()
+        let shared = last.flatMap { $0.key == key ? $0.model : nil }
+        lock.unlock()
+        if let shared {
+            let memory = footprint()
+            log.notice("""
+                render slot=\(slot, privacy: .public) clip=\(shared.animation.rawValue, privacy: .public) \
+                style=\((state.pet?.style ?? .pixelKawaii).rawValue, privacy: .public) fps=\(shared.fps) \
+                frames=\(shared.body.count) unique=\(Set(shared.body.map(ObjectIdentifier.init)).count) \
+                ms=0.0 footprintMB=\(memory.now, format: .fixed(precision: 1)) \
+                peakMB=\(memory.peak, format: .fixed(precision: 1)) shared
+                """)
+            logAfter()
+            return shared
+        }
         let clock = ContinuousClock()
         let start = clock.now
         var model = PetIslandModel(attributes: attributes, state: state, isStale: isStale)
@@ -33,6 +58,9 @@ enum WidgetPerf {
             model.footnote = model.footnote.map { "\($0) · \(note)" } ?? note
         }
         logAfter()
+        lock.lock()
+        last = (key, model)
+        lock.unlock()
         return model
     }
 

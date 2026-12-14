@@ -25,6 +25,9 @@ struct AppSettings: Sendable {
         static let uiTestPerfSweep = "uiTestPerfSweep"
         /// UI tests (CI): Live Activity with empty compact views (island measure).
         static let uiTestGeometryProbe = "uiTestGeometryProbe"
+        /// UI tests (CI memory budget): "style/clip" for the active pet from its
+        /// first drawing, e.g. "claySticker/idle".
+        static let uiTestScenario = "uiTestScenario"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
         static let fpsProbe = "diagnostics.fpsProbe"
     }

@@ -35,7 +35,7 @@ struct IsolinaApp: App {
                 Task {
                     // UI tests: a fresh activity at every launch (replaces the previous one).
                     if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) {
-                        await controller.start()
+                        await controller.start(animation: PetActivityController.uiTestScenario() ?? .idle)
                         if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPerfSweep) {
                             await controller.perfSweep()
                         }

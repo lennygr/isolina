@@ -135,6 +135,17 @@ final class PetActivityController {
         refresh()
     }
 
+    /// UI tests (CI memory budget, `uiTestScenario` = "style/clip"): the active
+    /// pet takes that style, and the clip to start with is returned.
+    static func uiTestScenario() -> PetAnimationKind? {
+        guard let text = UserDefaults.standard.string(forKey: AppSettings.Key.uiTestScenario) else { return nil }
+        let parts = text.split(separator: "/").map(String.init)
+        guard parts.count == 2, let style = PetRenderStyle(rawValue: parts[0]),
+              let kind = PetAnimationKind(rawValue: parts[1]) else { return nil }
+        PetLibraryStore.shared.update { $0.setStyle(style, for: AppSettings.current.petID) }
+        return kind
+    }
+
     /// UI tests (CI, `uiTestPerfSweep`): a rig pet in every style, in calm and
     /// lively clips, one update every 2.5 s, so the widget logs its drawing
     /// time and memory. Keeps running while the test shows the island.

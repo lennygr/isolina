@@ -104,6 +104,9 @@ jobs:
           # Release, like the .ipa: the widget draws the soft styles in time.
           xcodebuild test -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination "id=$UDID" \
             -only-testing:IsolinaUITests -skip-testing:IsolinaUITests/IslandScreenshotTests/testFpsProbe \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
             -resultBundlePath build/UITests.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-uitest.log
           status=${PIPESTATUS[0]}
@@ -123,12 +126,33 @@ jobs:
           ls -la build/sim
           exit $status
 
-      # Widget memory: the peak over every render of the UI tests (compact,
-      # expanded and Lock Screen, Diagnostics on) must stay within 20 MB.
+      # Widget memory: one pet per widget process, as on the phone with the
+      # app closed (the island opened and closed, then the Lock Screen look,
+      # Diagnostics on): every peak must stay within 20 MB. The screenshot
+      # step above draws many pets in one process: its peak is only reported.
       - name: Widget memory budget (20 MB)
         id: budget
         continue-on-error: true
-        run: python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-perf.txt > /dev/null
+        timeout-minutes: 15
+        run: |
+          set +e
+          UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          START=$(date "+%Y-%m-%d %H:%M:%S")
+          for t in testBudgetNuvola testBudgetClay testBudgetPastelRun; do
+            # A fresh widget process for every pet.
+            pkill -x IsolinaWidgets
+            sleep 2
+            xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release \
+              -destination "id=$UDID" -only-testing:IsolinaUITests/IslandScreenshotTests/$t \
+              CODE_SIGNING_ALLOWED=NO > "build/logs/budget-$t.log" 2>&1
+            echo "$t: $(grep -E "Test Case .*(passed|failed)" "build/logs/budget-$t.log" | tail -n 1)"
+          done
+          cp -R "$HOME/isolina-sim/." build/sim/
+          xcrun simctl spawn "$UDID" log show --start "$START" --style compact \
+            --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
+            > build/logs/widget-budget.txt 2>&1
+          python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-budget.txt | tee build/sim/widget-budget.md
+          exit ${PIPESTATUS[0]}
 
       - name: Archive (unsigned)
         id: archive
@@ -186,9 +210,10 @@ jobs:
             echo "- simulator tests: ${{ steps.simtest.outcome }}"
             echo "- island screenshots: ${{ steps.uitest.outcome }}"
             echo "- widget memory ≤ 20 MB: ${{ steps.budget.outcome }}"
+            echo "- budget, one pet per widget process: $(head -1 build/sim/widget-budget.md 2>/dev/null || echo 'n/a')"
             echo "- archive: ${{ steps.archive.outcome }}"
             echo "- ipa: ${{ steps.ipa.outcome }}"
-            echo "- $(head -1 build/sim/widget-perf.md 2>/dev/null || echo 'widget: n/a')"
+            echo "- all UI tests, many pets per widget process: $(head -1 build/sim/widget-perf.md 2>/dev/null || echo 'widget: n/a')"
           } > "$OUT/README.md"
           git config user.name "isolina-ci"
           git config user.email "isolina-ci@users.noreply.github.com"

@@ -19,6 +19,8 @@ public struct PetIslandModel {
     public var body: [CGImage]
     public var face: [CGImage]
     public var badge: [CGImage]
+    /// A pixel heart for "Together" (not an SF Symbol: the widget loads no symbol catalog).
+    public var heart: CGImage?
     public var bodyPixels: PixelSize
     public var facePixels: PixelSize
     public var badgePixels: PixelSize
@@ -47,6 +49,7 @@ public struct PetIslandModel {
         face = drawn.face
         let badgeFrames = PetBadges.frames(animation.badge)
         badge = SpriteImage.cgImages(badgeFrames, palette: PetBadges.palette)
+        heart = PetBadges.frames(.heart).last.flatMap { SpriteImage.cgImage($0, palette: PetBadges.palette) }
         bodyPixels = artwork.frameSize
         fps = clip.fps
         facePixels = PixelSize(width: clip.face.width, height: clip.face.height)
@@ -202,9 +205,8 @@ struct TogetherRow: View {
     let tint: Color
 
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "heart.fill")
-                .font(.system(size: 10, weight: .bold))
+        HStack(spacing: 3) {
+            PixelImageView(model.heart, size: CGSize(width: 12, height: 12))
             Text(verbatim: model.togetherLabel)
             Text(timerInterval: model.startedAt...model.startedAt.addingTimeInterval(TimerMaskSchedule.timerSpan),
                  countsDown: false)
@@ -291,7 +293,8 @@ public struct PetLockScreenView: View {
     }
 }
 
-/// A few static twinkles for the lock screen background.
+/// A few static twinkles for the lock screen background (drawn shapes, not
+/// SF Symbols: the widget loads no symbol catalog).
 struct Sparkles: View {
     let color: Color
 
@@ -300,12 +303,30 @@ struct Sparkles: View {
             let pts: [(CGFloat, CGFloat, CGFloat)] = [(0.62, 0.18, 7), (0.78, 0.78, 5), (0.93, 0.32, 4),
                                                       (0.52, 0.86, 4), (0.36, 0.12, 3)]
             ForEach(0..<pts.count, id: \.self) { i in
-                Image(systemName: "sparkle")
-                    .font(.system(size: pts[i].2 * 2))
-                    .foregroundStyle(color)
+                SparkleShape()
+                    .fill(color)
+                    .frame(width: pts[i].2 * 2, height: pts[i].2 * 2)
                     .position(x: geo.size.width * pts[i].0, y: geo.size.height * pts[i].1)
             }
         }
         .accessibilityHidden(true)
+    }
+}
+
+/// A four-pointed twinkle with curved sides.
+struct SparkleShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        let rx = rect.width / 2, ry = rect.height / 2
+        // Control points a little off the centre: plump, not needle-thin, arms.
+        let k: CGFloat = 0.18
+        var path = Path()
+        path.move(to: CGPoint(x: c.x, y: c.y - ry))
+        path.addQuadCurve(to: CGPoint(x: c.x + rx, y: c.y), control: CGPoint(x: c.x + rx * k, y: c.y - ry * k))
+        path.addQuadCurve(to: CGPoint(x: c.x, y: c.y + ry), control: CGPoint(x: c.x + rx * k, y: c.y + ry * k))
+        path.addQuadCurve(to: CGPoint(x: c.x - rx, y: c.y), control: CGPoint(x: c.x - rx * k, y: c.y + ry * k))
+        path.addQuadCurve(to: CGPoint(x: c.x, y: c.y - ry), control: CGPoint(x: c.x - rx * k, y: c.y - ry * k))
+        path.closeSubpath()
+        return path
     }
 }
