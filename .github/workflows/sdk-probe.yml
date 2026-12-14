@@ -147,17 +147,21 @@ jobs:
             echo "== PhotosUI PhotosPicker =="
             grep -nE "struct PhotosPicker|init\\(selection: SwiftUICore::Binding<PhotosUI::PhotosPickerItem\\?>|func photosPicker\\(isPresented|struct PhotosPickerItem|func loadTransferable|matching:|PHPickerFilter|static var images|photoLibrary:" "$OUT/PhotosUI.swiftinterface" | head -40
             echo "== PhotosUI SwiftUI overlay =="
-            find "$SDK" -iname "*PhotosUI*" -maxdepth 6 2>/dev/null | head -20
-            for f in $(grep -rl "struct PhotosPicker" "$SDK" --include="*.swiftinterface" 2>/dev/null | grep -E "arm64e?-apple-ios.swiftinterface" | head -2); do
+            ls "$SDK/System/Library/Frameworks/PhotosUI.framework/Modules/" 2>&1
+            cat "$SDK/System/Library/Frameworks/PhotosUI.framework/Modules/PhotosUI.swiftcrossimport/"*.swiftoverlay 2>&1 | head -12
+            find "$SDK/" -maxdepth 6 -iname "*PhotosUI_SwiftUI*" 2>/dev/null | head -10
+            for f in $(find "$SDK/" -path "*_PhotosUI_SwiftUI*" -name "*.swiftinterface" 2>/dev/null | grep -v private | head -2); do
               echo "$f"
               cp "$f" "$OUT/PhotosUI_SwiftUI.swiftinterface"
-              grep -nE "struct PhotosPicker|public init|func photosPicker|struct PhotosPickerItem|func loadTransferable|PhotosPickerSelectionBehavior|preferredItemEncoding" "$f" | head -40
+              grep -nE "struct PhotosPicker|public init|func photosPicker|struct PhotosPickerItem|func loadTransferable|PhotosPickerSelectionBehavior|preferredItemEncoding|@available" "$f" | head -60
             done
             echo "== Photo pipeline helpers =="
             grep -nE "initWithCVPixelBuffer:\(CVPixelBufferRef\)|imageWithCVPixelBuffer:\(CVPixelBufferRef\)" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIImage.h" | head -4
             grep -nE "preparingThumbnailOfSize|UIImageJPEGRepresentation|imageOrientation;|@property.*CGImageRef CGImage" "$UIK/UIImage.h" | head -8
             grep -nE "PHPickerConfiguration|PHPickerViewController|didFinishPicking|selectionLimit|PHPickerResult" "$SDK/System/Library/Frameworks/PhotosUI.framework/Headers/"*.h | head -12
             grep -rnE "func loadTransferable<T>\(type: T.Type\) async throws -> T\?|struct PhotosPickerItem" "$OUT/PhotosUI_SwiftUI.swiftinterface" 2>/dev/null | head -4
+            echo "== ImageIO thumbnail =="
+            grep -nE "CGImageSourceCreateWithData|CGImageSourceCreateThumbnailAtIndex|kCGImageSourceCreateThumbnailFromImageAlways|kCGImageSourceCreateThumbnailWithTransform|kCGImageSourceThumbnailMaxPixelSize" "$SDK/System/Library/Frameworks/ImageIO.framework/Headers/CGImageSource.h" | head -8
             echo "== Info.plist camera key in SDK docs =="
             grep -rlE "NSCameraUsageDescription" "$SDK/System/Library/Frameworks/AVFoundation.framework/Headers" 2>/dev/null | head -3
             echo "== Vision joint / point =="
