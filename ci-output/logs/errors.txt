@@ -1,0 +1,16 @@
+::warning::TimerMask render check failed (see previews README)
+** TEST EXECUTE FAILED **
+/Users/runner/work/isolina/isolina/Tests/IsolinaUITests/IslandScreenshotTests.swift:239: error: -[IsolinaUITests.IslandScreenshotTests testBudgetClay] : Failed to launch <XCUIApplicationImpl: 0x105df3900 com.leonardo.isolina at /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Products/Release-iphonesimulator/Isolina.app> via Xcode: Timed out while launching application via Xcode.
+2026-12-14 20:30:24.599 xcodebuild[11141:40646] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 20:31:05.571 xcodebuild[11141:40646] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 20:32:39.498 xcodebuild[11141:40646] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 20:33:36.778 xcodebuild[11141:40646] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 20:34:13.092 xcodebuild[11141:40646] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 20:52:57.983 xcodebuild[29838:93506] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:04:03.395 xcodebuild[29838:93506] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:06:32.457 xcodebuild[29838:93506] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:10:53.736 xcodebuild[29838:93506] [MT] IDETesting: Result bundle saving failed with error: Error Domain=IDEFoundationErrorDomain Code=12 "The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.)" UserInfo={NSLocalizedDescription=The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.), NSUnderlyingError=0x75de065200 {Error Domain=IDEFoundation.ResultBundleError Code=2 "failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory")"}}.
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetClay]' failed (773.840 seconds).
+Test Suite 'IslandScreenshotTests' failed at 2026-12-14 21:08:47.988.
+Test Suite 'IsolinaUITests.xctest' failed at 2026-12-14 21:08:48.011.
+Test Suite 'Selected tests' failed at 2026-12-14 21:08:48.017.

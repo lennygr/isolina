@@ -1,0 +1,6 @@
+   1 warning: All interface orientations must be supported unless the app requires full screen. (in target 'Isolina' from project 'Isolina')
+   1 2026-12-14 20:29:24.812 appintentsmetadataprocessor[20587:67477] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-14 20:26:42.652 appintentsmetadataprocessor[15454:54066] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-14 20:11:53.858 appintentsmetadataprocessor[8745:28735] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-14 20:11:15.874 appintentsmetadataprocessor[7696:25975] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 ::warning::TimerMask render check failed (see previews README)
