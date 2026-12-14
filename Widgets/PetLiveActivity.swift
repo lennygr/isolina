@@ -12,6 +12,9 @@ struct PetLiveActivity: Widget {
             Group {
                 if context.attributes.lab?.hasSuffix("islandonly") == true {
                     EmptyView()
+                } else if context.attributes.lab?.contains("bare") == true {
+                    BareLab(model: WidgetPerf.model(context.attributes, context.state, isStale: context.isStale,
+                                                    slot: "lock"), scale: 2)
                 } else {
                     LockScreenSlot(model: WidgetPerf.model(context.attributes, context.state, isStale: context.isStale,
                                                            slot: "lock"))
@@ -21,6 +24,18 @@ struct PetLiveActivity: Widget {
                 .activitySystemActionForegroundColor(Theme.plum)
         } dynamicIsland: { context in
             let model = WidgetPerf.model(context.attributes, context.state, isStale: context.isStale, slot: "island")
+            if context.attributes.lab?.contains("bare") == true {
+                return DynamicIsland {
+                    DynamicIslandExpandedRegion(.leading) { BareLab(model: model, scale: 2) }
+                    DynamicIslandExpandedRegion(.bottom) { BareLab(model: model, scale: 1) }
+                } compactLeading: {
+                    BareLab(model: model, scale: 1)
+                } compactTrailing: {
+                    BareLab(model: model, scale: 1)
+                } minimal: {
+                    BareLab(model: model, scale: 1)
+                }
+            }
             if context.attributes.lab?.hasSuffix("lockonly") == true {
                 return DynamicIsland {
                     DynamicIslandExpandedRegion(.center) { EmptyView() }
@@ -125,6 +140,31 @@ struct LimitedWidthAware: View {
             if limited { EmptyView() } else { IslandCompactTrailing(model) }
         case .minimal:
             IslandMinimal(model, limitedWidth: limited)
+        }
+    }
+}
+
+/// Memory lab: one static image per slot ("bare"), plus the name and the
+/// live "together" timer ("text").
+struct BareLab: View {
+    let model: PetIslandModel
+    let scale: CGFloat
+
+    var body: some View {
+        let input = model.bodyInput(pointsPerPixel: scale)
+        HStack(spacing: 4) {
+            PixelImageView(input.frames.first, size: input.size)
+            if MaskLab.options.contains("text") {
+                VStack(spacing: 2) {
+                    Text(verbatim: model.name)
+                        .font(.system(.headline, design: .rounded).weight(.bold))
+                    Text(timerInterval: model.startedAt...model.startedAt.addingTimeInterval(3600), countsDown: false)
+                        .font(.system(.caption, design: .rounded).weight(.semibold))
+                        .monospacedDigit()
+                }
+                .foregroundStyle(Theme.pink)
+                .lineLimit(1)
+            }
         }
     }
 }

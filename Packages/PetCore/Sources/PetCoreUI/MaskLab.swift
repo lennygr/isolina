@@ -6,6 +6,9 @@ import SwiftUI
 public enum MaskLab {
     nonisolated(unsafe) public static var options: Set<String> = []
 
+    /// "plain": the default system design instead of SF Rounded.
+    static var design: Font.Design { options.contains("plain") ? .default : .rounded }
+
     nonisolated(unsafe) static var sheets: [[ObjectIdentifier]: (image: CGImage, slot: [Int], count: Int)] = [:]
     nonisolated(unsafe) static var scaled: [String: CGImage] = [:]
 

@@ -63,10 +63,17 @@ enum MemLab {
         if let armed, armed != variant {
             log.notice("lab-mixed old=\(armed, privacy: .public) new=\(variant, privacy: .public)")
         }
+        if variant.hasPrefix("seq") {
+            let m = WidgetPerf.footprint()
+            log.notice("""
+                lab-step variant=\(variant, privacy: .public) footprintMB=\(m.now, format: .fixed(precision: 1)) \
+                peakMB=\(m.peak, format: .fixed(precision: 1))
+                """)
+        }
         guard armed == nil else { return }
         armed = variant
         let start = WidgetPerf.footprint()
-        DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + (variant.hasPrefix("seq") ? 28.5 : 3)) {
             let m = WidgetPerf.footprint()
             log.notice("""
                 lab variant=\(variant, privacy: .public) startMB=\(start.now, format: .fixed(precision: 1)) \

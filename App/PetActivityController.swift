@@ -155,24 +155,28 @@ final class PetActivityController {
     func memLab() async {
         struct Variant { var id: String; var pet: String; var style: PetRenderStyle; var kind: PetAnimationKind
                          var mode: PetAnimationMode = .timer; var diag = false }
+        struct Step { var pet: String; var style: PetRenderStyle; var kind: PetAnimationKind }
         let variants = [
-            Variant(id: "still", pet: "nuvola", style: .pixelKawaii, kind: .idle, mode: .still),
-            Variant(id: "n1", pet: "nuvola", style: .pixelKawaii, kind: .idle),
             Variant(id: "n1-diag", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
-            Variant(id: "n1-nomask", pet: "nuvola", style: .pixelKawaii, kind: .idle),
-            Variant(id: "n1-maskonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
-            Variant(id: "n1-sheet", pet: "nuvola", style: .pixelKawaii, kind: .idle),
-            Variant(id: "n1-lockonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
-            Variant(id: "n1-islandonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
-            Variant(id: "r1-pixel", pet: "scintilla", style: .pixelKawaii, kind: .idle),
-            Variant(id: "r1-clay", pet: "scintilla", style: .claySticker, kind: .idle),
-            Variant(id: "r1-clay-slot", pet: "scintilla", style: .claySticker, kind: .idle),
-            Variant(id: "r1-clay-sheet", pet: "scintilla", style: .claySticker, kind: .idle),
-            Variant(id: "r4-run", pet: "scintilla", style: .pixelKawaii, kind: .run),
-            Variant(id: "r4-run-single", pet: "scintilla", style: .pixelKawaii, kind: .run),
-            Variant(id: "r4-calm", pet: "scintilla", style: .pixelKawaii, kind: .idle),
-            Variant(id: "n1-again", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-diag-trim", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "n1-diag-trim-smin", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "n1-diag-trim-smin-plain", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "n1-diag-trim-smin-nosym", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "n1-bare", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-bare-text", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "r4-run-diag", pet: "scintilla", style: .pixelKawaii, kind: .run, diag: true),
+            Variant(id: "r4-run-diag-trim-smin", pet: "scintilla", style: .pixelKawaii, kind: .run, diag: true),
+            Variant(id: "r1-clay-diag", pet: "scintilla", style: .claySticker, kind: .idle, diag: true),
+            Variant(id: "r1-clay-diag-trim-smin", pet: "scintilla", style: .claySticker, kind: .idle, diag: true),
+            Variant(id: "seq-diag", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "seq-diag-trim-smin", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
         ]
+        // Sequences: the same activity updated in one widget process.
+        let steps = [Step(pet: "scintilla", style: .pixelKawaii, kind: .run),
+                     Step(pet: "scintilla", style: .claySticker, kind: .idle),
+                     Step(pet: "scintilla", style: .softPastel, kind: .dance),
+                     Step(pet: "nuvola", style: .pixelKawaii, kind: .idle)]
         for v in variants {
             await ActivityService.end(ids: nil)
             // The widget that drew the ended activity exits 3 s after drawing.
@@ -186,8 +190,18 @@ final class PetActivityController {
             let state = PetActivityAttributes.ContentState(
                 animation: v.kind, mode: v.mode, epoch: Date().flooredToSecond,
                 pet: PetPayload(id: entry.id, name: entry.name, style: v.style, recipe: recipe))
-            _ = try? ActivityService.request(attributes: attributes, state: state)
+            let id = try? ActivityService.request(attributes: attributes, state: state)
             try? await Task.sleep(for: .seconds(7))
+            guard v.id.hasPrefix("seq"), let id else { continue }
+            for step in steps {
+                let e = PetLibraryStore.shared.entryOrDefault(id: step.pet)
+                let r = e.recipe.map { var r = $0; r.name = ""; return r }
+                let next = PetActivityAttributes.ContentState(
+                    animation: step.kind, mode: .timer, epoch: Date().flooredToSecond,
+                    pet: PetPayload(id: e.id, name: e.name, style: step.style, recipe: r))
+                await ActivityService.update(id: id, state: next)
+                try? await Task.sleep(for: .seconds(5))
+            }
         }
         await ActivityService.end(ids: nil)
     }

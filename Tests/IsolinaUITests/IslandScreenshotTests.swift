@@ -187,7 +187,7 @@ final class IslandScreenshotTests: XCTestCase {
         app.launch()
         pause(2)
         dismissSystemAlerts()
-        for i in 1...5 {
+        for i in 1...7 {
             pause(39)
             shot("70-lab-\(i)")
         }

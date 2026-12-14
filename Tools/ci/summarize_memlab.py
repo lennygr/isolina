@@ -8,7 +8,12 @@ from collections import defaultdict
 lab = defaultdict(list)
 renders = defaultdict(list)
 mixed = []
+steps = []
 for line in open(sys.argv[1], errors="replace"):
+    m = re.search(r"lab-step variant=(\S+) footprintMB=([\d.]+) peakMB=([\d.]+)", line)
+    if m:
+        steps.append(f"{line[11:23]} {m.group(1)} footprint {m.group(2)} peak {m.group(3)}")
+        continue
     if "lab-mixed" in line:
         mixed.append(line.strip()[-80:])
         continue
@@ -39,3 +44,7 @@ if mixed:
     print("\nProcesses that drew two variants (their peak mixes both):")
     for m in mixed:
         print("-", m)
+if steps:
+    print("\nSequences (one process, several updates):")
+    for s in steps:
+        print("-", s)

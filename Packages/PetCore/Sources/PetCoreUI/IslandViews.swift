@@ -103,8 +103,14 @@ public struct IslandMinimal: View {
     }
 
     public var body: some View {
-        PetSpriteView(model.faceInput(pointsPerPixel: limitedWidth ? 1 : 4.0 / 3.0), mode: model.mode)
-            .accessibilityLabel(Text(verbatim: model.name))
+        let input = model.faceInput(pointsPerPixel: limitedWidth ? 1 : 4.0 / 3.0)
+        if MaskLab.options.contains("smin") {
+            PixelImageView(input.frames.first, size: input.size)
+                .accessibilityLabel(Text(verbatim: model.name))
+        } else {
+            PetSpriteView(input, mode: model.mode)
+                .accessibilityLabel(Text(verbatim: model.name))
+        }
     }
 }
 
@@ -137,10 +143,10 @@ public struct IslandExpandedCenter: View {
     public var body: some View {
         VStack(spacing: 2) {
             Text(verbatim: model.name)
-                .font(.system(.headline, design: .rounded).weight(.bold))
+                .font(.system(.headline, design: MaskLab.design).weight(.bold))
                 .foregroundStyle(Theme.pink)
             Text(verbatim: model.caption)
-                .font(.system(.subheadline, design: .rounded))
+                .font(.system(.subheadline, design: MaskLab.design))
                 .foregroundStyle(Theme.lavender.opacity(0.85))
         }
         .lineLimit(1)
@@ -157,7 +163,7 @@ public struct IslandExpandedBottom: View {
             TogetherRow(model: model, tint: Theme.blush)
             if let footnote = model.footnote {
                 Text(verbatim: footnote)
-                    .font(.system(.caption2, design: .rounded))
+                    .font(.system(.caption2, design: MaskLab.design))
                     .foregroundStyle(Theme.sky.opacity(0.8))
             }
             if model.showsDebug {
@@ -181,6 +187,17 @@ public struct PulseDebugRow: View {
         let check = PulseFonts.check(period: 2)
         let side: CGFloat = 14
         let start = epoch.flooredToSecond.addingTimeInterval(-60)
+        if MaskLab.options.contains("trim") {
+            HStack(spacing: 6) {
+                Text(verbatim: check.isAvailable ? "font ✓" : "font ✗ \(check.resolved)")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Theme.pink.frame(width: side, height: side)
+                    .mask { PulseMask(start: start, period: 2).frame(width: side, height: side) }
+            }
+            .font(.system(size: 9, weight: .semibold, design: MaskLab.design))
+            .foregroundStyle(Theme.sky)
+        } else {
         HStack(spacing: 6) {
             Text(verbatim: check.isAvailable ? "font ✓" : "font ✗ \(check.resolved)")
                 .lineLimit(1)
@@ -208,6 +225,7 @@ public struct PulseDebugRow: View {
         }
         .font(.system(size: 9, weight: .semibold, design: .monospaced))
         .foregroundStyle(Theme.sky)
+        }
     }
 
     /// Same layout as `PulseMask`, with the timer drawn as content.
@@ -241,15 +259,17 @@ struct TogetherRow: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(systemName: "heart.fill")
-                .font(.system(size: 10, weight: .bold))
+            if !MaskLab.options.contains("nosym") {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 10, weight: .bold))
+            }
             Text(verbatim: model.togetherLabel)
             Text(timerInterval: model.startedAt...model.startedAt.addingTimeInterval(TimerMaskSchedule.timerSpan),
                  countsDown: false)
                 .monospacedDigit()
                 .frame(maxWidth: 64, alignment: .leading)
         }
-        .font(.system(.caption, design: .rounded).weight(.semibold))
+        .font(.system(.caption, design: MaskLab.design).weight(.semibold))
         .foregroundStyle(tint)
         .lineLimit(1)
     }
@@ -279,8 +299,8 @@ public struct PetLockScreenView: View {
             HStack(spacing: 8) {
                 PetSpriteView(model.bodyInput(pointsPerPixel: 1.5), mode: model.mode)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: model.name).font(.system(.headline, design: .rounded).weight(.bold))
-                    Text(verbatim: model.caption).font(.system(.caption, design: .rounded))
+                    Text(verbatim: model.name).font(.system(.headline, design: MaskLab.design).weight(.bold))
+                    Text(verbatim: model.caption).font(.system(.caption, design: MaskLab.design))
                 }
                 .foregroundStyle(Theme.pink)
                 .lineLimit(1)
@@ -297,16 +317,16 @@ public struct PetLockScreenView: View {
                 }
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: model.name)
-                        .font(.system(.title3, design: .rounded).weight(.heavy))
+                        .font(.system(.title3, design: MaskLab.design).weight(.heavy))
                         .foregroundStyle(dark ? Theme.pink : Theme.plum)
                     Text(verbatim: model.caption)
-                        .font(.system(.subheadline, design: .rounded).weight(.medium))
+                        .font(.system(.subheadline, design: MaskLab.design).weight(.medium))
                         .foregroundStyle(dark ? Theme.lavender.opacity(0.85) : Theme.plum.opacity(0.72))
                     TogetherRow(model: model, tint: dark ? Theme.blush : Theme.rose)
                         .padding(.top, 2)
                     if let footnote = model.footnote {
                         Text(verbatim: footnote)
-                            .font(.system(.caption2, design: .rounded))
+                            .font(.system(.caption2, design: MaskLab.design))
                             .foregroundStyle(dark ? Theme.sky : Theme.plum.opacity(0.6))
                     }
                 }
@@ -321,7 +341,9 @@ public struct PetLockScreenView: View {
                 if showsBackground {
                     ZStack {
                         (dark ? Theme.candyNight : Theme.candy)
-                        Sparkles(color: dark ? Theme.lilac.opacity(0.35) : Color.white.opacity(0.8))
+                        if !MaskLab.options.contains("nosym") {
+                            Sparkles(color: dark ? Theme.lilac.opacity(0.35) : Color.white.opacity(0.8))
+                        }
                     }
                 }
             }
