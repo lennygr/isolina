@@ -39,7 +39,7 @@ jobs:
           } > "$OUT/env.txt" 2>&1
           xcrun simctl list devices available > "$OUT/simulators.txt" 2>&1 || true
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          for fw in ActivityKit WidgetKit AppIntents ImagePlayground SwiftUI SwiftUICore Vision CoreMotion; do
+          for fw in ActivityKit WidgetKit AppIntents ImagePlayground SwiftUI SwiftUICore Vision CoreMotion PhotosUI CoreTransferable CoreImage; do
             find "$SDK/System/Library/Frameworks/$fw.framework" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" 2>/dev/null | head -1 > "$OUT/$fw.path"
             f=$(cat "$OUT/$fw.path")
             [ -n "$f" ] && cp "$f" "$OUT/$fw.swiftinterface"
@@ -137,6 +137,21 @@ jobs:
             grep -nE "NSArray<UIWindow \*> \*windows|keyWindow" "$UIK/UIWindowScene.h" | head
             echo "== os module map (proc.h) =="
             grep -rnE "proc.h" "$SDK/usr/include/os/"*.modulemap "$SDK/usr/include/"*.modulemap 2>/dev/null | head
+            echo "== CoreFoundation Darwin notifications =="
+            CF="$SDK/System/Library/Frameworks/CoreFoundation.framework/Headers/CFNotificationCenter.h"
+            grep -nE "CFNotificationCenterGetDarwinNotifyCenter|CFNotificationCenterPostNotification\\(|CFNotificationCenterAddObserver|CFNotificationCenterRemoveObserver\\(|typedef void \\(\\*CFNotificationCallback|API_AVAILABLE|API_UNAVAILABLE|CFNotificationSuspensionBehavior" "$CF" | head -30
+            echo "== notify.h =="
+            grep -nE "notify_post|notify_register_check|notify_set_state|notify_get_state|API_AVAILABLE|__OSX_AVAILABLE" "$SDK/usr/include/notify.h" | head -20
+            echo "== UIImagePickerController (camera) =="
+            grep -nE "isSourceTypeAvailable|UIImagePickerControllerSourceTypeCamera|@property.*sourceType|UIImagePickerControllerOriginalImage|didFinishPickingMediaWithInfo|imagePickerControllerDidCancel|cameraDevice|allowsEditing|API_DEPRECATED" "$UIK/UIImagePickerController.h" | head -30
+            echo "== PhotosUI PhotosPicker =="
+            grep -nE "struct PhotosPicker|init\\(selection: SwiftUICore::Binding<PhotosUI::PhotosPickerItem\\?>|func photosPicker\\(isPresented|struct PhotosPickerItem|func loadTransferable|matching:|PHPickerFilter|static var images|photoLibrary:" "$OUT/PhotosUI.swiftinterface" | head -40
+            echo "== Info.plist camera key in SDK docs =="
+            grep -rlE "NSCameraUsageDescription" "$SDK/System/Library/Frameworks/AVFoundation.framework/Headers" 2>/dev/null | head -3
+            echo "== Vision joint / point =="
+            grep -nE "public struct Joint |public let location: Vision::NormalizedPoint|public struct NormalizedPoint|public var x: |public func toImageCoordinates|public var cgPoint|public struct ImageRequestHandler|public init\\(_ image: CoreGraphics::CGImage|public init\\(_ cgImage" "$OUT/Vision.swiftinterface" | head -30
+            echo "== CoreImage kmeans / areaAverage =="
+            grep -nE "CIKMeans|kMeans|areaAverage|CIAreaAverage|func render\\(|createCGImage" "$OUT/CoreImage.swiftinterface" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h" 2>/dev/null | head -30
           } > "$OUT/memory.txt" 2>&1
           cat "$OUT/memory.txt"
       - name: Upload
