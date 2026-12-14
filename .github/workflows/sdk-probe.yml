@@ -146,6 +146,12 @@ jobs:
             grep -nE "isSourceTypeAvailable|UIImagePickerControllerSourceTypeCamera|@property.*sourceType|UIImagePickerControllerOriginalImage|didFinishPickingMediaWithInfo|imagePickerControllerDidCancel|cameraDevice|allowsEditing|API_DEPRECATED" "$UIK/UIImagePickerController.h" | head -30
             echo "== PhotosUI PhotosPicker =="
             grep -nE "struct PhotosPicker|init\\(selection: SwiftUICore::Binding<PhotosUI::PhotosPickerItem\\?>|func photosPicker\\(isPresented|struct PhotosPickerItem|func loadTransferable|matching:|PHPickerFilter|static var images|photoLibrary:" "$OUT/PhotosUI.swiftinterface" | head -40
+            echo "== PhotosUI SwiftUI overlay =="
+            for f in $(find "$SDK" -path "*PhotosUI_SwiftUI*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -2); do
+              echo "$f"
+              cp "$f" "$OUT/PhotosUI_SwiftUI.swiftinterface"
+              grep -nE "struct PhotosPicker|public init|func photosPicker|struct PhotosPickerItem|func loadTransferable|PhotosPickerSelectionBehavior|preferredItemEncoding" "$f" | head -40
+            done
             echo "== Info.plist camera key in SDK docs =="
             grep -rlE "NSCameraUsageDescription" "$SDK/System/Library/Frameworks/AVFoundation.framework/Headers" 2>/dev/null | head -3
             echo "== Vision joint / point =="
