@@ -1,0 +1,80 @@
+name: Memory lab
+
+# Widget memory experiments (branch memlab): builds the app, runs only the
+# memory-lab UI test on the iPhone 17 Pro simulator and publishes the widget's
+# measurements to the ci-memlab branch.
+on:
+  push:
+    branches: [memlab]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: memlab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      ISOLINA_FONTS_DIR: ${{ github.workspace }}/Shared/Fonts
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mask fonts and project
+        run: |
+          mkdir -p build/logs build/sim
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --disable-pip-version-check "fonttools==4.69.1"
+          .venv/bin/python Tools/fontgen/make_pulse_fonts.py --out Shared/Fonts
+          brew install xcodegen 2>&1 | tail -n 2
+          xcodegen generate
+
+      - name: Memory lab (UI test)
+        id: lab
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          set +e
+          rm -rf "$HOME/isolina-sim" && mkdir -p "$HOME/isolina-sim"
+          UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          xcrun simctl boot "$UDID" 2>/dev/null
+          xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
+          xcodebuild test -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination "id=$UDID" \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testMemoryLab \
+            CODE_SIGNING_ALLOWED=NO > build/logs/xcodebuild-lab.log 2>&1
+          status=$?
+          grep -E "error:|Test Case" build/logs/xcodebuild-lab.log | tail -40
+          cp -R "$HOME/isolina-sim/." build/sim/ 2>/dev/null
+          xcrun simctl spawn "$UDID" log show --last 30m --style compact \
+            --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
+            > build/logs/widget-perf.txt 2>&1
+          python3 Tools/ci/summarize_memlab.py build/logs/widget-perf.txt | tee build/memlab.md
+          exit $status
+
+      - name: Publish to the ci-memlab branch
+        if: always()
+        run: |
+          set +e
+          OUT=ci-memlab
+          rm -rf "$OUT" && mkdir -p "$OUT"
+          cp build/memlab.md "$OUT/README.md" 2>/dev/null || echo "no results" > "$OUT/README.md"
+          cp -R build/logs "$OUT/logs"
+          for f in "$OUT"/logs/*; do tail -c 300000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+          cp -R build/sim "$OUT/sim" 2>/dev/null
+          { echo; echo "- commit: $GITHUB_SHA"; echo "- lab: ${{ steps.lab.outcome }}"; } >> "$OUT/README.md"
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          git checkout --orphan ci-memlab
+          git rm -rf --cached . > /dev/null
+          git add -f "$OUT"
+          git commit -m "Memory lab for $GITHUB_SHA" > /dev/null
+          git push -f origin ci-memlab

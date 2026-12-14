@@ -150,6 +150,48 @@ final class PetActivityController {
         UIApplication.shared.endBackgroundTask(task)
     }
 
+    /// CI memory lab (branch memlab): one activity per variant, each drawn by a
+    /// fresh widget process (the widget exits once it has measured).
+    func memLab() async {
+        struct Variant { var id: String; var pet: String; var style: PetRenderStyle; var kind: PetAnimationKind
+                         var mode: PetAnimationMode = .timer; var diag = false }
+        let variants = [
+            Variant(id: "still", pet: "nuvola", style: .pixelKawaii, kind: .idle, mode: .still),
+            Variant(id: "n1", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-diag", pet: "nuvola", style: .pixelKawaii, kind: .idle, diag: true),
+            Variant(id: "n1-nomask", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-maskonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-sheet", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-lockonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-islandonly", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+            Variant(id: "r1-pixel", pet: "scintilla", style: .pixelKawaii, kind: .idle),
+            Variant(id: "r1-clay", pet: "scintilla", style: .claySticker, kind: .idle),
+            Variant(id: "r1-clay-slot", pet: "scintilla", style: .claySticker, kind: .idle),
+            Variant(id: "r1-clay-sheet", pet: "scintilla", style: .claySticker, kind: .idle),
+            Variant(id: "r4-run", pet: "scintilla", style: .pixelKawaii, kind: .run),
+            Variant(id: "r4-run-single", pet: "scintilla", style: .pixelKawaii, kind: .run),
+            Variant(id: "r4-calm", pet: "scintilla", style: .pixelKawaii, kind: .idle),
+            Variant(id: "n1-again", pet: "nuvola", style: .pixelKawaii, kind: .idle),
+        ]
+        for v in variants {
+            await ActivityService.end(ids: nil)
+            // The widget that drew the ended activity exits 3 s after drawing.
+            try? await Task.sleep(for: .seconds(4.5))
+            let entry = PetLibraryStore.shared.entryOrDefault(id: v.pet)
+            var settings = AppSettings.current
+            settings.diagnostics = v.diag
+            var attributes = makeAttributes(pet: entry, settings: settings, startedAt: Date())
+            attributes.lab = v.id
+            let recipe = entry.recipe.map { var r = $0; r.name = ""; return r }
+            let state = PetActivityAttributes.ContentState(
+                animation: v.kind, mode: v.mode, epoch: Date().flooredToSecond,
+                pet: PetPayload(id: entry.id, name: entry.name, style: v.style, recipe: recipe))
+            _ = try? ActivityService.request(attributes: attributes, state: state)
+            try? await Task.sleep(for: .seconds(7))
+        }
+        await ActivityService.end(ids: nil)
+    }
+
     /// Settings live in the activity attributes: restart to apply them.
     func applySettings() async {
         refresh()

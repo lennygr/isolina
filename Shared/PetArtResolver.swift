@@ -35,7 +35,8 @@ enum PetArtResolver {
     static func resolve(_ attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) -> ResolvedArt {
         guard let pet = state.pet else { return resolve(attributes) }
         if let recipe = pet.recipe {
-            let art = PetRig.artwork(recipe, calmFast: PetRig.calmFast(pet.style), kinds: [state.animation])
+            let calm = PetRig.calmFast(pet.style) || attributes.lab == "r4-calm"
+            let art = PetRig.artwork(recipe, calmFast: calm, kinds: [state.animation])
             return ResolvedArt(artwork: art, source: .recipe)
         }
         // Switched to another sheet pet: the sprite pack belongs to the first one.

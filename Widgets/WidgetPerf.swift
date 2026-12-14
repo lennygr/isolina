@@ -14,6 +14,7 @@ enum WidgetPerf {
 
     static func model(_ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
                       isStale: Bool, slot: String) -> PetIslandModel {
+        if let lab = attributes.lab { MemLab.arm(lab) }
         let clock = ContinuousClock()
         let start = clock.now
         var model = PetIslandModel(attributes: attributes, state: state, isStale: isStale)
@@ -26,7 +27,7 @@ enum WidgetPerf {
             render slot=\(slot, privacy: .public) clip=\(model.animation.rawValue, privacy: .public) \
             style=\(style, privacy: .public) fps=\(model.fps) frames=\(model.body.count) unique=\(unique) \
             ms=\(ms, format: .fixed(precision: 1)) footprintMB=\(memory.now, format: .fixed(precision: 1)) \
-            peakMB=\(memory.peak, format: .fixed(precision: 1))
+            peakMB=\(memory.peak, format: .fixed(precision: 1)) lab=\(attributes.lab ?? "-", privacy: .public)
             """)
         if attributes.showsDiagnostics {
             let note = String(format: "%.0f ms · %.1f MB", ms, memory.now)
@@ -47,5 +48,32 @@ enum WidgetPerf {
         guard result == KERN_SUCCESS else { return (0, 0) }
         let mb = 1024.0 * 1024.0
         return (Double(info.phys_footprint) / mb, Double(info.ledger_phys_footprint_peak) / mb)
+    }
+}
+
+/// CI memory lab (branch memlab): each variant is drawn by a fresh widget
+/// process, which logs its lifetime peak a few seconds later and exits, so
+/// that the next variant starts from scratch.
+enum MemLab {
+    nonisolated(unsafe) private static var armed: String?
+    private static let log = Logger(subsystem: "com.leonardo.isolina.widgets", category: "perf")
+
+    static func arm(_ variant: String) {
+        MaskLab.options = Set(variant.split(separator: "-").map(String.init))
+        if let armed, armed != variant {
+            log.notice("lab-mixed old=\(armed, privacy: .public) new=\(variant, privacy: .public)")
+        }
+        guard armed == nil else { return }
+        armed = variant
+        let start = WidgetPerf.footprint()
+        DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
+            let m = WidgetPerf.footprint()
+            log.notice("""
+                lab variant=\(variant, privacy: .public) startMB=\(start.now, format: .fixed(precision: 1)) \
+                footprintMB=\(m.now, format: .fixed(precision: 1)) peakMB=\(m.peak, format: .fixed(precision: 1))
+                """)
+            usleep(200_000)
+            exit(0)
+        }
     }
 }

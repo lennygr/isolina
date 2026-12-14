@@ -55,4 +55,6 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
     /// Diagnostics and CI: the compact island shows the frame-rate probe
     /// (`FpsProbeViews`) instead of the pet.
     var fpsProbe: Bool? = nil
+    /// CI memory lab only (branch memlab): variant to draw and measure.
+    var lab: String? = nil
 }

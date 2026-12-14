@@ -23,6 +23,8 @@ struct AppSettings: Sendable {
         static let uiTestAutoStart = "uiTestAutoStart"
         /// UI tests (CI): cycle the island through styles and clips (widget cost).
         static let uiTestPerfSweep = "uiTestPerfSweep"
+        /// CI memory lab (branch memlab): one activity per variant.
+        static let uiTestMemLab = "uiTestMemLab"
         /// UI tests (CI): Live Activity with empty compact views (island measure).
         static let uiTestGeometryProbe = "uiTestGeometryProbe"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.

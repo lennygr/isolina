@@ -22,14 +22,34 @@ struct TimerMaskSpriteView: View {
         let n = input.frames.count
         // The opaque square must cover the frame with margin on every side.
         let cell = (max(input.size.width, input.size.height) * 1.25).rounded(.up)
-        if input.isFast {
+        if n > 1, MaskLab.options.contains("nomask") {
+            ZStack {
+                ForEach(0..<n, id: \.self) { i in
+                    LabLayer(frames: input.frames, index: i, size: input.size)
+                }
+            }
+            .frame(width: input.size.width, height: input.size.height)
+        } else if input.isFast, MaskLab.options.contains("single") {
+            let cycle = n / TimerMaskSchedule.fastRate
+            ZStack {
+                ForEach(0..<n, id: \.self) { i in
+                    let starts = TimerMaskSchedule.fastTimerStarts(epoch: input.epoch, index: i, frames: n)
+                    LabLayer(frames: input.frames, index: i, size: input.size)
+                        .mask {
+                            PulseMask(start: starts.on, period: cycle)
+                                .frame(width: cell, height: cell)
+                        }
+                }
+            }
+            .frame(width: input.size.width, height: input.size.height)
+        } else if input.isFast {
             // 4 fps: frame i opens with the pulse timer and closes a quarter of
             // a second later with the inverted one.
             let cycle = n / TimerMaskSchedule.fastRate
             ZStack {
                 ForEach(0..<n, id: \.self) { i in
                     let starts = TimerMaskSchedule.fastTimerStarts(epoch: input.epoch, index: i, frames: n)
-                    PixelImageView(input.frames[i], size: input.size)
+                    LabLayer(frames: input.frames, index: i, size: input.size)
                         .mask {
                             PulseMask(start: starts.on, period: cycle)
                                 .frame(width: cell, height: cell)
@@ -44,7 +64,7 @@ struct TimerMaskSpriteView: View {
         } else if n > 1, input.fps == 1, TimerMaskSchedule.isAnimatable(cycle: n) {
             ZStack {
                 ForEach(0..<n, id: \.self) { step in
-                    PixelImageView(input.frames[step], size: input.size)
+                    LabLayer(frames: input.frames, index: step, size: input.size)
                         .mask {
                             PulseMask(start: TimerMaskSchedule.timerStart(epoch: input.epoch, step: step, cycle: n),
                                       period: n)

@@ -34,6 +34,10 @@ struct IsolinaApp: App {
             if phase == .active {
                 Task {
                     // UI tests: a fresh activity at every launch (replaces the previous one).
+                    if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestMemLab) {
+                        await controller.memLab()
+                        return
+                    }
                     if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) {
                         await controller.start()
                         if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPerfSweep) {

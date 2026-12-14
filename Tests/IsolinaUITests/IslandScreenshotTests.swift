@@ -178,6 +178,22 @@ final class IslandScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    /// CI memory lab (branch memlab): the app starts one activity per variant;
+    /// the widget measures each one in a fresh process (log category `perf`).
+    @MainActor
+    func testMemoryLab() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO", "-uiTestMemLab", "YES"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        for i in 1...5 {
+            pause(39)
+            shot("70-lab-\(i)")
+        }
+        app.terminate()
+    }
+
     /// Widget cost: the app cycles a rig pet through the styles and some clips
     /// (`uiTestPerfSweep`) while the island shows it; the widget logs drawing
     /// time and memory, collected by the workflow (`log show`).
