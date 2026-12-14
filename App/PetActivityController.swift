@@ -160,7 +160,38 @@ final class PetActivityController {
                 try? await Task.sleep(for: .seconds(2.5))
             }
         }
+        // A pet from a photo (a synthetic ginger tabby: no Vision here), calm and lively.
+        if let pixel = PhotoPixelizer.pixelate(Self.sampleCat(), species: .cat) {
+            for kind in [PetAnimationKind.idle, .run] {
+                var state = makeState(animation: kind, epoch: Date())
+                state.pet = PetPayload(id: "photo-sample", name: "Micio", style: .pixelKawaii, recipe: nil,
+                                       pixel: pixel)
+                await ActivityService.update(id: current.id, state: state)
+                try? await Task.sleep(for: .seconds(2.5))
+            }
+        }
         UIApplication.shared.endBackgroundTask(task)
+    }
+
+    /// A cut-out "photo" of a ginger tabby with a cream belly (UI tests only).
+    static func sampleCat() -> RGBAImage {
+        var image = RGBAImage(width: 240, height: 240)
+        for y in 0..<240 {
+            for x in 0..<240 {
+                let bx = Double(x - 120) / 76, by = Double(y - 160) / 68
+                let hx = Double(x - 120) / 56, hy = Double(y - 80) / 48
+                let ear = y >= 24 && y <= 56 && (abs(Double(x - 80)) <= Double(y - 24) * 0.6
+                                                 || abs(Double(x - 160)) <= Double(y - 24) * 0.6)
+                let body = bx * bx + by * by <= 1
+                guard body || hx * hx + hy * hy <= 1 || ear else { continue }
+                if body && abs(x - 120) < 32 && y > 152 {
+                    image[x, y] = RGBA(r: 245, g: 235, b: 220)
+                } else {
+                    image[x, y] = (y / 11) % 2 == 0 ? RGBA(r: 170, g: 80, b: 30) : RGBA(r: 236, g: 140, b: 60)
+                }
+            }
+        }
+        return image
     }
 
     /// Settings live in the activity attributes: restart to apply them.
@@ -223,7 +254,9 @@ final class PetActivityController {
             animation: animation, mode: AppSettings.current.mode, epoch: epoch.flooredToSecond,
             pet: PetPayload(id: pet.id, name: pet.name, style: pet.style,
                             // The name already travels once: not again inside the recipe.
-                            recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe }))
+                            recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe },
+                            // Pets from a photo: their drawing (a few hundred bytes).
+                            pixel: pet.pixel))
     }
 
     private func makeAttributes(pet: PetLibrary.Entry, settings: AppSettings, startedAt: Date) -> PetActivityAttributes {

@@ -15,6 +15,10 @@ struct PetDetailView: View {
     @State private var epoch = Date()
     @State private var editing: PetLibrary.CustomPet?
     @State private var confirmDelete = false
+    @State private var renaming = false
+    @State private var newName = ""
+    /// Pets from a photo: the original, if it was kept.
+    @State private var keptPhoto: CGImage?
 
     var body: some View {
         NavigationStack {
@@ -45,6 +49,16 @@ struct PetDetailView: View {
                                     titleVisibility: .visible) {
                     Button("Delete", role: .destructive) { delete(entry) }
                 }
+                .alert(Text("Rename"), isPresented: $renaming) {
+                    TextField(text: $newName) { Text("Name") }
+                    Button("Save") { rename(entry) }
+                    Button("Cancel", role: .cancel) {}
+                }
+                .task(id: entry.id) {
+                    if let url = PhotoPetPipeline.keptPhotoURL(entry.id), let data = try? Data(contentsOf: url) {
+                        keptPhoto = PhotoPetPipeline.photo(from: data)
+                    }
+                }
             } else {
                 Color.clear.onAppear { dismiss() }
             }
@@ -69,7 +83,34 @@ struct PetDetailView: View {
             stylePicker(entry)
             chooseButton(entry)
             IslandPreviewsSection(model: islandModel(entry, art: art))
+            if let keptPhoto { photoCard(keptPhoto, entry) }
             if entry.isCustom { customButtons(entry) }
+        }
+    }
+
+    /// The original photo of a pet made from a photo, kept only when asked.
+    private func photoCard(_ image: CGImage, _ entry: PetLibrary.Entry) -> some View {
+        Card {
+            HStack(spacing: 12) {
+                Image(decorative: image, scale: 1)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Original photo").font(.subheadline.weight(.bold))
+                    Text("Kept only on this iPhone.").font(.caption)
+                }
+                .foregroundStyle(Theme.plum)
+                Spacer(minLength: 0)
+                Button(role: .destructive) {
+                    PhotoPetPipeline.forget(entry.id)
+                    keptPhoto = nil
+                } label: {
+                    Label("Delete the photo", systemImage: "trash")
+                        .labelStyle(.iconOnly)
+                }
+            }
         }
     }
 
@@ -132,11 +173,22 @@ struct PetDetailView: View {
 
     private func customButtons(_ entry: PetLibrary.Entry) -> some View {
         HStack(spacing: 12) {
-            Button {
-                if let pet = store.library.custom.first(where: { $0.id == entry.id }) { editing = pet }
-            } label: {
-                Label("Edit", systemImage: "paintbrush.pointed.fill")
-                    .frame(maxWidth: .infinity)
+            if entry.pixel != nil {
+                // A pet from a photo: its drawing comes from the photo, only the name changes.
+                Button {
+                    newName = entry.name
+                    renaming = true
+                } label: {
+                    Label("Rename", systemImage: "pencil")
+                        .frame(maxWidth: .infinity)
+                }
+            } else {
+                Button {
+                    if let pet = store.library.custom.first(where: { $0.id == entry.id }) { editing = pet }
+                } label: {
+                    Label("Edit", systemImage: "paintbrush.pointed.fill")
+                        .frame(maxWidth: .infinity)
+                }
             }
             Button(role: .destructive) {
                 confirmDelete = true
@@ -161,8 +213,20 @@ struct PetDetailView: View {
         if entry.id == petID { Task { await controller.petChanged() } }
     }
 
+    private func rename(_ entry: PetLibrary.Entry) {
+        let name = PetLibrary.cleanName(newName)
+        guard !name.isEmpty else { return }
+        store.update { library in
+            guard var pet = library.custom.first(where: { $0.id == entry.id }) else { return }
+            pet.recipe.name = name
+            library.save(pet)
+        }
+        if entry.id == petID { Task { await controller.petChanged() } }
+    }
+
     private func delete(_ entry: PetLibrary.Entry) {
         let wasActive = entry.id == petID
+        PhotoPetPipeline.forget(entry.id)
         store.update { $0.delete(id: entry.id) }
         if wasActive {
             petID = BuiltInPets.nuvola.id

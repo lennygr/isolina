@@ -20,9 +20,12 @@ struct PetPayload: Codable, Hashable, Sendable {
     var style: PetRenderStyle
     /// Nil for sheet pets (Nuvola), drawn from the built-in art.
     var recipe: PetRecipe?
+    /// Pets from a photo: the drawing at rest (a few hundred bytes), drawn
+    /// instead of the recipe.
+    var pixel: PixelPet? = nil
 
     enum CodingKeys: String, CodingKey {
-        case id = "i", name = "n", style = "s", recipe = "r"
+        case id = "i", name = "n", style = "s", recipe = "r", pixel = "x"
     }
 }
 

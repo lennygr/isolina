@@ -161,6 +161,59 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
+    /// a photo, pixelated and as a look-alike; then it becomes the pet and the
+    /// island shows it.
+    @MainActor
+    func testPhotoPet() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestAutoStart", "YES", "-uiTestPhotoPet", "YES"]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        let tab = app.tabBars.buttons["Libreria"]
+        guard tab.waitForExistence(timeout: 5) else {
+            shot("70-no-library")
+            return
+        }
+        tab.tap()
+        pause(3)
+        shot("70-photo-pixelate")
+        let lookAlike = app.buttons["photo.mode.lookAlike"].firstMatch
+        if lookAlike.waitForExistence(timeout: 3) {
+            lookAlike.tap()
+            pause(2)
+        }
+        shot("71-photo-lookalike")
+        app.buttons["photo.mode.pixelate"].firstMatch.tap()
+        pause(2)
+        app.swipeUp()
+        pause(1)
+        shot("72-photo-controls")
+        let make = app.buttons["Rendilo il mio pet"].firstMatch
+        guard make.waitForExistence(timeout: 3) else {
+            shot("72-no-make")
+            return
+        }
+        make.tap()
+        pause(2)
+        XCUIDevice.shared.press(.home)
+        pause(3)
+        for i in 1...3 {
+            shot("73-photo-compact-\(i)")
+            pause(1)
+        }
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034)).press(forDuration: 1.2)
+        pause(1.5)
+        for i in 1...2 {
+            shot("74-photo-expanded-\(i)")
+            pause(1)
+        }
+        app.terminate()
+    }
+
     /// Wandering pet: a fixed stroll with the island outline on. The simulator
     /// draws no island here, so the outline shows where the pet walks.
     @MainActor

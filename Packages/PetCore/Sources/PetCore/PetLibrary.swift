@@ -7,12 +7,16 @@ public struct PetLibrary: Codable, Hashable, Sendable {
     public struct CustomPet: Codable, Hashable, Sendable, Identifiable {
         public var id: String
         public var recipe: PetRecipe
+        /// Pets pixelated from a photo: their drawing. The recipe keeps the
+        /// name and species, and a look-alike drawn if the drawing cannot be.
+        public var pixel: PixelPet?
         public var created: Date
 
         public init(id: String = "custom-\(UUID().uuidString.prefix(8).lowercased())", recipe: PetRecipe,
-                    created: Date = .now) {
+                    pixel: PixelPet? = nil, created: Date = .now) {
             self.id = id
             self.recipe = recipe
+            self.pixel = pixel
             self.created = created
         }
     }
@@ -25,6 +29,8 @@ public struct PetLibrary: Codable, Hashable, Sendable {
         public var style: PetRenderStyle
         /// Rig pets: drawn from this. Nil for sheet pets (Nuvola).
         public var recipe: PetRecipe?
+        /// Pets from a photo: drawn from this rather than from the recipe.
+        public var pixel: PixelPet? = nil
         public var isCustom: Bool
         public var isFavorite: Bool
     }
@@ -66,7 +72,7 @@ public struct PetLibrary: Codable, Hashable, Sendable {
         }
         let mine = custom.sorted { $0.created > $1.created }.map { pet in
             Entry(id: pet.id, name: pet.recipe.name, species: pet.recipe.species, style: style(of: pet.id),
-                  recipe: pet.recipe, isCustom: true, isFavorite: favorites.contains(pet.id))
+                  recipe: pet.recipe, pixel: pet.pixel, isCustom: true, isFavorite: favorites.contains(pet.id))
         }
         return builtIn + mine
     }
@@ -75,7 +81,10 @@ public struct PetLibrary: Codable, Hashable, Sendable {
 
     /// The pet's drawings (nil for an unknown id).
     public func artwork(id: String) -> PetArtwork? {
-        if let r = custom.first(where: { $0.id == id })?.recipe { return PetRig.artwork(r) }
+        if let pet = custom.first(where: { $0.id == id }) {
+            if let pixel = pet.pixel, pixel.sprite != nil { return PixelPetRig.artwork(pixel) }
+            return PetRig.artwork(pet.recipe)
+        }
         return BuiltInPets.artwork(id: id)
     }
 

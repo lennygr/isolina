@@ -28,6 +28,9 @@ struct AppSettings: Sendable {
         /// UI tests (CI memory budget): "style/clip" for the active pet from its
         /// first drawing, e.g. "claySticker/idle".
         static let uiTestScenario = "uiTestScenario"
+        /// UI tests (CI): "Pet from a photo" opens with a synthetic cut-out cat
+        /// (no photo picker, no Vision).
+        static let uiTestPhotoPet = "uiTestPhotoPet"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
         static let fpsProbe = "diagnostics.fpsProbe"
     }

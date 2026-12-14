@@ -1,3 +1,4 @@
+import ImagePlayground
 import PetCore
 import PetCoreUI
 import SwiftUI
@@ -13,6 +14,8 @@ struct LibraryView: View {
     @State private var favoritesOnly = false
     @State private var selected: PetLibrary.Entry?
     @State private var making: PetLibrary.CustomPet?
+    @State private var photoMode: PhotoPetView.Mode?
+    @Environment(\.supportsImagePlayground) private var supportsImagePlayground
 
     private var filtered: [PetLibrary.Entry] {
         store.entries.filter { entry in
@@ -31,7 +34,7 @@ struct LibraryView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    newPetButton
+                    createSection
                     filters
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 12)], spacing: 12) {
                         ForEach(filtered) { card($0) }
@@ -61,7 +64,68 @@ struct LibraryView: View {
                     .environment(store)
                     .environment(controller)
             }
+            .onAppear {
+                // UI tests (CI): straight to "Pet from a photo".
+                if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet) && photoMode == nil {
+                    photoMode = .pixelate
+                }
+            }
+            .sheet(item: $photoMode) { mode in
+                PhotoPetView(mode: mode)
+                    .environment(store)
+                    .environment(controller)
+            }
         }
+    }
+
+    /// Create: the Pet Maker, then a pet from a photo in three ways (the
+    /// cartoon only where Image Playground is available).
+    private var createSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Create")
+                .font(.title3.weight(.heavy))
+                .foregroundStyle(Theme.plum)
+            newPetButton
+            Text("From a photo")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Theme.plum.opacity(0.75))
+                .padding(.top, 4)
+            HStack(spacing: 8) {
+                photoTile(.lookAlike, "Look-alike", "heart.text.square.fill", recommended: true)
+                photoTile(.pixelate, "Pixelate", "square.grid.3x3.fill")
+                if supportsImagePlayground {
+                    photoTile(.cartoon, "Make it a cartoon", "paintbrush.pointed.fill")
+                }
+            }
+        }
+    }
+
+    private func photoTile(_ mode: PhotoPetView.Mode, _ title: LocalizedStringKey, _ icon: String,
+                           recommended: Bool = false) -> some View {
+        Button { photoMode = mode } label: {
+            VStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundStyle(Theme.rose)
+                Text(title)
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(Theme.plum)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if recommended {
+                    Text("Recommended")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(Theme.plum)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Theme.pink.opacity(0.6)))
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 86)
+            .padding(.vertical, 8)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.7)))
+        }
+        .buttonStyle(.plain)
     }
 
     private var newPetButton: some View {

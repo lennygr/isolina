@@ -41,6 +41,16 @@
         }
       }
     },
+    "A kawaii pet with its species, colours and markings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pet kawaii con la sua specie, i suoi colori e il suo manto."
+          }
+        }
+      }
+    },
     "A tiny pet that lives in your Dynamic Island.": {
       "localizations": {
         "it": {
@@ -157,6 +167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Animazione non disponibile su questo iPhone: il pet resta fermo."
+          }
+        }
+      }
+    },
+    "Another photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un'altra foto"
           }
         }
       }
@@ -391,6 +411,26 @@
         }
       }
     },
+    "Choose a photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una foto"
+          }
+        }
+      }
+    },
+    "Choose a photo of your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una foto del tuo animale"
+          }
+        }
+      }
+    },
     "Chubby": {
       "localizations": {
         "it": {
@@ -461,6 +501,16 @@
         }
       }
     },
+    "Create": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea"
+          }
+        }
+      }
+    },
     "Crown": {
       "localizations": {
         "it": {
@@ -527,6 +577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminare %@?"
+          }
+        }
+      }
+    },
+    "Delete the photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina la foto"
           }
         }
       }
@@ -761,6 +821,16 @@
         }
       }
     },
+    "From a photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da una foto"
+          }
+        }
+      }
+    },
     "Fur": {
       "localizations": {
         "it": {
@@ -861,6 +931,26 @@
         }
       }
     },
+    "How should it look?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come lo vuoi?"
+          }
+        }
+      }
+    },
+    "Image Playground draws it first, then it becomes pixels.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima lo disegna Image Playground, poi diventa pixel."
+          }
+        }
+      }
+    },
     "In Settings": {
       "localizations": {
         "it": {
@@ -947,6 +1037,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gioia"
+          }
+        }
+      }
+    },
+    "Keep the original photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserva la foto originale"
+          }
+        }
+      }
+    },
+    "Kept only on this iPhone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservata solo su questo iPhone."
           }
         }
       }
@@ -1101,12 +1211,32 @@
         }
       }
     },
+    "Look-alike": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assomiglia a"
+          }
+        }
+      }
+    },
     "Looking at you": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Ti guarda"
+          }
+        }
+      }
+    },
+    "Looking for your pet in the photo…": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerco il tuo animale nella foto…"
           }
         }
       }
@@ -1127,6 +1257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crea un nuovo pet"
+          }
+        }
+      }
+    },
+    "Make it a cartoon": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendi cartoon"
           }
         }
       }
@@ -1301,6 +1441,16 @@
         }
       }
     },
+    "No pet found in this photo: try one where it is well in view.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun animale trovato in questa foto: provane una in cui si vede bene."
+          }
+        }
+      }
+    },
     "No pets here yet.": {
       "localizations": {
         "it": {
@@ -1401,6 +1551,16 @@
         }
       }
     },
+    "Original photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto originale"
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "it": {
@@ -1461,6 +1621,16 @@
         }
       }
     },
+    "Pet from a photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet da una foto"
+          }
+        }
+      }
+    },
     "Pet pixels": {
       "localizations": {
         "it": {
@@ -1477,6 +1647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pixel kawaii"
+          }
+        }
+      }
+    },
+    "Pixelate": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixelizza"
           }
         }
       }
@@ -1581,6 +1761,16 @@
         }
       }
     },
+    "Recommended": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consigliata"
+          }
+        }
+      }
+    },
     "Red panda": {
       "localizations": {
         "it": {
@@ -1597,6 +1787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Riduci movimento"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rinomina"
           }
         }
       }
@@ -1637,6 +1837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salva"
+          }
+        }
+      }
+    },
+    "Save to the library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva nella libreria"
           }
         }
       }
@@ -1951,6 +2161,16 @@
         }
       }
     },
+    "Take a photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scatta una foto"
+          }
+        }
+      }
+    },
     "Takes your pet out of the Dynamic Island.": {
       "localizations": {
         "it": {
@@ -2001,6 +2221,16 @@
         }
       }
     },
+    "The cartoon could not be turned into pixels: try again or pixelate the photo.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sono riuscita a trasformare il cartoon in pixel: riprova o pixelizza la foto."
+          }
+        }
+      }
+    },
     "The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.": {
       "localizations": {
         "it": {
@@ -2031,6 +2261,16 @@
         }
       }
     },
+    "The photo is processed only on this iPhone and is not kept, unless you ask.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto viene elaborata solo su questo iPhone e non viene conservata, se non lo chiedi tu."
+          }
+        }
+      }
+    },
     "There was no Live Activity: it had been closed and removed, so the pet had left the island.": {
       "localizations": {
         "it": {
@@ -2057,6 +2297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "È il tuo pet"
+          }
+        }
+      }
+    },
+    "This photo cannot be pixelated: try the look-alike.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa foto non si può pixelizzare: prova «Assomiglia a»."
+          }
+        }
+      }
+    },
+    "This photo cannot be read.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non riesco a leggere questa foto."
           }
         }
       }
@@ -2217,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo pet"
+          }
+        }
+      }
+    },
+    "Your photo in pixels, with big shiny eyes.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua foto in pixel, con grandi occhi lucidi."
           }
         }
       }

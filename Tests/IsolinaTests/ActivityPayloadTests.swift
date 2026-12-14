@@ -44,6 +44,37 @@ struct ActivityPayloadTests {
         #expect(decoded.pet == pet)
     }
 
+    /// A pet from a photo travels in the state as its drawing at rest: even
+    /// one that does not compress at all stays under 4 KB, with Nuvola's pack
+    /// in the attributes and the look-alike recipe too.
+    @Test func photoPetStateFitsInFourKilobytes() throws {
+        let attributes = try worstCaseAttributes()
+        let size = PixelPetRig.frameSize
+        let colors: [UInt32] = [0x3A2A4C, 0xF4A261, 0xE76F51, 0x2A9D8F, 0xE9C46A, 0x3A2A4C, 0xFFFFFF, 0xFF8FB1]
+        var noisy = PixelSprite(width: size.width, height: size.height)
+        for y in 0..<size.height {
+            for x in 0..<size.width { noisy[x, y] = UInt8(1 + (x + y * 3) % colors.count) }
+        }
+        let pixel = PixelPet(species: .cat, colors: colors, sprite: noisy,
+                             eyes: [PixelPoint(x: 10, y: 12), PixelPoint(x: 19, y: 12)], eyeWidth: 2)
+        var recipe = try #require(StarterPets.recipe(id: "scintilla"))
+        recipe.name = ""
+        let name = PetLibrary.cleanName(String(repeating: "👩‍👩‍👧‍👦", count: 30))
+        let pet = PetPayload(id: "custom-ffffffff", name: name, style: .claySticker, recipe: recipe, pixel: pixel)
+        let state = PetActivityAttributes.ContentState(animation: .stretch, mode: .still, epoch: .now, pet: pet)
+        let attributesSize = try JSONEncoder().encode(attributes).count
+        let stateSize = try JSONEncoder().encode(state).count
+        print("attributes \(attributesSize) B + photo pet state \(stateSize) B")
+        #expect(attributesSize + stateSize <= 4096, "\(attributesSize) + \(stateSize) bytes")
+        let decoded = try JSONDecoder().decode(PetActivityAttributes.ContentState.self,
+                                               from: JSONEncoder().encode(state))
+        #expect(decoded.pet == pet)
+        // The widget draws the photo pet, not the look-alike recipe.
+        let resolved = PetArtResolver.resolve(attributes, state: decoded)
+        #expect(resolved.artwork.frameSize == PixelPetRig.frameSize)
+        #expect(resolved.artwork.clip(.idle) == PixelPetRig.artwork(pixel).clip(.idle))
+    }
+
     @Test func attributesRoundTrip() throws {
         let attributes = try worstCaseAttributes()
         let data = try JSONEncoder().encode(attributes)
