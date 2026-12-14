@@ -147,7 +147,8 @@ jobs:
             echo "== PhotosUI PhotosPicker =="
             grep -nE "struct PhotosPicker|init\\(selection: SwiftUICore::Binding<PhotosUI::PhotosPickerItem\\?>|func photosPicker\\(isPresented|struct PhotosPickerItem|func loadTransferable|matching:|PHPickerFilter|static var images|photoLibrary:" "$OUT/PhotosUI.swiftinterface" | head -40
             echo "== PhotosUI SwiftUI overlay =="
-            for f in $(find "$SDK" -path "*PhotosUI_SwiftUI*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -2); do
+            find "$SDK" -iname "*PhotosUI*" -maxdepth 6 2>/dev/null | head -20
+            for f in $(grep -rl "struct PhotosPicker" "$SDK" --include="*.swiftinterface" 2>/dev/null | grep -E "arm64e?-apple-ios.swiftinterface" | head -2); do
               echo "$f"
               cp "$f" "$OUT/PhotosUI_SwiftUI.swiftinterface"
               grep -nE "struct PhotosPicker|public init|func photosPicker|struct PhotosPickerItem|func loadTransferable|PhotosPickerSelectionBehavior|preferredItemEncoding" "$f" | head -40
