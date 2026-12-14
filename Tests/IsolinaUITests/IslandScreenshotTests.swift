@@ -286,12 +286,17 @@ final class IslandScreenshotTests: XCTestCase {
 
     @MainActor
     private func budget(pet: String, scenario: String, name: String) {
-        freshWidget()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let app = XCUIApplication()
         app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
                                       "-settings.diagnostics", "YES", "-settings.petID", pet,
                                       "-uiTestAutoStart", "YES", "-uiTestScenario", scenario]
+        // In CI the first launch after the install came up without these
+        // arguments (the island showed the saved pet): launch twice, the
+        // second time from a running app, like every other pet, then measure.
+        app.launch()
+        pause(2)
+        freshWidget()
         app.launch()
         pause(3)
         dismissSystemAlerts()

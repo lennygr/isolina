@@ -24,6 +24,8 @@ enum WidgetPerf {
     static func model(id: String, _ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
                       isStale: Bool, slot: String) -> PetIslandModel {
         let key = Key(id: id, state: state, isStale: isStale)
+        // Which pet: CI checks that every pet of the memory budget was drawn.
+        let pet = state.pet?.id ?? attributes.petID
         lock.lock()
         let shared = last.flatMap { $0.key == key ? $0.model : nil }
         lock.unlock()
@@ -34,7 +36,7 @@ enum WidgetPerf {
                 style=\((state.pet?.style ?? .pixelKawaii).rawValue, privacy: .public) fps=\(shared.fps) \
                 frames=\(shared.body.count) unique=\(Set(shared.body.map(ObjectIdentifier.init)).count) \
                 ms=0.0 footprintMB=\(memory.now, format: .fixed(precision: 1)) \
-                peakMB=\(memory.peak, format: .fixed(precision: 1)) shared
+                peakMB=\(memory.peak, format: .fixed(precision: 1)) shared pet=\(pet, privacy: .public)
                 """)
             logAfter()
             return shared
@@ -51,7 +53,7 @@ enum WidgetPerf {
             render slot=\(slot, privacy: .public) clip=\(model.animation.rawValue, privacy: .public) \
             style=\(style, privacy: .public) fps=\(model.fps) frames=\(model.body.count) unique=\(unique) \
             ms=\(ms, format: .fixed(precision: 1)) footprintMB=\(memory.now, format: .fixed(precision: 1)) \
-            peakMB=\(memory.peak, format: .fixed(precision: 1))
+            peakMB=\(memory.peak, format: .fixed(precision: 1)) pet=\(pet, privacy: .public)
             """)
         if attributes.showsDiagnostics {
             let note = String(format: "%.0f ms · %.1f MB (max %.1f)", ms, memory.now, memory.peak)
