@@ -142,9 +142,19 @@ final class PetActivityController {
         let parts = text.split(separator: "/").map(String.init)
         guard parts.count == 2, let style = PetRenderStyle(rawValue: parts[0]),
               let kind = PetAnimationKind(rawValue: parts[1]) else { return nil }
-        PetLibraryStore.shared.update { $0.setStyle(style, for: AppSettings.current.petID) }
+        let id = AppSettings.current.petID
+        // A pet from a photo (the synthetic cat), saved in the library the first time.
+        if id == photoSampleID, !PetLibraryStore.shared.library.custom.contains(where: { $0.id == id }),
+           let pixel = PhotoPixelizer.pixelate(sampleCat(), species: .cat), let look = PhotoLook.analyze(sampleCat()) {
+            let recipe = PhotoLook.recipe(species: .cat, analysis: look, name: "Micio")
+            PetLibraryStore.shared.update { $0.save(PetLibrary.CustomPet(id: id, recipe: recipe, pixel: pixel)) }
+        }
+        PetLibraryStore.shared.update { $0.setStyle(style, for: id) }
         return kind
     }
+
+    /// UI tests: the library id of the pet from a photo (`uiTestScenario`).
+    static let photoSampleID = "custom-micio"
 
     /// UI tests (CI, `uiTestPerfSweep`): a rig pet in every style, in calm and
     /// lively clips, one update every 2.5 s, so the widget logs its drawing

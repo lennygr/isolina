@@ -107,6 +107,7 @@ jobs:
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola \
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto \
             -resultBundlePath build/UITests.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-uitest.log
           status=${PIPESTATUS[0]}
@@ -161,6 +162,7 @@ jobs:
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto \
             CODE_SIGNING_ALLOWED=NO > build/logs/xcodebuild-budget.log 2>&1
           kill "$WATCH"
           grep -E "Test Case .*(passed|failed)" build/logs/xcodebuild-budget.log

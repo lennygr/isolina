@@ -282,6 +282,9 @@ final class IslandScreenshotTests: XCTestCase {
     func testBudgetPastelRun() throws { budget(pet: "scintilla", scenario: "softPastel/run", name: "pastel-run") }
 
     @MainActor
+    func testBudgetPhoto() throws { budget(pet: "custom-micio", scenario: "pixelKawaii/idle", name: "photo") }
+
+    @MainActor
     private func budget(pet: String, scenario: String, name: String) {
         freshWidget()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
