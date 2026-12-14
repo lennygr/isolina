@@ -1,0 +1,70 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination id=20B220C7-4CBB-491B-8F64-4CB6331CD39B "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto" -retry-tests-on-failure -test-iterations 2 CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PetCore: /Users/runner/work/isolina/isolina/Packages/PetCore
+
+2026-12-14 22:01:58.628 xcodebuild[34937:102294] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 22:23:25.336573+0000 IsolinaUITests-Runner[51959:154495] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-14 22:24:22.463.
+Test Suite 'IsolinaUITests.xctest' started at 2026-12-14 22:24:22.509.
+Test Suite 'IslandScreenshotTests' started at 2026-12-14 22:24:22.509.
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetClay]' started (Iteration 1 of 2).
+    t =     0.05s Start Test at 2026-12-14 22:24:22.557
+objc[51959]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.qQeMmd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109ba8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.qQeMmd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106b80398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     7.76s Set Up
+    t =    21.15s Open com.leonardo.isolina
+    t =    21.15s     Launch com.leonardo.isolina
+2026-12-14 22:24:50.379 xcodebuild[34937:102294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 22:24:50.379 xcodebuild[34937:102294] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-14 22:24:50.693 xcodebuild[34937:102294] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    71.66s         Setting up automation session
+    t =    71.91s         Wait for com.leonardo.isolina to idle
+    t =    75.97s Waiting 2.0s for Alert (First Match) to exist
+    t =    77.02s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    77.03s         Checking existence of `Alert (First Match)`
+    t =    77.97s         Capturing element debug description
+    t =    77.97s     Checking existence of `Alert (First Match)`
+    t =    78.08s Collecting debug information to assist test failure triage
+    t =    78.08s     Requesting snapshot of accessibility hierarchy for app with pid 36616
+    t =    78.25s Pressing Home button
+    t =    82.34s Added attachment named '80-budget-clay-compact'
+    t =    82.36s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    82.36s     Wait for com.apple.springboard to idle
+    t =    82.37s     Find the Application 'com.apple.springboard'
+    t =    82.49s     Check for interrupting elements affecting " " Application
+    t =    82.57s     Synthesize event
+    t =    82.58s         Find the Application 'com.apple.springboard'
+    t =    82.62s         Find the Application 'com.apple.springboard'
+    t =    82.67s         Find the Application 'com.apple.springboard'
+    t =    84.15s     Wait for com.apple.springboard to idle
+    t =    87.07s Added attachment named '81-budget-clay-expanded'
+    t =    87.08s Pressing Home button
+    t =    90.21s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    90.21s     Wait for com.apple.springboard to idle
+    t =    90.23s     Find the Application 'com.apple.springboard'
+    t =    90.41s     Check for interrupting elements affecting " " Application
+    t =    90.49s     Synthesize event
+    t =    90.50s         Find the Application 'com.apple.springboard'
+    t =    90.62s         Find the Application 'com.apple.springboard'
+    t =    90.66s         Find the Application 'com.apple.springboard'
+    t =    92.16s     Wait for com.apple.springboard to idle
+    t =    94.93s Pressing Home button
+    t =    97.41s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    97.41s     Wait for com.apple.springboard to idle
+    t =    97.47s     Find the Application 'com.apple.springboard'
+    t =    97.79s     Check for interrupting elements affecting " " Application
+    t =    98.74s     Synthesize event
+    t =    98.88s         Find the Application 'com.apple.springboard'
+    t =    99.28s         Find the Application 'com.apple.springboard'
+    t =    99.61s         Find the Application 'com.apple.springboard'
+    t =   101.27s     Wait for com.apple.springboard to idle
+** BUILD INTERRUPTED **
