@@ -217,14 +217,18 @@ extension PetRig {
     /// The calm animations of `calmFastPoses`.
     public static let calmKinds = Set(calmFastPoses().keys)
 
-    /// Whether the calm animations run at 4 fps in `style`. Clay (drawn 4x,
-    /// with a sticker border) keeps them at 1 fps: with them at 4 fps its
-    /// widget peaked at about 30 MB in CI, the memory limit.
-    public static func calmFast(_ style: PetRenderStyle) -> Bool { style != .claySticker }
+    /// Whether the calm animations run at 4 fps in `style`: never by default.
+    /// At 4 fps they pushed the widget past its memory limit on device (the pet
+    /// vanished from the island); `smooth` ("Smooth animations", off) allows
+    /// them in the light styles. Clay (drawn 4x, sticker border) never.
+    public static func calmFast(_ style: PetRenderStyle, smooth: Bool = false) -> Bool {
+        smooth && style != .claySticker
+    }
 
-    /// The animations of a recipe (all, or `kinds`): at 4 fps, or at 1 fps
-    /// without `fast` (only the calm ones without `calmFast`).
-    public static func artwork(_ r: PetRecipe, fast: Bool = true, calmFast: Bool = true,
+    /// The animations of a recipe (all, or `kinds`): the lively ones at 4 fps,
+    /// the calm ones at 4 fps only with `calmFast`; every one at 1 fps without
+    /// `fast`.
+    public static func artwork(_ r: PetRecipe, fast: Bool = true, calmFast: Bool = false,
                                kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
         var poses = poses(r)
         var fps: [PetAnimationKind: Int] = [:]

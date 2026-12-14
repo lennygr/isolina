@@ -95,16 +95,22 @@ struct RigGoldenTests {
             #expect(slow.clips.values.allSatisfy { $0.fps == 1 })
             let one = PetRig.artwork(r, kinds: [.love])
             #expect(Array(one.clips.keys) == [.love])
-            // Clay: calm clips at 1 fps, the lively ones still at 4.
-            let clay = PetRig.artwork(r, calmFast: PetRig.calmFast(.claySticker))
+            // By default the calm clips play at 1 fps, the lively ones at 4.
+            let smooth = PetRig.artwork(r, calmFast: true)
             for kind in PetAnimationKind.allCases {
                 let calm = PetRig.calmKinds.contains(kind)
-                #expect(clay.clip(kind).fps == (calm ? 1 : art.clip(kind).fps), "\(id) \(kind)")
-                if calm { #expect(clay.clip(kind) == slow.clip(kind), "\(id) \(kind)") }
+                if calm {
+                    #expect(art.clip(kind) == slow.clip(kind), "\(id) \(kind)")
+                    #expect(smooth.clip(kind).fps == TimerMaskSchedule.fastRate, "\(id) \(kind)")
+                } else {
+                    #expect(art.clip(kind) == smooth.clip(kind), "\(id) \(kind)")
+                }
             }
         }
         #expect(PetRig.calmKinds == [.idle, .blink, .sleep, .tired, .stretch])
-        #expect(PetRig.calmFast(.pixelKawaii) && PetRig.calmFast(.softPastel) && !PetRig.calmFast(.claySticker))
+        #expect(!PetRig.calmFast(.pixelKawaii) && !PetRig.calmFast(.softPastel) && !PetRig.calmFast(.claySticker))
+        #expect(PetRig.calmFast(.pixelKawaii, smooth: true) && PetRig.calmFast(.softPastel, smooth: true))
+        #expect(!PetRig.calmFast(.claySticker, smooth: true))
     }
 
     /// A recipe is all the Live Activity needs: it must stay small.

@@ -39,15 +39,17 @@ struct BuiltInArtTests {
         }
     }
 
-    /// Nuvola's calm clips play at 4 fps; sprite packs keep the 1 fps ones.
-    @Test func nuvolaCalmClipsAreFast() throws {
-        let fast = try #require(BuiltInPets.artwork(id: "nuvola"))
-        let slow = try #require(BuiltInPets.artwork(id: "nuvola", fast: false))
+    /// Nuvola's calm clips play at 1 fps (widget memory), at 4 fps only with
+    /// `calmFast`; sprite packs keep the 1 fps ones.
+    @Test func nuvolaCalmClipsAreSlowByDefault() throws {
+        let plain = try #require(BuiltInPets.artwork(id: "nuvola"))
+        let fast = try #require(BuiltInPets.artwork(id: "nuvola", calmFast: true))
+        let slow = try #require(BuiltInPets.artwork(id: "nuvola", fast: false, calmFast: true))
         for kind in [PetAnimationKind.idle, .blink, .sleep] {
+            #expect(plain.clip(kind).fps == 1 && plain.clip(kind) == slow.clip(kind))
             #expect(fast.clip(kind).fps == TimerMaskSchedule.fastRate && fast.clip(kind).frames.count == 20)
-            #expect(slow.clip(kind).fps == 1)
         }
-        #expect(fast.clip(.love).fps == 1 && fast.availableAnimations == slow.availableAnimations)
+        #expect(fast.clip(.love).fps == 1 && fast.availableAnimations == plain.availableAnimations)
     }
 
     @Test func badgesAnimateEverywhere() {
