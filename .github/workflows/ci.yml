@@ -123,6 +123,13 @@ jobs:
           ls -la build/sim
           exit $status
 
+      # Widget memory: the peak over every render of the UI tests (compact,
+      # expanded and Lock Screen, Diagnostics on) must stay within 20 MB.
+      - name: Widget memory budget (20 MB)
+        id: budget
+        continue-on-error: true
+        run: python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-perf.txt > /dev/null
+
       - name: Archive (unsigned)
         id: archive
         continue-on-error: true
@@ -178,6 +185,7 @@ jobs:
             echo "- previews: ${{ steps.previews.outcome }}"
             echo "- simulator tests: ${{ steps.simtest.outcome }}"
             echo "- island screenshots: ${{ steps.uitest.outcome }}"
+            echo "- widget memory ≤ 20 MB: ${{ steps.budget.outcome }}"
             echo "- archive: ${{ steps.archive.outcome }}"
             echo "- ipa: ${{ steps.ipa.outcome }}"
             echo "- $(head -1 build/sim/widget-perf.md 2>/dev/null || echo 'widget: n/a')"
@@ -193,6 +201,6 @@ jobs:
       - name: Verdict
         if: always()
         run: |
-          echo "swift test: ${{ steps.spm.outcome }} | previews: ${{ steps.previews.outcome }} | simulator tests: ${{ steps.simtest.outcome }} | archive: ${{ steps.archive.outcome }} | ipa: ${{ steps.ipa.outcome }}"
+          echo "swift test: ${{ steps.spm.outcome }} | previews: ${{ steps.previews.outcome }} | simulator tests: ${{ steps.simtest.outcome }} | widget memory: ${{ steps.budget.outcome }} | archive: ${{ steps.archive.outcome }} | ipa: ${{ steps.ipa.outcome }}"
           [ "${{ steps.spm.outcome }}" = success ] && [ "${{ steps.simtest.outcome }}" = success ] \
-            && [ "${{ steps.ipa.outcome }}" = success ]
+            && [ "${{ steps.budget.outcome }}" = success ] && [ "${{ steps.ipa.outcome }}" = success ]

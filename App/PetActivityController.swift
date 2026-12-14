@@ -15,6 +15,8 @@ final class PetActivityController {
     private(set) var appGroupID: String?
     private(set) var lastError: String?
     private(set) var stateVersion = 0
+    /// Diagnostics: what the app found at its last openings (newest first).
+    private(set) var openings = OpeningCheck.load()
 
     private enum Key {
         static let wantsIsland = "state.wantsIsland"
@@ -160,6 +162,7 @@ final class PetActivityController {
     /// Called whenever the app comes to the foreground.
     func appBecameActive() async {
         refresh()
+        recordOpening()
         // Ended activities linger on the Lock Screen for hours: clear them.
         let ended = Set(activities.filter { $0.state == .ended }.map(\.id))
         if !ended.isEmpty { await ActivityService.end(ids: ended) }
@@ -178,6 +181,25 @@ final class PetActivityController {
     }
 
     // MARK: - Private
+
+    /// Before tidying up: was the pet's Live Activity still there?
+    private func recordOpening() {
+        let id = defaults.string(forKey: Key.currentID)
+        let pet = activities.first { $0.id == id }
+            ?? activities.first { $0.state == .active || $0.state == .stale }
+            ?? activities.first { $0.state != .pending }
+        let found: OpeningCheck.Found
+        if !wantsIsland {
+            found = .atHome
+        } else if let pet {
+            found = pet.state == .active || pet.state == .stale ? .active : .closed
+        } else {
+            found = .missing
+        }
+        let check = OpeningCheck(at: Date(), found: found, state: pet.map { "\($0.state)" })
+        openings = Array(([check] + openings).prefix(6))
+        OpeningCheck.save(openings)
+    }
 
     /// The pet chosen in the library (Nuvola if it was deleted).
     private var activePet: PetLibrary.Entry {

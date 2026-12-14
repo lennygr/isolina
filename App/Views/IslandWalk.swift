@@ -73,9 +73,9 @@ struct IslandGeometry: Equatable {
 
 /// "Pet giramondo": with the app open iOS hides our Live Activity, so the
 /// pet comes out of the real Dynamic Island, walks around it and does
-/// something next to it (`IslandStroll`). Tapping it gets a heart; with
-/// Reduce Motion it sits still next to the island. Diagnostics can outline
-/// where the app thinks the island is.
+/// something next to it (`IslandStroll`). Tapping it gets a heart. With
+/// Reduce Motion it walks slower, without jumps or bounces, and the heart
+/// rises slowly. Diagnostics can outline where the app thinks the island is.
 struct IslandWalkOverlay: View {
     let pet: PetLibrary.Entry
     /// The wandering pet (Settings).
@@ -85,6 +85,7 @@ struct IslandWalkOverlay: View {
     @Environment(PetLibraryStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.scenePhase) private var scenePhase
     @State private var start = Date()
     @State private var seed = IslandWalkOverlay.initialSeed
     @State private var reaction: Date?
@@ -92,7 +93,8 @@ struct IslandWalkOverlay: View {
     @State private var pausedBefore: Double = 0
     @State private var taps = 0
 
-    static let reactionLength = 1.6
+    /// The heart, slower with Reduce Motion.
+    private var reactionLength: Double { reduceMotion ? 2.4 : 1.6 }
 
     /// UI tests pick the stroll; otherwise a new one at every launch.
     static var initialSeed: UInt64 {
@@ -111,6 +113,14 @@ struct IslandWalkOverlay: View {
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
+        // Every time the app opens, the pet comes out and goes all around the island.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                start = Date()
+                reaction = nil
+                pausedBefore = 0
+            }
+        }
     }
 
     /// The pet, masked out where the island is (it disappears inside it).
@@ -119,17 +129,10 @@ struct IslandWalkOverlay: View {
         // Crisp: a whole number of screen pixels per art pixel, about 128 px (42.7 pt at 3x).
         let pixels = CGFloat(store.images(pet, .idle).first?.width ?? 32)
         let side = pixels * max(1, (128 / pixels).rounded()) / displayScale
-        let stroll = IslandStroll(island: island, size: side, kinds: Set(art.availableAnimations), seed: seed)
-        return Group {
-            if reduceMotion {
-                TimelineView(.periodic(from: start, by: 0.25)) { context in
-                    sprite(stroll, art, at: context.date, side: side, still: true)
-                }
-            } else {
-                TimelineView(.animation) { context in
-                    sprite(stroll, art, at: context.date, side: side, still: false)
-                }
-            }
+        let stroll = IslandStroll(island: island, size: side, kinds: Set(art.availableAnimations), seed: seed,
+                                  calm: reduceMotion)
+        return TimelineView(.animation) { context in
+            sprite(stroll, art, at: context.date, side: side)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .mask { IslandCutout(island: island).fill(style: FillStyle(eoFill: true)) }
@@ -137,12 +140,12 @@ struct IslandWalkOverlay: View {
     }
 
     @ViewBuilder
-    private func sprite(_ stroll: IslandStroll, _ art: PetArtwork, at date: Date, side: CGFloat,
-                        still: Bool) -> some View {
+    private func sprite(_ stroll: IslandStroll, _ art: PetArtwork, at date: Date, side: CGFloat) -> some View {
+        let length = reactionLength
         let sinceTap = reaction.map { date.timeIntervalSince($0) }
-        let reacting = sinceTap.flatMap { $0 >= 0 && $0 < Self.reactionLength ? $0 : nil }
-        let paused = pausedBefore + min(Self.reactionLength, max(0, sinceTap ?? 0))
-        let pose = still ? stroll.restingPose : stroll.pose(at: date.timeIntervalSince(start) - paused)
+        let reacting = sinceTap.flatMap { $0 >= 0 && $0 < length ? $0 : nil }
+        let paused = pausedBefore + min(length, max(0, sinceTap ?? 0))
+        let pose = stroll.pose(at: date.timeIntervalSince(start) - paused)
         if pose.visible {
             let kind: PetAnimationKind = reacting == nil ? pose.kind : stroll.kinds.contains(.love) ? .love : .happy
             let frames = store.images(pet, kind)
@@ -150,14 +153,14 @@ struct IslandWalkOverlay: View {
             // Walking moves at least 4 frames per second, even with 1 fps art.
             let fps = Double(pose.phase == .walking ? max(4, clip.fps) : clip.fps)
             let time = reacting ?? pose.clipTime
-            let index = still || frames.isEmpty ? 0 : Int(time * fps) % frames.count
+            let index = frames.isEmpty ? 0 : Int(time * fps) % frames.count
             ZStack(alignment: .topLeading) {
                 PixelImageView(frames.isEmpty ? nil : frames[index], size: CGSize(width: side, height: side))
                     .scaleEffect(x: pose.facingLeft ? -1 : 1, y: pose.upsideDown ? -1 : 1)
                     .contentShape(Rectangle())
                     .onTapGesture { tapped() }
                 if let reacting {
-                    heart(after: reacting, side: side, below: pose.upsideDown, still: still)
+                    heart(after: reacting, side: side, below: pose.upsideDown)
                 }
             }
             .offset(x: snap(pose.center.x - side / 2), y: snap(pose.center.y - side / 2))
@@ -165,13 +168,13 @@ struct IslandWalkOverlay: View {
     }
 
     /// A pixel heart rising (and fading) from the pet's head.
-    private func heart(after t: Double, side: CGFloat, below: Bool, still: Bool) -> some View {
+    private func heart(after t: Double, side: CGFloat, below: Bool) -> some View {
         let size = 48 / displayScale
-        let k = still ? 0 : t / Self.reactionLength
-        let rise = CGFloat(k) * 22
+        let k = t / reactionLength
+        let rise = CGFloat(k) * (reduceMotion ? 12 : 22)
         let y = below ? side + 2 + rise : -size - 2 - rise
         return PixelImageView(IslandWalkOverlay.heartImage, size: CGSize(width: size, height: size))
-            .opacity(still ? 1 : 1 - k * k)
+            .opacity(1 - k * k)
             .offset(x: snap((side - size) / 2), y: snap(y))
             .allowsHitTesting(false)
     }
@@ -182,8 +185,8 @@ struct IslandWalkOverlay: View {
     private func tapped() {
         let now = Date()
         if let reaction {
-            if now.timeIntervalSince(reaction) < Self.reactionLength { return }
-            pausedBefore += Self.reactionLength
+            if now.timeIntervalSince(reaction) < reactionLength { return }
+            pausedBefore += reactionLength
         }
         reaction = now
         taps += 1

@@ -411,6 +411,16 @@
         }
       }
     },
+    "Closed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiusa"
+          }
+        }
+      }
+    },
     "Colours": {
       "localizations": {
         "it": {
@@ -577,6 +587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ogni font deve rispondere con il proprio nome. L'errore 105 vuol dire che era già registrato all'avvio: va bene così."
+          }
+        }
+      }
+    },
+    "Each time it opens, the app notes whether the pet's Live Activity was still running, before bringing the pet back.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ogni apertura l'app annota se la Live Activity del pet era ancora in corso, prima di riportare il pet nell'isola."
           }
         }
       }
@@ -871,12 +891,12 @@
         }
       }
     },
-    "Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows the same test, where A, B and D must blink.": {
+    "Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows test D, which must blink.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra lo stesso test, dove A, B e D devono lampeggiare."
+            "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra il test D, che deve lampeggiare."
           }
         }
       }
@@ -897,6 +917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geometria dell'isola"
+          }
+        }
+      }
+    },
+    "Island health": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salute dell'isola"
           }
         }
       }
@@ -937,6 +967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Last opening": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima apertura"
           }
         }
       }
@@ -1007,6 +1047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le Attività in tempo reale di Isolina sono disattivate: attivale in Impostazioni."
+          }
+        }
+      }
+    },
+    "Live Activity": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activity"
           }
         }
       }
@@ -1241,6 +1291,16 @@
         }
       }
     },
+    "No openings recorded yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna apertura registrata"
+          }
+        }
+      }
+    },
     "No pets here yet.": {
       "localizations": {
         "it": {
@@ -1287,6 +1347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non trovata"
+          }
+        }
+      }
+    },
+    "Not there": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assente"
           }
         }
       }
@@ -1377,6 +1447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pet"
+          }
+        }
+      }
+    },
+    "Pet at home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet a casa"
           }
         }
       }
@@ -1811,6 +1891,16 @@
         }
       }
     },
+    "Still active": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora attiva"
+          }
+        }
+      }
+    },
     "Stretch": {
       "localizations": {
         "it": {
@@ -1891,6 +1981,26 @@
         }
       }
     },
+    "The Live Activity had been closed, by iOS or from the Lock Screen: that is why the pet had left the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Live Activity era stata chiusa, da iOS o dalla schermata di blocco: per questo il pet era uscito dall'isola."
+          }
+        }
+      }
+    },
+    "The Live Activity was still active: if the pet had vanished from the island, the widget extension was not drawing it (a crash or too much memory).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Live Activity era ancora attiva: se il pet era sparito dall'isola, era l'estensione a non disegnarlo (un crash o troppa memoria)."
+          }
+        }
+      }
+    },
     "The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.": {
       "localizations": {
         "it": {
@@ -1907,6 +2017,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
+          }
+        }
+      }
+    },
+    "The pet was at home: you had brought it back from the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pet era a casa: l'avevi fatto uscire tu dall'isola."
+          }
+        }
+      }
+    },
+    "There was no Live Activity: it had been closed and removed, so the pet had left the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non c'era nessuna Live Activity: era stata chiusa e rimossa, quindi il pet era uscito dall'isola."
           }
         }
       }

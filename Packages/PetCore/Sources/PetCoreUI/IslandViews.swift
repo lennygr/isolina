@@ -168,10 +168,9 @@ public struct IslandExpandedBottom: View {
 }
 
 /// Diagnostics under the expanded island: whether the process drawing the
-/// Live Activity has the pulse fonts, and four live tests that should all
-/// blink once a second. A: `Text(timerInterval:)` + pulse font, no mask.
-/// B: `Text(date, style: .timer)` + pulse font, no mask. C: mask version 1.
-/// D: current mask.
+/// Live Activity has the pulse fonts, and test D, the current mask, which
+/// should blink once a second. Kept small: every live timer costs widget
+/// memory (the other tests are in the app's Diagnostics).
 public struct PulseDebugRow: View {
     let epoch: Date
 
@@ -185,52 +184,15 @@ public struct PulseDebugRow: View {
             Text(verbatim: check.isAvailable ? "font ✓" : "font ✗ \(check.resolved)")
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            box("A", side: side) {
-                timerCell(side: side) {
-                    Text(timerInterval: start...start.addingTimeInterval(TimerMaskSchedule.timerSpan), countsDown: false)
-                        .font(.custom(check.requested, fixedSize: side))
-                }
-            }
-            box("B", side: side) {
-                timerCell(side: side) {
-                    Text(start, style: .timer)
-                        .font(.custom(check.requested, fixedSize: side))
-                }
-            }
-            box("C", side: side) {
-                Theme.pink.frame(width: side, height: side)
-                    .mask { LegacyPulseMask(start: start, period: 2, cell: side) }
-            }
-            box("D", side: side) {
+            VStack(spacing: 1) {
                 Theme.pink.frame(width: side, height: side)
                     .mask { PulseMask(start: start, period: 2).frame(width: side, height: side) }
+                    .overlay(Rectangle().stroke(Theme.sky.opacity(0.6), lineWidth: 0.5))
+                Text(verbatim: "D")
             }
         }
-        .font(.system(size: 9, weight: .semibold, design: .monospaced))
+        .font(.system(size: 9, weight: .semibold, design: .rounded))
         .foregroundStyle(Theme.sky)
-    }
-
-    /// Same layout as `PulseMask`, with the timer drawn as content.
-    private func timerCell<T: View>(side: CGFloat, @ViewBuilder text: () -> T) -> some View {
-        let label = text()
-        return GeometryReader { _ in
-            label
-                .frame(width: side * 9, height: side, alignment: .trailing)
-                .multilineTextAlignment(.trailing)
-                .offset(x: -side * 8)
-        }
-        .frame(width: side, height: side)
-        .clipped()
-    }
-
-    private func box<Content: View>(_ label: String, side: CGFloat, @ViewBuilder content: () -> Content) -> some View {
-        VStack(spacing: 1) {
-            content()
-                .foregroundStyle(Theme.pink)
-                .frame(width: side, height: side)
-                .overlay(Rectangle().stroke(Theme.sky.opacity(0.6), lineWidth: 0.5))
-            Text(verbatim: label)
-        }
     }
 }
 

@@ -29,10 +29,33 @@ enum WidgetPerf {
             peakMB=\(memory.peak, format: .fixed(precision: 1))
             """)
         if attributes.showsDiagnostics {
-            let note = String(format: "%.0f ms · %.1f MB", ms, memory.now)
+            let note = String(format: "%.0f ms · %.1f MB (max %.1f)", ms, memory.now, memory.peak)
             model.footnote = model.footnote.map { "\($0) · \(note)" } ?? note
         }
+        logAfter()
         return model
+    }
+
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var afterPending = false
+
+    /// The memory a moment after the last render, once SwiftUI has drawn the
+    /// views (the CI budget check reads the peak).
+    private static func logAfter() {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !afterPending else { return }
+        afterPending = true
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 1.5) {
+            lock.lock()
+            afterPending = false
+            lock.unlock()
+            let memory = footprint()
+            log.notice("""
+                after footprintMB=\(memory.now, format: .fixed(precision: 1)) \
+                peakMB=\(memory.peak, format: .fixed(precision: 1))
+                """)
+        }
     }
 
     /// Physical footprint (what iOS checks against the limit) and its peak, in MB.

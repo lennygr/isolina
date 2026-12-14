@@ -3,14 +3,18 @@ import Foundation
 import CoreGraphics // CGRect/CGPoint members on Apple platforms
 #endif
 
-/// The wandering pet (app open): it comes out of the Dynamic Island, walks
-/// around it and does something next to it (looks at it, dances, naps, waves,
-/// eats, peeks from under its edge, jumps), in a random order. A pure function
-/// of time and seed: the app draws it, the tests check it.
+/// The wandering pet (app open): it comes out of the Dynamic Island and walks
+/// all around it, from one side of the island, under it, to the other side
+/// (the next outing the other way round), stopping briefly on each side and
+/// underneath to do something (look at it, dance, nap, wave, eat, jump; or
+/// peek from under its edge before coming out). It walks most of the time.
+/// A pure function of time and seed: the app draws it, the tests check it.
 ///
-/// Spots below the island come first: another app's activity can widen the
-/// island sideways and cover a pet sitting next to it. The app masks out the
-/// island (and the screen above it), so the pet disappears inside it.
+/// `calm` (Reduce Motion): the same walk, slower, without jumps or bounces.
+///
+/// The spots beside the island stay clear of another app's compact views,
+/// which widen the island. The app masks out the island (and the screen
+/// above it), so the pet disappears inside it.
 public struct IslandStroll: Sendable {
     public enum Act: String, CaseIterable, Sendable {
         case look, dance, nap, wave, snack, peek, hop
@@ -40,7 +44,9 @@ public struct IslandStroll: Sendable {
     /// Animations the pet has (the others fall back to similar ones).
     public let kinds: Set<PetAnimationKind>
     public let seed: UInt64
-    /// The first tours (about ten minutes) repeat: each one starts and ends
+    /// Reduce Motion: slower, no jumps, no bounces.
+    public let calm: Bool
+    /// The first tours (ten minutes or more) repeat: each one starts and ends
     /// inside the island, so the loop is seamless and a pose costs little.
     public private(set) var loop: Double = 0
     static let tours = 20
@@ -51,13 +57,14 @@ public struct IslandStroll: Sendable {
     static let belowGap: CGFloat = 3
     static let sideGap: CGFloat = 66
     /// Walking speed, points per second.
-    static let speed: CGFloat = 55
+    var speed: CGFloat { calm ? 30 : 42 }
 
-    public init(island: CGRect, size: CGFloat, kinds: Set<PetAnimationKind>, seed: UInt64) {
+    public init(island: CGRect, size: CGFloat, kinds: Set<PetAnimationKind>, seed: UInt64, calm: Bool = false) {
         self.island = island
         self.size = size
         self.kinds = kinds
         self.seed = seed
+        self.calm = calm
         loop = (0..<Self.tours).reduce(0) { $0 + tour($1).duration }
     }
 
@@ -79,12 +86,6 @@ public struct IslandStroll: Sendable {
     /// Inside the island (masked out), right above `x`.
     func inside(_ x: CGFloat) -> CGPoint {
         CGPoint(x: x, y: island.maxY - size / 2 - 2)
-    }
-
-    /// Sitting next to the island, still (Reduce Motion).
-    public var restingPose: Pose {
-        Pose(center: below(0.88), kind: kind(.idle), clipTime: 0, facingLeft: true, upsideDown: false,
-             phase: .acting(.look))
     }
 
     /// The island when the model is not in the table. The measured islands are
@@ -119,7 +120,7 @@ public struct IslandStroll: Sendable {
 
     // MARK: - Tours
 
-    /// One outing: out of the island, a few things to do, back in.
+    /// One outing: out of the island, all around it with three stops, back in.
     struct Segment: Sendable {
         enum Move: Sendable {
             case hidden
@@ -138,67 +139,43 @@ public struct IslandStroll: Sendable {
         var duration: Double { segments.reduce(0) { $0 + $1.duration } }
     }
 
+    /// Out of the island, to one side, under the island, up the other side,
+    /// back under it and in: the first outing goes right first, the next ones
+    /// alternate. The first outing is quick: all around in under 30 seconds.
     func tour(_ index: Int) -> Tour {
         var rng = SplitMix64(seed: seed &+ UInt64(index) &* 0x9E37_79B9_7F4A_7C15)
+        let first = index == 0
+        let rightFirst = index % 2 == 0
         var segments: [Segment] = []
-        segments.append(Segment(duration: index == 0 ? 0.6 : rng.double(in: 1.5...3.5), move: .hidden))
-        if rng.double(in: 0...1) < 0.4 {
-            segments.append(Segment(duration: 2.8, move: .peek(x: below(rng.double(in: 0.25...0.75)).x)))
+        segments.append(Segment(duration: first ? 0.5 : rng.double(in: 1.0...1.8), move: .hidden))
+        if !first && rng.double(in: 0...1) < 0.3 {
+            segments.append(Segment(duration: calm ? 2.8 : 2.4, move: .peek(x: below(rng.double(in: 0.25...0.75)).x)))
         }
-        var here = below(rng.double(in: 0.2...0.8))
-        segments.append(Segment(duration: 0.8, move: .jump(from: inside(here.x), to: here, out: true)))
+        var here = below(rng.double(in: 0.3...0.7))
+        segments.append(Segment(duration: calm ? 1.6 : 0.8, move: .jump(from: inside(here.x), to: here, out: true)))
         var last: Act?
-        let count = 3 + Int(rng.next() % 2)
-        for i in 0..<count {
-            var act = Act.allCases.filter { $0 != .peek && $0 != last }.randomElement(using: &rng) ?? .look
-            if i == 0 && act == .nap { act = .look }
+        for stop in [side(right: rightFirst), below(rng.double(in: 0.15...0.85)), side(right: !rightFirst)] {
+            let act = Act.allCases
+                .filter { $0 != .peek && $0 != last && !(calm && $0 == .hop) && !(first && $0 == .nap) }
+                .randomElement(using: &rng) ?? .look
             last = act
-            let spot = self.spot(for: act, rng: &rng)
-            if i > 0 || spot != here {
-                segments.append(walk(from: here, to: spot))
+            var spot = stop
+            if stop.y == belowY {
+                // Napping, the pet leans on the island; hopping, it stays clear of it.
+                if act == .nap { spot.y -= 3 }
+                if act == .hop { spot.y += 5 }
             }
+            segments.append(walk(from: here, to: spot))
             here = spot
             let facingLeft = act == .wave ? false : spot.x > island.midX
-            segments.append(Segment(duration: duration(of: act, rng: &rng),
-                                    move: .act(act, at: spot, facingLeft: facingLeft)))
+            // Short stops (2–4 s), shortest on the first outing.
+            let pause = first ? 2 : act == .nap ? rng.double(in: 3...3.6) : rng.double(in: 2...3)
+            segments.append(Segment(duration: pause, move: .act(act, at: spot, facingLeft: facingLeft)))
         }
         let exit = below(rng.double(in: 0.2...0.8))
         segments.append(walk(from: here, to: exit))
-        segments.append(Segment(duration: 0.7, move: .jump(from: exit, to: inside(exit.x), out: false)))
+        segments.append(Segment(duration: calm ? 1.6 : 0.7, move: .jump(from: exit, to: inside(exit.x), out: false)))
         return Tour(segments: segments)
-    }
-
-    func spot(for act: Act, rng: inout SplitMix64) -> CGPoint {
-        let besides = rng.double(in: 0...1) < 0.25
-        switch act {
-        case .look:
-            if besides { return side(right: rng.next() % 2 == 0) }
-            return below(rng.next() % 2 == 0 ? 0.04 : 0.96)
-        case .wave, .snack:
-            return besides ? side(right: rng.next() % 2 == 0) : below(rng.double(in: 0.1...0.9))
-        case .nap:
-            // Leaning on the island: tucked under its edge.
-            var p = below(rng.double(in: 0.15...0.85))
-            p.y -= 3
-            return p
-        case .hop:
-            // A little lower: the jumps stay clear of the island.
-            var p = below(rng.double(in: 0.25...0.75))
-            p.y += 5
-            return p
-        case .dance, .peek:
-            return below(rng.double(in: 0.25...0.75))
-        }
-    }
-
-    func duration(of act: Act, rng: inout SplitMix64) -> Double {
-        switch act {
-        case .look: rng.double(in: 4...6)
-        case .nap: rng.double(in: 5...7)
-        case .dance, .snack: 4
-        case .wave, .hop: 3
-        case .peek: 2.8
-        }
     }
 
     /// Walks along the line below the island; spots at the sides are reached
@@ -209,7 +186,7 @@ public struct IslandStroll: Sendable {
         if b.y < belowY - 1 { points.append(CGPoint(x: b.x, y: belowY)) }
         points.append(b)
         let length = zip(points, points.dropFirst()).reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
-        return Segment(duration: max(0.6, Double(length / Self.speed)), move: .walk(points))
+        return Segment(duration: max(0.6, Double(length / speed)), move: .walk(points))
     }
 
     // MARK: - Pose at a time
@@ -243,48 +220,52 @@ public struct IslandStroll: Sendable {
             return Pose(center: inside(island.midX), kind: kind(.idle), clipTime: u, facingLeft: false,
                         upsideDown: false, phase: .hidden)
         case .peek(let x):
-            // Down in 0.5 s, hold, back up in the last 0.5 s.
-            let out = min(1, u / 0.5, (segment.duration - u) / 0.5)
+            // Down, hold, back up (slower when calm).
+            let ramp = calm ? 0.9 : 0.5
+            let out = min(1, u / ramp, (segment.duration - u) / ramp)
             var p = inside(x)
             p.y += size * 0.55 * CGFloat(ease(max(0, out)))
             return Pose(center: p, kind: kind(for: .peek), clipTime: u, facingLeft: false, upsideDown: true,
                         phase: .peeking)
         case .jump(let from, let to, let out):
             var p = mix(from, to, ease(k))
-            p.y -= CGFloat(sin(k * .pi)) * 8
+            // Calm: it slides out of (into) the island, no jump.
+            if !calm { p.y -= CGFloat(sin(k * .pi)) * 8 }
             return Pose(center: p, kind: kind(.happy, .run), clipTime: u, facingLeft: to.x < from.x,
                         upsideDown: false, phase: out ? .emerging : .entering)
         case .walk(let points):
             let (p, dx) = along(points, CGFloat(k))
             var q = p
-            // Little hops, none at the ends (no bump into the island when arriving).
-            q.y -= CGFloat(abs(sin(u * .pi * 2)) * min(1, 4 * k, 4 * (1 - k))) * 2.5
+            // Little hops, none at the ends (no bump into the island when
+            // arriving), none when calm.
+            if !calm { q.y -= CGFloat(abs(sin(u * .pi * 2)) * min(1, 4 * k, 4 * (1 - k))) * 2.5 }
             return Pose(center: q, kind: kind(.run, .happy), clipTime: u, facingLeft: dx < 0, upsideDown: false,
                         phase: .walking)
         case .act(let act, let at, let facingLeft):
             var p = at
-            if act == .hop { p.y -= CGFloat(abs(sin(u * .pi * 2))) * 8 }
+            if act == .hop && !calm { p.y -= CGFloat(abs(sin(u * .pi * 2))) * 8 }
             return Pose(center: p, kind: kind(for: act), clipTime: u, facingLeft: facingLeft, upsideDown: false,
                         phase: .acting(act))
         }
     }
 
-    /// The point at fraction `k` of a polyline, and the horizontal direction there.
+    /// The point at fraction `k` of a polyline, and the horizontal direction
+    /// there: going up or down at a side, the pet faces where it is heading.
     func along(_ points: [CGPoint], _ k: CGFloat) -> (CGPoint, CGFloat) {
         let pairs = Array(zip(points, points.dropFirst()))
         let total = pairs.reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
-        guard total > 0, let first = pairs.first else { return (points.first ?? .zero, 0) }
+        guard total > 0, let end = points.last else { return (points.first ?? .zero, 0) }
+        let heading = end.x - points[0].x
         var left = k * total
-        var dx = first.1.x - first.0.x
         for (a, b) in pairs {
             let length = hypot(b.x - a.x, b.y - a.y)
-            if abs(b.x - a.x) > 0.5 { dx = b.x - a.x }
             if left <= length {
+                let dx = abs(b.x - a.x) > 0.5 ? b.x - a.x : heading
                 return (length > 0 ? mix(a, b, Double(left / length)) : b, dx)
             }
             left -= length
         }
-        return (points[points.count - 1], dx)
+        return (end, heading)
     }
 
     func mix(_ a: CGPoint, _ b: CGPoint, _ k: Double) -> CGPoint {

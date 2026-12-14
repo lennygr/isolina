@@ -38,6 +38,8 @@ struct DiagnosticsView: View {
                 Text("This iPhone")
             }
 
+            islandHealth
+
             wanderingPet
 
             Section {
@@ -86,7 +88,7 @@ struct DiagnosticsView: View {
             } header: {
                 Text("Live tests")
             } footer: {
-                Text("Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows the same test, where A, B and D must blink.")
+                Text("Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows test D, which must blink.")
             }
 
             Section {
@@ -160,6 +162,57 @@ struct DiagnosticsView: View {
             line("register", registration.map { describe($0) } ?? "—")
         }
         .padding(.vertical, 2)
+    }
+
+    /// Did the pet vanish because the extension stopped drawing it or because
+    /// its Live Activity was closed? What the app found when it was opened.
+    private var islandHealth: some View {
+        Section {
+            if let last = controller.openings.first {
+                LabeledContent("Last opening") { Text(last.at, format: .dateTime.hour().minute().second()) }
+                LabeledContent("Live Activity") { found(last.found) }
+                Text(verdict(last.found))
+                    .font(.footnote)
+                    .foregroundStyle(last.found == .active ? Theme.rose : Color.secondary)
+                ForEach(controller.openings.dropFirst()) { check in
+                    LabeledContent {
+                        found(check.found)
+                    } label: {
+                        Text(check.at, format: .dateTime.day().month().hour().minute())
+                    }
+                    .font(.caption)
+                }
+            } else {
+                Text("No openings recorded yet")
+            }
+        } header: {
+            Text("Island health")
+        } footer: {
+            Text("Each time it opens, the app notes whether the pet's Live Activity was still running, before bringing the pet back.")
+        }
+    }
+
+    @ViewBuilder
+    private func found(_ found: OpeningCheck.Found) -> some View {
+        switch found {
+        case .active: Text("Still active")
+        case .closed: Text("Closed")
+        case .missing: Text("Not there")
+        case .atHome: Text("Pet at home")
+        }
+    }
+
+    private func verdict(_ found: OpeningCheck.Found) -> LocalizedStringKey {
+        switch found {
+        case .active:
+            "The Live Activity was still active: if the pet had vanished from the island, the widget extension was not drawing it (a crash or too much memory)."
+        case .closed:
+            "The Live Activity had been closed, by iOS or from the Lock Screen: that is why the pet had left the island."
+        case .missing:
+            "There was no Live Activity: it had been closed and removed, so the pet had left the island."
+        case .atHome:
+            "The pet was at home: you had brought it back from the island."
+        }
     }
 
     /// Why the wandering pet may not show: model, island found or estimated,

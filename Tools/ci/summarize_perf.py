@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Summarises the widget's `perf` log lines (Widgets/WidgetPerf.swift).
 
-Usage: summarize_perf.py widget-perf.txt > widget-perf.md
-The first output line is a one-line verdict for the CI README.
+Usage: summarize_perf.py [--budget MB] widget-perf.txt > widget-perf.md
+The first output line is a one-line verdict for the CI README. With
+`--budget`, exits with 1 when the widget's memory peak goes over it (or when
+there are no measurements).
 """
 from __future__ import annotations
 
@@ -12,21 +14,37 @@ import sys
 
 LINE = re.compile(r"render slot=(\S+) clip=(\S+) style=(\S+) fps=(\d+) frames=(\d+) unique=(\d+) "
                   r"ms=([\d.]+) footprintMB=([\d.]+) peakMB=([\d.]+)")
+# A moment after the last render: the peak then includes SwiftUI's drawing.
+AFTER = re.compile(r"after footprintMB=([\d.]+) peakMB=([\d.]+)")
 
 
-def main() -> None:
+def main() -> int:
+    args = sys.argv[1:]
+    budget = None
+    if args[:1] == ["--budget"]:
+        budget = float(args[1])
+        args = args[2:]
     rows = []
-    with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+    after = []
+    with open(args[0], encoding="utf-8", errors="replace") as f:
         for line in f:
             m = LINE.search(line)
             if m:
                 slot, clip, style, fps, frames, unique, ms, mb, peak = m.groups()
                 rows.append((style, clip, int(fps), int(frames), int(unique), float(ms), float(mb), float(peak)))
+                continue
+            m = AFTER.search(line)
+            if m:
+                after.append((float(m.group(1)), float(m.group(2))))
     if not rows:
         print("widget: no perf lines (the widget did not render, or the log was not collected)")
-        return
+        return 1 if budget is not None else 0
+    peak = max([r[7] for r in rows] + [a[1] for a in after])
+    verdict = ""
+    if budget is not None:
+        verdict = f", budget {budget:.0f} MB: {'OK' if peak <= budget else 'OVER'}"
     print(f"widget: {len(rows)} renders, max {max(r[5] for r in rows):.1f} ms, "
-          f"footprint max {max(r[6] for r in rows):.1f} MB (peak {max(r[7] for r in rows):.1f} MB)")
+          f"footprint max {max(r[6] for r in rows):.1f} MB (peak {peak:.1f} MB){verdict}")
     print()
     print("| style | clip | fps | frames | unique | renders | ms median | ms max | MB max | peak MB |")
     print("|---|---|---|---|---|---|---|---|---|---|")
@@ -38,7 +56,12 @@ def main() -> None:
         ms = [r[5] for r in g]
         print(f"| {key[0]} | {key[1]} | {key[2]} | {key[3]} | {key[4]} | {len(g)} | {statistics.median(ms):.1f} | "
               f"{max(ms):.1f} | {max(r[6] for r in g):.1f} | {max(r[7] for r in g):.1f} |")
+    if after:
+        print()
+        print(f"After the renders ({len(after)}): footprint max {max(a[0] for a in after):.1f} MB, "
+              f"peak max {max(a[1] for a in after):.1f} MB")
+    return 1 if budget is not None and peak > budget else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

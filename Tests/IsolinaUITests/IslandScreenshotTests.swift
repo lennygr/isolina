@@ -183,14 +183,31 @@ final class IslandScreenshotTests: XCTestCase {
     /// time and memory, collected by the workflow (`log show`).
     @MainActor
     func testWidgetPerf() throws {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let app = XCUIApplication()
+        // Diagnostics on (the heaviest views): compact, expanded, then the Lock Screen look.
         app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-settings.diagnostics", "YES",
                                       "-uiTestAutoStart", "YES", "-uiTestPerfSweep", "YES"]
         app.launch()
         pause(2)
         dismissSystemAlerts()
         XCUIDevice.shared.press(.home)
-        for i in 1...9 {
+        for i in 1...3 {
+            pause(2.5)
+            shot("50-perf-\(i)")
+        }
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.034)).press(forDuration: 1.2)
+        for i in 4...6 {
+            pause(2.5)
+            shot("50-perf-\(i)")
+        }
+        XCUIDevice.shared.press(.home)
+        pause(1)
+        let top = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.002))
+        top.press(forDuration: 0.1,
+                  thenDragTo: springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.7)))
+        for i in 7...9 {
             pause(2.5)
             shot("50-perf-\(i)")
         }
