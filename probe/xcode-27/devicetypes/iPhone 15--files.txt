@@ -1,0 +1,8 @@
+A6AC96E7-C5D3-47A6-8967-A8B2D02F1C66.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_04.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 15.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,8 @@
+capabilities.plist
+CF2CF315-9771-445B-92C3-7F621428FAE8.pdf
+en.lproj
+profile.plist
+sensor_bar_class_02.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 11 Pro.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

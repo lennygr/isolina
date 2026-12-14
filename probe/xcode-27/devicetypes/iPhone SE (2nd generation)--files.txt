@@ -1,0 +1,6 @@
+capabilities.plist
+en.lproj
+profile.plist
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone SE (2nd generation).simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,8 @@
+capabilities.plist
+EB31C0E2-52E0-430E-B4DA-4242D2881AFF.pdf
+en.lproj
+profile.plist
+sensor_bar_class_05.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 18 Pro Max.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

@@ -1,0 +1,8 @@
+9A0C207C-B633-46E3-ACF9-D32963533173.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_04.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 13.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

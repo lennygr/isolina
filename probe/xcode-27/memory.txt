@@ -1,0 +1,258 @@
+== mach task_info ==
+344:#define TASK_VM_INFO            22
+369:	mach_vm_size_t  phys_footprint;
+376:	int64_t ledger_phys_footprint_peak;
+411:typedef struct task_vm_info     task_vm_info_data_t;
+413:#define TASK_VM_INFO_COUNT      ((mach_msg_type_number_t) \
+414:	        (sizeof (task_vm_info_data_t) / sizeof (natural_t)))
+418:#define TASK_VM_INFO_REV7_COUNT TASK_VM_INFO_COUNT
+431:#define TASK_VM_INFO_REV0_COUNT /* doesn't include phys_footprint */ \
+77:extern
+92:extern
+103:extern
+116:extern
+130:extern
+144:extern
+146:kern_return_t task_info
+158:extern
+80:extern __swift_nonisolated_unsafe mach_port_t      mach_task_self_;
+81:#define mach_task_self() mach_task_self_
+82:#define current_task()  mach_task_self()
+== os/proc.h ==
+46: * @function os_proc_available_memory
+87:size_t os_proc_available_memory(void);
+== os Logger ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/os.swiftmodule/arm64e-apple-ios.swiftinterface
+1624:public struct Logger : @unchecked Swift::Sendable {
+1652:  @_transparent @_optimize(none) @_semantics("oslog.requires_constant_arguments") public func notice(_ message: os::OSLogMessage) {
+== Concurrency ContinuousClock ==
+1734:  public func measure(_ work: () throws -> Swift::Void) rethrows -> Self.Instant.Duration
+1737:  @_alwaysEmitIntoClient nonisolated(nonsending) public func measure(_ work: nonisolated(nonsending) () async throws -> Swift::Void) async rethrows -> Self.Instant.Duration {
+1746:  @_alwaysEmitIntoClient public func measure(isolation: isolated (any _Concurrency::Actor)? = #isolation, _ work: () async throws -> Swift::Void) async rethrows -> Self.Instant.Duration {
+1764:public struct ContinuousClock : Swift::Sendable {
+== UIKit safe area / screen ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h:294:@property (nonatomic,readonly) UIEdgeInsets safeAreaInsets API_AVAILABLE(ios(11.0), tvos(11.0)) API_UNAVAILABLE(watchos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h:83:@property(nonatomic,readonly) CGFloat nativeScale  API_AVAILABLE(ios(8.0));  // Native scale factor of the physical screen
+69:UIKIT_EXTERN const UIBackgroundTaskIdentifier UIBackgroundTaskInvalid  API_AVAILABLE(ios(4.0)) API_UNAVAILABLE(watchos);
+142:- (UIBackgroundTaskIdentifier)beginBackgroundTaskWithName:(nullable NSString *)taskName expirationHandler:(void(^ __nullable NS_SWIFT_UI_ACTOR)(void))handler API_AVAILABLE(ios(7.0)) NS_REQUIRES_SUPER NS_SWIFT_NONISOLATED;
+143:- (void)endBackgroundTask:(UIBackgroundTaskIdentifier)identifier API_AVAILABLE(ios(4.0)) NS_REQUIRES_SUPER NS_SWIFT_NONISOLATED;
+42:@property (nonatomic, readonly) NSArray<UIWindow *> *windows;
+45:@property (nonatomic, readonly, strong, nullable) UIWindow *keyWindow API_AVAILABLE(ios(15.0)) API_UNAVAILABLE(watchos);
+== os module map (proc.h) ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/include/Darwin_sys.modulemap:98:    header "sys/proc.h"
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/include/Darwin.modulemap:123:      header "os/proc.h"
+== CoreFoundation Darwin notifications ==
+23:typedef void (*CFNotificationCallback)(CFNotificationCenterRef center, void *observer, CFNotificationName name, const void *object, CFDictionaryRef userInfo);
+25:typedef CF_ENUM(CFIndex, CFNotificationSuspensionBehavior) {
+26:    CFNotificationSuspensionBehaviorDrop = 1,
+28:    CFNotificationSuspensionBehaviorCoalesce = 2,
+30:    CFNotificationSuspensionBehaviorHold = 3,
+32:    CFNotificationSuspensionBehaviorDeliverImmediately = 4
+45:CF_EXPORT CFNotificationCenterRef CFNotificationCenterGetDarwinNotifyCenter(void);
+52:// - CFNotificationCenterAddObserver(): the 'object' and 'suspensionBehavior' arguments are ignored.
+53:// - CFNotificationCenterAddObserver(): the 'name' argument may not be NULL (for this center).
+54:// - CFNotificationCenterRemoveObserver(): the 'object' argument is ignored.
+55:// - CFNotificationCenterPostNotification(): the 'object', 'userInfo', and 'deliverImmediately' arguments are ignored.
+63:CF_EXPORT void CFNotificationCenterAddObserver(CFNotificationCenterRef center, const void *observer, CFNotificationCallback callBack, CFStringRef name, const void *object, CFNotificationSuspensionBehavior suspensionBehavior);
+65:CF_EXPORT void CFNotificationCenterRemoveObserver(CFNotificationCenterRef center, const void *observer, CFNotificationName name, const void *object);
+68:CF_EXPORT void CFNotificationCenterPostNotification(CFNotificationCenterRef center, CFNotificationName name, const void *object, CFDictionaryRef userInfo, Boolean deliverImmediately);
+== notify.h ==
+71: * generated by notify_register_check() due to implementation constraints.
+75: * notify_set_state() and notify_get_state() routines.
+119:OS_EXPORT uint32_t notify_post(const char *name);
+144:__OSX_AVAILABLE_STARTING(__MAC_10_6,__IPHONE_3_2);
+157:OS_EXPORT uint32_t notify_register_check(const char *name, int *out_token);
+242: * of notify_post().  That is, check will be true if an application calls
+243: * notify_post() for a name and then calls notify_check() for a token associated
+277:__OSX_AVAILABLE_STARTING(__MAC_10_6,__IPHONE_4_0);
+291:__OSX_AVAILABLE_STARTING(__MAC_10_6,__IPHONE_4_0);
+311:OS_EXPORT uint32_t notify_set_state(int token, uint64_t state64)
+312:__OSX_AVAILABLE_STARTING(__MAC_10_5,__IPHONE_2_0);
+323:OS_EXPORT uint32_t notify_get_state(int token, uint64_t *state64)
+324:__OSX_AVAILABLE_STARTING(__MAC_10_5,__IPHONE_2_0);
+337:__OSX_AVAILABLE_STARTING(__MAC_10_10,__IPHONE_8_0);
+== UIImagePickerController (camera) ==
+19:    UIImagePickerControllerSourceTypePhotoLibrary API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(2, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos),
+20:    UIImagePickerControllerSourceTypeCamera API_UNAVAILABLE(visionos),
+21:    UIImagePickerControllerSourceTypeSavedPhotosAlbum API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(2, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos),
+52:} API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(11, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(tvos, watchos);
+58:UIKIT_EXTERN UIImagePickerControllerInfoKey const UIImagePickerControllerOriginalImage API_UNAVAILABLE(tvos, watchos);  // a UIImage
+62:UIKIT_EXTERN UIImagePickerControllerInfoKey const UIImagePickerControllerReferenceURL API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(4.1, 11.0)) API_UNAVAILABLE(visionos, tvos, watchos); // an NSURL that references an asset in the AssetsLibrary framework
+65:UIKIT_EXTERN UIImagePickerControllerInfoKey const UIImagePickerControllerPHAsset API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(11.0, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(tvos, watchos); // a PHAsset
+71:+ (BOOL)isSourceTypeAvailable:(UIImagePickerControllerSourceType)sourceType;                 // returns YES if source is available (i.e. camera present)
+74:+ (BOOL)isCameraDeviceAvailable:(UIImagePickerControllerCameraDevice)cameraDevice                   API_UNAVAILABLE(visionos) API_AVAILABLE(ios(4.0)); // returns YES if camera device is available
+75:+ (BOOL)isFlashAvailableForCameraDevice:(UIImagePickerControllerCameraDevice)cameraDevice           API_UNAVAILABLE(visionos) API_AVAILABLE(ios(4.0)); // returns YES if camera device supports flash and torch.
+76:+ (nullable NSArray<NSNumber *> *)availableCaptureModesForCameraDevice:(UIImagePickerControllerCameraDevice)cameraDevice API_UNAVAILABLE(visionos) API_AVAILABLE(ios(4.0)); // returns array of NSNumbers (UIImagePickerControllerCameraCaptureMode)
+80:@property(nonatomic)           UIImagePickerControllerSourceType     sourceType;                                                        // default value is UIImagePickerControllerSourceTypePhotoLibrary.
+83:@property(nonatomic)           BOOL                                  allowsEditing API_AVAILABLE(ios(3.1));     // replacement for -allowsImageEditing; default value is NO.
+84:@property(nonatomic)           BOOL                                  allowsImageEditing API_DEPRECATED("", ios(2.0, 3.1)) API_UNAVAILABLE(visionos, watchos);
+85:@property(nonatomic)           UIImagePickerControllerImageURLExportPreset imageExportPreset API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(11.0, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos);  // default value is UIImagePickerControllerImageExportPresetCompatible.
+89:@property(nonatomic)           UIImagePickerControllerQualityType    videoQuality API_AVAILABLE(ios(3.1)) API_UNAVAILABLE(visionos);         // default value is UIImagePickerControllerQualityTypeMedium. If the cameraDevice does not support the videoQuality, it will use the default value.
+90:@property(nonatomic, copy)     NSString                              *videoExportPreset API_DEPRECATED("Will be removed in a future release, use PHPicker.", ios(11.0, API_TO_BE_DEPRECATED), visionos(1.0, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos);  // videoExportPreset can be used to specify the transcoding quality for videos (via a AVAssetExportPreset* string). If the value is nil (the default) then the transcodeQuality is determined by videoQuality instead. Not valid if the source type is UIImagePickerControllerSourceTypeCamera
+93:// camera additions available only if sourceType is UIImagePickerControllerSourceTypeCamera.
+100:// clients can initiate additional captures after receiving -imagePickerController:didFinishPickingMediaWithInfo: delegate callback
+106:@property(nonatomic) UIImagePickerControllerCameraDevice      cameraDevice      API_UNAVAILABLE(visionos) API_AVAILABLE(ios(4.0)); // default is UIImagePickerControllerCameraDeviceRear
+118:- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingImage:(UIImage *)image editingInfo:(nullable NSDictionary<UIImagePickerControllerInfoKey, id> *)editingInfo API_DEPRECATED("", ios(2.0, 3.0)) API_UNAVAILABLE(visionos, watchos);
+119:- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary<UIImagePickerControllerInfoKey, id> *)info;
+120:- (void)imagePickerControllerDidCancel:(UIImagePickerController *)picker;
+== PhotosUI PhotosPicker ==
+26:public struct PHPickerFilter : Swift::Equatable, Swift::Hashable, @unchecked Swift::Sendable {
+27:  public static let images: PhotosUI::PHPickerFilter
+29:  public static let videos: PhotosUI::PHPickerFilter
+31:  public static let livePhotos: PhotosUI::PHPickerFilter
+34:  public static let depthEffectPhotos: PhotosUI::PHPickerFilter
+37:  public static let bursts: PhotosUI::PHPickerFilter
+40:  public static let panoramas: PhotosUI::PHPickerFilter
+43:  public static let screenshots: PhotosUI::PHPickerFilter
+46:  public static let screenRecordings: PhotosUI::PHPickerFilter
+49:  public static let slomoVideos: PhotosUI::PHPickerFilter
+52:  public static let timelapseVideos: PhotosUI::PHPickerFilter
+55:  public static let cinematicVideos: PhotosUI::PHPickerFilter
+58:  public static let spatialMedia: PhotosUI::PHPickerFilter
+61:  public static func playbackStyle(_ playbackStyle: Photos::PHAsset.Photos::PlaybackStyle) -> PhotosUI::PHPickerFilter
+63:  public static func any(of subfilters: [PhotosUI::PHPickerFilter]) -> PhotosUI::PHPickerFilter
+66:  public static func all(of subfilters: [PhotosUI::PHPickerFilter]) -> PhotosUI::PHPickerFilter
+69:  public static func not(_ filter: PhotosUI::PHPickerFilter) -> PhotosUI::PHPickerFilter
+70:  public static func == (a: PhotosUI::PHPickerFilter, b: PhotosUI::PHPickerFilter) -> Swift::Bool
+146:  public var filter: PhotosUI::PHPickerFilter?
+180:  public init(photoLibrary: Photos::PHPhotoLibrary)
+227:  public let photoLibrary: Photos::PHPhotoLibrary
+230:  public init(photoLibrary: Photos::PHPhotoLibrary)
+266:  @_Concurrency::MainActor @preconcurrency convenience public init(items: [PhotosUI::PHPickerResult], defaultAlbumIdentifier: Swift::String?, photoLibrary: Photos::PHPhotoLibrary)
+== PhotosUI SwiftUI overlay ==
+module.modulemap
+PhotosUI.swiftcrossimport
+PhotosUI.swiftmodule
+---
+version: 1
+modules:
+  - name: _PhotosUI_SwiftUI
+---
+version: 1
+modules:
+  - name: _PhotosUI_WidgetKit
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_PhotosUI_SwiftUI.framework
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI.tbd
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Modules/_PhotosUI_SwiftUI.swiftmodule
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Modules/_PhotosUI_SwiftUI.swiftmodule/arm64e-apple-ios.swiftinterface
+13:@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+14:@available(tvOS, unavailable)
+15:@available(watchOS, unavailable)
+20:@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+21:@available(tvOS, unavailable)
+22:@available(watchOS, unavailable)
+28:  @available(iOS, introduced: 26.0, deprecated: 27.0, message: "Use View.photosSharedAlbumPostingSheet(isPresented:items:defaultAlbumIdentifier:photoLibrary:completion:) instead.")
+29:  @available(visionOS, unavailable)
+30:  @available(macOS, unavailable)
+31:  @available(watchOS, unavailable)
+32:  @available(tvOS, unavailable)
+35:  @available(iOS, introduced: 26.0, deprecated: 27.0, message: "Use View.photosSharedAlbumPostingSheet(isPresented:items:defaultAlbumIdentifier:photoLibrary:completion:) instead.")
+36:  @available(visionOS, unavailable)
+37:  @available(macOS, unavailable)
+38:  @available(watchOS, unavailable)
+39:  @available(tvOS, unavailable)
+42:  @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+43:  @available(watchOS, unavailable)
+44:  @available(tvOS, unavailable)
+47:  @available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+48:  @available(watchOS, unavailable)
+49:  @available(tvOS, unavailable)
+53:@available(iOS 27.0, macOS 27.0, *)
+54:@available(tvOS, unavailable)
+55:@available(watchOS, unavailable)
+56:@available(visionOS, unavailable)
+67:@available(iOS 16.0, macOS 13.0, *)
+68:@available(watchOS, unavailable)
+69:@available(tvOS, unavailable)
+74:  @available(macOS 13.0, iOS 16.0, *)
+75:  @available(tvOS, unavailable)
+76:  @available(watchOS, unavailable)
+79:@available(iOS 16.0, macOS 13.0, watchOS 9.0, *)
+80:@available(tvOS, unavailable)
+81:public struct PhotosPickerSelectionBehavior : Swift::Equatable, Swift::Hashable, Swift::Sendable {
+82:  public static let `default`: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior
+83:  public static let ordered: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior
+84:  @available(iOS 17.0, macOS 14.0, *)
+85:  @available(watchOS, unavailable)
+86:  public static let continuous: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior
+87:  @available(iOS 17.0, macOS 14.0, *)
+88:  @available(watchOS, unavailable)
+89:  public static let continuousAndOrdered: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior
+90:  public static func == (a: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior, b: _PhotosUI_SwiftUI::PhotosPickerSelectionBehavior) -> Swift::Bool
+96:@available(iOS 17.0, macOS 14.0, *)
+97:@available(watchOS, unavailable)
+98:@available(tvOS, unavailable)
+99:public struct PhotosPickerStyle : Swift::Equatable, Swift::Hashable, Swift::Sendable {
+109:@available(iOS 16.0, macOS 13.0, watchOS 9.0, *)
+110:@available(tvOS, unavailable)
+111:public struct PhotosPickerItem : Swift::Equatable, Swift::Hashable, @unchecked Swift::Sendable {
+122:  @available(watchOS, unavailable)
+130:  @preconcurrency public func loadTransferable<T>(type: T.Type, completionHandler: @escaping @Sendable (Swift::Result<T?, any Swift::Error>) -> Swift::Void) -> Foundation::Progress where T : CoreTransferable::Transferable
+131:  public func loadTransferable<T>(type: T.Type) async throws -> sending T? where T : CoreTransferable::Transferable
+132:  @available(watchOS, unavailable)
+133:  public init(itemIdentifier: Swift::String)
+140:@available(iOS 16.0, macOS 13.0, watchOS 9.0, *)
+141:@available(tvOS, unavailable)
+142:@_Concurrency::MainActor @preconcurrency public struct PhotosPicker<Label> : SwiftUICore::View where Label : SwiftUICore::View {
+143:  @preconcurrency nonisolated public init(selection: SwiftUICore::Binding<_PhotosUI_SwiftUI::PhotosPickerItem?>, matching filter: PhotosUI::PHPickerFilter? = nil, preferredItemEncoding: _PhotosUI_SwiftUI::PhotosPickerItem._PhotosUI_SwiftUI::EncodingDisambiguationPolicy = .automatic, @SwiftUICore::ViewBuilder label: @Sendable () -> Label)
+== Photo pipeline helpers ==
+358:+ (CIImage *)imageWithCVPixelBuffer:(CVPixelBufferRef)pixelBuffer NS_AVAILABLE(10_11, 5_0);
+359:+ (CIImage *)imageWithCVPixelBuffer:(CVPixelBufferRef)pixelBuffer
+450:- (instancetype)initWithCVPixelBuffer:(CVPixelBufferRef)pixelBuffer NS_AVAILABLE(10_11, 5_0);
+451:- (instancetype)initWithCVPixelBuffer:(CVPixelBufferRef)pixelBuffer
+140:@property(nullable, nonatomic,readonly) CGImageRef CGImage; // returns underlying CGImageRef or nil if CIImage based
+145:@property(nonatomic,readonly) UIImageOrientation imageOrientation; // this will affect how the image is composited
+372:UIKIT_EXTERN NSData * __nullable UIImageJPEGRepresentation(UIImage * __nonnull image, CGFloat compressionQuality) NS_SWIFT_NAME(UIImage.jpegData(self:compressionQuality:)) API_AVAILABLE(watchos(2.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:23:/// A mode that determines which representation \c PHPickerViewController should provide for an asset given a type identifier, if multiple representations are available.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:24:typedef NS_ENUM(NSInteger, PHPickerConfigurationAssetRepresentationMode) {
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:26:    PHPickerConfigurationAssetRepresentationModeAutomatic = 0,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:28:    PHPickerConfigurationAssetRepresentationModeCurrent = 1,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:30:    PHPickerConfigurationAssetRepresentationModeCompatible = 2,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:33:/// An enum that determines how \c PHPickerViewController handles user selection.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:34:typedef NS_ENUM(NSInteger, PHPickerConfigurationSelection) {
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:36:    PHPickerConfigurationSelectionDefault = 0,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:38:    PHPickerConfigurationSelectionOrdered = 1,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:40:    PHPickerConfigurationSelectionContinuous API_AVAILABLE(ios(17), macos(14)) API_UNAVAILABLE(watchos) = 2,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:42:    PHPickerConfigurationSelectionContinuousAndOrdered API_AVAILABLE(ios(17), macos(14)) API_UNAVAILABLE(watchos) = 3,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/PhotosUI.framework/Headers/PHPicker.h:45:/// An enum that determines the mode of \c PHPickerViewController.
+probe/xcode-27/PhotosUI_SwiftUI.swiftinterface:111:public struct PhotosPickerItem : Swift::Equatable, Swift::Hashable, @unchecked Swift::Sendable {
+== ImageIO thumbnail ==
+196: ** "CGImageSourceCreateThumbnailAtIndex". **/
+201: * specified by kCGImageSourceThumbnailMaxPixelSize---if a maximum pixel
+211: * If you set the value of this key to <doc://com.apple.documentation/documentation/corefoundation/kcfbooleantrue>, the image source creates the thumbnail from the full image, subject to the limit specified by ``kCGImageSourceThumbnailMaxPixelSize``. If you don't specify a maximum pixel size, the image soucre creates the thumbnail using the image's full size, which in most cases is not desirable.
+213: * Include this key in the options dictionary you pass to the function ``CGImageSourceCreateThumbnailAtIndex(_:_:_:)``.
+220: * kCGImageSourceThumbnailMaxPixelSize---if a maximum pixel size isn't
+230: * If you set the value of this key to <doc://com.apple.documentation/documentation/corefoundation/kcfbooleantrue>, the image source creates the thumbnail from the full image, subject to the limit specified by ``kCGImageSourceThumbnailMaxPixelSize``. If you don't specify a maximum pixel size, the image source creates the thumbnail using the image's full size, which in most cases is not desirable.
+232: * Include this key in the options dictionary you pass to the function ``CGImageSourceCreateThumbnailAtIndex(_:_:_:)``.
+234:IMAGEIO_EXTERN const CFStringRef kCGImageSourceCreateThumbnailFromImageAlways  IMAGEIO_AVAILABLE_STARTING(10.4, 4.0);
+== Info.plist camera key in SDK docs ==
+== Vision joint / point ==
+186:  convenience public init(_ image: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation? = nil)
+198:public struct Joint : Swift::Codable, Swift::Equatable, Swift::Hashable, Swift::Sendable, Swift::CustomStringConvertible {
+199:  public let location: Vision::NormalizedPoint
+2783:  public func toImageCoordinates(_ imageSize: CoreFoundation::CGSize, origin: Vision::CoordinateOrigin = .lowerLeft) -> CoreFoundation::CGRect
+2784:  public func toImageCoordinates(from regionOfInterest: Vision::NormalizedRect, imageSize: CoreFoundation::CGSize, origin: Vision::CoordinateOrigin = .lowerLeft) -> CoreFoundation::CGRect
+3319:public struct NormalizedPoint : Swift::Hashable, Swift::Equatable, Swift::Codable, Swift::Sendable, Swift::CustomStringConvertible {
+3328:  public var x: CoreFoundation::CGFloat {
+3334:  public func toImageCoordinates(from regionOfInterest: Vision::NormalizedRect, imageSize: CoreFoundation::CGSize, origin: Vision::CoordinateOrigin = .lowerLeft) -> CoreFoundation::CGPoint
+3335:  public func toImageCoordinates(_ imageSize: CoreFoundation::CGSize, origin: Vision::CoordinateOrigin = .lowerLeft) -> CoreFoundation::CGPoint
+== CoreImage kmeans / areaAverage ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:983:  /// The input color palette, obtained using “CIKMeans“ filter.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:991:/// Paint an image from a color palette obtained using “CIKMeans“.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:995:  /// The input color palette, obtained using “CIKMeans“ filter.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2340:@protocol CIAreaAverage <CIAreaReductionFilter>
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2346:@protocol CIAreaAverageMaximumRed <CIAreaReductionFilter>
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2438:@protocol CIKMeans <CIAreaReductionFilter>
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2710:+ (CIFilter<CIAreaAverage>*) areaAverageFilter NS_AVAILABLE(11_0, 14_0);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2711:+ (CIFilter<CIAreaAverageMaximumRed>*) areaAverageMaximumRedFilter NS_AVAILABLE(26_0, 26_0);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h:2723:+ (CIFilter<CIKMeans>*) KMeansFilter NS_AVAILABLE(11_0, 14_0);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:74:/// * ``/CIContext/createCGImage:fromRect:``
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:152:/// *  ``/CIContext/createCGImage:fromRect:``
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:261: * as [context render:to...] or [context createCGImage:...] are called.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:275: * as [context render:to...] or [context createCGImage:...] are called.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:297: * as [context render:to...] or [context createCGImage:...] are called.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:458:@interface CIContext (createCGImage)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:479:- (nullable CGImageRef)createCGImage:(CIImage *)image
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:503:- (nullable CGImageRef)createCGImage:(CIImage *)image
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:532:- (nullable CGImageRef)createCGImage:(CIImage *)image
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h:566:- (nullable CGImageRef)createCGImage:(CIImage *)image

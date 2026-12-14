@@ -1,0 +1,8 @@
+35673A77-95F0-41BF-A6EE-BA5C7D4C8C98.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_05.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 14 Pro Max.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

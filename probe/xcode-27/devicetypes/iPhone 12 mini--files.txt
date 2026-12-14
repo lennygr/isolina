@@ -1,0 +1,8 @@
+B189ED7C-CF48-4E4D-B70B-1BD1F1C1C007.pdf
+capabilities.plist
+en.lproj
+profile.plist
+sensor_bar_class_03.pdf
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 12 mini.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

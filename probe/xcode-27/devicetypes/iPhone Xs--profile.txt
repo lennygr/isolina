@@ -1,0 +1,52 @@
+{
+  "aliases" => [
+    0 => "iPhone XS"
+  ]
+  "chromeIdentifier" => "com.apple.dt.devicekit.chrome.phone2"
+  "createByDefaultForRuntimeVersions" => {
+    "versionMax" => "12.4"
+    "versionMin" => "12.0"
+  }
+  "environment" => {
+    "SIMULATOR_LEGACY_ASSET_SUFFIX" => "iphone"
+  }
+  "framebufferMask" => "CF2CF315-9771-445B-92C3-7F621428FAE8"
+  "maxRuntimeVersion" => "18.99"
+  "minRuntimeVersion" => "12.0"
+  "modelIdentifier" => "iPhone11,2"
+  "pairByDefaultForRuntimeVersions" => {
+    "versionMax" => "12.4"
+    "versionMin" => "12.0"
+  }
+  "productClass" => "D321"
+  "representedModelIdentifiers" => [
+    0 => "iPhone11,2"
+  ]
+  "sensorBarImage" => "sensor_bar_class_02"
+  "springBoardConfigName" => "iPhone4Simulator"
+  "supportedArchs" => [
+    0 => "arm64"
+    1 => "x86_64"
+  ]
+  "supportedFeatures" => {
+    "com.apple.display.integrated" => true
+    "com.apple.display.supports-external" => true
+    "com.apple.hid.keyboard" => true
+    "com.apple.hid.touch-screen" => true
+    "com.apple.pearl-id" => true
+  }
+  "supportedFeaturesConditionalOnRuntime" => {
+    "com.apple.carplay" => true
+    "com.apple.CoreSimulator.display.resizableScene" => true
+    "com.apple.CoreSimulator.pairing" => true
+    "com.apple.deviceIdentity" => true
+    "com.apple.display.ambient-overlay" => true
+    "com.apple.hid.applepay.authorize" => true
+    "com.apple.hid.touch-pressure" => true
+    "com.apple.watch.pairing.companion" => true
+    "com.apple.watch.pairing.qws" => true
+  }
+  "supportedProductFamilyIDs" => [
+    0 => 1
+  ]
+}
