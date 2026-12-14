@@ -99,6 +99,7 @@ jobs:
           set +e
           rm -rf "$HOME/isolina-sim" build/sim && mkdir -p "$HOME/isolina-sim" build/sim
           UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID" 2>/dev/null
           xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
           # Release, like the .ipa: the widget draws the soft styles in time.
@@ -141,7 +142,11 @@ jobs:
         timeout-minutes: 35
         run: |
           set +e
-          UDID=$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)
+          # The screenshot step's simulator, already booted with the app on it:
+          # pick_simulator.py creates a new one, whose first boot takes 20 minutes.
+          UDID=${SIM_UDID:-$(python3 Tools/ci/pick_simulator.py --device-type iPhone-17-Pro)}
+          xcrun simctl boot "$UDID" 2>/dev/null
+          xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1
           # The screenshot step's widget process drew many pets: not measured here.
           pkill -x IsolinaWidgets
           sleep 2
