@@ -1,0 +1,3 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-15 07:14:18.982 Df log[55841:0] [com.apple.log:] log run noninteractively, parent: 33020 (launchd_sim), args: 'log' 'show' '--last' '40m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "IsolinaWidgets" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memory" OR eventMessage 
