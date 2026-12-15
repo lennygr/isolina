@@ -294,6 +294,8 @@ final class IslandScreenshotTests: XCTestCase {
         // In CI the first launch after the install came up without these
         // arguments (the island showed the saved pet): launch twice, the
         // second time from a running app, like every other pet, then measure.
+        // A fresh widget process before each launch: one pet per process.
+        freshWidget()
         app.launch()
         pause(2)
         freshWidget()
