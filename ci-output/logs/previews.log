@@ -1,0 +1,36 @@
+Building for debugging...
+[Pre-planning 1 / 94]
+[Planning deferred tasks]
+[1 / 7]
+[1 / 6] PetCore
+[1 / 3] PetCoreUI
+[1 / 4] PetPreviews-product
+Build complete! (1.57 sec)
+nuvola_idle: PASS (atteso 0..9, visto [0, 0, 2, 2, 0, 5, 0, 2, 2, 9])
+nuvola_blink: PASS (atteso 0..4, visto [0, 0, 2, 2, 4])
+nuvola_sleep: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+nuvola_happy: PASS (atteso 0..1, visto [0, 1])
+nuvola_love: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+miele_idle: PASS (atteso 0..9, visto [0, 0, 2, 2, 0, 5, 0, 2, 2, 9])
+miele_blink: PASS (atteso 0..4, visto [0, 0, 2, 2, 4])
+miele_sleep: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+miele_eat (2 fps): PASS (atteso 0..3, visto [0, 1, 0, 3])
+miele_run (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+miele_happy (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+miele_love (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+miele_tired: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+miele_dance (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+miele_wave (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+miele_stretch: PASS (atteso 0..4, visto [0, 1, 2, 3, 0])
+bubu_idle: PASS (atteso 0..9, visto [0, 0, 2, 2, 0, 5, 0, 2, 2, 0])
+bubu_blink: PASS (atteso 0..4, visto [0, 0, 2, 2, 4])
+bubu_sleep: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+bubu_eat (2 fps): PASS (atteso 0..3, visto [0, 1, 0, 3])
+bubu_run (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+bubu_happy (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+bubu_love (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+bubu_tired: PASS (atteso 0..4, visto [0, 1, 2, 3, 4])
+bubu_dance (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+bubu_wave (2 fps): PASS (atteso 0..3, visto [0, 1, 2, 3])
+bubu_stretch: PASS (atteso 0..4, visto [0, 1, 2, 3, 0])
+previews written to /Users/runner/work/isolina/isolina/build/previews
