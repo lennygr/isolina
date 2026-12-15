@@ -10,12 +10,13 @@ struct ResolvedArt {
     var source: ArtSource
 }
 
-/// Decides which pixels the Live Activity draws.
+/// Decides which pixels the Live Activity draws: lively clips at 2 fps (the
+/// app keeps 4), so the widget stays within its 20 MB.
 enum PetArtResolver {
     static func resolve(petID: String, channel: ArtChannel, embedded: EncodedSpritePack?) -> ResolvedArt {
         switch channel {
         case .auto:
-            if let art = BuiltInPets.artwork(id: petID) { return ResolvedArt(artwork: art, source: .builtIn) }
+            if let art = BuiltInPets.artwork(id: petID, slow: true) { return ResolvedArt(artwork: art, source: .builtIn) }
             if let art = fromAppGroup(petID) { return ResolvedArt(artwork: art, source: .appGroup) }
             if let art = fromEmbedded(embedded) { return ResolvedArt(artwork: art, source: .embedded) }
         case .appGroup:
@@ -35,10 +36,11 @@ enum PetArtResolver {
     static func resolve(_ attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) -> ResolvedArt {
         guard let pet = state.pet else { return resolve(attributes) }
         if let pixel = pet.pixel, pixel.sprite != nil {
-            return ResolvedArt(artwork: PixelPetRig.artwork(pixel), source: .recipe)
+            return ResolvedArt(artwork: PixelPetRig.artwork(pixel, slow: true), source: .recipe)
         }
         if let recipe = pet.recipe {
-            let art = PetRig.artwork(recipe, calmFast: PetRig.calmFast(pet.style), kinds: [state.animation])
+            let art = PetRig.artwork(recipe, calmFast: PetRig.calmFast(pet.style), kinds: [state.animation],
+                                     slow: true)
             return ResolvedArt(artwork: art, source: .recipe)
         }
         // Switched to another sheet pet: the sprite pack belongs to the first one.

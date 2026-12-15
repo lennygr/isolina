@@ -12,7 +12,8 @@ public enum PixelPetRig {
     // Effect colours, after the pet's own.
     static let effects: [UInt32] = [0xFF6FA0, 0xFFE28A, 0xA9D8FF, 0xFFB570, 0xE07B5A]
 
-    public static func artwork(_ pet: PixelPet, fast: Bool = true) -> PetArtwork {
+    /// `slow` (the Live Activity): the lively clips at 2 fps, 4 of their frames.
+    public static func artwork(_ pet: PixelPet, fast: Bool = true, slow: Bool = false) -> PetArtwork {
         guard let base = pet.sprite else { return PetArtwork(palette: [], frameSize: frameSize, clips: [:]) }
         let fx = Effects(first: UInt8(pet.colors.count + 1))
         let rig = Rig(base: base, pet: pet, fx: fx)
@@ -21,7 +22,10 @@ public enum PixelPetRig {
         for kind in PetAnimationKind.allCases {
             let lively = rig.lively(kind)
             if fast, let lively {
-                clips[kind] = PetAnimationClip(kind: kind, frames: lively, face: face, fps: TimerMaskSchedule.fastRate)
+                clips[kind] = slow
+                    ? PetAnimationClip(kind: kind, frames: slowFrames(kind).map { lively[$0] }, face: face,
+                                       fps: TimerMaskSchedule.islandFastRate)
+                    : PetAnimationClip(kind: kind, frames: lively, face: face, fps: TimerMaskSchedule.fastRate)
             } else {
                 let calm = rig.calm(kind) ?? lively.map { [$0[0], $0[$0.count / 2]] } ?? [base]
                 clips[kind] = PetAnimationClip(kind: kind, frames: calm, face: face)
@@ -32,6 +36,17 @@ public enum PixelPetRig {
         art.roles = StyleRoles(outline: Int(PixelPet.outline), fur: Int(PixelPet.fur), eye: Int(pet.eye),
                                shine: Int(pet.shine))
         return art
+    }
+
+    /// The 4 of 8 lively frames kept at 2 fps: in a row for a step, a wave, a
+    /// bite; spread out where the move spans all 8 (a hop up and down, hearts
+    /// rising, a dance to both sides).
+    static func slowFrames(_ kind: PetAnimationKind) -> [Int] {
+        switch kind {
+        case .happy: [0, 2, 3, 5]
+        case .love, .dance: [0, 2, 4, 6]
+        default: [0, 1, 2, 3]
+        }
     }
 
     /// Draws the eyes in a state (open: with their shine).

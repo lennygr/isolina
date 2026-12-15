@@ -25,14 +25,16 @@ public enum BuiltInPets {
     }
 
     /// Without `fast`, every clip at 1 fps: what a sprite pack can carry.
-    /// The calm clips play at 4 fps only with `calmFast` (see `PetRig.calmFast`).
-    public static func artwork(id: String, fast: Bool = true, calmFast: Bool = false) -> PetArtwork? {
+    /// The calm clips play at 4 fps only with `calmFast` (see `PetRig.calmFast`);
+    /// `slow`: rig pets at 2 fps, as in the Live Activity.
+    public static func artwork(id: String, fast: Bool = true, calmFast: Bool = false,
+                               slow: Bool = false) -> PetArtwork? {
         if id == nuvola.id {
             // Nuvola's 4 fps clips are all calm ones.
             var art = PetArtwork(sheet: BuiltInArt.nuvola, fast: fast && calmFast)
             art.roles = .nuvola
             return art
         }
-        return StarterPets.recipe(id: id).map { PetRig.artwork($0, fast: fast, calmFast: calmFast) }
+        return StarterPets.recipe(id: id).map { PetRig.artwork($0, fast: fast, calmFast: calmFast, slow: slow) }
     }
 }

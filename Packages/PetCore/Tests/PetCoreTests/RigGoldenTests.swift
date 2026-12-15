@@ -113,6 +113,27 @@ struct RigGoldenTests {
         #expect(!PetRig.calmFast(.claySticker, smooth: true))
     }
 
+    /// The Live Activity (`slow`): every fast clip at 2 fps keeps half its
+    /// frames, with no pose held for a whole second; calm clips do not change.
+    @Test func slowArtworkKeepsTheMoves() {
+        for (id, r) in StarterPets.recipes {
+            let art = PetRig.artwork(r), slow = PetRig.artwork(r, slow: true)
+            for kind in PetAnimationKind.allCases {
+                let fast = art.clip(kind), clip = slow.clip(kind)
+                guard fast.fps == TimerMaskSchedule.fastRate else {
+                    #expect(clip == fast, "\(id) \(kind)")
+                    continue
+                }
+                let n = clip.frames.count
+                #expect(clip.fps == TimerMaskSchedule.islandFastRate, "\(id) \(kind)")
+                let picks = kind == .wave ? [2, 3, 6, 7] : Array(0..<fast.frames.count / 2)
+                #expect(clip.frames == picks.map { fast.frames[$0] }, "\(id) \(kind)")
+                #expect(TimerMaskSchedule.isFastAnimatable(frames: n, rate: clip.fps), "\(id) \(kind)")
+                #expect((0..<n).allSatisfy { clip.frames[$0] != clip.frames[($0 + 1) % n] }, "\(id) \(kind)")
+            }
+        }
+    }
+
     /// A recipe is all the Live Activity needs: it must stay small.
     @Test func recipesAreSmall() throws {
         for (id, r) in StarterPets.recipes {

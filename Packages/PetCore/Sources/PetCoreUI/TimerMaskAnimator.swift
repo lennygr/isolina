@@ -23,12 +23,13 @@ struct TimerMaskSpriteView: View {
         // The opaque square must cover the frame with margin on every side.
         let cell = (max(input.size.width, input.size.height) * 1.25).rounded(.up)
         if input.isFast {
-            // 4 fps: frame i opens with the pulse timer and closes a quarter of
-            // a second later with the inverted one.
-            let cycle = n / TimerMaskSchedule.fastRate
+            // 4 fps (2 in the Live Activity): frame i opens with the pulse timer
+            // and closes 1/fps of a second later with the inverted one.
+            let cycle = n / input.fps
             ZStack {
                 ForEach(0..<n, id: \.self) { i in
-                    let starts = TimerMaskSchedule.fastTimerStarts(epoch: input.epoch, index: i, frames: n)
+                    let starts = TimerMaskSchedule.fastTimerStarts(epoch: input.epoch, index: i, frames: n,
+                                                                   rate: input.fps)
                     PixelImageView(input.frames[i], size: input.size)
                         .mask {
                             PulseMask(start: starts.on, period: cycle)

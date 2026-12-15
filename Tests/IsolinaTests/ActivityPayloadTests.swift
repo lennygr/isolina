@@ -97,7 +97,8 @@ struct ActivityPayloadTests {
         let state = PetActivityAttributes.ContentState(animation: .dance, mode: .timer, epoch: .now, pet: pet)
         let resolved = PetArtResolver.resolve(attributes, state: state)
         #expect(resolved.source == .recipe)
-        #expect(resolved.artwork.clip(.dance) == PetRig.artwork(recipe).clip(.dance))
+        #expect(resolved.artwork.clip(.dance) == PetRig.artwork(recipe, slow: true).clip(.dance))
+        #expect(resolved.artwork.clip(.dance).fps == TimerMaskSchedule.islandFastRate)
     }
 
     @Test func builtInPetsNeedNoData() {

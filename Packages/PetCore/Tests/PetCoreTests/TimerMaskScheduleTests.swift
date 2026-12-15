@@ -33,9 +33,10 @@ struct TimerMaskScheduleTests {
     }
 
     /// Whether a fast frame shows at `now`: inside both of its masks.
-    static func fastVisible(_ index: Int, frames n: Int, epoch: Date, at now: Date) -> Bool {
-        let cycle = n / TimerMaskSchedule.fastRate
-        let starts = TimerMaskSchedule.fastTimerStarts(epoch: epoch, index: index, frames: n)
+    static func fastVisible(_ index: Int, frames n: Int, epoch: Date, at now: Date,
+                            rate: Int = TimerMaskSchedule.fastRate) -> Bool {
+        let cycle = n / rate
+        let starts = TimerMaskSchedule.fastTimerStarts(epoch: epoch, index: index, frames: n, rate: rate)
         #expect(starts.on < epoch, "timers must count up")
         let on = Int(now.timeIntervalSince(starts.on).rounded(.down))
         let off = Int(now.timeIntervalSince(starts.off).rounded(.down))
@@ -57,6 +58,21 @@ struct TimerMaskScheduleTests {
         }
     }
 
+    /// The Live Activity's 2 fps: at every instant exactly one frame, each for half a second.
+    @Test(arguments: TimerMaskSchedule.fontPeriods)
+    func islandShowsOneFramePerHalfSecond(cycle: Int) {
+        let rate = TimerMaskSchedule.islandFastRate
+        let n = cycle * rate
+        #expect(TimerMaskSchedule.isFastAnimatable(frames: n, rate: rate))
+        let epoch = Date(timeIntervalSinceReferenceDate: 800_000_000.6)
+        for eighth in 0..<(n * 4 * 3) {
+            let now = epoch.flooredToSecond.addingTimeInterval(Double(eighth) / 8 + 1 / 16)
+            let visible = (0..<n).filter { Self.fastVisible($0, frames: n, epoch: epoch, at: now, rate: rate) }
+            #expect(visible == [TimerMaskSchedule.frame(at: now, epoch: epoch, frames: n, fps: rate)], "t \(eighth)/8")
+            #expect(visible == [(eighth / 4) % n])
+        }
+    }
+
     /// Rendered only on whole seconds, a fast clip falls back to the first
     /// frame of each second: never blank, never two frames.
     @Test func fastDegradesToWholeSeconds() {
@@ -73,6 +89,10 @@ struct TimerMaskScheduleTests {
         #expect(!TimerMaskSchedule.isFastAnimatable(frames: 4))
         #expect(!TimerMaskSchedule.isFastAnimatable(frames: 12))
         #expect(TimerMaskSchedule.isFastAnimatable(frames: 20))
+        // 2 fps (Live Activity): an 8-frame clip becomes 4 frames, Nuvola's 20 become 10.
+        #expect(TimerMaskSchedule.isFastAnimatable(frames: 4, rate: 2))
+        #expect(TimerMaskSchedule.isFastAnimatable(frames: 10, rate: 2))
+        #expect(!TimerMaskSchedule.isFastAnimatable(frames: 6, rate: 2))
         #expect(TimerMaskSchedule.frame(at: Date(timeIntervalSinceReferenceDate: 3.3), epoch: .init(timeIntervalSinceReferenceDate: 0),
                                         frames: 5, fps: 1) == 3)
     }

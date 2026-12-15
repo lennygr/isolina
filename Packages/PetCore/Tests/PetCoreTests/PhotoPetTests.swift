@@ -36,6 +36,24 @@ struct PhotoPetTests {
     static let black = cat(striped: false, base: RGBA(r: 30, g: 30, b: 34), stripe: RGBA(r: 30, g: 30, b: 34),
                            belly: nil)
 
+    /// The Live Activity (`slow`): lively clips at 2 fps with 4 of their
+    /// frames, no pose held for a whole second; calm clips do not change.
+    @Test func slowClipsKeepTheMoves() throws {
+        let pet = try #require(PhotoPixelizer.pixelate(Self.tabby, species: .cat))
+        let art = PixelPetRig.artwork(pet), slow = PixelPetRig.artwork(pet, slow: true)
+        for kind in PetAnimationKind.allCases {
+            let fast = try #require(art.clips[kind]), clip = try #require(slow.clips[kind])
+            guard fast.fps == TimerMaskSchedule.fastRate else {
+                #expect(clip == fast, "\(kind)")
+                continue
+            }
+            #expect(clip.fps == TimerMaskSchedule.islandFastRate && clip.frames.count == 4, "\(kind)")
+            #expect(clip.frames == PixelPetRig.slowFrames(kind).map { fast.frames[$0] }, "\(kind)")
+            #expect(TimerMaskSchedule.isFastAnimatable(frames: 4, rate: clip.fps))
+            #expect((0..<4).allSatisfy { clip.frames[$0] != clip.frames[($0 + 1) % 4] }, "\(kind)")
+        }
+    }
+
     @Test("Pixelize: a small drawing with two eyes, all 11 animations", arguments: [false, true])
     func pixelize(blackCat: Bool) throws {
         let pet = try #require(PhotoPixelizer.pixelate(blackCat ? Self.black : Self.tabby, species: .cat))

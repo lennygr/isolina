@@ -50,7 +50,8 @@ enum PetPreviewsTool {
 
         // Every clip and presentation of a few pets; every pet in every style below.
         for pet in BuiltInPets.all where detailed.contains(pet.id) {
-            guard let art = BuiltInPets.artwork(id: pet.id) else { continue }
+            guard let art = BuiltInPets.artwork(id: pet.id),
+                  let islandArt = BuiltInPets.artwork(id: pet.id, slow: true) else { continue }
             markdown += ["## \(pet.name)", ""]
             for kind in art.availableAnimations {
                 let clip = art.clip(kind)
@@ -65,7 +66,7 @@ enum PetPreviewsTool {
                 .padding(8)
                 .background(Color.black)
                 if let img = render(strip, scale: 4) { writePNG(img, out, "\(base)_frames.png") }
-                // GIF at the real Live Activity pace (1 or 4 frames per second).
+                // GIF at the clip's pace (1 or 4 frames per second; the Live Activity plays fast clips at 2).
                 var gifFrames: [CGImage] = []
                 for f in frames {
                     let v = PixelImageView(f, size: CGSize(width: 64, height: 64)).padding(8).background(Color.black)
@@ -98,9 +99,14 @@ enum PetPreviewsTool {
                 // Proof of the timer-mask engine: render the real TimerMask view
                 // and compare it with the frame the schedule says is visible.
                 if clip.fps == TimerMaskSchedule.fastRate, TimerMaskSchedule.isFastAnimatable(frames: frames.count) {
-                    let check = fastMaskCheck(frames: frames)
-                    maskReport.append("\(base) (4 fps): \(check.passed ? "PASS" : "FAIL") \(check.detail)")
-                    if !check.shots.isEmpty { writeGIF(check.shots, delay: 0.25, out, "\(base)_timermask.gif") }
+                    // As the Live Activity plays it: 4 of the frames, at 2 fps.
+                    let rate = TimerMaskSchedule.islandFastRate
+                    let island = SpriteImage.cgImages(islandArt.clip(kind).frames, palette: islandArt.palette)
+                    let check = fastMaskCheck(frames: island, rate: rate)
+                    maskReport.append("\(base) (\(rate) fps): \(check.passed ? "PASS" : "FAIL") \(check.detail)")
+                    if !check.shots.isEmpty {
+                        writeGIF(check.shots, delay: 1 / Double(rate), out, "\(base)_timermask.gif")
+                    }
                 } else if frames.count > 1, TimerMaskSchedule.isAnimatable(cycle: frames.count) {
                     let check = timerMaskCheck(frames: frames)
                     maskReport.append("\(base): \(check.passed ? "PASS" : "FAIL") \(check.detail)")
@@ -204,27 +210,28 @@ enum PetPreviewsTool {
         return (passed, "(atteso 0..\(n - 1), visto \(seen))", shots)
     }
 
-    /// The 4 fps engine: renders the real TimerMask view (two masks per frame)
-    /// in the middle of each quarter of a second, with an epoch that makes
-    /// frame k current, and compares it with the frames.
-    @MainActor static func fastMaskCheck(frames: [CGImage]) -> (passed: Bool, detail: String, shots: [CGImage]) {
+    /// The fast engine (`rate` frames per second): renders the real TimerMask
+    /// view (two masks per frame) early in each 1/`rate` of a second, with an
+    /// epoch that makes frame k current, and compares it with the frames.
+    @MainActor static func fastMaskCheck(frames: [CGImage], rate: Int) -> (passed: Bool, detail: String,
+                                                                            shots: [CGImage]) {
         let n = frames.count
         let size = CGSize(width: 32, height: 32)
         var passed = true
         var seen: [Int] = []
         var shots: [CGImage] = []
         for k in 0..<n {
-            waitForQuarter(k % TimerMaskSchedule.fastRate)
+            waitForSlot(k % rate, rate: rate)
             let now = Date()
-            let epoch = now.flooredToSecond.addingTimeInterval(-Double(k / TimerMaskSchedule.fastRate))
-            let input = PetAnimationInput(frames: frames, size: size, epoch: epoch, fps: TimerMaskSchedule.fastRate)
+            let epoch = now.flooredToSecond.addingTimeInterval(-Double(k / rate))
+            let input = PetAnimationInput(frames: frames, size: size, epoch: epoch, fps: rate)
             guard let got = render(PetSpriteView(input, mode: .timer), scale: 2) else {
                 passed = false
                 continue
             }
             // The timers read the clock while rendering: either end of the render is right.
             let expected = [now, Date()].map {
-                TimerMaskSchedule.frame(at: $0, epoch: epoch, frames: n, fps: TimerMaskSchedule.fastRate)
+                TimerMaskSchedule.frame(at: $0, epoch: epoch, frames: n, fps: rate)
             }
             let match = bestMatch(got, frames: frames, size: size)
             seen.append(match)
@@ -238,10 +245,10 @@ enum PetPreviewsTool {
         return (passed, "(atteso 0..\(n - 1), visto \(seen))", shots)
     }
 
-    /// Sleeps until 0.1 s into quarter `q` of a wall-clock second.
-    static func waitForQuarter(_ q: Int) {
+    /// Sleeps until 0.1 s into slot `q` (of 1/`rate` s) of a wall-clock second.
+    static func waitForSlot(_ q: Int, rate: Int) {
         let f = Date().timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1)
-        var wait = Double(q) / 4 + 0.1 - f
+        var wait = Double(q) / Double(rate) + 0.1 - f
         if wait < 0 { wait += 1 }
         Thread.sleep(forTimeInterval: wait)
     }

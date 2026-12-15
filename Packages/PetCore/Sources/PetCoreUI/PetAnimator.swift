@@ -11,7 +11,8 @@ public struct PetAnimationInput {
     public var epoch: Date
     /// Frame shown when not animating.
     public var stillFrame: Int
-    /// 1, or `TimerMaskSchedule.fastRate` for fast clips.
+    /// 1, or `TimerMaskSchedule.fastRate` for fast clips (`islandFastRate` in
+    /// the Live Activity).
     public var fps: Int
 
     public init(frames: [CGImage], size: CGSize, epoch: Date, stillFrame: Int = 0, fps: Int = 1) {
@@ -24,9 +25,9 @@ public struct PetAnimationInput {
 
     public var cycle: Int { frames.count }
 
-    /// A fast clip the timer masks can play at 4 fps.
+    /// A fast clip the timer masks can play at `fps` (4, or 2 in the Live Activity).
     public var isFast: Bool {
-        frames.count > 1 && fps == TimerMaskSchedule.fastRate && TimerMaskSchedule.isFastAnimatable(frames: frames.count)
+        frames.count > 1 && fps > 1 && TimerMaskSchedule.isFastAnimatable(frames: frames.count, rate: fps)
     }
 
     /// The same animation at 1 fps: the first frame of every second.

@@ -217,6 +217,15 @@ extension PetRig {
     /// The calm animations of `calmFastPoses`.
     public static let calmKinds = Set(calmFastPoses().keys)
 
+    /// Half the poses of a fast clip, for 2 fps: the first ones (each lively
+    /// loop makes its whole move in its first 4), but the wave from the open
+    /// mouth to the wink (its first 4 held one pose for a second on pets with
+    /// no paws, ears or tail, like Mochi).
+    static func slowPoses(_ kind: PetAnimationKind, _ list: [RigPose]) -> [RigPose] {
+        if kind == .wave, list.count == 8 { return [2, 3, 6, 7].map { list[$0] } }
+        return Array(list.prefix(list.count * TimerMaskSchedule.islandFastRate / TimerMaskSchedule.fastRate))
+    }
+
     /// Whether the calm animations run at 4 fps in `style`: never by default.
     /// At 4 fps they pushed the widget past its memory limit on device (the pet
     /// vanished from the island); `smooth` ("Smooth animations", off) allows
@@ -227,15 +236,16 @@ extension PetRig {
 
     /// The animations of a recipe (all, or `kinds`): the lively ones at 4 fps,
     /// the calm ones at 4 fps only with `calmFast`; every one at 1 fps without
-    /// `fast`.
+    /// `fast`. `slow` (the Live Activity): those clips at 2 fps, half their
+    /// poses (see `slowPoses`).
     public static func artwork(_ r: PetRecipe, fast: Bool = true, calmFast: Bool = false,
-                               kinds: Set<PetAnimationKind>? = nil) -> PetArtwork {
+                               kinds: Set<PetAnimationKind>? = nil, slow: Bool = false) -> PetArtwork {
         var poses = poses(r)
         var fps: [PetAnimationKind: Int] = [:]
         if fast {
             for (kind, list) in fastPoses(r) where calmFast || !calmKinds.contains(kind) {
-                poses[kind] = list
-                fps[kind] = TimerMaskSchedule.fastRate
+                poses[kind] = slow ? slowPoses(kind, list) : list
+                fps[kind] = slow ? TimerMaskSchedule.islandFastRate : TimerMaskSchedule.fastRate
             }
         }
         let face = faceRect(r)

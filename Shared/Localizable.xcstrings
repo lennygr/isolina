@@ -141,12 +141,12 @@
         }
       }
     },
-    "Animated: up to four frames per second, using only public APIs. Still: one pose, saves a little battery.": {
+    "Animated: up to two frames per second in the island and on the Lock Screen, using only public APIs. Still: one pose, saves a little battery.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Animata: fino a quattro fotogrammi al secondo, solo con API pubbliche. Ferma: una sola posa, risparmia un po' di batteria."
+            "value": "Animata: fino a due fotogrammi al secondo nell'isola e sulla schermata di blocco, solo con API pubbliche. Ferma: una sola posa, risparmia un po' di batteria."
           }
         }
       }

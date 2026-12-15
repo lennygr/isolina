@@ -36,7 +36,7 @@ struct SettingsView: View {
                             Text("Animation not available on this iPhone: the pet stays still.")
                                 .foregroundStyle(Theme.rose)
                         }
-                        Text("Animated: up to four frames per second, using only public APIs. Still: one pose, saves a little battery.")
+                        Text("Animated: up to two frames per second in the island and on the Lock Screen, using only public APIs. Still: one pose, saves a little battery.")
                         Text("Wandering pet: with the app open, the pet comes out of the Dynamic Island, walks around it and plays next to it. Tap it for a heart.")
                     }
                 }

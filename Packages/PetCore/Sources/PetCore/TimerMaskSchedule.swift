@@ -49,26 +49,32 @@ public enum TimerMaskSchedule {
 
     /// Frames per second of fast clips: each frame shows for a quarter of a second.
     public static let fastRate = 4
-    /// Taken off fast timer starts: a quarter-second offset could put a start in
-    /// the future, and that timer would count down. A multiple of every period,
-    /// so the phase does not change.
+    /// Frames per second of fast clips in the Live Activity: half their frames,
+    /// half the masked layers, so the widget stays within its memory budget.
+    public static let islandFastRate = 2
+    /// Taken off fast timer starts: a fraction-of-a-second offset could put a
+    /// start in the future, and that timer would count down. A multiple of
+    /// every period, so the phase does not change.
     static let fastLead: TimeInterval = 10
 
-    /// A fast clip has `fastRate` frames for each second of a cycle with a pulse font.
-    public static func isFastAnimatable(frames n: Int) -> Bool {
-        n > 0 && n % fastRate == 0 && fontPeriods.contains(n / fastRate)
+    /// A fast clip has `rate` frames for each second of a cycle with a pulse font.
+    public static func isFastAnimatable(frames n: Int, rate: Int = fastRate) -> Bool {
+        rate > 1 && n > 0 && n % rate == 0 && fontPeriods.contains(n / rate)
     }
 
     /// Starts of the two timers that reveal frame `index` of a fast clip of `n`
-    /// frames: the pulse timer opens it at `on`, the inverted one closes it a
-    /// quarter of a second later. If the system rendered timers only on whole
-    /// seconds, only the first frame of each second would show: 1 fps, never blank.
-    public static func fastTimerStarts(epoch: Date, index: Int, frames n: Int) -> (on: Date, off: Date) {
-        let cycle = max(1, n / fastRate)
-        let quarter = Double(((index % fastRate) + fastRate) % fastRate) / Double(fastRate)
-        let on = timerStart(epoch: epoch, step: index / fastRate, cycle: cycle)
-            .addingTimeInterval(quarter - fastLead)
-        return (on, on.addingTimeInterval(1 / Double(fastRate)))
+    /// frames at `rate` frames per second: the pulse timer opens it at `on`,
+    /// the inverted one closes it 1/`rate` of a second later. If the system
+    /// rendered timers only on whole seconds, only the first frame of each
+    /// second would show: 1 fps, never blank.
+    public static func fastTimerStarts(epoch: Date, index: Int, frames n: Int,
+                                       rate: Int = fastRate) -> (on: Date, off: Date) {
+        let rate = max(1, rate)
+        let cycle = max(1, n / rate)
+        let slot = Double(((index % rate) + rate) % rate) / Double(rate)
+        let on = timerStart(epoch: epoch, step: index / rate, cycle: cycle)
+            .addingTimeInterval(slot - fastLead)
+        return (on, on.addingTimeInterval(1 / Double(rate)))
     }
 
     /// The frame shown at `date` by a clip of `n` frames at `fps` frames per second.
