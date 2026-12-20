@@ -36,10 +36,35 @@ struct DaySettingsView: View {
                 Text("Places: at home, at work, at the gym, at the seaside… the pet does what you do there. It needs Location \"Always\": with \"While using the app\" it works only while Isolina is open. Motion: walking it goes for a stroll, running it runs, by bike it cycles, by car it drives; live with the app open, from the last minutes when iOS wakes the app. Everything stays on the iPhone.")
             }
             Section {
-                Toggle("Focus", isOn: .constant(false)).disabled(true)
-                Toggle("Workouts", isOn: .constant(false)).disabled(true)
-            } header: {
-                Text("Coming soon")
+                Toggle("Focus", isOn: toggle(\.focus))
+                    .accessibilityIdentifier("day.focus")
+                if day.options.focus {
+                    ForEach(DaySignals.Focus.allCases, id: \.self) { f in
+                        Picker(selection: focusActivity(f)) {
+                            ForEach(DayActivity.pickable, id: \.self) { a in
+                                Text(verbatim: PetText.caption(a)).tag(a)
+                            }
+                        } label: {
+                            Text(focusName(f))
+                        }
+                    }
+                }
+            } footer: {
+                Text("iOS does not tell apps which Focus is on: add the filter once per Focus. Settings › Focus › (e.g. Sleep) › Focus filters › Add filter › Isolina › choose \"Sleep\". While that Focus is on, the pet does what you set here; a night with the Sleep Focus also teaches \"My routine\".")
+            }
+            Section {
+                if day.healthAvailable {
+                    Toggle("Workouts", isOn: toggle(\.workouts))
+                        .accessibilityIdentifier("day.workouts")
+                }
+            } footer: {
+                if !day.healthAvailable {
+                    Text("Health is not available on this device.")
+                } else if day.healthFailed {
+                    Text("Health did not answer: with a free Apple ID (Sideloadly) the Health capability may not be allowed. The rest of the day works without it.")
+                } else {
+                    Text("Workouts: when a workout is saved in Health (iPhone or Apple Watch, usually at its end) the pet runs, cycles, swims or works out for 45 minutes; while you run, Motion sees it live. Your nights of sleep teach \"My routine\". Read only, nothing leaves the iPhone.")
+                }
             }
             Section {
                 NavigationLink {
@@ -80,6 +105,22 @@ struct DaySettingsView: View {
         }
         .navigationTitle(Text("The day"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func focusActivity(_ f: DaySignals.Focus) -> Binding<DayActivity> {
+        Binding(get: { day.options.focusMap[f] ?? DayOptions.defaultFocusMap[f] ?? .idle },
+                set: { day.options.focusMap[f] = $0 })
+    }
+
+    private func focusName(_ f: DaySignals.Focus) -> LocalizedStringKey {
+        switch f {
+        case .sleep: "Sleep"
+        case .work: "Work"
+        case .fitness: "Fitness"
+        case .driving: "Driving"
+        case .reading: "Reading focus"
+        case .personal: "Personal"
+        }
     }
 
     private var locationText: LocalizedStringKey {
@@ -137,7 +178,7 @@ struct RoutineView: View {
             Section {
                 Button("Start over", role: .destructive) { day.resetRoutine() }
             } footer: {
-                Text("Isolina learns your times on this iPhone: for now from when you put the phone on charge at night and take it off in the morning.")
+                Text("Isolina learns your times on this iPhone: from when you put the phone on charge at night and take it off in the morning, from the Sleep Focus and, with Workouts on, from your sleep in Health.")
             }
         }
         .navigationTitle(Text("My routine"))

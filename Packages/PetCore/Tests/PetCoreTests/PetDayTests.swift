@@ -209,6 +209,27 @@ struct PetDayPlacesTests {
         #expect(DayMotionSample(stationary: true, confidence: 2).motion == nil)
     }
 
+    @Test func learnsFromSleep() {
+        let d = PetDayTests.date
+        // Monday night 23:40 → Tuesday 7:10, woken for 20 minutes at 3:00.
+        let pieces = [DateInterval(start: d(14, 23, 40, 12, 2026), end: d(15, 3, 0, 12, 2026)),
+                      DateInterval(start: d(15, 3, 20, 12, 2026), end: d(15, 7, 10, 12, 2026)),
+                      // A nap: too short.
+                      DateInterval(start: d(15, 15, 0, 12, 2026), end: d(15, 15, 40, 12, 2026)),
+                      // Tuesday night after midnight: 0:30 → 8:00.
+                      DateInterval(start: d(16, 0, 30, 12, 2026), end: d(16, 8, 0, 12, 2026))]
+        let o = DayLearner.sleepObservations(pieces, calendar: PetDayTests.calendar)
+        #expect(o.count == 4)
+        #expect(o.contains { $0.kind == .wake && $0.minute == 7 * 60 + 10 })
+        #expect(o.contains { $0.kind == .bed && $0.minute == 23 * 60 + 40 })
+        #expect(o.contains { $0.kind == .bed && $0.minute == 24 * 60 + 30 })
+        #expect(o.contains { $0.kind == .wake && $0.minute == 8 * 60 })
+        var learner = DayLearner()
+        o.forEach { learner.add($0, calendar: PetDayTests.calendar) }
+        let r = learner.routine(now: d(17, 12, 0, 12, 2026), calendar: PetDayTests.calendar)
+        #expect(abs(r.weekday.wake - 455) <= 3)
+    }
+
     @Test func placesAndMotionInTheEngine() {
         let at10 = PetDayTests.date(14, 10, 0)
         func with(_ s: DaySignals) -> DayDecision {

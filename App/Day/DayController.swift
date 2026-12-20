@@ -28,6 +28,8 @@ final class DayController {
         var birthday: DateComponents?
         var chargingSince: Date?
         var places: [DayPlace]?
+        var focus: DaySignals.Focus?
+        var focusSince: Date?
     }
 
     private(set) var decision = DayDecision(activity: .idle, reason: .idle, until: nil, wear: [])
@@ -37,6 +39,7 @@ final class DayController {
     @ObservationIgnored private let location = DayLocation()
     @ObservationIgnored private let whereNow = DayWhere()
     @ObservationIgnored private let motion = DayMotion()
+    @ObservationIgnored private let health = DayHealth()
     private static let key = "day.state"
 
     var options: DayOptions {
@@ -73,6 +76,8 @@ final class DayController {
         decision = PetDayEngine.decide(input(at: Date()))
         whereNow.onChange = { DayController.shared.refresh() }
         motion.onChange = { DayController.shared.refresh() }
+        health.onChange = { DayController.shared.refresh() }
+        health.onSleep = { DayController.shared.learnSleep($0) }
         // Launched by iOS for a place (region, visit): the manager must exist.
         if Self.isActive { startSensors() }
     }
@@ -95,6 +100,46 @@ final class DayController {
     func startSensors() {
         if saved.options.places { whereNow.start(saved.places ?? []) } else { whereNow.stop() }
         if saved.options.motion, foreground { motion.start() } else { motion.stop() }
+        if saved.options.workouts {
+            Task {
+                await health.start()
+                healthFailed = health.failed
+            }
+        } else {
+            health.stop()
+        }
+    }
+
+    var healthAvailable: Bool { DayHealth.isAvailable }
+    /// Health refused (e.g. the app installed without the HealthKit capability).
+    private(set) var healthFailed = false
+    var focus: DaySignals.Focus? { saved.options.focus ? saved.focus : nil }
+
+    /// From the Focus filter (nil: the Focus ended). A night with the Sleep
+    /// Focus teaches bedtime and wake-up.
+    func setFocus(_ focus: DaySignals.Focus?) {
+        let now = Date()
+        if saved.focus == .sleep, focus != .sleep, let since = saved.focusSince {
+            learnSleep([DateInterval(start: since, end: max(since, now))])
+        }
+        if focus != saved.focus { saved.focusSince = now }
+        saved.focus = focus
+        save()
+        refresh(force: true)
+    }
+
+    /// Nights of sleep (Health, Sleep Focus) → "My routine".
+    func learnSleep(_ periods: [DateInterval]) {
+        let found = DayLearner.sleepObservations(periods)
+        guard !found.isEmpty else { return }
+        found.forEach { saved.learner.add($0) }
+        save()
+    }
+
+    /// Health woke the app: a new workout.
+    func healthChanged() async {
+        await health.update()
+        refresh()
     }
 
     /// App open: live motion. In the background iOS stops it anyway.
@@ -155,6 +200,7 @@ final class DayController {
         await updateWeather(force: false)
         if saved.options.motion { await motion.recent() }
         whereNow.check()
+        if saved.options.workouts { await health.update() }
         refresh(force: true)
         scheduleBackgroundRefresh()
     }
@@ -219,6 +265,8 @@ final class DayController {
         s.place = saved.options.places ? whereNow.place : nil
         s.placeActivity = saved.options.places ? whereNow.placeActivity : nil
         s.motion = saved.options.motion ? motion.current : nil
+        s.focus = focus
+        s.workout = saved.options.workouts && (health.workoutUntil ?? .distantPast) > Date() ? health.workout : nil
         if s.charging != signals.charging { learnFromCharging(started: s.charging) }
         signals = s
     }

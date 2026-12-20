@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "For the weather around you (umbrella, sunglasses, scarf): only an approximate position, used and not kept.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "So that your pet notices when you arrive home, at work, at the gym or at the seaside, also with the app closed. Isolina keeps only the places you mark, never where you have been.";
 "NSMotionUsageDescription" = "So that your pet walks, runs, cycles or drives when you do. The data stays on this iPhone.";
+"NSHealthShareUsageDescription" = "So that your pet works out when you do and learns when you go to sleep and wake up. Read only, on this iPhone.";

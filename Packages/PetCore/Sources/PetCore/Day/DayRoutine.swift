@@ -149,3 +149,34 @@ public struct DayLearner: Hashable, Sendable, Codable {
         return r
     }
 }
+
+extension DayLearner {
+    /// Bedtime and wake-up from periods of sleep (Health sleep samples, the
+    /// Sleep Focus): pieces less than an hour apart are one night; nights of
+    /// at least 3 hours that end between 4:00 and 14:00 count.
+    public static func sleepObservations(_ periods: [DateInterval], calendar: Calendar = .current) -> [Observation] {
+        var nights: [DateInterval] = []
+        for p in periods.sorted(by: { $0.start < $1.start }) {
+            if let last = nights.last, p.start.timeIntervalSince(last.end) < 3600 {
+                nights[nights.count - 1] = DateInterval(start: last.start, end: max(last.end, p.end))
+            } else {
+                nights.append(p)
+            }
+        }
+        var out: [Observation] = []
+        for n in nights where n.duration >= 3 * 3600 {
+            let endHour = calendar.component(.hour, from: n.end)
+            guard (4..<14).contains(endHour) else { continue }
+            let wake = endHour * 60 + calendar.component(.minute, from: n.end)
+            out.append(Observation(day: n.end, kind: .wake, minute: wake))
+            let startHour = calendar.component(.hour, from: n.start)
+            let start = startHour * 60 + calendar.component(.minute, from: n.start)
+            if startHour >= 18 {
+                out.append(Observation(day: n.start, kind: .bed, minute: start))
+            } else if startHour < 4, let before = calendar.date(byAdding: .day, value: -1, to: n.start) {
+                out.append(Observation(day: before, kind: .bed, minute: start + 24 * 60))
+            }
+        }
+        return out
+    }
+}

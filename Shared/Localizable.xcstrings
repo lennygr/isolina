@@ -971,6 +971,16 @@
         }
       }
     },
+    "Driving": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guida"
+          }
+        }
+      }
+    },
     "Droopy cheeks": {
       "localizations": {
         "it": {
@@ -1177,6 +1187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feste"
+          }
+        }
+      }
+    },
+    "Fitness": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitness"
           }
         }
       }
@@ -1411,6 +1431,26 @@
         }
       }
     },
+    "Health did not answer: with a free Apple ID (Sideloadly) the Health capability may not be allowed. The rest of the day works without it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salute non ha risposto: con un Apple ID gratuito (Sideloadly) la funzione Salute potrebbe non essere permessa. Il resto della giornata funziona anche senza."
+          }
+        }
+      }
+    },
+    "Health is not available on this device.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salute non è disponibile su questo dispositivo."
+          }
+        }
+      }
+    },
     "Heart blush": {
       "localizations": {
         "it": {
@@ -1591,12 +1631,32 @@
         }
       }
     },
+    "Isolina": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolina"
+          }
+        }
+      }
+    },
     "Isolina learns your times on this iPhone: for now from when you put the phone on charge at night and take it off in the morning.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Isolina impara i tuoi orari su questo iPhone: per ora da quando metti il telefono in carica la sera e lo stacchi al mattino."
+          }
+        }
+      }
+    },
+    "Isolina learns your times on this iPhone: from when you put the phone on charge at night and take it off in the morning, from the Sleep Focus and, with Workouts on, from your sleep in Health.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolina impara i tuoi orari su questo iPhone: da quando metti il telefono in carica la sera e lo stacchi la mattina, dalla full immersion Sonno e, con Allenamenti attivo, dal tuo sonno in Salute."
           }
         }
       }
@@ -2471,6 +2531,16 @@
         }
       }
     },
+    "Personal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personale"
+          }
+        }
+      }
+    },
     "Pet": {
       "localizations": {
         "it": {
@@ -2707,6 +2777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Legge"
+          }
+        }
+      }
+    },
+    "Reading focus": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura"
           }
         }
       }
@@ -3007,6 +3087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostra da dove arrivano i pixel"
+          }
+        }
+      }
+    },
+    "Sleep": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonno"
           }
         }
       }
@@ -3751,6 +3841,16 @@
         }
       }
     },
+    "While this Focus is on, your pet does what goes with it (Sleep: it sleeps, Work: it works…).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finché questa full immersion è attiva, il tuo pet fa quello che le corrisponde (Sonno: dorme, Lavoro: lavora…)."
+          }
+        }
+      }
+    },
     "While using the app": {
       "localizations": {
         "it": {
@@ -3871,6 +3971,16 @@
         }
       }
     },
+    "Workouts: when a workout is saved in Health (iPhone or Apple Watch, usually at its end) the pet runs, cycles, swims or works out for 45 minutes; while you run, Motion sees it live. Your nights of sleep teach \"My routine\". Read only, nothing leaves the iPhone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allenamenti: quando un allenamento viene salvato in Salute (iPhone o Apple Watch, di solito alla fine) il pet corre, pedala, nuota o si allena per 45 minuti; mentre corri, Movimento lo vede in tempo reale. Le tue notti di sonno insegnano \"La mia routine\". Solo lettura, niente esce dall'iPhone."
+          }
+        }
+      }
+    },
     "Your pet": {
       "localizations": {
         "it": {
@@ -3917,6 +4027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo pet è piccolo in questa foto."
+          }
+        }
+      }
+    },
+    "Your pet's day": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La giornata del tuo pet"
           }
         }
       }
@@ -4017,6 +4137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS"
+          }
+        }
+      }
+    },
+    "iOS does not tell apps which Focus is on: add the filter once per Focus. Settings › Focus › (e.g. Sleep) › Focus filters › Add filter › Isolina › choose \"Sleep\". While that Focus is on, the pet does what you set here; a night with the Sleep Focus also teaches \"My routine\".": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS non dice alle app quale full immersion è attiva: aggiungi il filtro una volta per ciascuna. Impostazioni › Full immersion › (es. Sonno) › Filtri full immersion › Aggiungi filtro › Isolina › scegli \"Sonno\". Finché quella full immersion è attiva il pet fa quello che imposti qui; una notte con la full immersion Sonno insegna anche \"La mia routine\"."
           }
         }
       }
