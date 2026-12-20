@@ -13,10 +13,22 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.artChannel) private var artChannel: ArtChannel = .auto
     @AppStorage(AppSettings.Key.diagnostics) private var diagnostics = false
     @AppStorage(AppSettings.Key.walk) private var walk = true
+    @AppStorage(AppSettings.Key.sounds) private var sounds = true
+    @AppStorage(AppSettings.Key.soundVolume) private var soundVolume = 0.8
+    @AppStorage(AppSettings.Key.petNotes) private var petNotes: PetNotificationFrequency = .never
+    @AppStorage(AppSettings.Key.notesQuietStart) private var notesQuietStart = QuietHours.night.startHour
+    @AppStorage(AppSettings.Key.notesQuietEnd) private var notesQuietEnd = QuietHours.night.endHour
+    @AppStorage(AppSettings.Key.voiceAlerts) private var voiceAlerts = false
+    @Environment(PetLibraryStore.self) private var store
+    @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
 
     private var signature: String {
-        "\(mode.rawValue)|\(autoRestart)|\(quietHours)|\(wakeNotification)|\(artChannel.rawValue)|\(diagnostics)"
+        "\(mode.rawValue)|\(autoRestart)|\(quietHours)|\(wakeNotification)|\(artChannel.rawValue)|\(diagnostics)|\(voiceAlerts)"
     }
+
+    private var notesSignature: String { "\(petNotes.rawValue)|\(notesQuietStart)|\(notesQuietEnd)|\(voiceAlerts)" }
+
+    private var pet: PetLibrary.Entry { store.entryOrDefault(id: petID) }
 
     var body: some View {
         NavigationStack {
@@ -50,6 +62,48 @@ struct SettingsView: View {
                     Text("After 8 hours")
                 } footer: {
                     Text("iOS removes Live Activities after 8 hours. Isolina asks iOS to bring the pet back right away, and opening the app gives it 8 more hours.")
+                }
+
+                Section {
+                    Toggle("Sounds", isOn: $sounds)
+                    HStack {
+                        Image(systemName: "speaker.fill")
+                        Slider(value: $soundVolume, in: 0...1) {
+                            Text("Volume")
+                        } onEditingChanged: { editing in
+                            if !editing { PetSounds.play(.call, for: pet) }
+                        }
+                        Image(systemName: "speaker.wave.3.fill")
+                    }
+                    .foregroundStyle(Theme.plum)
+                    .disabled(!sounds)
+                    Button("Listen to \(pet.name)") { PetSounds.play(.babble, for: pet, text: pet.name) }
+                        .disabled(!sounds)
+                } header: {
+                    Text("Sounds")
+                } footer: {
+                    Text("Every pet has its own voice, made on the spot from its look. Sounds follow the silent switch and never stop your music.")
+                }
+
+                Section {
+                    Picker("Notes from your pet", selection: $petNotes) {
+                        Text("Never").tag(PetNotificationFrequency.never)
+                        Text("1–2 a day").tag(PetNotificationFrequency.fewDaily)
+                        Text("Often").tag(PetNotificationFrequency.often)
+                    }
+                    Picker("Quiet from", selection: $notesQuietStart) {
+                        ForEach(0..<24, id: \.self) { Text(hour($0), format: .dateTime.hour()).tag($0) }
+                    }
+                    .disabled(petNotes == .never)
+                    Picker("Quiet until", selection: $notesQuietEnd) {
+                        ForEach(0..<24, id: \.self) { Text(hour($0), format: .dateTime.hour()).tag($0) }
+                    }
+                    .disabled(petNotes == .never)
+                    Toggle("Pet's voice in island alerts", isOn: $voiceAlerts)
+                } header: {
+                    Text("When the app is closed")
+                } footer: {
+                    Text("Little notes with your pet's sound at random times, never in the quiet hours (iOS keeps at most 64). Island alerts: when the pet comes back you hear its voice instead of the chime; iOS may still play its default sound.")
                 }
 
                 Section {
@@ -112,6 +166,10 @@ struct SettingsView: View {
             .onChange(of: signature) { _, _ in
                 Task { await controller.applySettings() }
             }
+            .onChange(of: notesSignature) { _, _ in
+                let pet = pet, settings = AppSettings.current
+                Task { await PetNotes.reschedule(pet: pet, settings: settings) }
+            }
         }
     }
 
@@ -127,6 +185,11 @@ struct SettingsView: View {
         case .smooth: "Smooth (experimental)"
         case .still: "Still"
         }
+    }
+
+    /// Today at `h` o'clock, for the hour pickers.
+    private func hour(_ h: Int) -> Date {
+        Calendar.current.date(bySettingHour: h, minute: 0, second: 0, of: .now) ?? .now
     }
 
     private func openSystemSettings() {

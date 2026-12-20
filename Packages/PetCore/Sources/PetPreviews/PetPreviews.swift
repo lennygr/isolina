@@ -1,6 +1,7 @@
 // Renders PNG/GIF previews of every built-in pet, every animation and every
 // Live Activity presentation, so the art can be reviewed without a Mac.
 //   swift run PetPreviews --fonts Shared/Fonts --out build/previews
+//   swift run PetPreviews --sounds build/sound-wav   (every pet's sounds, see SoundPreviews)
 import CoreGraphics
 import CoreText
 import Foundation
@@ -31,13 +32,19 @@ enum PetPreviewsTool {
     @MainActor static func main() {
         var fontsDir = "Shared/Fonts"
         var outDir = "build/previews"
+        var soundsDir: String?
         var args = CommandLine.arguments.dropFirst().makeIterator()
         while let a = args.next() {
             switch a {
             case "--fonts": fontsDir = args.next() ?? fontsDir
             case "--out": outDir = args.next() ?? outDir
+            case "--sounds": soundsDir = args.next()
             default: break
             }
+        }
+        if let soundsDir {
+            SoundPreviews.write(to: URL(fileURLWithPath: soundsDir, isDirectory: true))
+            return
         }
         let out = URL(fileURLWithPath: outDir, isDirectory: true)
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)

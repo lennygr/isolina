@@ -1,12 +1,32 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ has something to tell you 💬": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha qualcosa da dirti 💬"
+          }
+        }
+      }
+    },
     "%@ is back!": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ è di nuovo qui! ✨"
+          }
+        }
+      }
+    },
+    "%@ is giggling 🤭": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fa una risatina 🤭"
           }
         }
       }
@@ -21,12 +41,232 @@
         }
       }
     },
+    "%@ is purring for you 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti fa le fusa 💕"
+          }
+        }
+      }
+    },
+    "%@ is snoring softly 💤": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ronfa piano piano 💤"
+          }
+        }
+      }
+    },
+    "%@ is whistling a tune for you 🎶": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti fischietta una canzoncina 🎶"
+          }
+        }
+      }
+    },
+    "%@ says nom nom 🍪": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fa nom nom 🍪"
+          }
+        }
+      }
+    },
+    "%@ sent you a boo 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un buuu 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a chirp 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un cinguettio 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a honk 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un honk 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a little growl 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un piccolo grr 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a little heart 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un cuoricino 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a little squeak 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato uno squittio 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a meow 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un miao 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a neigh 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un nitrito 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a peep 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un pip 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a pon 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un pon 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a rawr 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un roar 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a ribbit 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un cra cra 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a snort 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato uno sbuffo 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a squeak 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato uno squit 💕"
+          }
+        }
+      }
+    },
+    "%@ sent you a woof 💕": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ti ha mandato un bau 💕"
+          }
+        }
+      }
+    },
+    "%@ sneezed! Bless you 🤧": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha starnutito! Salute 🤧"
+          }
+        }
+      }
+    },
     "%@ will stay in the island for up to 8 hours, then come back by itself.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ resterà nell'isola fino a 8 ore, poi tornerà da sé."
+          }
+        }
+      }
+    },
+    "%@ yawned: nap time? 🥱": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha sbadigliato: è ora della nanna? 🥱"
+          }
+        }
+      }
+    },
+    "1–2 a day": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1–2 al giorno"
           }
         }
       }
@@ -721,6 +961,16 @@
         }
       }
     },
+    "Every pet has its own voice, made on the spot from its look. Sounds follow the silent switch and never stop your music.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni pet ha la sua voce, creata al momento dal suo aspetto. I suoni seguono l'interruttore silenzioso e non fermano la tua musica."
+          }
+        }
+      }
+    },
     "Eyes": {
       "localizations": {
         "it": {
@@ -1111,6 +1361,16 @@
         }
       }
     },
+    "Listen to %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta %@"
+          }
+        }
+      }
+    },
     "Little dragon": {
       "localizations": {
         "it": {
@@ -1127,6 +1387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fantasmino"
+          }
+        }
+      }
+    },
+    "Little notes with your pet's sound at random times, never in the quiet hours (iOS keeps at most 64). Island alerts: when the pet comes back you hear its voice instead of the chime; iOS may still play its default sound.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccoli messaggi con il suono del pet in momenti a caso, mai nelle ore di silenzio (iOS ne tiene al massimo 64). Avvisi dell'isola: quando il pet torna senti la sua voce invece del plin; iOS potrebbe comunque usare il suono standard."
           }
         }
       }
@@ -1401,6 +1671,16 @@
         }
       }
     },
+    "Never": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai"
+          }
+        }
+      }
+    },
     "New pet": {
       "localizations": {
         "it": {
@@ -1511,12 +1791,32 @@
         }
       }
     },
+    "Notes from your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messaggi del pet"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Disattivate"
+          }
+        }
+      }
+    },
+    "Often": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spesso"
           }
         }
       }
@@ -1641,6 +1941,16 @@
         }
       }
     },
+    "Pet's voice in island alerts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voce del pet negli avvisi dell'isola"
+          }
+        }
+      }
+    },
     "Pixel kawaii": {
       "localizations": {
         "it": {
@@ -1747,6 +2057,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimette il tuo pet nella Dynamic Island."
+          }
+        }
+      }
+    },
+    "Quiet from": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenzio dalle"
+          }
+        }
+      }
+    },
+    "Quiet until": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenzio fino alle"
           }
         }
       }
@@ -2047,6 +2377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pastello morbido"
+          }
+        }
+      }
+    },
+    "Sounds": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suoni"
           }
         }
       }
@@ -2381,6 +2721,16 @@
         }
       }
     },
+    "Volume": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        }
+      }
+    },
     "Wake the pet": {
       "localizations": {
         "it": {
@@ -2417,6 +2767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "When the app is closed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad app chiusa"
           }
         }
       }

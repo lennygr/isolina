@@ -28,6 +28,11 @@ struct RootView: View {
         }
         // The status bar would sit right where the pet walks.
         .statusBarHidden((walk || outline) && !showOnboarding)
+        // The pet's notes come from the chosen pet.
+        .onChange(of: petID) { _, id in
+            let pet = store.entryOrDefault(id: id), settings = AppSettings.current
+            Task { await PetNotes.reschedule(pet: pet, settings: settings) }
+        }
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView {
                 UserDefaults.standard.set(true, forKey: AppSettings.Key.onboardingDone)

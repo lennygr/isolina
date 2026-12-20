@@ -80,20 +80,18 @@ struct PetSoundTests {
         #expect(String(decoding: data[8..<16], as: UTF8.self) == "WAVEfmt ")
     }
 
-    @Test func cafIMA4IsSmallAndFaithful() throws {
+    @Test func cafMuLawIsSmallAndFaithful() throws {
         let voice = Self.voice("custom-achille")
         let samples = PetSynth.render(PetSoundDesigner.score(.call, voice: voice), sampleRate: SoundFile.notificationRate)
         let caf = SoundFile.caf(samples, sampleRate: SoundFile.notificationRate)
-        let packets = (samples.count + 63) / 64
-        #expect(caf.count == 8 + 12 + 32 + 12 + 4 + packets * 34)
+        #expect(caf.count == 8 + 12 + 32 + 12 + 4 + samples.count)
         #expect(caf.count < 20_000)
         #expect(String(decoding: caf.prefix(4), as: UTF8.self) == "caff")
         #expect(String(decoding: caf[8..<12], as: UTF8.self) == "desc")
-        #expect(String(decoding: caf[28..<32], as: UTF8.self) == "ima4")
+        #expect(String(decoding: caf[28..<32], as: UTF8.self) == "ulaw")
         #expect(String(decoding: caf[52..<56], as: UTF8.self) == "data")
-        #expect(IMA4.steps.count == 89)
         // Decoded as a player does: close to the original.
-        let decoded = IMA4.decode(caf.suffix(packets * 34))
+        let decoded = caf.suffix(samples.count).map(MuLaw.decode)
         let original = samples.map(SoundFile.pcm)
         var signal = 0.0, error = 0.0
         for (a, b) in zip(original, decoded) {
@@ -101,7 +99,9 @@ struct PetSoundTests {
             error += (Double(a) - Double(b)) * (Double(a) - Double(b))
         }
         let snr = 10 * log10(signal / max(error, 1))
-        #expect(snr > 18, "SNR \(snr) dB")
+        #expect(snr > 30, "SNR \(snr) dB")
+        #expect(MuLaw.decode(MuLaw.encode(0)) == 0)
+        #expect(MuLaw.encode(32767) == 0x80 && MuLaw.encode(-32768) == 0x00)
     }
 
     @Test func notificationsRespectQuietHours() throws {

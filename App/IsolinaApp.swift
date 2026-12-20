@@ -41,6 +41,9 @@ struct IsolinaApp: App {
                         }
                     }
                     await controller.appBecameActive()
+                    // The pet's notes: new random moments at every launch.
+                    await PetNotes.reschedule(pet: library.entryOrDefault(id: AppSettings.current.petID),
+                                              settings: AppSettings.current)
                 }
             }
         }

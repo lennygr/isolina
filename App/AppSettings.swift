@@ -33,6 +33,16 @@ struct AppSettings: Sendable {
         static let uiTestPhotoPet = "uiTestPhotoPet"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
         static let fpsProbe = "diagnostics.fpsProbe"
+        /// Pet sounds with the app open, and their volume (0...1).
+        static let sounds = "settings.sounds"
+        static let soundVolume = "settings.soundVolume"
+        /// App closed: little notes with the pet's sound (`PetNotificationFrequency`),
+        /// never between these hours.
+        static let petNotes = "settings.petNotes"
+        static let notesQuietStart = "settings.notesQuietStart"
+        static let notesQuietEnd = "settings.notesQuietEnd"
+        /// App closed: the pet's voice instead of the chime in Live Activity alerts.
+        static let voiceAlerts = "settings.voiceAlerts"
     }
 
     var petID: String
@@ -45,6 +55,9 @@ struct AppSettings: Sendable {
     var wakeNotification: Bool
     var artChannel: ArtChannel
     var diagnostics: Bool
+    var petNotes: PetNotificationFrequency = .never
+    var notesQuiet = QuietHours.night
+    var voiceAlerts = false
 
     static var current: AppSettings {
         let d = UserDefaults.standard
@@ -55,7 +68,11 @@ struct AppSettings: Sendable {
             quietHours: d.object(forKey: Key.quietHours) as? Bool ?? true,
             wakeNotification: d.object(forKey: Key.wakeNotification) as? Bool ?? true,
             artChannel: d.string(forKey: Key.artChannel).flatMap(ArtChannel.init(rawValue:)) ?? .auto,
-            diagnostics: d.bool(forKey: Key.diagnostics)
+            diagnostics: d.bool(forKey: Key.diagnostics),
+            petNotes: d.string(forKey: Key.petNotes).flatMap(PetNotificationFrequency.init(rawValue:)) ?? .never,
+            notesQuiet: QuietHours(startHour: d.object(forKey: Key.notesQuietStart) as? Int ?? QuietHours.night.startHour,
+                                   endHour: d.object(forKey: Key.notesQuietEnd) as? Int ?? QuietHours.night.endHour),
+            voiceAlerts: d.bool(forKey: Key.voiceAlerts)
         )
     }
 }

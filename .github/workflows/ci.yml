@@ -75,6 +75,14 @@ jobs:
           swift run --package-path Packages/PetCore PetPreviews --fonts Shared/Fonts --out build/previews \
             2>&1 | tee build/logs/previews.log
 
+      - name: Pet sounds (m4a to listen to, notification files)
+        id: sounds
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          swift run --package-path Packages/PetCore PetPreviews --sounds build/sound-wav 2>&1 | tee build/logs/sounds.log
+          python3 Tools/ci/make_sounds.py build/sound-wav build/previews/sounds 2>&1 | tee -a build/logs/sounds.log
+
       - name: Generate Xcode project (XcodeGen)
         run: |
           brew install xcodegen 2>&1 | tail -n 3
@@ -262,12 +270,14 @@ jobs:
             echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "- swift test: ${{ steps.spm.outcome }}"
             echo "- previews: ${{ steps.previews.outcome }}"
+            echo "- pet sounds (previews/sounds): ${{ steps.sounds.outcome }}"
             echo "- simulator tests: ${{ steps.simtest.outcome }}"
             echo "- island screenshots: ${{ steps.uitest.outcome }}"
             echo "- widget memory ≤ 20 MB: ${{ steps.budget.outcome }}"
             echo "- budget, one pet per widget process: $(head -1 build/sim/widget-budget.md 2>/dev/null || echo 'n/a')"
             echo "- archive: ${{ steps.archive.outcome }}"
             echo "- ipa: ${{ steps.ipa.outcome }}"
+            [ -f build/Isolina.ipa ] && echo "- audio files in the IPA: $(unzip -l build/Isolina.ipa | awk 'tolower($4) ~ /\.(wav|caf|aiff?|m4a|mp3)$/ {s+=$1} END {print s+0}') bytes (budget 100 KB)"
             echo "- all UI tests, many pets per widget process: $(head -1 build/sim/widget-perf.md 2>/dev/null || echo 'widget: n/a')"
           } > "$OUT/README.md"
           git config user.name "isolina-ci"

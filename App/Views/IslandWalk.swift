@@ -137,6 +137,13 @@ struct IslandWalkOverlay: View {
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .mask { IslandCutout(island: island).fill(style: FillStyle(eoFill: true)) }
         .sensoryFeedback(.impact(weight: .light), trigger: taps)
+        // Now and then a little sound while it wanders (app open only).
+        .task(id: pet.id) {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(Double.random(in: 20...40)))
+                if !Task.isCancelled, UIApplication.shared.applicationState == .active { PetSounds.wander(pet) }
+            }
+        }
     }
 
     @ViewBuilder
@@ -190,6 +197,7 @@ struct IslandWalkOverlay: View {
         }
         reaction = now
         taps += 1
+        PetSounds.play(.heart, for: pet)
     }
 
     /// On the screen's pixel grid: the sprite stays crisp.
