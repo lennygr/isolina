@@ -1,0 +1,40 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 4] PetPreviews-product
+[1 / 7] PetCoreUI
+Build complete! (0.73 sec)
+sounds: nuvola 9
+sounds: miele 9
+sounds: batuffolo 9
+sounds: nocciola 9
+sounds: biscotto 9
+sounds: cannella 9
+sounds: pallino 9
+sounds: cacao 9
+sounds: pistacchio 9
+sounds: stellina 9
+sounds: scintilla 9
+sounds: bubu 9
+sounds: mochi 9
+sounds: custom-achille 10
+sounds: custom-leo 9
+
+| pet | byte | formato (afinfo) | SNR dB |
+|---|---|---|---|
+| nuvola | 7820 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.3 |
+| miele | 7945 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.2 |
+| batuffolo | 5557 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.3 |
+| nocciola | 3676 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.5 |
+| biscotto | 7282 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.3 |
+| cannella | 4869 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.4 |
+| pallino | 10783 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.2 |
+| cacao | 15980 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.4 |
+| pistacchio | 3780 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.5 |
+| stellina | 14854 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.3 |
+| scintilla | 10164 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.5 |
+| bubu | 15777 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.4 |
+| mochi | 4570 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 38.0 |
+| custom-achille | 15519 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.3 |
+| custom-leo | 5013 | 1 ch,  16000 Hz, ulaw (0x00000000) 8 bits/channel, 1 bytes/packet, 1 frames/packet, 1 bytes/frame | 37.4 |
+
+Esito: OK

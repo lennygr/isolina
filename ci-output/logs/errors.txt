@@ -1,0 +1,19 @@
+2026-12-20 12:51:21.234 xcodebuild[9241:32969]  iOSSimulator: 📱<DVTiPhoneSimulator (0x74e5d39600), iPhone 18 Pro Max, unknown class, 27.2 (24B8117), 8032D466-0CD8-413E-84DF-4E303703E126> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126)" UserInfo={NSLocalizedDescription=DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126), NSUnderlyingError=0x74e5f5c510 {Error Domain=DTServiceHubClient Code=2 "Connection to Simulator service hub (12868) interrupted. Simulator service hub IS still alive." UserInfo={NSLocalizedDescription=Connection to Simulator service hub (12868) interrupted. Simulator service hub IS still alive.}}})
+2026-12-20 13:10:53.764 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:11:31.067 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:13:10.364 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:14:17.878 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:15:22.630 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:15:57.718 xcodebuild[15348:54487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:19:21.651 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:19:45.141 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:20:52.651 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:21:11.539 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:22:12.676 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:22:33.103 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:23:37.777 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:23:55.964 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:25:10.238 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:25:32.421 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:26:39.158 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 13:26:54.773 xcodebuild[47109:136701] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
