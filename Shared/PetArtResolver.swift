@@ -35,6 +35,13 @@ enum PetArtResolver {
     /// shown), else the one of the attributes.
     static func resolve(_ attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) -> ResolvedArt {
         guard let pet = state.pet else { return resolve(attributes) }
+        // Drawn by hand (Nuvola, Achille, Leo): their sheet, only the clip shown.
+        // Nuvola (no recipe) keeps the art channel chosen in Diagnostics.
+        if pet.recipe != nil || attributes.channel == .auto, BuiltInPets.handDrawn(id: pet.id) != nil,
+           let art = BuiltInPets.artwork(id: pet.id, calmFast: PetRig.calmFast(pet.style), slow: true,
+                                         kinds: [state.animation]) {
+            return ResolvedArt(artwork: art, source: .builtIn)
+        }
         if let pixel = pet.pixel, pixel.sprite != nil {
             return ResolvedArt(artwork: PixelPetRig.artwork(pixel, slow: true), source: .recipe)
         }

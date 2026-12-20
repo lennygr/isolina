@@ -60,6 +60,17 @@ struct HouseDogsTests {
         }
     }
 
+    /// In the library they are drawn from their hand-drawn sheet, not from the photo drawing.
+    @Test(arguments: ["custom-achille", "custom-leo"])
+    func libraryUsesTheHandDrawnSheet(id: String) throws {
+        var library = PetLibrary()
+        library.addOnce(HouseDogs.all)
+        let art = try #require(library.artwork(id: id))
+        let hand = try #require(BuiltInPets.handDrawn(id: id))
+        #expect(art == PetArtwork(handDrawn: hand.sheet, roles: hand.roles))
+        #expect(art.roles == hand.roles && art.availableAnimations == PetAnimationKind.allCases)
+    }
+
     /// They join the library once: never twice, never back once deleted.
     @Test func joinTheLibraryOnce() throws {
         var library = PetLibrary()

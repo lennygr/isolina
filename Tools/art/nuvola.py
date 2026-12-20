@@ -32,11 +32,16 @@ EYES = {
     "closed": ["...", "eee", "..."],
     "happy": [".e.", "e.e", "..."],
     "sleepy": ["...", "eee", ".e."],
+    "half": ["...", "ooo", "eee"],
+    "heart": ["h.h", "hhh", ".h."],
 }
 
 
 def sitting(eyes: str = "open", tail: str = "a", dy: int = 0, squash: bool = False,
-            ear: str = "normal", mouth: str = "smile", blush: int = 2) -> Canvas:
+            ear: str = "normal", mouth: str = "smile", blush: int = 2,
+            head_dx: int = 0, head_dy: int = 0, paws: tuple = ()) -> Canvas:
+    """Sitting, facing us. `head_dx`/`head_dy` move the head alone (dance, eat, nod);
+    `paws`: (side, level) front paws raised behind the head (see `raise_paw`)."""
     c = Canvas(W, H)
     hy = 13.5 + dy + (1 if squash else 0)          # head centre y
     by = 25.0 + dy                                   # body centre y
@@ -71,21 +76,33 @@ def sitting(eyes: str = "open", tail: str = "a", dy: int = 0, squash: bool = Fal
             c.set(15, y, "o") if y > bottom - 2 else None
         for px in (12, 19):
             c.set(px, bottom - 1, "s")
+    for side, level in paws:
+        raise_paw(c, side, level, dy)
+    body = c
+    c = Canvas(W, H)
     # ears (behind the head)
     if ear == "twitch":
         left = [(6.0, 11.0), (5.4, 3.2), (13.0, 6.6)]
+    elif ear == "droop":
+        left = [(6.0, 11.4), (5.2, 4.4), (12.8, 7.4)]
     else:
         left = [(6.4, 11.0), (8.2, 2.6), (13.5, 6.8)]
     right = [(25.6, 11.0), (23.8, 2.6), (18.5, 6.8)]
+    if ear == "droop":
+        right = [(26.0, 11.4), (26.8, 4.4), (19.2, 7.4)]
     for tri in (left, right):
         tri = [(x, y + hy - 13.5) for x, y in tri]
         part(c, polygon(tri), "w")
     # inner ears
     if ear == "twitch":
         li = [(7.4, 8.6), (6.9, 5.0), (10.6, 7.0)]
+    elif ear == "droop":
+        li = [(7.2, 9.0), (6.6, 6.0), (10.4, 7.6)]
     else:
         li = [(7.7, 8.4), (8.6, 4.8), (11.4, 7.0)]
     ri = [(24.3, 8.4), (23.4, 4.8), (20.6, 7.0)]
+    if ear == "droop":
+        ri = [(24.8, 9.0), (25.4, 6.0), (21.6, 7.6)]
     for tri in (li, ri):
         tri = [(x, y + hy - 13.5) for x, y in tri]
         c.paint(polygon(tri), "p")
@@ -119,7 +136,19 @@ def sitting(eyes: str = "open", tail: str = "a", dy: int = 0, squash: bool = Fal
         c.stamp(["o..o", ".mm.", "..."], 14, ny + 1)
         c.set(15, ny + 1, "o"); c.set(16, ny + 1, "o")
         c.stamp(["omm o"], 14, ny + 2)
-    return c
+    elif mouth == "yawn":
+        c.stamp([".oo.", "ommo", "ommo", ".oo."], 14, ny + 1)
+    elif mouth == "chomp":
+        c.stamp(["o..o", ".oo."], 14, ny + 1)
+    elif mouth == "chew":
+        c.stamp([".mm.", "o..o", ".oo."], 14, ny + 1)
+    # the head (ears, bow, face) over the body, moved on its own
+    for y in range(H):
+        for x in range(W):
+            ch = c.get(x, y)
+            if ch != ".":
+                body.set(x + head_dx, y + head_dy, ch)
+    return body
 
 
 
@@ -192,6 +221,97 @@ def with_fx(c: Canvas, fx: list[tuple[list[str], int, int]]) -> Canvas:
     return c
 
 
+# ------------------------------------------------------------------ new poses (eat, run, tired, dance, wave, stretch)
+
+NOTE = [".zz", ".z.", ".z.", "zz."]
+DUST = [".zz.", "zzzz"]
+DROP = [".z", "zz"]
+CRUMB = ["t.", ".t"]
+
+
+def raise_paw(c: Canvas, side: int, level: int, dy: int = 0) -> None:
+    """A front paw raised beside the head (drawn behind it): `side` -1 left, 1 right;
+    level 0 (by the body) ... 3 (up by the ear)."""
+    ends = {0: (8.4, 20.6), 1: (12.0, 18.2), 2: (13.0, 14.0), 3: (11.4, 8.4)}
+    ex, ey = ends[level]
+    ex, ey = 16 + side * ex, ey + dy
+    sx, sy = 16 + side * 4.4, 22.6 + dy
+    arm = thick_path([(sx, sy), ((sx + ex) / 2 + side * 1.2, (sy + ey) / 2 + 0.6), (ex, ey)], 1.15)
+    part(c, arm, "w")
+    pad = ellipse(ex, ey, 1.8, 1.6)
+    part(c, pad, "w")
+    c.set(int(ex), int(ey), "p")
+
+
+def bowl(c: Canvas, food: int = 3) -> Canvas:
+    """The lilac bowl in front of the paws; `food` 0-3 kibble left on top."""
+    c = c.copy()
+    rim = ellipse(16.0, 26.6, 6.6, 1.6)
+    body = {(x, y) for x in range(10, 23) for y in range(27, 31) if abs(x + 0.5 - 16) <= 6.6 - (y - 27) * 0.7}
+    part(c, rim | body, "b")
+    for x, y in body:
+        if y >= 29:
+            c.set(x, y, "B")
+    kibble = [(13, 25), (15, 25), (17, 25), (19, 25), (14, 24), (16, 24), (18, 24)][: food * 2 + (1 if food else 0)]
+    for x, y in kibble:
+        c.set(x, y, "t")
+    for x in range(11, 22):
+        if c.get(x, 26) in ("b",):
+            c.set(x, 26, "B" if food == 0 else "t" if 12 <= x <= 20 and food >= 2 else "b")
+    return c
+
+
+def runner(phase: int, dy: int = 0, eyes: str = "happy", mouth: str = "open", tail: int = 0) -> Canvas:
+    """Running to the right, seen from the side (head a little turned to us)."""
+    c = Canvas(W, H)
+    # legs: (front, back) swing in px for the 4 phases of a gallop
+    swing = [(3, -3), (1, -1), (-3, 3), (-1, 1)][phase % 4]
+    lift = [1, 0, 1, 0][phase % 4]
+    by = 23.0 + dy
+    # tail, up and back
+    tips = [[(9.4, 21.6), (7.0, 19.8), (6.2, 17.2), (7.2, 15.0)], [(9.4, 21.6), (6.6, 20.4), (5.2, 18.0), (5.6, 15.6)]]
+    tmask = thick_path([(x, y + dy) for x, y in tips[tail % 2]], 1.2)
+    part(c, tmask, "w")
+    c.paint({p for p in tmask if p[1] <= min(y for _, y in tmask) + 1}, "t")
+    # far legs (shaded), then body, then near legs
+    def leg(x: float, swing_x: float, shade: str) -> None:
+        top = (x, by + 1.5)
+        foot = (x + swing_x * 0.8, by + 5.4 - lift)
+        m = thick_path([top, foot], 1.15)
+        part(c, m, shade)
+        c.set(int(foot[0]), int(foot[1]) + 1, "o")
+    leg(12.0, swing[1] * 0.7, "s")
+    leg(19.5, swing[0] * 0.7, "s")
+    bmask = ellipse(15.5, by, 7.6, 4.5)
+    part(c, bmask, "w")
+    shade_bottom(c, bmask, "w", "s", 1)
+    leg(10.5, swing[1], "w")
+    leg(20.5, swing[0], "w")
+    # head, a bit turned to us
+    hx, hy = 21.0, 14.0 + dy
+    for tri, inner in (([(13.4, hy - 2.4), (14.2, hy - 10.6), (19.6, hy - 6.4)],
+                        [(15.0, hy - 4.8), (15.4, hy - 8.4), (18.0, hy - 6.2)]),
+                       ([(28.6, hy - 2.6), (27.6, hy - 10.6), (22.6, hy - 6.6)],
+                        [(27.2, hy - 4.8), (26.8, hy - 8.4), (24.2, hy - 6.4)])):
+        part(c, polygon(tri), "w")
+        c.paint(polygon(inner), "p")
+    hmask = ellipse(hx, hy, 8.6, 6.9)
+    part(c, hmask, "w")
+    shade_bottom(c, hmask, "w", "s", 1)
+    c.stamp([".o...o.", "obo.obo", "obbBbbo", "obo.obo", ".o...o."], 22, int(round(hy)) - 10)
+    ey = int(round(hy)) - 1
+    for ex in (16, 24):
+        c.stamp(EYES[eyes], ex, ey)
+    c.stamp(["cc"], 14, ey + 3)
+    c.stamp(["cc"], 27, ey + 3)
+    c.set(21, ey + 2, "m"); c.set(22, ey + 2, "m")
+    if mouth == "open":
+        c.stamp(["o..o", ".mm."], 20, ey + 3)
+    else:
+        c.stamp(["o..o", ".oo."], 20, ey + 3)
+    return c
+
+
 def frames() -> dict[str, Canvas]:
     f: dict[str, Canvas] = {}
     f["idle_a"] = sitting()
@@ -223,6 +343,40 @@ def frames() -> dict[str, Canvas]:
         s = i // 2
         zs = [Z_PATH_FAST[a] for a in (s, (s + 5) % 10) if a < len(Z_PATH_FAST)]
         f[f"sleepf_{i}"] = loaf(breathe=(i % 10 >= 5), zs=zs)
+    # eat: head down to the bowl, chomp, a happy look up (8 steps at 4 fps)
+    food = [3, 3, 3, 2, 2, 2, 1, 1]
+    for i in range(8):
+        down = i % 2 == 0
+        pose = sitting(eyes="closed" if down else "happy", mouth="chomp" if down else "chew", tail="ab"[i // 2 % 2],
+                       head_dy=1 if down else 0)
+        fx = [(CRUMB, 9, 24)] if i in (3, 5) else ([(CRUMB, 22, 23)] if i == 7 else [])
+        f[f"eat_{i}"] = with_fx(bowl(pose, food[i]), fx)
+    # run: a gallop to the right, the body bobbing, dust behind
+    for i in range(8):
+        dust = [(DUST, 1 + (i % 4), 28)] if i % 2 == 0 else [(DUST, 0, 27)]
+        f[f"run_{i}"] = with_fx(runner(i, dy=-1 if i % 2 == 0 else 0, tail=i // 2 % 2), dust)
+    # tired: heavy eyelids, a nod, a big yawn, a drop of sweat
+    f["tired_a"] = with_fx(sitting(eyes="half", ear="droop", mouth="none", squash=True, head_dy=1), [(DROP, 26, 9)])
+    f["tired_b"] = sitting(eyes="half", ear="droop", mouth="none", squash=True, head_dy=1, tail="b")
+    f["tired_nod"] = sitting(eyes="closed", ear="droop", mouth="none", squash=True, head_dy=2, tail="b")
+    f["tired_yawn"] = sitting(eyes="closed", ear="droop", mouth="yawn", squash=True, head_dy=1)
+    # dance: side to side, paws up in turn, music notes
+    for i in range(8):
+        side = [-1, -1, 0, 1, 1, 1, 0, -1][i]
+        paws = sitting(eyes="happy" if i % 4 != 3 else "closed", mouth="open" if i % 2 == 0 else "smile",
+                       tail="ab"[(i // 2) % 2], head_dx=side, squash=(i % 2 == 1),
+                       paws=((-1, 2 if side <= 0 else 1), (1, 2 if side >= 0 else 1))).shifted(side, 0)
+        notes = [(NOTE, 27 - (i % 2), 5 - (i % 4 // 2)), (NOTE, 2, 9 + (i % 2))] if i % 4 < 2 else [(NOTE, 2 + (i % 2), 4), (NOTE, 27, 10 - (i % 2))]
+        f[f"dance_{i}"] = with_fx(paws, notes)
+    # wave: the right paw waving next to the face
+    levels = [1, 2, 3, 2, 1, 2, 3, 2]
+    for i in range(8):
+        f[f"wave_{i}"] = sitting(eyes="happy" if i in (2, 6) else ("closed" if i == 7 else "open"),
+                                 mouth="open" if i in (1, 2, 5, 6) else "smile", tail="ab"[(i // 2) % 2],
+                                 paws=((1, levels[i]),))
+    # stretch: up on the hind legs, both paws high, eyes shut, a yawn
+    f["stretch_reach"] = sitting(eyes="closed", mouth="smile", dy=-1, paws=((-1, 2), (1, 2)))
+    f["stretch_top"] = sitting(eyes="closed", mouth="yawn", dy=-2, paws=((-1, 3), (1, 3)))
     return f
 
 
@@ -234,6 +388,12 @@ CLIPS = {
     "happy": ["happy_a", "happy_b"],
     "love": ["love_0", "love_1", "love_2", "love_3", "love_4"],
     "sleep": ["sleep_0", "sleep_1", "sleep_2", "sleep_3", "sleep_4"],
+    "eat": ["eat_0", "eat_1"],
+    "run": ["run_0", "run_2"],
+    "tired": ["tired_a", "tired_b", "tired_nod", "tired_yawn", "tired_b"],
+    "dance": ["dance_1", "dance_5"],
+    "wave": ["wave_1", "wave_2"],
+    "stretch": ["idle_a", "stretch_reach", "stretch_top", "stretch_top", "idle_b"],
 }
 
 
@@ -262,6 +422,13 @@ CLIPS_FAST = {
     "idle": _IDLE_FAST,
     "blink": _BLINK_FAST,
     "sleep": [f"sleepf_{i % 10}" for i in range(20)],
+    # lively: 8 steps (2 s); the island keeps 4 of them at 2 fps
+    "eat": [f"eat_{i}" for i in range(8)],
+    "run": [f"run_{i}" for i in range(8)],
+    "dance": [f"dance_{i}" for i in range(8)],
+    "wave": [f"wave_{i}" for i in range(8)],
+    "happy": ["happy_a", "happy_a", "happy_b", "happy_b", "happy_a", "happy_a", "happy_b", "happy_b"],
+    "love": ["love_0", "love_0", "love_1", "love_1", "love_2", "love_3", "love_3", "love_4"],
 }
 
 
@@ -316,5 +483,10 @@ def badges() -> tuple[dict[str, Canvas], dict[str, list[str]]]:
 # Face crops (x, y, w, h) used by the minimal / limited-width presentations.
 SIT_CROP = (4, 1, 24, 22)
 LOAF_CROP = (1, 8, 24, 22)
-CLIP_CROPS = {"idle": SIT_CROP, "blink": SIT_CROP, "happy": SIT_CROP, "love": SIT_CROP, "sleep": LOAF_CROP}
-BADGE_FOR_CLIP = {"idle": "heart", "blink": "heart", "happy": "sparkle", "love": "hearts", "sleep": "zzz"}
+RUN_CROP = (7, 1, 24, 22)
+CLIP_CROPS = {"idle": SIT_CROP, "blink": SIT_CROP, "happy": SIT_CROP, "love": SIT_CROP, "sleep": LOAF_CROP,
+              "eat": SIT_CROP, "run": RUN_CROP, "tired": SIT_CROP, "dance": SIT_CROP, "wave": SIT_CROP,
+              "stretch": SIT_CROP}
+BADGE_FOR_CLIP = {"idle": "heart", "blink": "heart", "happy": "sparkle", "love": "hearts", "sleep": "zzz",
+                  "eat": "heart", "run": "sparkle", "tired": "zzz", "dance": "sparkle", "wave": "sparkle",
+                  "stretch": "sparkle"}

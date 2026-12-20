@@ -68,6 +68,44 @@ extension PetArtwork {
     }
 }
 
+extension PetArtwork {
+    /// The lively animations: 8 steps at 4 fps in the app, 4 of them at 2 fps in the island.
+    public static let livelyKinds: Set<PetAnimationKind> = [.eat, .run, .happy, .love, .dance, .wave]
+    /// The calm ones with a 4 fps version (20 steps), only with `calmFast`.
+    public static let calmFastKinds: Set<PetAnimationKind> = [.idle, .blink, .sleep]
+
+    /// A pet drawn by hand (Nuvola, Achille, Leo), at the same frame rates as
+    /// every other pet: lively clips at 4 fps (`slow`: 2 fps with 4 of their 8
+    /// poses, as `PixelPetRig.slowFrames`), calm ones at 4 fps only with
+    /// `calmFast`, tired and stretch always at 1 fps; every clip at 1 fps
+    /// without `fast`. `kinds`: only those clips (the widget prepares the one shown).
+    public init(handDrawn sheet: PixelArtSheet, roles: StyleRoles, fast: Bool = true, calmFast: Bool = false,
+                slow: Bool = false, kinds: Set<PetAnimationKind>? = nil) {
+        var clips: [PetAnimationKind: PetAnimationClip] = [:]
+        let blank = PixelSprite(width: sheet.frameSize.width, height: sheet.frameSize.height)
+        for (name, oneFps) in sheet.clips {
+            guard let kind = PetAnimationKind(rawValue: name), kinds?.contains(kind) ?? true else { continue }
+            let lively = Self.livelyKinds.contains(kind)
+            let wantsFast = fast && (lively || (calmFast && Self.calmFastKinds.contains(kind)))
+            if wantsFast, let quick = sheet.fastClips[name] {
+                var steps = quick.steps
+                var fps = TimerMaskSchedule.fastRate
+                if slow, lively, steps.count == 8 {
+                    steps = PixelPetRig.slowFrames(kind).map { steps[$0] }
+                    fps = TimerMaskSchedule.islandFastRate
+                }
+                clips[kind] = PetAnimationClip(kind: kind, frames: steps.map { sheet.frames[$0] ?? blank },
+                                               face: quick.face, fps: fps)
+            } else {
+                clips[kind] = PetAnimationClip(kind: kind, frames: oneFps.steps.map { sheet.frames[$0] ?? blank },
+                                               face: oneFps.face)
+            }
+        }
+        self.init(palette: sheet.palette, frameSize: sheet.frameSize, clips: clips)
+        self.roles = roles
+    }
+}
+
 /// Generic badge animations.
 public enum PetBadges {
     public static var palette: [RGBA] { BuiltInArt.badges.palette }

@@ -90,7 +90,8 @@ struct ActivityPayloadTests {
         print("attributes \(attributesSize) B + \(dog.recipe.name) state \(stateSize) B")
         #expect(attributesSize + stateSize <= 4096, "\(attributesSize) + \(stateSize) bytes")
         let resolved = PetArtResolver.resolve(attributes, state: state)
-        #expect(resolved.artwork.clip(.happy) == PixelPetRig.artwork(pixel, slow: true).clip(.happy))
+        // Their hand-drawn sheet, whatever the art channel (the pixel drawing is the fallback).
+        #expect(resolved.artwork.clip(.happy) == BuiltInPets.artwork(id: dog.id, slow: true)?.clip(.happy))
     }
 
     @Test func attributesRoundTrip() throws {

@@ -85,6 +85,8 @@ public struct PetLibrary: Codable, Hashable, Sendable {
 
     /// The pet's drawings (nil for an unknown id).
     public func artwork(id: String) -> PetArtwork? {
+        // Drawn by hand (Achille, Leo): their own sheet, not the photo drawing.
+        if BuiltInPets.handDrawn(id: id) != nil { return BuiltInPets.artwork(id: id) }
         if let pet = custom.first(where: { $0.id == id }) {
             if let pixel = pet.pixel, pixel.sprite != nil { return PixelPetRig.artwork(pixel) }
             return PetRig.artwork(pet.recipe)

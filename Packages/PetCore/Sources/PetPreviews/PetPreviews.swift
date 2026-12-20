@@ -24,7 +24,9 @@ enum PetPreviewsTool {
     /// Achille and Leo, as the app and (`island`) the Live Activity draw them.
     static var houseDogs: [(id: String, name: String, art: PetArtwork, island: PetArtwork)] {
         HouseDogs.all.compactMap { dog in
-            dog.pixel.map { (dog.id, dog.recipe.name, PixelPetRig.artwork($0), PixelPetRig.artwork($0, slow: true)) }
+            guard let art = BuiltInPets.artwork(id: dog.id), let island = BuiltInPets.artwork(id: dog.id, slow: true)
+            else { return nil }
+            return (dog.id, dog.recipe.name, art, island)
         }
     }
 
@@ -183,6 +185,46 @@ enum PetPreviewsTool {
             gifs.append("![\(pet.name)](\(pet.id)_styles.gif)")
         }
         markdown += [gifs.joined(separator: " "), ""]
+
+        // Every pet with all its animations at once, as the app plays them (10 s).
+        markdown += ["### Tutte le animazioni di ogni pet (come nell'app)", ""]
+        var all: [String] = []
+        for pet in everyPet {
+            let art = pet.art
+            let kinds = PetAnimationKind.allCases
+            let images = kinds.map { SpriteImage.cgImages(art.clip($0).frames, palette: art.palette) }
+            var shots: [CGImage] = []
+            for t in 0..<40 {
+                let grid = VStack(spacing: 4) {
+                    ForEach(0..<3, id: \.self) { row in
+                        HStack(spacing: 4) {
+                            ForEach(0..<4, id: \.self) { col in
+                                let k = row * 4 + col
+                                if k < kinds.count {
+                                    let clip = art.clip(kinds[k])
+                                    let step = clip.fps >= TimerMaskSchedule.fastRate ? t : t / 4
+                                    VStack(spacing: 2) {
+                                        PixelImageView(images[k].isEmpty ? nil : images[k][step % images[k].count],
+                                                       size: CGSize(width: 64, height: 64))
+                                        Text(verbatim: kinds[k].rawValue)
+                                            .font(.system(size: 9, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(Color.white)
+                                    }
+                                } else {
+                                    Color.clear.frame(width: 64, height: 76)
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding(8)
+                .background(Color.black)
+                if let img = render(grid, scale: 2) { shots.append(img) }
+            }
+            writeGIF(shots, delay: 0.25, out, "\(pet.id)_all.gif")
+            all.append("![\(pet.name)](\(pet.id)_all.gif)")
+        }
+        markdown += [all.joined(separator: " "), ""]
 
         markdown += ["## Motore TimerMask (render reale con il font maschera)", ""]
         markdown += maskReport.map { "- \($0)" }

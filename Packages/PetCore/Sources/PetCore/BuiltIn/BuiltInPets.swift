@@ -24,16 +24,27 @@ public enum BuiltInPets {
         all.first { $0.id == id }
     }
 
+    /// The pets drawn by hand, one pose per animation: their sheet and style roles.
+    /// Achille and Leo live in the library as pets from a photo (`HouseDogs`):
+    /// their `PixelPet` is only the fallback and what the Live Activity carries.
+    public static func handDrawn(id: String) -> (sheet: PixelArtSheet, roles: StyleRoles)? {
+        switch id {
+        case nuvola.id: (BuiltInArt.nuvola, .nuvola)
+        case "custom-achille": (BuiltInArt.achille, BuiltInArt.achilleRoles)
+        case "custom-leo": (BuiltInArt.leo, BuiltInArt.leoRoles)
+        default: nil
+        }
+    }
+
     /// Without `fast`, every clip at 1 fps: what a sprite pack can carry.
     /// The calm clips play at 4 fps only with `calmFast` (see `PetRig.calmFast`);
-    /// `slow`: rig pets at 2 fps, as in the Live Activity.
+    /// `slow`: the lively clips at 2 fps, as in the Live Activity. `kinds`:
+    /// only those clips (hand-drawn pets).
     public static func artwork(id: String, fast: Bool = true, calmFast: Bool = false,
-                               slow: Bool = false) -> PetArtwork? {
-        if id == nuvola.id {
-            // Nuvola's 4 fps clips are all calm ones.
-            var art = PetArtwork(sheet: BuiltInArt.nuvola, fast: fast && calmFast)
-            art.roles = .nuvola
-            return art
+                               slow: Bool = false, kinds: Set<PetAnimationKind>? = nil) -> PetArtwork? {
+        if let hand = handDrawn(id: id) {
+            return PetArtwork(handDrawn: hand.sheet, roles: hand.roles, fast: fast, calmFast: calmFast,
+                              slow: slow, kinds: kinds)
         }
         return StarterPets.recipe(id: id).map { PetRig.artwork($0, fast: fast, calmFast: calmFast, slow: slow) }
     }

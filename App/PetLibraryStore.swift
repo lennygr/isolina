@@ -84,8 +84,11 @@ final class PetLibraryStore {
     func artwork(_ entry: PetLibrary.Entry) -> PetArtwork {
         let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style)
         if let hit = artCache[key] { return hit }
+        // Drawn by hand (Nuvola, Achille, Leo): their sheet before the photo drawing.
+        let hand = BuiltInPets.handDrawn(id: entry.id) == nil ? nil
+            : BuiltInPets.artwork(id: entry.id, calmFast: PetRig.calmFast(entry.style))
         let pixel = entry.pixel.flatMap { $0.sprite == nil ? nil : PixelPetRig.artwork($0) }
-        let art = pixel ?? entry.recipe.map { PetRig.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
+        let art = hand ?? pixel ?? entry.recipe.map { PetRig.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
             ?? BuiltInPets.artwork(id: entry.id)
             ?? PetArtResolver.placeholder
         if artCache.count > 64 { artCache.removeAll() }
