@@ -20,6 +20,8 @@ public struct DaySignals: Hashable, Sendable, Codable {
     public var focus: Focus?
     public var motion: Motion?
     public var place: Place?
+    /// In a place of the person's own: what the pet does there.
+    public var placeActivity: DayActivity?
 
     public init(charging: Bool = false, batteryLow: Bool = false, powerSaving: Bool = false, headphones: Bool = false,
                 carPlay: Bool = false, workout: Workout? = nil, focus: Focus? = nil, motion: Motion? = nil,

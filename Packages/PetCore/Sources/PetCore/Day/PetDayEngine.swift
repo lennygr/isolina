@@ -133,7 +133,8 @@ public enum PetDayEngine {
         let hour = input.calendar.component(.hour, from: input.now)
         let meals: Set<DayActivity> = [.breakfast, .lunch, .snack, .dinner, .aperitif]
         switch place {
-        case .home, .custom: return nil
+        case .home: return nil
+        case .custom: return input.signals.placeActivity
         case .work: return meals.contains(routine) ? routine : .working
         case .school: return meals.contains(routine) ? routine : .studying
         case .gym: return .workout

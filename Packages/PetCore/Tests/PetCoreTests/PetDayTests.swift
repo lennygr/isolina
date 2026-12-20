@@ -178,3 +178,33 @@ struct PetDayTests {
         #expect(dressed.clip(.idle).frames != art.clip(.idle).frames, "\(wear)")
     }
 }
+
+/// 5b: marked places, MapKit categories, motion.
+@Suite("Pet day places and motion")
+struct PetDayPlacesTests {
+    @Test func matchesMarkedPlaces() {
+        let home = DayPlace(name: "Casa", kind: .home, latitude: 45.4642, longitude: 9.1900, radius: 100)
+        let work = DayPlace(name: "Lavoro", kind: .work, latitude: 45.4780, longitude: 9.2270, radius: 150)
+        // About 50 m from home.
+        #expect(DayPlaces.match(latitude: 45.4646, longitude: 9.1902, in: [home, work])?.kind == .home)
+        #expect(DayPlaces.match(latitude: 45.4700, longitude: 9.2000, in: [home, work]) == nil)
+        #expect(abs(DayPlaces.distance(45.4642, 9.19, 45.4780, 9.227) - 3268) < 20)
+    }
+
+    @Test func mapCategories() {
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryBeach") == .beach)
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryNightlife") == .nightlife)
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryRestaurant") == .restaurant)
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryFitnessCenter") == .gym)
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryAirport") == .airport)
+        #expect(DayPlaces.kind(mapCategory: "MKPOICategoryBank") == nil)
+    }
+
+    @Test func motion() {
+        #expect(DayMotionSample(walking: true, confidence: 2).motion == .walking)
+        #expect(DayMotionSample(running: true, confidence: 1).motion == .running)
+        #expect(DayMotionSample(automotive: true, confidence: 2).motion == .automotive)
+        #expect(DayMotionSample(walking: true, confidence: 0).motion == nil)
+        #expect(DayMotionSample(stationary: true, confidence: 2).motion == nil)
+    }
+}

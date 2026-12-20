@@ -283,6 +283,37 @@ jobs:
           swift /tmp/labels.swift > "$OUT/vision-labels.txt" 2>&1 || true
           head -3 "$OUT/vision-labels.txt"
           wc -l "$OUT/vision-labels.txt"
+      - name: Phase 5b and 5c (regions, visits, local search, motion, health, focus)
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          H="$SDK/System/Library/Frameworks"
+          {
+            echo "== CoreLocation swiftinterface files =="
+            find "$H/CoreLocation.framework" "$SDK/usr/lib/swift" -path "*CoreLocation*" -name "*.swiftinterface" 2>/dev/null | head
+            f=$(find "$H/CoreLocation.framework" "$SDK/usr/lib/swift" -path "*CoreLocation*" -name "arm64*-apple-ios.swiftinterface" 2>/dev/null | head -1)
+            [ -n "$f" ] && grep -nE "class CLMonitor|CircularGeographicCondition|func add\(|func remove\(|var events|struct Event|CLServiceSession|CLBackgroundActivitySession|static func requestMonitor|liveUpdates" "$f" | head -40
+            echo "== CoreLocation regions and visits =="
+            grep -nE "startMonitoringVisits|stopMonitoringVisits|startMonitoringForRegion|stopMonitoringForRegion|monitoredRegions|maximumRegionMonitoringDistance|isMonitoringAvailableForClass|requestLocation|stopMonitoringSignificantLocationChanges|significantLocationChangeMonitoringAvailable" "$H/CoreLocation.framework/Headers/CLLocationManager.h" | head -30
+            grep -nE "didEnterRegion|didExitRegion|didDetermineState|monitoringDidFailForRegion|didUpdateLocations|didFailWithError|locationManagerDidChangeAuthorization|didVisit" "$H/CoreLocation.framework/Headers/CLLocationManagerDelegate.h" | head -20
+            grep -nE "initWithCenter|@property.*(center|radius|identifier|notifyOnEntry|notifyOnExit)|CLRegionState[A-Z]" "$H/CoreLocation.framework/Headers/CLCircularRegion.h" "$H/CoreLocation.framework/Headers/CLRegion.h" | head -20
+            grep -nE "@property.*(coordinate|horizontalAccuracy|arrivalDate|departureDate)" "$H/CoreLocation.framework/Headers/CLVisit.h" | head
+            echo "== MapKit search =="
+            grep -nE "startWithCompletionHandler|initWithRequest|initWithCompletion|initWithPointsOfInterestRequest|naturalLanguageQuery|@property.*region|resultTypes|mapItems|MKLocalSearchResultType" "$H/MapKit.framework/Headers/MKLocalSearch.h" "$H/MapKit.framework/Headers/MKLocalSearchRequest.h" "$H/MapKit.framework/Headers/MKLocalSearchResponse.h" 2>/dev/null | head -30
+            grep -nE "@property.*(placemark|name|location|address|addressRepresentations)|API_DEPRECATED" "$H/MapKit.framework/Headers/MKMapItem.h" | head -20
+            grep -nE "public var (location|address|addressRepresentations)|class MKAddress|var fullAddress|var shortAddress|class MKReverseGeocodingRequest|class MKGeocodingRequest|var mapItems" "$OUT/MapKit.swiftinterface" | head -20
+            grep -nE "@property.*(title|subtitle)" "$H/MapKit.framework/Headers/MKLocalSearchCompleter.h" | head
+            echo "== CoreMotion swift + plist =="
+            grep -nE "CMMotionActivityManager|queryActivity|startActivityUpdates" "$OUT/CoreMotion.swiftinterface" | head
+            grep -rlE "NSMotionUsageDescription" "$H/CoreMotion.framework" 2>/dev/null | head -3
+            echo "== HealthKit =="
+            ls "$H/HealthKit.framework/Headers" | head -80
+            grep -rnE "enableBackgroundDeliveryForType|HKUpdateFrequencyImmediate|isHealthDataAvailable|requestAuthorizationToShareTypes|initWithSampleType:\(HKSampleType \*\)sampleType predicate|HKCategoryTypeIdentifierSleepAnalysis|HKCategoryValueSleepAnalysis(InBed|Asleep[A-Za-z]*|Awake) |HKWorkoutActivityType(Running|Walking|Cycling|Swimming|TraditionalStrengthTraining|FunctionalStrengthTraining|Yoga|HighIntensityIntervalTraining|SocialDance|CardioDance) |workoutType|predicateForSamplesWithStartDate|HKWorkoutSession" "$H/HealthKit.framework/Headers" | sed "s#.*/Headers/##" | head -60
+            grep -nE "func enableBackgroundDelivery|func requestAuthorization\(toShare|struct HKSampleQueryDescriptor|func result\(for|struct HKWorkoutActivityType|var workoutActivityType|static func workoutType" "$OUT/HealthKit.swiftinterface" | head -20
+            echo "== Info.plist keys (all frameworks) =="
+            grep -rhoE "NS(Motion|LocationAlwaysAndWhenInUse|LocationAlwaysUsage|HealthShare|HealthUpdate)UsageDescription|com\.apple\.developer\.healthkit[a-z.-]*" "$H/CoreMotion.framework" "$H/CoreLocation.framework" "$H/HealthKit.framework" 2>/dev/null | sort -u
+          } > "$OUT/phase5b.txt" 2>&1
+          cat "$OUT/phase5b.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
