@@ -228,6 +228,7 @@ enum PetPreviewsTool {
         }
         markdown += [all.joined(separator: " "), ""]
 
+        markdown += DayPreviews.section(out: out)
         markdown += PhotoPreviews.section(photos: URL(fileURLWithPath: photosDir, isDirectory: true), out: out)
 
         markdown += ["## Motore TimerMask (render reale con il font maschera)", ""]

@@ -24,6 +24,8 @@ final class PetActivityController {
         static let chainStart = "state.chainStart"
         static let successorAt = "state.successorAt"
         static let currentID = "state.currentID"
+        /// Live Activities scheduled for the routine's changes: id -> start.
+        static let dayScheduled = "state.dayScheduled"
     }
 
     private var defaults: UserDefaults { .standard }
@@ -116,6 +118,16 @@ final class PetActivityController {
         refresh()
     }
 
+    /// "The pet's day" changed activity: the island follows, and the changes
+    /// planned for the next hours are scheduled again.
+    func dayChanged() async {
+        refresh()
+        guard let current else { return }
+        await ActivityService.update(id: current.id, state: makeState(animation: current.animation, epoch: Date()))
+        await scheduleDay()
+        refresh()
+    }
+
     /// The active pet changed (or its style): the island switches at once,
     /// with an update instead of a new activity.
     func petChanged() async {
@@ -131,6 +143,9 @@ final class PetActivityController {
             let attributes = makeAttributes(pet: activePet, settings: settings, startedAt: chainStart)
             await scheduleFollowUps(after: lastStart, attributes: attributes, state: state, petName: activePet.name,
                                     settings: settings)
+        } else {
+            // The routine's scheduled activities carry the pet too.
+            await scheduleDay()
         }
         refresh()
     }
@@ -220,7 +235,8 @@ final class PetActivityController {
         if !ended.isEmpty { await ActivityService.end(ids: ended) }
         // Never two pets in the island.
         let live = activities.filter { $0.state == .active || $0.state == .stale }
-        if live.count > 1, let keep = current {
+        if live.count > 1, let keep = newestLive(live) ?? current {
+            defaults.set(keep.id, forKey: Key.currentID)
             await ActivityService.end(ids: Set(live.map(\.id)).subtracting([keep.id]))
         }
         refresh()
@@ -258,7 +274,8 @@ final class PetActivityController {
         PetLibraryStore.shared.entryOrDefault(id: AppSettings.current.petID)
     }
 
-    private func makeState(animation: PetAnimationKind, epoch: Date) -> PetActivityAttributes.ContentState {
+    private func makeState(animation: PetAnimationKind, epoch: Date,
+                           day: DayDecision? = nil) -> PetActivityAttributes.ContentState {
         let pet = activePet
         var state = PetActivityAttributes.ContentState(
             animation: animation, mode: AppSettings.current.mode, epoch: epoch.flooredToSecond,
@@ -267,6 +284,15 @@ final class PetActivityController {
                             recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe },
                             // Pets from a photo: their drawing (a few hundred bytes).
                             pixel: pet.pixel))
+        // "The pet's day": the activity (its pose, object and text) and what it wears.
+        if DayController.isActive {
+            let d = day ?? DayController.shared.decision
+            if d.reason != .idle {
+                state.animation = d.activity.animation
+                state.activity = d.activity
+            }
+            state.wear = d.wear.isEmpty ? nil : d.wear
+        }
         // The extra poses ("Improve the poses") only while the state stays
         // well under the 4 KB of a Live Activity: else the island makes them.
         if state.pet?.pixel?.poses != nil, ((try? JSONEncoder().encode(state))?.count ?? 0) > 3_800 {
@@ -327,5 +353,57 @@ final class PetActivityController {
         } else {
             WakeNotification.cancel()
         }
+        await scheduleDay()
+    }
+
+    // MARK: - The pet's day with the app closed
+
+    /// Most Live Activities scheduled ahead for the routine. [DA VERIFICARE on
+    /// the phone: how many iOS accepts, and which one the island shows.]
+    static let dayScheduleLimit = 4
+
+    /// The routine's next changes (main ones, the next 8 hours) as Live
+    /// Activities that start by themselves at their time: the pet changes
+    /// activity even with the app closed. The previous ones are replaced.
+    private func scheduleDay() async {
+        let old = defaults.dictionary(forKey: Key.dayScheduled) as? [String: Date] ?? [:]
+        let pendingOld = Set(activities.filter { $0.state == .pending && old[$0.id] != nil }.map(\.id))
+        if !pendingOld.isEmpty { await ActivityService.end(ids: pendingOld) }
+        var kept = old.filter { !pendingOld.contains($0.key) && $0.value <= Date() }
+        let day = DayController.shared
+        guard DayController.isActive, wantsIsland, current != nil, day.options.routine else {
+            defaults.set(kept, forKey: Key.dayScheduled)
+            return
+        }
+        let now = Date()
+        let changes = PetDayEngine.routineChanges(day.input(at: now), until: now.addingTimeInterval(8 * 3600))
+            .filter { $0.activity != .idle }
+            .prefix(Self.dayScheduleLimit)
+        let settings = AppSettings.current
+        let pet = activePet
+        let chainStart = defaults.object(forKey: Key.chainStart) as? Date ?? now
+        let attributes = makeAttributes(pet: pet, settings: settings, startedAt: chainStart)
+        for change in changes {
+            let planned = day.planned(at: change.start)
+            let state = makeState(animation: planned.activity.animation, epoch: change.start.flooredToSecond,
+                                  day: planned)
+            let alert = AlertConfiguration(title: LocalizedStringResource(stringLiteral: pet.name),
+                                           body: LocalizedStringResource(stringLiteral: PetText.caption(planned.activity)),
+                                           sound: .named("isolina-quiet.wav"))
+            if let id = try? ActivityService.schedule(attributes: attributes, state: state, at: change.start,
+                                                      alert: alert) {
+                kept[id] = change.start
+            }
+        }
+        defaults.set(kept, forKey: Key.dayScheduled)
+    }
+
+    /// Of several live activities, the one that started last (scheduled ones by their start).
+    private func newestLive(_ live: [PetActivitySnapshot]) -> PetActivitySnapshot? {
+        let starts = defaults.dictionary(forKey: Key.dayScheduled) as? [String: Date] ?? [:]
+        let currentID = defaults.string(forKey: Key.currentID)
+        let lastStart = defaults.object(forKey: Key.lastStart) as? Date ?? .distantPast
+        func start(_ a: PetActivitySnapshot) -> Date { starts[a.id] ?? (a.id == currentID ? lastStart : .distantPast) }
+        return live.max { start($0) < start($1) }
     }
 }

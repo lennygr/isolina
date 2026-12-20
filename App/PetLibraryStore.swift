@@ -28,6 +28,9 @@ final class PetLibraryStore {
         var kind: PetAnimationKind?
         /// Thumbnails: the first frame only.
         var thumbnail = false
+        /// "The pet's day": the activity's object and the worn things.
+        var activity: DayActivity? = nil
+        var wear: [DayWear] = []
     }
 
     private init() {
@@ -132,5 +135,26 @@ final class PetLibraryStore {
                                                roles: art.roles).first else { return nil }
         imageCache[key] = [image]
         return image
+    }
+
+    /// Body and face frames of an activity of "the pet's day" (its pose, its
+    /// object and the worn things), as the island draws them.
+    func dayImages(_ entry: PetLibrary.Entry, _ activity: DayActivity?, wear: [DayWear],
+                   kind: PetAnimationKind) -> (body: [CGImage], face: [CGImage]) {
+        guard activity != nil || !wear.isEmpty else { return islandImages(entry, kind) }
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style, kind: kind,
+                           activity: activity, wear: wear)
+        if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
+        let art = DayDressing.dress(artwork(entry), activity: activity, wear: wear)
+        let clip = art.clip(kind)
+        let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
+                                           roles: art.roles)
+        if imageCache.count > 200 {
+            imageCache.removeAll()
+            faceCache.removeAll()
+        }
+        imageCache[key] = drawn.body
+        faceCache[key] = drawn.face
+        return drawn
     }
 }

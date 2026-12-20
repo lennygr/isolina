@@ -18,6 +18,13 @@ public struct DayDecision: Hashable, Sendable {
     /// When it changes by itself (manual choice, routine slot); nil: when a signal changes.
     public var until: Date?
     public var wear: [DayWear]
+
+    public init(activity: DayActivity, reason: DayReason, until: Date?, wear: [DayWear]) {
+        self.activity = activity
+        self.reason = reason
+        self.until = until
+        self.wear = wear
+    }
 }
 
 /// "The pet's day": what the pet does now, from the strongest reason down:

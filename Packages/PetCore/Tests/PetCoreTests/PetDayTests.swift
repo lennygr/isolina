@@ -134,7 +134,7 @@ struct PetDayTests {
         #expect(wear(DayWeather(code: 3, temperature: 2)) == [.winterHat])
         #expect(Set(wear(DayWeather(code: 73, temperature: -1))) == [.snow, .winterHat])
         // Asleep: no umbrella.
-        #expect(wear(DayWeather(code: 61, temperature: 15), at: 3) == [])
+        #expect(wear(DayWeather(code: 61, temperature: 15), at: 5) == [])
     }
 
     @Test func scheduledChanges() {

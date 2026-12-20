@@ -1,0 +1,288 @@
+import AVFoundation
+import BackgroundTasks
+import CoreLocation
+import Foundation
+import Observation
+import PetCore
+import UIKit
+
+/// "The pet's day" in the app: reads the phone's signals, asks `PetDayEngine`
+/// what the pet does, keeps the diary and what it learned, and tells the
+/// Live Activity. Everything stays on the phone (UserDefaults).
+@MainActor @Observable
+final class DayController {
+    static let shared = DayController()
+    /// `BGAppRefreshTask` (Info.plist `BGTaskSchedulerPermittedIdentifiers`).
+    static let refreshTaskID = "com.leonardo.isolina.day"
+
+    /// Off in UI tests (CI): they choose the animation themselves.
+    static var isActive: Bool { !UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) }
+
+    struct Saved: Codable {
+        var options = DayOptions()
+        var learner = DayLearner()
+        var manual: PetDayEngine.Manual?
+        var diary = DayDiary()
+        var weather: DayWeather?
+        var weatherAt: Date?
+        var birthday: DateComponents?
+        var chargingSince: Date?
+    }
+
+    private(set) var decision = DayDecision(activity: .idle, reason: .idle, until: nil, wear: [])
+    private(set) var signals = DaySignals()
+    private var saved = Saved()
+    @ObservationIgnored private var observing = false
+    @ObservationIgnored private let location = DayLocation()
+    private static let key = "day.state"
+
+    var options: DayOptions {
+        get { saved.options }
+        set {
+            let weatherOn = newValue.weather && !saved.options.weather
+            saved.options = newValue
+            save()
+            refresh()
+            if weatherOn { Task { await updateWeather(force: true) } }
+        }
+    }
+
+    var manual: PetDayEngine.Manual? { saved.manual.flatMap { $0.until > Date() ? $0 : nil } }
+    var diary: DayDiary { saved.diary }
+    var weather: DayWeather? { saved.weather }
+    var routine: DayRoutine { saved.learner.routine(now: Date()) }
+    var learner: DayLearner { saved.learner }
+    var birthday: DateComponents? {
+        get { saved.birthday }
+        set {
+            saved.birthday = newValue
+            save()
+            refresh()
+        }
+    }
+
+    init() {
+        if let data = UserDefaults.standard.data(forKey: Self.key),
+           let loaded = try? JSONDecoder().decode(Saved.self, from: data) {
+            saved = loaded
+        }
+        decision = PetDayEngine.decide(input(at: Date()))
+    }
+
+    // MARK: Actions
+
+    /// Chosen by hand in "What is Nuvola doing?": for 1 hour (nil: automatic).
+    func choose(_ activity: DayActivity?) {
+        saved.manual = activity.map { PetDayEngine.Manual(activity: $0, until: Date().addingTimeInterval(PetDayEngine.Manual.duration)) }
+        save()
+        refresh(force: true)
+    }
+
+    /// "My routine": times set by hand (nil: learned again).
+    func setRoutine(weekday: DayRoutine.Times?, weekend: DayRoutine.Times?) {
+        saved.learner.manualWeekday = weekday
+        saved.learner.manualWeekend = weekend
+        save()
+        refresh(force: true)
+    }
+
+    /// "Start over": forgets what was learned and set by hand.
+    func resetRoutine() {
+        saved.learner = DayLearner()
+        save()
+        refresh(force: true)
+    }
+
+    /// Reads the signals again and, if the pet does something else, tells the island.
+    func refresh(force: Bool = false) {
+        startObserving()
+        readSignals()
+        let now = Date()
+        let next = PetDayEngine.decide(input(at: now))
+        guard next != decision || force else { return }
+        decision = next
+        saved.diary.record(next, at: now)
+        save()
+        guard Self.isActive else { return }
+        Task { await PetActivityController.shared.dayChanged() }
+    }
+
+    /// Woken in the background (app refresh): weather, decision, island, next wake-up.
+    func backgroundRefresh() async {
+        await updateWeather(force: false)
+        refresh(force: true)
+        scheduleBackgroundRefresh()
+    }
+
+    /// The engine's input at `date` (signals as they are now).
+    func input(at date: Date) -> PetDayEngine.Input {
+        var birthdays: [DateComponents] = []
+        if let b = saved.birthday { birthdays.append(b) }
+        let petID = AppSettings.current.petID
+        if let pet = PetLibraryStore.shared.library.custom.first(where: { $0.id == petID }) {
+            birthdays.append(Calendar.current.dateComponents([.month, .day], from: pet.created))
+        }
+        return PetDayEngine.Input(now: date, options: saved.options, signals: signals,
+                                  routine: saved.learner.routine(now: date), manual: manual, weather: saved.weather,
+                                  birthdays: birthdays)
+    }
+
+    /// The decision at a future `date` from the routine alone (no signals, no
+    /// manual choice): for the Live Activities scheduled ahead.
+    func planned(at date: Date) -> DayDecision {
+        var i = input(at: date)
+        i.signals = DaySignals()
+        i.manual = nil
+        return PetDayEngine.decide(i)
+    }
+
+    func scheduleBackgroundRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: Self.refreshTaskID)
+        let routineEnd = PetDayEngine.routineNow(input(at: Date())).until
+        request.earliestBeginDate = min(routineEnd ?? .distantFuture, Date().addingTimeInterval(3600))
+        try? BGTaskScheduler.shared.submit(request)
+    }
+
+    // MARK: Signals
+
+    private func startObserving() {
+        guard !observing else { return }
+        observing = true
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        let center = NotificationCenter.default
+        let names: [Notification.Name] = [UIDevice.batteryStateDidChangeNotification,
+                                          UIDevice.batteryLevelDidChangeNotification,
+                                          .NSProcessInfoPowerStateDidChange, AVAudioSession.routeChangeNotification]
+        for name in names {
+            center.addObserver(forName: name, object: nil, queue: .main) { _ in
+                Task { @MainActor in DayController.shared.refresh() }
+            }
+        }
+    }
+
+    private func readSignals() {
+        let device = UIDevice.current
+        let charging = device.batteryState == .charging || device.batteryState == .full
+        let level = device.batteryLevel
+        let outputs = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portType)
+        var s = signals
+        s.charging = charging
+        s.batteryLow = !charging && level >= 0 && level < 0.2
+        s.powerSaving = ProcessInfo.processInfo.isLowPowerModeEnabled
+        s.headphones = outputs.contains { [AVAudioSession.Port.headphones, .bluetoothA2DP].contains($0) }
+        s.carPlay = outputs.contains(.carAudio)
+        if s.charging != signals.charging { learnFromCharging(started: s.charging) }
+        signals = s
+    }
+
+    /// Plugged in at night: bedtime; unplugged in the morning after a night
+    /// on the charger: wake-up. One of each per day.
+    private func learnFromCharging(started: Bool) {
+        let cal = Calendar.current, now = Date()
+        let hour = cal.component(.hour, from: now), minute = hour * 60 + cal.component(.minute, from: now)
+        if started {
+            saved.chargingSince = now
+            if hour >= 21 || hour < 3 {
+                let day = hour < 3 ? cal.date(byAdding: .day, value: -1, to: now) ?? now : now
+                let m = hour < 3 ? minute + 24 * 60 : minute
+                if !saved.learner.observations.contains(where: { $0.kind == .bed && cal.isDate($0.day, inSameDayAs: day) }) {
+                    saved.learner.add(.init(day: day, kind: .bed, minute: m))
+                }
+            }
+        } else {
+            if let since = saved.chargingSince, now.timeIntervalSince(since) > 4 * 3600, (4..<12).contains(hour),
+               !saved.learner.observations.contains(where: { $0.kind == .wake && cal.isDate($0.day, inSameDayAs: now) }) {
+                saved.learner.add(.init(day: now, kind: .wake, minute: minute))
+            }
+            saved.chargingSince = nil
+        }
+        save()
+    }
+
+    // MARK: Weather (Open-Meteo, approximate position)
+
+    func updateWeather(force: Bool) async {
+        guard saved.options.weather else { return }
+        if !force, let at = saved.weatherAt, Date().timeIntervalSince(at) < 3600 { return }
+        guard let place = await location.approximate() else { return }
+        // Two decimals (about 1 km): enough for the weather.
+        let lat = (place.latitude * 100).rounded() / 100, lon = (place.longitude * 100).rounded() / 100
+        var url = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+        url.queryItems = [URLQueryItem(name: "latitude", value: "\(lat)"), URLQueryItem(name: "longitude", value: "\(lon)"),
+                          URLQueryItem(name: "current", value: "temperature_2m,weather_code,is_day,uv_index")]
+        struct Reply: Decodable {
+            struct Current: Decodable {
+                var temperature_2m: Double
+                var weather_code: Int
+                var is_day: Int
+                var uv_index: Double?
+            }
+            var current: Current
+        }
+        guard let u = url.url, let fetched = try? await URLSession.shared.data(from: u),
+              let reply = try? JSONDecoder().decode(Reply.self, from: fetched.0) else { return }
+        let c = reply.current
+        saved.weather = DayWeather(code: c.weather_code, temperature: c.temperature_2m, isDay: c.is_day == 1,
+                                   uvIndex: c.uv_index ?? 0)
+        saved.weatherAt = Date()
+        save()
+        refresh()
+    }
+
+    var locationStatus: CLAuthorizationStatus { location.status }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(saved) { UserDefaults.standard.set(data, forKey: Self.key) }
+    }
+}
+
+/// One approximate position for the weather, asked only when Weather is on.
+@MainActor
+final class DayLocation: NSObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+    private var waiting: [CheckedContinuation<CLLocationCoordinate2D?, Never>] = []
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyReduced
+    }
+
+    var status: CLAuthorizationStatus { manager.authorizationStatus }
+
+    func approximate() async -> CLLocationCoordinate2D? {
+        if let last = manager.location, Date().timeIntervalSince(last.timestamp) < 3 * 3600 { return last.coordinate }
+        if manager.authorizationStatus == .notDetermined { manager.requestWhenInUseAuthorization() }
+        guard manager.authorizationStatus != .denied, manager.authorizationStatus != .restricted else { return nil }
+        return await withCheckedContinuation { continuation in
+            waiting.append(continuation)
+            manager.requestLocation()
+        }
+    }
+
+    private func finish(_ value: CLLocationCoordinate2D?) {
+        let all = waiting
+        waiting = []
+        all.forEach { $0.resume(returning: value) }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let c = locations.last?.coordinate
+        Task { @MainActor in self.finish(c) }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in self.finish(nil) }
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus
+        Task { @MainActor in
+            if status == .authorizedWhenInUse || status == .authorizedAlways {
+                if !self.waiting.isEmpty { self.manager.requestLocation() }
+            } else if status == .denied || status == .restricted {
+                self.finish(nil)
+            }
+        }
+    }
+}

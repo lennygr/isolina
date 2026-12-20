@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Isolina";
 "NSCameraUsageDescription" = "Per scattare una foto al tuo animale e trasformarla in un piccolo pet in pixel. La foto resta su questo iPhone.";
+"NSLocationWhenInUseUsageDescription" = "Per il meteo dove sei (ombrellino, occhiali da sole, sciarpa): solo una posizione approssimativa, usata e non conservata.";

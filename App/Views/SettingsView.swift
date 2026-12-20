@@ -42,6 +42,17 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        DaySettingsView()
+                    } label: {
+                        Label("The day", systemImage: "sun.horizon.fill")
+                    }
+                    .accessibilityIdentifier("day.settings")
+                } footer: {
+                    Text("Your pet does what you do: routine, weather, festivities and the phone's reactions.")
+                }
+
+                Section {
                     Toggle("Comes back by itself", isOn: $autoRestart)
                     Toggle("Not at night (22–8)", isOn: $quietHours)
                         .disabled(!autoRestart)

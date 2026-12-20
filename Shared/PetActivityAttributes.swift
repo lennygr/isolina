@@ -40,6 +40,10 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
         /// The pet in the island: switching pet is an update, not a new
         /// activity. Nil: the pet of the attributes (older activities).
         var pet: PetPayload? = nil
+        /// "The pet's day": what it is doing (only the id travels) and what
+        /// it wears for the weather and the festivities.
+        var activity: DayActivity? = nil
+        var wear: [DayWear]? = nil
     }
 
     var petID: String

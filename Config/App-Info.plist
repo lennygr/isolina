@@ -6,6 +6,10 @@
 	<array>
 		<string>group.com.leonardo.isolina</string>
 	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.leonardo.isolina.day</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -46,6 +50,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>To take a photo of your pet and turn it into a little pixel pet. The photo stays on this iPhone.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>For the weather around you (umbrella, sunglasses, scarf): only an approximate position, used and not kept.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIAppFonts</key>
@@ -62,6 +68,10 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>

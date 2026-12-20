@@ -14,6 +14,7 @@ struct IsolinaApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var controller = PetActivityController.shared
     @State private var library = PetLibraryStore.shared
+    @State private var day = DayController.shared
 
     init() {
         // `UIAppFonts` should have registered them already (error 105); if iOS
@@ -28,6 +29,7 @@ struct IsolinaApp: App {
             RootView()
                 .environment(controller)
                 .environment(library)
+                .environment(day)
                 .fontDesign(.rounded)
                 .tint(Theme.rose)
         }
@@ -41,9 +43,19 @@ struct IsolinaApp: App {
                             await controller.perfSweep()
                         }
                     }
+                    if DayController.isActive {
+                        DayController.shared.refresh()
+                        await DayController.shared.updateWeather(force: false)
+                    }
                     await controller.appBecameActive()
                 }
+            } else if phase == .background, DayController.isActive {
+                DayController.shared.scheduleBackgroundRefresh()
             }
+        }
+        // Woken in the background: the pet's day goes on with the app closed.
+        .backgroundTask(.appRefresh(DayController.refreshTaskID)) {
+            await DayController.shared.backgroundRefresh()
         }
     }
 }

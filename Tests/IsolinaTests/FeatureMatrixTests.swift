@@ -106,6 +106,37 @@ struct FeatureMatrixTests {
         }
     }
 
+    /// "The pet's day": every activity (with its object) and the worn things,
+    /// on every kind of pet, in the island: drawn, within the budgets.
+    @Test(arguments: pets)
+    func everyActivity(pet: Pet) throws {
+        let attributes = PetActivityAttributes(petID: pet.payload.id, petName: pet.payload.name, petVersion: 1,
+                                               startedAt: .now, channel: .auto, art: nil, showsDiagnostics: false)
+        let wear: [DayWear] = [.santaHat, .umbrella, .sunglasses, .snow]
+        for activity in DayActivity.allCases {
+            for style in [PetRenderStyle.pixelKawaii, .claySticker] {
+                var payload = pet.payload
+                payload.style = style
+                let label = "\(pet) · \(activity.rawValue) · \(style.rawValue)"
+                let state = PetActivityAttributes.ContentState(animation: activity.animation, mode: .timer,
+                                                               epoch: .now, pet: payload, activity: activity,
+                                                               wear: wear)
+                let size = try JSONEncoder().encode(attributes).count + JSONEncoder().encode(state).count
+                #expect(size < 4096, "\(label): payload \(size) bytes")
+                let island = PetArtResolver.resolve(attributes, state: state).artwork
+                let clip = try #require(island.clips[activity.animation], "\(label): missing in the island")
+                var bytes = 0
+                for frame in clip.frames {
+                    let styled = PetStyleRenderer.render(frame, palette: island.palette, style: style,
+                                                         roles: island.roles)
+                    #expect(Self.isVisible(styled), "\(label): nothing drawn")
+                    bytes += styled.rgba.count * 2
+                }
+                #expect(bytes <= Self.clipBudget, "\(label): \(bytes) bytes of images")
+            }
+        }
+    }
+
     static func isVisible(_ frame: StyledFrame) -> Bool {
         stride(from: 3, to: frame.rgba.count, by: 4).contains { frame.rgba[$0] > 0 }
     }

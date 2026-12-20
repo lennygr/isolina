@@ -34,6 +34,16 @@ enum PetArtResolver {
     /// The pet of `state` (rig pets: drawn from the recipe, only the clip
     /// shown), else the one of the attributes.
     static func resolve(_ attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) -> ResolvedArt {
+        var resolved = resolvePet(attributes, state: state)
+        // The activity's object and the worn things, on any pet.
+        if state.activity != nil || !(state.wear ?? []).isEmpty {
+            resolved.artwork = DayDressing.dress(resolved.artwork, activity: state.activity, wear: state.wear ?? [])
+        }
+        return resolved
+    }
+
+    private static func resolvePet(_ attributes: PetActivityAttributes,
+                                   state: PetActivityAttributes.ContentState) -> ResolvedArt {
         guard let pet = state.pet else { return resolve(attributes) }
         // Drawn by hand (Nuvola, Achille, Leo): their sheet, only the clip shown.
         // Nuvola (no recipe) keeps the art channel chosen in Diagnostics.

@@ -18,7 +18,16 @@ struct HomeView: View {
 
     private var pet: PetLibrary.Entry { store.entryOrDefault(id: petID) }
     private var art: PetArtwork { store.artwork(pet) }
-    private var shown: PetAnimationKind { cheering ? .happy : animation }
+    private var day: DayController { DayController.shared }
+    /// "The pet's day" decides the pose (unless everything is off).
+    private var dayActivity: DayActivity? {
+        DayController.isActive && day.decision.reason != .idle ? day.decision.activity : nil
+    }
+    private var shown: PetAnimationKind { cheering ? .happy : (dayActivity?.animation ?? animation) }
+    private var shownImages: (body: [CGImage], face: [CGImage]) {
+        cheering ? store.islandImages(pet, .happy)
+            : store.dayImages(pet, dayActivity, wear: DayController.isActive ? day.decision.wear : [], kind: shown)
+    }
     private var inIsland: Bool { controller.current != nil }
 
     var body: some View {
@@ -36,7 +45,11 @@ struct HomeView: View {
                             .foregroundStyle(Theme.rose)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    animationPicker
+                    if DayController.isActive {
+                        daySection
+                    } else {
+                        animationPicker
+                    }
                     IslandPreviewsSection(model: previewModel)
                 }
                 .padding(.horizontal, 20)
@@ -72,10 +85,10 @@ struct HomeView: View {
                 .fill(RadialGradient(colors: [Color.white.opacity(0.9), Theme.pink.opacity(0.0)], center: .center,
                                      startRadius: 10, endRadius: 150))
                 .frame(width: 280, height: 280)
-            PetStageView(frames: store.images(pet, shown), pixels: art.frameSize,
+            PetStageView(frames: shownImages.body, pixels: art.frameSize,
                          pointsPerPixel: 6, epoch: epoch,
                          framesPerSecond: art.clip(shown).fps > 1 ? Double(art.clip(shown).fps) : 2)
-                .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)")
+                .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)|\(dayActivity?.rawValue ?? "")")
             ForEach(hearts) { FloatingHeart(spark: $0) }
         }
         .frame(height: 250)
@@ -189,11 +202,85 @@ struct HomeView: View {
         }
     }
 
+    /// "What is Nuvola doing?": the activity and why, "Automatic" or the
+    /// choice made by hand with the time left, and every activity to choose.
+    private var daySection: some View {
+        let d = day.decision
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("What is \(pet.name) doing?")
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.plum)
+            HStack(spacing: 12) {
+                Image(systemName: DayTexts.icon(d.activity))
+                    .font(.title2)
+                    .foregroundStyle(Theme.rose)
+                    .frame(width: 36)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: PetText.caption(d.activity))
+                        .font(.headline)
+                    Text(verbatim: DayTexts.reason(d.reason))
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.plum.opacity(0.7))
+                    if let manual = day.manual {
+                        HStack(spacing: 4) {
+                            Text("Automatic again in")
+                            Text(timerInterval: Date()...manual.until, countsDown: true)
+                                .monospacedDigit()
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.rose)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Theme.plum)
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.75)))
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    dayChoice(Text("Automatic"), icon: "wand.and.stars", on: day.manual == nil) { day.choose(nil) }
+                        .accessibilityIdentifier("day.automatic")
+                    ForEach(DayActivity.pickable, id: \.self) { a in
+                        dayChoice(Text(verbatim: PetText.caption(a)), icon: DayTexts.icon(a),
+                                  on: day.manual?.activity == a) { day.choose(a) }
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            .sensoryFeedback(.selection, trigger: day.manual?.activity)
+            NavigationLink {
+                DiaryView(petName: pet.name)
+            } label: {
+                Label("Today with \(pet.name)", systemImage: "book.pages.fill")
+                    .font(.subheadline.weight(.bold))
+            }
+        }
+    }
+
+    private func dayChoice(_ label: Text, icon: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: icon).font(.title3)
+                label
+                    .font(.caption.weight(.bold))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
+            .foregroundStyle(Theme.plum)
+            .frame(width: 84, height: 74)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(on ? Theme.pink.opacity(0.55) : Color.white.opacity(0.6)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
     private var previewModel: PetIslandModel {
-        PetIslandModel(artwork: art, animation: shown, name: pet.name, caption: PetText.caption(shown),
+        PetIslandModel(artwork: art, animation: shown, name: pet.name,
+                       caption: dayActivity.map { PetText.caption($0) } ?? PetText.caption(shown),
                        togetherLabel: PetText.together, mode: mode, epoch: epoch,
                        startedAt: controller.togetherSince ?? epoch, style: pet.style,
-                       images: store.islandImages(pet, shown))
+                       images: shownImages)
     }
 
     private func select(_ kind: PetAnimationKind) {
