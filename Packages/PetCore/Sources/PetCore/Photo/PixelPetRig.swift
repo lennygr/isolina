@@ -110,6 +110,8 @@ public enum PixelPetRig {
         let pet: PixelPet
         let fx: Effects
         let box: PixelRect
+        /// Told where each effect lands (tests).
+        var effectTrace: ((PixelRect) -> Void)?
 
         init(base: PixelSprite, pet: PixelPet, fx: Effects) {
             self.base = base
@@ -173,7 +175,17 @@ public enum PixelPetRig {
             return out
         }
 
-        func stamp(_ s: inout PixelSprite, _ rows: [String], _ x: Int, _ y: Int, _ color: UInt8, shade: UInt8? = nil) {
+        /// Draws `rows` on the transparent pixels from (x, y). Effects (`fit`:
+        /// sparks, hearts, z's, food) move inside the frame rather than leave it.
+        func stamp(_ s: inout PixelSprite, _ rows: [String], _ x: Int, _ y: Int, _ color: UInt8, shade: UInt8? = nil,
+                   fit: Bool = true) {
+            var x = x, y = y
+            if fit {
+                let width = rows.map(\.count).max() ?? 0
+                x = max(0, min(x, s.width - width))
+                y = max(0, min(y, s.height - rows.count))
+                effectTrace?(PixelRect(x: x, y: y, width: width, height: rows.count))
+            }
             for (dy, row) in rows.enumerated() {
                 for (dx, ch) in row.enumerated() where ch != "." {
                     let px = x + dx, py = y + dy
@@ -255,7 +267,7 @@ public enum PixelPetRig {
                 return paw.map { dy in
                     var s = with(.happy)
                     let y = waist - 2 + dy
-                    stamp(&s, [".o.", "ofo", "ofo"], right - 1, y, PixelPet.outline)
+                    stamp(&s, [".o.", "ofo", "ofo"], right - 1, y, PixelPet.outline, fit: false)
                     for (px, py) in [(right, y + 1), (right, y + 2)] where s[px, py] == PixelPet.outline {
                         s[px, py] = PixelPet.fur
                     }

@@ -21,6 +21,13 @@ enum PetPreviewsTool {
     /// Pets with every clip and presentation in the previews.
     static let detailed: Set<String> = ["nuvola", "miele", "bubu"]
 
+    /// Achille and Leo, as the app and (`island`) the Live Activity draw them.
+    static var houseDogs: [(id: String, name: String, art: PetArtwork, island: PetArtwork)] {
+        HouseDogs.all.compactMap { dog in
+            dog.pixel.map { (dog.id, dog.recipe.name, PixelPetRig.artwork($0), PixelPetRig.artwork($0, slow: true)) }
+        }
+    }
+
     @MainActor static func main() {
         var fontsDir = "Shared/Fonts"
         var outDir = "build/previews"
@@ -48,10 +55,17 @@ enum PetPreviewsTool {
         var markdown = ["# Isolina: anteprime", "", "Generate dalla CI con `PetPreviews` (ImageRenderer, macOS).", ""]
         var maskReport: [String] = []
 
-        // Every clip and presentation of a few pets; every pet in every style below.
+        // Every clip and presentation of a few pets and of Achille and Leo;
+        // every pet in every style below.
+        var shown: [(id: String, name: String, art: PetArtwork, island: PetArtwork)] = []
         for pet in BuiltInPets.all where detailed.contains(pet.id) {
             guard let art = BuiltInPets.artwork(id: pet.id),
                   let islandArt = BuiltInPets.artwork(id: pet.id, slow: true) else { continue }
+            shown.append((pet.id, pet.name, art, islandArt))
+        }
+        shown += houseDogs.map { ($0.id, $0.name, $0.art, $0.island) }
+        for pet in shown {
+            let art = pet.art, islandArt = pet.island
             markdown += ["## \(pet.name)", ""]
             for kind in art.availableAnimations {
                 let clip = art.clip(kind)
@@ -118,21 +132,24 @@ enum PetPreviewsTool {
         // Every pet in every style: a sheet per style (first frame of every
         // animation) and a GIF per pet with the three styles side by side.
         markdown += ["## Tutti i pet in tutti gli stili", ""]
+        let builtIn: [(id: String, name: String, art: PetArtwork)] = BuiltInPets.all.compactMap { pet in
+            BuiltInPets.artwork(id: pet.id).map { (pet.id, pet.name, $0) }
+        }
+        let everyPet = builtIn + houseDogs.map { (id: $0.id, name: $0.name, art: $0.art) }
         for style in PetRenderStyle.allCases {
             let sheet = VStack(alignment: .leading, spacing: 4) {
-                ForEach(BuiltInPets.all) { pet in
-                    if let art = BuiltInPets.artwork(id: pet.id) {
-                        HStack(spacing: 4) {
-                            Text(verbatim: pet.name)
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundStyle(Color.white)
-                                .frame(width: 84, alignment: .leading)
-                            ForEach(PetAnimationKind.allCases, id: \.self) { kind in
-                                let frame = art.clip(kind).frames[0]
-                                let image = SpriteImage.cgImages([frame], palette: art.palette, style: style,
-                                                                 roles: art.roles).first
-                                PixelImageView(image, size: CGSize(width: 64, height: 64))
-                            }
+                ForEach(everyPet.indices, id: \.self) { i in
+                    let art = everyPet[i].art
+                    HStack(spacing: 4) {
+                        Text(verbatim: everyPet[i].name)
+                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.white)
+                            .frame(width: 84, alignment: .leading)
+                        ForEach(PetAnimationKind.allCases, id: \.self) { kind in
+                            let frame = art.clip(kind).frames[0]
+                            let image = SpriteImage.cgImages([frame], palette: art.palette, style: style,
+                                                             roles: art.roles).first
+                            PixelImageView(image, size: CGSize(width: 64, height: 64))
                         }
                     }
                 }
@@ -144,8 +161,8 @@ enum PetPreviewsTool {
         }
         markdown += ["### Animazioni nei tre stili (happy, al ritmo dell'isola)", ""]
         var gifs: [String] = []
-        for pet in BuiltInPets.all {
-            guard let art = BuiltInPets.artwork(id: pet.id) else { continue }
+        for pet in everyPet {
+            let art = pet.art
             let clip = art.clip(.happy)
             let styled = PetRenderStyle.allCases.map {
                 SpriteImage.cgImages(clip.frames, palette: art.palette, style: $0, roles: art.roles)

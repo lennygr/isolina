@@ -284,6 +284,13 @@ final class IslandScreenshotTests: XCTestCase {
     @MainActor
     func testBudgetPhoto() throws { budget(pet: "custom-micio", scenario: "pixelKawaii/idle", name: "photo") }
 
+    /// The house dogs (added to the library at first launch), in a lively clip.
+    @MainActor
+    func testBudgetAchille() throws { budget(pet: "custom-achille", scenario: "claySticker/run", name: "achille") }
+
+    @MainActor
+    func testBudgetLeo() throws { budget(pet: "custom-leo", scenario: "softPastel/happy", name: "leo") }
+
     @MainActor
     private func budget(pet: String, scenario: String, name: String) {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")

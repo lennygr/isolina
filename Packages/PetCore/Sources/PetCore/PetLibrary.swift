@@ -39,10 +39,13 @@ public struct PetLibrary: Codable, Hashable, Sendable {
     public var custom: [CustomPet] = []
     public var favorites: Set<String> = []
     public var styles: [String: PetRenderStyle] = [:]
+    /// Pets the app added by itself (`addOnce`): remembered after they are
+    /// deleted, so they do not come back.
+    public var added: Set<String> = []
 
     public init() {}
 
-    enum CodingKeys: String, CodingKey { case version, custom, favorites, styles }
+    enum CodingKeys: String, CodingKey { case version, custom, favorites, styles, added }
 
     /// Missing keys take the defaults, so an older file still opens.
     public init(from decoder: Decoder) throws {
@@ -51,6 +54,7 @@ public struct PetLibrary: Codable, Hashable, Sendable {
         custom = try c.decodeIfPresent([CustomPet].self, forKey: .custom) ?? []
         favorites = try c.decodeIfPresent(Set<String>.self, forKey: .favorites) ?? []
         styles = try c.decodeIfPresent([String: PetRenderStyle].self, forKey: .styles) ?? [:]
+        added = try c.decodeIfPresent(Set<String>.self, forKey: .added) ?? []
     }
 
     public static let maxNameLength = 20
@@ -97,6 +101,19 @@ public struct PetLibrary: Codable, Hashable, Sendable {
         } else {
             custom.append(pet)
         }
+    }
+
+    /// Adds each pet once: never twice, never again once deleted. True if
+    /// the library changed.
+    @discardableResult
+    public mutating func addOnce(_ pets: [CustomPet]) -> Bool {
+        var changed = false
+        for pet in pets where !added.contains(pet.id) {
+            added.insert(pet.id)
+            if !custom.contains(where: { $0.id == pet.id }) { save(pet) }
+            changed = true
+        }
+        return changed
     }
 
     public mutating func delete(id: String) {

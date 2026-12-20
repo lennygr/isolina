@@ -51,6 +51,8 @@ final class PetLibraryStore {
                 lastError = error.localizedDescription
             }
         }
+        // Achille and Leo join once (not over a library that could not be read).
+        if lastError == nil, library.addOnce(HouseDogs.all) { save() }
     }
 
     var entries: [PetLibrary.Entry] { library.entries }

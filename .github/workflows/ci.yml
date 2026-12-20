@@ -109,6 +109,8 @@ jobs:
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
             -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetAchille \
+            -skip-testing:IsolinaUITests/IslandScreenshotTests/testBudgetLeo \
             -resultBundlePath build/UITests.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/logs/xcodebuild-uitest.log
           status=${PIPESTATUS[0]}
@@ -176,6 +178,8 @@ jobs:
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun \
             -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetAchille \
+            -only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetLeo \
             -retry-tests-on-failure -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO > build/logs/xcodebuild-budget.log 2>&1
           kill "$WATCH" "$ALARM"
@@ -192,16 +196,17 @@ jobs:
             2>&1 | tail -n 400 > build/logs/widget-budget-lifecycle.txt
           DRAWN=0
           for want in "claySticker .*pet=scintilla" "pixelKawaii .*pet=nuvola" \
-                      "softPastel .*pet=scintilla" "pixelKawaii .*pet=custom-micio"; do
+                      "softPastel .*pet=scintilla" "pixelKawaii .*pet=custom-micio" \
+                      "claySticker .*pet=custom-achille" "softPastel .*pet=custom-leo"; do
             grep -qE "style=$want" build/logs/widget-budget.txt && DRAWN=$((DRAWN + 1))
           done
           python3 Tools/ci/summarize_perf.py --budget 20 build/logs/widget-budget.txt > build/sim/widget-budget.md
           status=$?
-          { echo "$(head -1 build/sim/widget-budget.md), pets measured: $DRAWN of 4 (tests passed: $PASSED)"
+          { echo "$(head -1 build/sim/widget-budget.md), pets measured: $DRAWN of 6 (tests passed: $PASSED)"
             tail -n +2 build/sim/widget-budget.md; } > build/sim/widget-budget.tmp
           mv -f build/sim/widget-budget.tmp build/sim/widget-budget.md
           cat build/sim/widget-budget.md
-          [ "$PASSED" = 4 ] && [ "$DRAWN" = 4 ] || status=1
+          [ "$PASSED" = 6 ] && [ "$DRAWN" = 6 ] || status=1
           exit $status
 
       - name: Archive (unsigned)

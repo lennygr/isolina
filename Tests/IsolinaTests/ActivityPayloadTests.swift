@@ -75,6 +75,24 @@ struct ActivityPayloadTests {
         #expect(resolved.artwork.clip(.idle) == PixelPetRig.artwork(pixel).clip(.idle))
     }
 
+    /// Achille and Leo travel like every pet from a photo: under 4 KB with
+    /// Nuvola's pack in the attributes, and the widget draws their drawing.
+    @Test(arguments: HouseDogs.all)
+    func houseDogsFitInFourKilobytes(dog: PetLibrary.CustomPet) throws {
+        let attributes = try worstCaseAttributes()
+        let pixel = try #require(dog.pixel)
+        var recipe = dog.recipe
+        recipe.name = ""
+        let pet = PetPayload(id: dog.id, name: dog.recipe.name, style: .claySticker, recipe: recipe, pixel: pixel)
+        let state = PetActivityAttributes.ContentState(animation: .happy, mode: .timer, epoch: .now, pet: pet)
+        let attributesSize = try JSONEncoder().encode(attributes).count
+        let stateSize = try JSONEncoder().encode(state).count
+        print("attributes \(attributesSize) B + \(dog.recipe.name) state \(stateSize) B")
+        #expect(attributesSize + stateSize <= 4096, "\(attributesSize) + \(stateSize) bytes")
+        let resolved = PetArtResolver.resolve(attributes, state: state)
+        #expect(resolved.artwork.clip(.happy) == PixelPetRig.artwork(pixel, slow: true).clip(.happy))
+    }
+
     @Test func attributesRoundTrip() throws {
         let attributes = try worstCaseAttributes()
         let data = try JSONEncoder().encode(attributes)
