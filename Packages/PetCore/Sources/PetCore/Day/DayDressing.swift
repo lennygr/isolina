@@ -143,14 +143,23 @@ public enum DayDressing {
                 if let p = pattern(prop) {
                     let pw = p.rows.map(\.count).max() ?? 0, ph = p.rows.count
                     let bottom = box.y + box.height
-                    let (x0, y0): (Int, Int)
+                    var x0 = 0, y0 = 0
                     switch p.anchor {
-                    case .right: (x0, y0) = (min(w - pw, box.x + box.width - 3), bottom - ph)
-                    case .left: (x0, y0) = (max(0, box.x - pw + 3), bottom - ph)
-                    case .under: (x0, y0) = (box.x + box.width / 2 - pw / 2, min(h - ph, bottom - ph + 1))
-                    case .topLeft: (x0, y0) = (0, 0)
-                    case .topRight: (x0, y0) = (w - pw, 0)
-                    case .top: (x0, y0) = (cx - pw / 2, 0)
+                    case .right:
+                        x0 = min(w - pw, box.x + box.width - 3)
+                        y0 = bottom - ph
+                    case .left:
+                        x0 = max(0, box.x - pw + 3)
+                        y0 = bottom - ph
+                    case .under:
+                        x0 = box.x + box.width / 2 - pw / 2
+                        y0 = min(h - ph, bottom - ph + 1)
+                    case .topLeft:
+                        break
+                    case .topRight:
+                        x0 = w - pw
+                    case .top:
+                        x0 = cx - pw / 2
                     }
                     put(p.rows, x0, y0, behind: p.behind)
                     if prop == .discoBall {

@@ -14,14 +14,15 @@ enum DayPreviews {
         if let a = BuiltInPets.artwork(id: "custom-achille") { pets.append(("custom-achille", a)) }
         var md = ["## La giornata del pet: attività e costumi", ""]
         for (id, art) in pets {
-            let cells: [(String, CGImage?)] =
-                DayActivity.allCases.map { a in
-                    let d = DayDressing.dress(art, activity: a, wear: [])
-                    return (a.rawValue, SpriteImage.cgImages([d.clip(a.animation).frames[0]], palette: d.palette).first)
-                } + DayWear.allCases.map { w in
-                    let d = DayDressing.dress(art, activity: nil, wear: [w])
-                    return (w.rawValue, SpriteImage.cgImages([d.clip(.idle).frames[0]], palette: d.palette).first)
-                }
+            var cells: [(String, CGImage?)] = []
+            for a in DayActivity.allCases {
+                let d = DayDressing.dress(art, activity: a, wear: [])
+                cells.append((a.rawValue, SpriteImage.cgImages([d.clip(a.animation).frames[0]], palette: d.palette).first))
+            }
+            for w in DayWear.allCases {
+                let d = DayDressing.dress(art, activity: nil, wear: [w])
+                cells.append((w.rawValue, SpriteImage.cgImages([d.clip(.idle).frames[0]], palette: d.palette).first))
+            }
             let columns = 8
             let grid = VStack(spacing: 4) {
                 ForEach(0..<((cells.count + columns - 1) / columns), id: \.self) { row in

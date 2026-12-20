@@ -211,12 +211,12 @@ public enum PetDayEngine {
     /// The routine's changes from `now` to `until` (for the Live Activities
     /// scheduled ahead): each start with its activity.
     public static func routineChanges(_ input: Input, until end: Date) -> [(start: Date, activity: DayActivity)] {
-        var out: [(Date, DayActivity)] = []
+        var out: [(start: Date, activity: DayActivity)] = []
         var t = input.now
         var last = routineNow(input).activity
         while let next = routineNow(Input(now: t, calendar: input.calendar, routine: input.routine)).until, next <= end {
             let a = routineNow(Input(now: next, calendar: input.calendar, routine: input.routine)).activity
-            if a != last { out.append((next, a)) }
+            if a != last { out.append((start: next, activity: a)) }
             last = a
             t = next
         }

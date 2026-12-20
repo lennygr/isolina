@@ -159,7 +159,8 @@ struct PetDayTests {
     @Test(arguments: DayActivity.allCases)
     func propsDraw(activity: DayActivity) throws {
         let recipe = try #require(StarterPets.recipes.first?.recipe)
-        for art in [PetRig.artwork(recipe), try #require(BuiltInPets.artwork(id: BuiltInPets.nuvola.id))] {
+        let nuvola = try #require(BuiltInPets.artwork(id: BuiltInPets.nuvola.id))
+        for art in [PetRig.artwork(recipe), nuvola] {
             let dressed = DayDressing.dress(art, activity: activity, wear: [])
             let before = art.clip(activity.animation).frames, after = dressed.clip(activity.animation).frames
             #expect(after.count == before.count)
