@@ -36,6 +36,7 @@ enum PetNames {
         case .egg: String(localized: "Egg")
         case .ghost: String(localized: "Little ghost")
         case .blob: String(localized: "Mochi")
+        case .long: String(localized: "Long")
         }
     }
 
@@ -51,6 +52,7 @@ enum PetNames {
         case .unicorn: String(localized: "Unicorn")
         case .dragon: String(localized: "Little dragon")
         case .frog: String(localized: "Frog")
+        case .lop: String(localized: "Long and floppy")
         }
     }
 
@@ -80,6 +82,7 @@ enum PetNames {
         case .blush: String(localized: "Soft blush")
         case .round: String(localized: "Round blush")
         case .heart: String(localized: "Heart blush")
+        case .jowls: String(localized: "Droopy cheeks")
         }
     }
 

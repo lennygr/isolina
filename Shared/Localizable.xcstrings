@@ -51,6 +51,26 @@
         }
       }
     },
+    "A photo of your pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una foto del tuo pet"
+          }
+        }
+      }
+    },
+    "A plain background": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uno sfondo semplice"
+          }
+        }
+      }
+    },
     "A tiny pet that lives in your Dynamic Island.": {
       "localizations": {
         "it": {
@@ -107,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tutti"
+          }
+        }
+      }
+    },
+    "All of your pet in the picture": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto il pet nell'inquadratura"
           }
         }
       }
@@ -231,6 +261,16 @@
         }
       }
     },
+    "Back": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        }
+      }
+    },
     "Back at %@": {
       "localizations": {
         "it": {
@@ -351,6 +391,16 @@
         }
       }
     },
+    "Brush": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pennello"
+          }
+        }
+      }
+    },
     "Bunny": {
       "localizations": {
         "it": {
@@ -381,12 +431,32 @@
         }
       }
     },
+    "Cartoon": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartoon"
+          }
+        }
+      }
+    },
     "Change language": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Cambia lingua"
+          }
+        }
+      }
+    },
+    "Change this colour": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia questo colore"
           }
         }
       }
@@ -461,6 +531,16 @@
         }
       }
     },
+    "Colour %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore %lld"
+          }
+        }
+      }
+    },
     "Colours": {
       "localizations": {
         "it": {
@@ -477,6 +557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torna da sé"
+          }
+        }
+      }
+    },
+    "Continue anyway": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua comunque"
           }
         }
       }
@@ -507,6 +597,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crea"
+          }
+        }
+      }
+    },
+    "Create cartoon version": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea versione cartoon"
+          }
+        }
+      }
+    },
+    "Create from a photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea da foto"
+          }
+        }
+      }
+    },
+    "Create from scratch": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea da zero"
+          }
+        }
+      }
+    },
+    "Creating your pet…": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sto creando il tuo pet…"
           }
         }
       }
@@ -631,6 +761,26 @@
         }
       }
     },
+    "Drawing, 32 by 32 pixels": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disegno, 32 per 32 pixel"
+          }
+        }
+      }
+    },
+    "Droopy cheeks": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guance cadenti"
+          }
+        }
+      }
+    },
     "Dynamic Island": {
       "localizations": {
         "it": {
@@ -711,6 +861,16 @@
         }
       }
     },
+    "Eraser": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gomma"
+          }
+        }
+      }
+    },
     "Estimated from the screen": {
       "localizations": {
         "it": {
@@ -727,6 +887,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Occhi"
+          }
+        }
+      }
+    },
+    "Eyes down": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhi in giù"
+          }
+        }
+      }
+    },
+    "Eyes left": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhi a sinistra"
+          }
+        }
+      }
+    },
+    "Eyes right": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhi a destra"
+          }
+        }
+      }
+    },
+    "Eyes up": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occhi in su"
           }
         }
       }
@@ -831,6 +1031,26 @@
         }
       }
     },
+    "From the front, at the height of its eyes": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di fronte, all'altezza dei suoi occhi"
+          }
+        }
+      }
+    },
+    "From the side": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di lato"
+          }
+        }
+      }
+    },
     "Fur": {
       "localizations": {
         "it": {
@@ -847,6 +1067,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manto"
+          }
+        }
+      }
+    },
+    "Good light, not against the light": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buona luce, non in controluce"
           }
         }
       }
@@ -947,6 +1177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prima lo disegna Image Playground, poi diventa pixel."
+          }
+        }
+      }
+    },
+    "Improve the poses": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migliora le pose"
           }
         }
       }
@@ -1191,6 +1431,26 @@
         }
       }
     },
+    "Long": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lungo"
+          }
+        }
+      }
+    },
+    "Long and floppy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunghe e morbide"
+          }
+        }
+      }
+    },
     "Long press": {
       "localizations": {
         "it": {
@@ -1216,7 +1476,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assomiglia a"
+            "value": "Somigliante"
           }
         }
       }
@@ -1247,6 +1507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ti vuole bene"
+          }
+        }
+      }
+    },
+    "Lying down": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdraiato"
           }
         }
       }
@@ -1311,6 +1581,16 @@
         }
       }
     },
+    "Mirror": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specchia"
+          }
+        }
+      }
+    },
     "Mochi": {
       "localizations": {
         "it": {
@@ -1337,6 +1617,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tabella dei modelli"
+          }
+        }
+      }
+    },
+    "More photos of your pet make its poses real: one from the side for running, one lying down for sleeping.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre foto del tuo pet rendono vere le sue pose: una di lato per la corsa, una sdraiato per il sonno."
+          }
+        }
+      }
+    },
+    "More variants": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre varianti"
           }
         }
       }
@@ -1551,6 +1851,16 @@
         }
       }
     },
+    "Open in the Pet Maker": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri nel Pet Maker"
+          }
+        }
+      }
+    },
     "Original photo": {
       "localizations": {
         "it": {
@@ -1637,6 +1947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pixel del pet"
+          }
+        }
+      }
+    },
+    "Pixel from the photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixel dalla foto"
           }
         }
       }
@@ -1787,6 +2107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Riduci movimento"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi"
           }
         }
       }
@@ -2091,6 +2421,16 @@
         }
       }
     },
+    "Step %lld of 4": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passo %lld di 4"
+          }
+        }
+      }
+    },
     "Still": {
       "localizations": {
         "it": {
@@ -2137,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stile"
+          }
+        }
+      }
+    },
+    "Subject %lld": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soggetto %lld"
           }
         }
       }
@@ -2251,6 +2601,16 @@
         }
       }
     },
+    "The pet may come out less like yours: you can try another photo.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pet potrebbe somigliare meno al tuo: puoi provare un'altra foto."
+          }
+        }
+      }
+    },
     "The pet was at home: you had brought it back from the island.": {
       "localizations": {
         "it": {
@@ -2261,12 +2621,32 @@
         }
       }
     },
+    "The photo is dark.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto è scura."
+          }
+        }
+      }
+    },
     "The photo is processed only on this iPhone and is not kept, unless you ask.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "La foto viene elaborata solo su questo iPhone e non viene conservata, se non lo chiedi tu."
+          }
+        }
+      }
+    },
+    "The photo looks blurred.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto sembra mossa."
           }
         }
       }
@@ -2297,6 +2677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "È il tuo pet"
+          }
+        }
+      }
+    },
+    "This one!": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo!"
           }
         }
       }
@@ -2337,6 +2727,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Insieme da"
+          }
+        }
+      }
+    },
+    "Tool": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strumento"
+          }
+        }
+      }
+    },
+    "Touch up": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ritocca"
           }
         }
       }
@@ -2421,12 +2831,32 @@
         }
       }
     },
+    "Which one do you like?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quale ti piace?"
+          }
+        }
+      }
+    },
     "While it is on, the island shows a test instead of the pet: on the left a stopwatch, on the right a red square and four coloured ones. Close the app and watch: if the four coloured squares light up one after the other within every second, lively animations move at 4 frames per second. Turn it off to get the pet back.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Quando è attiva, l'isola mostra una prova al posto del pet: a sinistra un cronometro, a destra un quadratino rosso e quattro colorati. Chiudi l'app e guarda: se i quattro quadratini colorati si accendono uno dopo l'altro in ogni secondo, le animazioni vivaci vanno a 4 fotogrammi al secondo. Spegnila per riavere il pet."
+          }
+        }
+      }
+    },
+    "Who is your pet?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi è il tuo pet?"
           }
         }
       }
@@ -2477,6 +2907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo pet"
+          }
+        }
+      }
+    },
+    "Your pet is small in this photo.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo pet è piccolo in questa foto."
           }
         }
       }

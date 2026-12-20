@@ -19,8 +19,13 @@ struct PetMakerView: View {
     @State private var loaded = false
     @State private var thumbs = ThumbnailCache()
 
-    init(pet: PetLibrary.CustomPet) {
+    /// "Create from a photo" › Touch up: the edited pet goes back to the
+    /// wizard, which saves it after the name.
+    private let onDone: ((PetLibrary.CustomPet) -> Void)?
+
+    init(pet: PetLibrary.CustomPet, onDone: ((PetLibrary.CustomPet) -> Void)? = nil) {
         _pet = State(initialValue: pet)
+        self.onDone = onDone
     }
 
     /// A new pet starts as a cream kitten.
@@ -60,9 +65,11 @@ struct PetMakerView: View {
                         parts(Text("Wings"), PetWings.allCases, PetNames.wings, \.wings)
                         accessories
                         colors
-                        Toggle(isOn: $makeActive) { Text("Make it my pet") }
-                            .font(.subheadline.weight(.semibold))
-                            .tint(Theme.rose)
+                        if onDone == nil {
+                            Toggle(isOn: $makeActive) { Text("Make it my pet") }
+                                .font(.subheadline.weight(.semibold))
+                                .tint(Theme.rose)
+                        }
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
@@ -347,6 +354,11 @@ struct PetMakerView: View {
 
     private func save() {
         pet.recipe.name = trimmedName
+        if let onDone {
+            onDone(pet)
+            dismiss()
+            return
+        }
         let saved = pet
         let chosenStyle = style
         store.update { library in

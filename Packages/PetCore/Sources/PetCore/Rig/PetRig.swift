@@ -78,9 +78,11 @@ public enum PetRig {
         drawWings(&g, r, p, f)
         drawTail(&g, r, p, f)
         drawBody(&g, r, p, f)
-        if r.ears != .puppy { drawEars(&g, r, p, f) }
+        let hanging = r.ears == .puppy || r.ears == .lop
+        if !hanging { drawEars(&g, r, p, f) }
         drawHead(&g, r, p, f)
-        if r.ears == .puppy { drawEars(&g, r, p, f) }
+        if r.cheeks == .jowls { drawJowls(&g, f) }
+        if hanging { drawEars(&g, r, p, f) }
         drawFace(&g, r, p, f)
         drawArms(&g, r, p, f)
         drawAccessories(&g, r, p, f)
@@ -127,6 +129,8 @@ public enum PetRig {
                 (hrx, hry, by, brx, bry) = (84, 70, 196 + oy, 70, 44)
             case .blob:
                 (hrx, hry, hy, brx, bry, by) = (96, 72, 150 + oy + p.headDY * su, 96, 40, 196 + oy)
+            case .long:
+                (hrx, hry, brx, bry, by) = (83, 62, 98, 30, 212 + oy)
             case .round:
                 break
             }
@@ -360,6 +364,10 @@ public enum PetRig {
                 let flap = p.ears == .perk ? -6 : (droop ? 6 : 0)
                 let pts = [(62, -54), (88, -44 + flap), (100, -6 + flap), (94, 20 + flap), (78, 22 + flap), (66, -14)]
                 g.part(RigShapes.polygon(at(pts)), RigPalette.sec)
+            case .lop:
+                let flap = p.ears == .perk ? -6 : (droop ? 6 : 0)
+                let pts = [(58, -52), (88, -40 + flap), (102, 14 + flap), (98, 72 + flap), (76, 80 + flap), (64, -4)]
+                g.part(RigShapes.polygon(at(pts)), RigPalette.sec)
             case .dragon:
                 g.part(RigShapes.polygon(at([(40, -50), (58, -92 + perk), (62, -48)])), RigPalette.feat)
             case .frog:
@@ -367,6 +375,13 @@ public enum PetRig {
             case .none:
                 break
             }
+        }
+    }
+
+    /// Droopy cheeks on the lower sides of the face.
+    static func drawJowls(_ g: inout RigCanvas, _ f: Geometry) {
+        for side in [-1, 1] {
+            g.part(RigShapes.ellipse(f.hx + side * 44, f.hy + 40, 24, 16), RigPalette.fur)
         }
     }
 

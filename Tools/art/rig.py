@@ -206,11 +206,11 @@ def mirror_pts(pts: list[tuple[int, int]], cx: int = 128) -> list[tuple[int, int
 
 # ------------------------------------------------------------------ recipe
 
-BODIES = ("round", "chubby", "slim", "egg", "ghost", "blob")
-EARS = ("none", "cat", "fox", "bunny", "bear", "mouse", "puppy", "unicorn", "dragon", "frog")
+BODIES = ("round", "chubby", "slim", "egg", "ghost", "blob", "long")
+EARS = ("none", "cat", "fox", "bunny", "bear", "mouse", "puppy", "unicorn", "dragon", "frog", "lop")
 TAILS = ("none", "cat", "puff", "fluffy", "dragon", "curl")
 EYES = ("sparkle", "dot", "big", "oval")
-CHEEKS = ("none", "blush", "round", "heart")
+CHEEKS = ("none", "blush", "round", "heart", "jowls")
 MOUTHS = ("cat", "smile", "beak", "fang", "wide", "tiny")
 PATTERNS = ("plain", "belly", "spots", "stripes", "mask", "socks", "patch", "mane")
 WINGS = ("none", "dragon", "angel")
@@ -316,6 +316,8 @@ def geometry(r: Recipe, p: Pose) -> Frame:
         hrx, hry, by, brx, bry = 84, 70, 196 + oy, 70, 44
     elif r.body == "blob":
         hrx, hry, hy, brx, bry, by = 96, 72, 150 + oy + p.head_dy * SU, 96, 40, 196 + oy
+    elif r.body == "long":
+        hrx, hry, brx, bry, by = 83, 62, 98, 30, 212 + oy
     if p.squash > 0:
         brx += 4
         bry -= 4
@@ -384,10 +386,14 @@ def draw(r: Recipe, p: Pose) -> Grid:
     draw_wings(g, r, p, f)
     draw_tail(g, r, p, f)
     draw_body(g, r, p, f)
-    if r.ears != "puppy":
+    hanging = r.ears in ("puppy", "lop")
+    if not hanging:
         draw_ears(g, r, p, f)
     draw_head(g, r, p, f)
-    if r.ears == "puppy":
+    if r.cheeks == "jowls":
+        for side in (-1, 1):
+            part(g, ellipse(f.hx + side * 44, f.hy + 40, 24, 16), FUR)
+    if hanging:
         draw_ears(g, r, p, f)
     draw_face(g, r, p, f)
     draw_arms(g, r, p, f)
@@ -567,6 +573,10 @@ def draw_ears(g: Grid, r: Recipe, p: Pose, f: Frame) -> None:
             flap = -6 if p.ears == "perk" else (6 if droop else 0)
             pts = [(62, -54), (88, -44 + flap), (100, -6 + flap), (94, 20 + flap), (78, 22 + flap), (66, -14)]
             part(g, polygon(P(pts)), SEC)
+        elif e == "lop":
+            flap = -6 if p.ears == "perk" else (6 if droop else 0)
+            pts = [(58, -52), (88, -40 + flap), (102, 14 + flap), (98, 72 + flap), (76, 80 + flap), (64, -4)]
+            part(g, polygon(P(pts)), SEC)
         elif e == "dragon":
             pts = [(40, -50), (58, -92 + perk), (62, -48)]
             part(g, polygon(P(pts)), FEAT)
@@ -644,7 +654,7 @@ def draw_face(g: Grid, r: Recipe, p: Pose, f: Frame) -> None:
         g.stamp(rows, x, y, GLYPH_TABLE)
     cheeks_y = top + 3
     if r.cheeks != "none" and r.ears != "frog":
-        glyph = {"blush": ["cc"], "round": ["cc", "cc"], "heart": ["c.c", ".c."]}[r.cheeks]
+        glyph = {"blush": ["cc"], "round": ["cc", "cc"], "heart": ["c.c", ".c."], "jowls": ["cc"]}[r.cheeks]
         gw = len(glyph[0])
         g.stamp(glyph, cx - 9 - (gw - 2), cheeks_y, GLYPH_TABLE)
         g.stamp(glyph, cx + 7, cheeks_y, GLYPH_TABLE)

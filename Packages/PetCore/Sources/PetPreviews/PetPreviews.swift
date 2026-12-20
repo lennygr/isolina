@@ -33,11 +33,13 @@ enum PetPreviewsTool {
     @MainActor static func main() {
         var fontsDir = "Shared/Fonts"
         var outDir = "build/previews"
+        var photosDir = "Tests/Fixtures"
         var args = CommandLine.arguments.dropFirst().makeIterator()
         while let a = args.next() {
             switch a {
             case "--fonts": fontsDir = args.next() ?? fontsDir
             case "--out": outDir = args.next() ?? outDir
+            case "--photos": photosDir = args.next() ?? photosDir
             default: break
             }
         }
@@ -225,6 +227,8 @@ enum PetPreviewsTool {
             all.append("![\(pet.name)](\(pet.id)_all.gif)")
         }
         markdown += [all.joined(separator: " "), ""]
+
+        markdown += PhotoPreviews.section(photos: URL(fileURLWithPath: photosDir, isDirectory: true), out: out)
 
         markdown += ["## Motore TimerMask (render reale con il font maschera)", ""]
         markdown += maskReport.map { "- \($0)" }

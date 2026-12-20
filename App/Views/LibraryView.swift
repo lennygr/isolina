@@ -14,7 +14,7 @@ struct LibraryView: View {
     @State private var favoritesOnly = false
     @State private var selected: PetLibrary.Entry?
     @State private var making: PetLibrary.CustomPet?
-    @State private var photoMode: PhotoPetView.Mode?
+    @State private var fromPhoto = false
     @Environment(\.supportsImagePlayground) private var supportsImagePlayground
 
     private var filtered: [PetLibrary.Entry] {
@@ -66,76 +66,54 @@ struct LibraryView: View {
             }
             .onAppear {
                 // UI tests (CI): straight to "Pet from a photo".
-                if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet) && photoMode == nil {
-                    photoMode = .pixelate
+                if UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet) && !fromPhoto {
+                    fromPhoto = true
                 }
             }
-            .sheet(item: $photoMode) { mode in
-                PhotoPetView(mode: mode)
+            .sheet(isPresented: $fromPhoto) {
+                PhotoPetView(mode: UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet)
+                             ? .pixelate : .lookAlike)
                     .environment(store)
                     .environment(controller)
             }
         }
     }
 
-    /// Create: the Pet Maker, then a pet from a photo in three ways (the
-    /// cartoon only where Image Playground is available).
+    /// Create: two big buttons, from scratch (the Pet Maker) or from a photo.
     private var createSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Create")
-                .font(.title3.weight(.heavy))
-                .foregroundStyle(Theme.plum)
-            newPetButton
-            Text("From a photo")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Theme.plum.opacity(0.75))
-                .padding(.top, 4)
-            HStack(spacing: 8) {
-                photoTile(.lookAlike, "Look-alike", "heart.text.square.fill", recommended: true)
-                photoTile(.pixelate, "Pixelate", "square.grid.3x3.fill")
-                if supportsImagePlayground {
-                    photoTile(.cartoon, "Make it a cartoon", "paintbrush.pointed.fill")
-                }
+        HStack(spacing: 12) {
+            bigButton("Create from scratch", "wand.and.stars", id: "library.create.scratch") {
+                making = PetLibrary.CustomPet(recipe: PetMakerView.starterRecipe())
+            }
+            bigButton("Create from a photo", "camera.macro", id: "library.create.photo") {
+                fromPhoto = true
             }
         }
+        .padding(.top, 8)
     }
 
-    private func photoTile(_ mode: PhotoPetView.Mode, _ title: LocalizedStringKey, _ icon: String,
-                           recommended: Bool = false) -> some View {
-        Button { photoMode = mode } label: {
-            VStack(spacing: 6) {
+    private func bigButton(_ title: LocalizedStringKey, _ icon: String, id: String,
+                           action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.title2)
+                    .font(.system(size: 34, weight: .semibold))
                     .foregroundStyle(Theme.rose)
                 Text(title)
-                    .font(.footnote.weight(.bold))
+                    .font(.headline)
                     .foregroundStyle(Theme.plum)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
                     .minimumScaleFactor(0.8)
-                if recommended {
-                    Text("Recommended")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(Theme.plum)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(Theme.pink.opacity(0.6)))
-                }
             }
-            .frame(maxWidth: .infinity, minHeight: 86)
-            .padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.7)))
+            .frame(maxWidth: .infinity, minHeight: 130)
+            .padding(.horizontal, 8)
+            .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color.white.opacity(0.75)))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(Theme.pink.opacity(0.8), lineWidth: 2))
         }
         .buttonStyle(.plain)
-    }
-
-    private var newPetButton: some View {
-        Button {
-            making = PetLibrary.CustomPet(recipe: PetMakerView.starterRecipe())
-        } label: {
-            Label("Make a new pet", systemImage: "wand.and.stars")
-        }
-        .buttonStyle(CandyButtonStyle())
-        .padding(.top, 8)
+        .accessibilityIdentifier(id)
     }
 
     private var filters: some View {

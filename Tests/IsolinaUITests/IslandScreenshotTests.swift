@@ -188,10 +188,27 @@ final class IslandScreenshotTests: XCTestCase {
         shot("71-photo-lookalike")
         app.buttons["photo.mode.pixelate"].firstMatch.tap()
         pause(2)
+        // "This one!" › Touch up (the pixel editor) › Name › Save.
+        let choose = app.buttons["photo.choose"].firstMatch
+        guard choose.waitForExistence(timeout: 5) else {
+            shot("72-no-cards")
+            return
+        }
+        choose.tap()
+        pause(2)
+        shot("72-photo-touch-up")
         app.swipeUp()
         pause(1)
-        shot("72-photo-controls")
-        let make = app.buttons["Rendilo il mio pet"].firstMatch
+        shot("72-photo-touch-up-poses")
+        let next = app.buttons["photo.next"].firstMatch
+        guard next.waitForExistence(timeout: 3) else {
+            shot("72-no-next")
+            return
+        }
+        next.tap()
+        pause(2)
+        shot("72-photo-name")
+        let make = app.buttons["photo.save"].firstMatch
         guard make.waitForExistence(timeout: 3) else {
             shot("72-no-make")
             return

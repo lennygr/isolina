@@ -4,19 +4,25 @@ import PetCoreUI
 import PhotosUI
 import SwiftUI
 
-/// A pet from a photo, made on this iPhone: choose or take a photo, Vision
-/// cuts the animal out, then one of three ways, in this order:
-/// * look-alike (recommended, always cute): a Pet Maker recipe with the
-///   photo's species, colours and markings;
-/// * pixelate: the photo itself, shrunk into the sprites' grid, with an
-///   outline, kawaii eyes and animations made from it;
-/// * cartoon: Image Playground redraws the photo, then it is pixelated
-///   (only where Image Playground is available).
+/// "Create from a photo", in 4 steps, all on this iPhone:
+/// 1. the photo (with tips; which subject, when there are several; a warning
+///    if the pet is small, blurred or dark);
+/// 2. "Creating your pet…": cards (big pet + island) in three styles:
+///    look-alike (a Pet Maker recipe with the species, breed, colours and
+///    markings), pixel from the photo (the photo itself, chibi), cartoon
+///    (Image Playground draws it first, where available); more variants;
+/// 3. touch up: the Pet Maker for a recipe, the pixel editor for a drawing
+///    (and "Improve the poses" with more photos);
+/// 4. the name, suggested from the species, and "Save".
 /// The photo is not kept unless asked.
 struct PhotoPetView: View {
     enum Mode: CaseIterable, Identifiable, Hashable {
         case lookAlike, pixelate, cartoon
         var id: Self { self }
+    }
+
+    enum Step: Int, CaseIterable {
+        case photo, create, touchUp, name
     }
 
     /// The pet made from the photo, before it has a name.
@@ -30,25 +36,35 @@ struct PhotoPetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.supportsImagePlayground) private var supportsImagePlayground
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
+    @State private var step: Step = .photo
     @State private var mode: Mode
     @State private var item: PhotosPickerItem?
     @State private var showCamera = false
     @State private var showPlayground = false
     @State private var working = false
     @State private var failure: LocalizedStringKey?
+    /// The photo read, while choosing among several subjects.
+    @State private var image: CGImage?
+    @State private var subjects: [CGImage] = []
     @State private var photo: PhotoPetPipeline.Cutout?
     @State private var cartoon: PhotoPetPipeline.Cutout?
     /// The photo file, in memory only: written only with "Keep the original photo".
     @State private var photoData: Data?
     @State private var species: PetSpecies = .cat
+    @State private var cards: [Made] = []
+    @State private var card = 0
+    @State private var round = 0
+    @State private var generation = 0
     @State private var made: Made?
     @State private var name = ""
     @State private var keepPhoto = false
+    @State private var makeMine = true
     @State private var animation: PetAnimationKind = .happy
     @State private var epoch = Date()
     @State private var drawings = PhotoPreviewCache()
+    @State private var makerPet: PetLibrary.CustomPet?
 
-    init(mode: Mode) {
+    init(mode: Mode = .lookAlike) {
         _mode = State(initialValue: mode)
     }
 
@@ -60,36 +76,41 @@ struct PhotoPetView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                preview
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        sources
-                        if photo != nil {
-                            modePicker
-                            speciesPicker
-                            nameField
-                            Toggle(isOn: $keepPhoto) { Text("Keep the original photo") }
-                                .font(.subheadline.weight(.semibold))
-                                .tint(Theme.rose)
-                            saveButtons
-                        }
-                        Text("The photo is processed only on this iPhone and is not kept, unless you ask.")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.plum.opacity(0.6))
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("Step \(step.rawValue + 1) of 4")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.plum.opacity(0.6))
+                    switch step {
+                    case .photo: photoStep
+                    case .create: createStep
+                    case .touchUp: touchUpStep
+                    case .name: nameStep
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
+                    if let failure {
+                        Text(failure)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.rose)
+                    }
+                    Text("The photo is processed only on this iPhone and is not kept, unless you ask.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.plum.opacity(0.6))
                 }
-                .scrollIndicators(.hidden)
-                .scrollDismissesKeyboard(.interactively)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
             }
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             .background(CandyBackground())
-            .navigationTitle(Text("Pet from a photo"))
+            .navigationTitle(Text("Create from a photo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    if step == .photo {
+                        Button("Cancel") { dismiss() }
+                    } else {
+                        Button("Back") { back() }
+                    }
                 }
             }
         }
@@ -99,18 +120,22 @@ struct PhotoPetView: View {
             Task { await load { try await picked.loadTransferable(type: Data.self) } }
         }
         .onChange(of: mode) { _, newMode in
-            if newMode == .cartoon && cartoon == nil && photo != nil {
-                showPlayground = true
+            round = 0
+            if newMode == .cartoon && cartoon == nil {
+                cards = []
+            } else {
+                makeCards()
             }
-            remake()
         }
-        .onChange(of: species) { remake() }
+        .onChange(of: species) { if step == .create { makeCards() } }
         .task {
             // UI tests (CI): a synthetic cut-out cat instead of a photo.
             guard photo == nil, UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet) else { return }
             photo = PhotoPetPipeline.Cutout(image: PetActivityController.sampleCat(), photo: nil, species: .cat,
                                             eyes: [])
-            remake()
+            species = .cat
+            step = .create
+            makeCards()
         }
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { data in
@@ -124,76 +149,104 @@ struct PhotoPetView: View {
                               sourceImage: photo?.photo.map { Image(decorative: $0, scale: 1) },
                               onCompletion: { url in Task { await loadCartoon(url) } },
                               onCancellation: { if cartoon == nil { mode = .pixelate } })
+        .sheet(item: $makerPet) { pet in
+            PetMakerView(pet: pet) { edited in
+                if var current = made {
+                    current.recipe = edited.recipe
+                    made = current
+                    if !edited.recipe.name.isEmpty { name = edited.recipe.name }
+                    epoch = Date()
+                }
+            }
+            .environment(store)
+            .environment(controller)
+        }
     }
 
-    // MARK: Preview
+    // MARK: 1. Photo
 
-    private var preview: some View {
-        VStack(spacing: 10) {
-            if let made {
-                let drawn = drawings.clip(made, animation)
-                let model = PetIslandModel(artwork: drawn.art, animation: animation, name: cleanName,
-                                           caption: PetText.caption(animation), togetherLabel: PetText.together,
-                                           mode: .timer, epoch: epoch, startedAt: epoch,
-                                           images: (drawn.body, drawn.face))
-                HStack(alignment: .center, spacing: 14) {
-                    PetStageView(frames: drawn.body, pixels: drawn.art.frameSize, pointsPerPixel: 3.5, epoch: epoch,
-                                 framesPerSecond: drawn.fps > 1 ? Double(drawn.fps) : 2)
-                        .id("\(epoch.timeIntervalSince1970)")
-                        .frame(width: 112, height: 112)
-                    IslandMock(.compact, model: model)
-                        .scaleEffect(0.8)
-                        .frame(width: 200, height: 40)
-                }
-                ScrollView(.horizontal) {
-                    HStack(spacing: 6) {
-                        ForEach(PetAnimationKind.allCases, id: \.self) { kind in
-                            pill(Text(verbatim: PetText.animationName(kind)), on: kind == animation) {
-                                animation = kind
-                                epoch = Date()
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                }
-                .scrollIndicators(.hidden)
-            } else {
-                VStack(spacing: 8) {
-                    if working {
-                        ProgressView()
-                        Text("Looking for your pet in the photo…")
-                    } else {
-                        Image(systemName: "pawprint.fill")
-                            .font(.system(size: 34))
-                            .foregroundStyle(Theme.rose)
-                        Text("Choose a photo of your pet")
-                    }
+    private var photoStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("A photo of your pet")
+                .font(.title3.weight(.heavy))
+                .foregroundStyle(Theme.plum)
+            VStack(alignment: .leading, spacing: 8) {
+                tip("pawprint.fill", "All of your pet in the picture")
+                tip("sun.max.fill", "Good light, not against the light")
+                tip("square.dashed", "A plain background")
+                tip("eye.fill", "From the front, at the height of its eyes")
+            }
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.7)))
+            sources
+            if working {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Looking for your pet in the photo…")
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.plum)
-                .frame(height: 112)
             }
-            if let failure {
-                Text(failure)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.rose)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 20)
+            if subjects.count > 1 && photo == nil {
+                Text("Who is your pet?")
+                    .font(.headline)
+                    .foregroundStyle(Theme.plum)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 90), spacing: 10)], spacing: 10) {
+                    ForEach(subjects.indices, id: \.self) { i in
+                        Button { Task { await choose(subject: i) } } label: {
+                            Image(decorative: subjects[i], scale: 1)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: 90)
+                                .frame(maxWidth: .infinity)
+                                .padding(6)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                    .fill(Color.white.opacity(0.75)))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Subject \(i + 1)"))
+                    }
+                }
+                .disabled(working)
+            }
+            if let photo, !photo.issues.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(photo.issues, id: \.self) { issue in
+                        Label(warning(issue), systemImage: "exclamationmark.triangle.fill")
+                    }
+                    Text("The pet may come out less like yours: you can try another photo.")
+                        .foregroundStyle(Theme.plum.opacity(0.7))
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.plum)
+                Button { startCreating() } label: {
+                    Text("Continue anyway")
+                }
+                .buttonStyle(CandyButtonStyle())
+                .accessibilityIdentifier("photo.continue")
             }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .background(.ultraThinMaterial)
     }
 
-    // MARK: Controls
+    private func tip(_ icon: String, _ text: LocalizedStringKey) -> some View {
+        Label { Text(text) } icon: { Image(systemName: icon).foregroundStyle(Theme.rose) }
+            .font(.subheadline)
+            .foregroundStyle(Theme.plum)
+    }
+
+    private func warning(_ issue: PhotoQuality.Issue) -> LocalizedStringKey {
+        switch issue {
+        case .small: "Your pet is small in this photo."
+        case .blurred: "The photo looks blurred."
+        case .dark: "The photo is dark."
+        }
+    }
 
     private var sources: some View {
-        let first = photo == nil
-        return HStack(spacing: 10) {
+        HStack(spacing: 10) {
             PhotosPicker(selection: $item, matching: .images, preferredItemEncoding: .compatible) {
                 Group {
-                    if first {
+                    if photo == nil && subjects.isEmpty {
                         Label("Choose a photo", systemImage: "photo.on.rectangle")
                     } else {
                         Label("Another photo", systemImage: "photo.on.rectangle")
@@ -212,48 +265,121 @@ struct PhotoPetView: View {
         .disabled(working)
     }
 
-    private var modePicker: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("How should it look?")
-                .font(.headline)
-                .foregroundStyle(Theme.plum)
+    // MARK: 2. Create
+
+    private var createStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 10) {
+                Text(working || cards.isEmpty ? LocalizedStringKey("Creating your pet…") : "Which one do you like?")
+                    .font(.title3.weight(.heavy))
+                    .foregroundStyle(Theme.plum)
+                if working { ProgressView() }
+            }
+            stylePicker
+            if mode == .cartoon && cartoon == nil {
+                Button { showPlayground = true } label: {
+                    Label("Create cartoon version", systemImage: "paintbrush.pointed.fill")
+                }
+                .buttonStyle(CandyButtonStyle())
+                .disabled(working || photo?.photo == nil)
+            }
+            if !cards.isEmpty {
+                TabView(selection: $card) {
+                    ForEach(cards.indices, id: \.self) { i in
+                        cardView(cards[i]).tag(i)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
+                .frame(height: 250)
+                animationPills
+                HStack(spacing: 10) {
+                    Button {
+                        round += 1
+                        makeCards()
+                    } label: {
+                        Label("More variants", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.headline)
+                            .foregroundStyle(Theme.rose)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .accessibilityIdentifier("photo.variants")
+                    Button {
+                        made = cards[min(card, cards.count - 1)]
+                        step = .touchUp
+                    } label: {
+                        Label("This one!", systemImage: "heart.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(CandyButtonStyle())
+                    .accessibilityIdentifier("photo.choose")
+                }
+                .disabled(working)
+            }
+            speciesPicker
+        }
+    }
+
+    private func cardView(_ made: Made) -> some View {
+        let drawn = drawings.clip(made, animation)
+        let model = PetIslandModel(artwork: drawn.art, animation: animation, name: cleanName,
+                                   caption: PetText.caption(animation), togetherLabel: PetText.together,
+                                   mode: .timer, epoch: epoch, startedAt: epoch, images: (drawn.body, drawn.face))
+        return VStack(spacing: 12) {
+            PetStageView(frames: drawn.body, pixels: drawn.art.frameSize, pointsPerPixel: 4.5, epoch: epoch,
+                         framesPerSecond: drawn.fps > 1 ? Double(drawn.fps) : 2)
+                .id("\(epoch.timeIntervalSince1970)")
+                .frame(width: 150, height: 150)
+            IslandMock(.compact, model: model)
+                .scaleEffect(0.8)
+                .frame(width: 200, height: 40)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.white.opacity(0.7)))
+        .padding(.horizontal, 4)
+        .padding(.bottom, 24)
+    }
+
+    private var stylePicker: some View {
+        HStack(spacing: 6) {
             ForEach(modes) { option in
                 Button { mode = option } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: icon(option))
-                            .font(.title3)
-                            .frame(width: 30)
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 6) {
-                                Text(title(option)).font(.subheadline.weight(.bold))
-                                if option == .lookAlike {
-                                    Text("Recommended")
-                                        .font(.caption2.weight(.bold))
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 2)
-                                        .background(Capsule().fill(Theme.pink.opacity(0.6)))
-                                }
-                            }
-                            Text(detail(option))
-                                .font(.caption)
-                                .foregroundStyle(Theme.plum.opacity(0.7))
-                        }
-                        Spacer(minLength: 0)
-                        if option == mode {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.rose)
-                        }
+                    VStack(spacing: 4) {
+                        Image(systemName: icon(option)).font(.title3)
+                        Text(title(option))
+                            .font(.caption.weight(.bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
-                    .foregroundStyle(Theme.plum)
-                    .padding(12)
-                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(option == mode ? Theme.pink.opacity(0.45) : Color.white.opacity(0.7)))
+                    .foregroundStyle(option == mode ? Color.white : Theme.plum)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(option == mode ? Theme.rose : Color.white.opacity(0.7)))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(option == mode ? .isSelected : [])
                 .accessibilityIdentifier("photo.mode.\(option)")
             }
         }
+        .disabled(working)
         .sensoryFeedback(.selection, trigger: mode)
+    }
+
+    private var animationPills: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 6) {
+                ForEach(PetAnimationKind.allCases, id: \.self) { kind in
+                    pill(Text(verbatim: PetText.animationName(kind)), on: kind == animation) {
+                        animation = kind
+                        epoch = Date()
+                    }
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
     }
 
     private var speciesPicker: some View {
@@ -272,8 +398,43 @@ struct PhotoPetView: View {
         }
     }
 
-    private var nameField: some View {
-        VStack(alignment: .leading, spacing: 8) {
+    // MARK: 3. Touch up
+
+    private var touchUpStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Touch up")
+                .font(.title3.weight(.heavy))
+                .foregroundStyle(Theme.plum)
+            if let current = made {
+                if current.pixel != nil {
+                    PixelEditorView(pet: Binding(get: { made?.pixel ?? current.pixel! },
+                                                 set: { made?.pixel = $0 }))
+                } else {
+                    cardView(current)
+                    animationPills
+                    Button {
+                        var recipe = current.recipe
+                        recipe.name = cleanName
+                        makerPet = PetLibrary.CustomPet(recipe: recipe)
+                    } label: {
+                        Label("Open in the Pet Maker", systemImage: "wand.and.stars")
+                    }
+                    .buttonStyle(CandyButtonStyle())
+                }
+            }
+            Button { step = .name } label: {
+                Text("Next")
+            }
+            .buttonStyle(CandyButtonStyle())
+            .accessibilityIdentifier("photo.next")
+        }
+    }
+
+    // MARK: 4. Name
+
+    private var nameStep: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let made { cardView(made) }
             Text("Name")
                 .font(.headline)
                 .foregroundStyle(Theme.plum)
@@ -285,25 +446,24 @@ struct PhotoPetView: View {
                 .onChange(of: name) { _, typed in
                     if typed.count > PetLibrary.maxNameLength { name = String(typed.prefix(PetLibrary.maxNameLength)) }
                 }
+            Toggle(isOn: $makeMine) { Text("Make it my pet") }
+                .font(.subheadline.weight(.semibold))
+                .tint(Theme.rose)
+            if photoData != nil {
+                Toggle(isOn: $keepPhoto) { Text("Keep the original photo") }
+                    .font(.subheadline.weight(.semibold))
+                    .tint(Theme.rose)
+            }
+            Button { save() } label: {
+                Label("Save", systemImage: "sparkles")
+            }
+            .buttonStyle(CandyButtonStyle())
+            .disabled(made == nil)
+            .accessibilityIdentifier("photo.save")
         }
     }
 
-    private var saveButtons: some View {
-        VStack(spacing: 10) {
-            Button { save(makeMine: true) } label: {
-                Label("Make it my pet", systemImage: "sparkles")
-            }
-            .buttonStyle(CandyButtonStyle())
-            Button { save(makeMine: false) } label: {
-                Text("Save to the library")
-                    .font(.headline)
-                    .foregroundStyle(Theme.rose)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-            }
-        }
-        .disabled(made == nil || working)
-    }
+    // MARK: Pieces
 
     private func pill(_ label: Text, on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -322,16 +482,8 @@ struct PhotoPetView: View {
     private func title(_ mode: Mode) -> LocalizedStringKey {
         switch mode {
         case .lookAlike: "Look-alike"
-        case .pixelate: "Pixelate"
-        case .cartoon: "Make it a cartoon"
-        }
-    }
-
-    private func detail(_ mode: Mode) -> LocalizedStringKey {
-        switch mode {
-        case .lookAlike: "A kawaii pet with its species, colours and markings."
-        case .pixelate: "Your photo in pixels, with big shiny eyes."
-        case .cartoon: "Image Playground draws it first, then it becomes pixels."
+        case .pixelate: "Pixel from the photo"
+        case .cartoon: "Cartoon"
         }
     }
 
@@ -345,25 +497,61 @@ struct PhotoPetView: View {
 
     // MARK: Work
 
+    private func back() {
+        failure = nil
+        switch step {
+        case .photo: dismiss()
+        case .create: step = .photo
+        case .touchUp: step = .create
+        case .name: step = .touchUp
+        }
+    }
+
     private func load(_ read: @escaping () async throws -> Data?) async {
         working = true
         failure = nil
+        photo = nil
+        cartoon = nil
+        subjects = []
         defer { working = false }
+        guard let data = try? await read(), let picture = PhotoPetPipeline.photo(from: data) else {
+            failure = "This photo cannot be read."
+            return
+        }
+        photoData = data
+        image = picture
+        subjects = await PhotoPetPipeline.subjects(picture)
+        if subjects.count <= 1 { await cut(subject: nil) }
+    }
+
+    private func choose(subject: Int) async {
+        working = true
+        defer { working = false }
+        await cut(subject: subject)
+    }
+
+    /// Cuts the pet out; without warnings, straight on to creating it.
+    private func cut(subject: Int?) async {
+        guard let image else { return }
         do {
-            guard let data = try await read(), let image = PhotoPetPipeline.photo(from: data) else {
-                failure = "This photo cannot be read."
-                return
-            }
-            let cut = try await PhotoPetPipeline.cutout(image)
-            photoData = data
+            let cut = try await PhotoPetPipeline.cutout(image, subject: subject)
             photo = cut
-            cartoon = nil
-            if let found = cut.species { species = found }
-            if mode == .cartoon { showPlayground = true }
-            remake()
+            if let found = cut.species {
+                species = found
+            } else if let breed = BreedLook.best(cut.labels) {
+                species = breed.parts.species
+            }
+            if cut.issues.isEmpty { startCreating() }
         } catch {
             failure = "No pet found in this photo: try one where it is well in view."
         }
+    }
+
+    private func startCreating() {
+        round = 0
+        step = .create
+        if mode == .cartoon && cartoon == nil { mode = .lookAlike }
+        makeCards()
     }
 
     private func loadCartoon(_ url: URL) async {
@@ -376,31 +564,60 @@ struct PhotoPetView: View {
             return
         }
         cartoon = cut
-        remake()
+        makeCards()
     }
 
-    /// The pet of the current photo, mode and species.
-    private func remake() {
+    /// The cards of the current photo, style, species and round of variants.
+    private func makeCards() {
+        generation += 1
+        let mine = generation
+        card = 0
+        epoch = Date()
+        failure = nil
         let source = mode == .cartoon ? cartoon : photo
         guard let source, let look = PhotoLook.analyze(source.image) else {
-            made = nil
+            cards = []
             return
         }
-        let recipe = PhotoLook.recipe(species: species, analysis: look, name: "")
+        var base = PhotoLook.recipe(species: species, analysis: look, name: "")
+        let breed = BreedLook.best(source.labels)
+        if let breed { base = BreedLook.apply(breed.parts, to: base) }
         if mode == .lookAlike {
-            made = Made(recipe: recipe, pixel: nil)
-            failure = nil
-        } else if let pixel = PhotoPixelizer.pixelate(source.image, species: species, eyes: source.eyes) {
-            made = Made(recipe: recipe, pixel: pixel)
-            failure = nil
-        } else {
-            made = nil
-            failure = "This photo cannot be pixelated: try the look-alike."
+            cards = (0..<3).map { Made(recipe: Self.variant(base, round * 3 + $0, breed: breed != nil), pixel: nil) }
+            return
         }
-        epoch = Date()
+        working = true
+        let image = source.image, pose = source.pose, kind = species
+        let options = PixelizeOptions.variants(round: round)
+        Task {
+            let pets = await Task.detached(priority: .userInitiated) {
+                options.compactMap { ChibiPixelizer.pixelate(image, species: kind, pose: pose, options: $0) }
+            }.value
+            guard mine == generation else { return }
+            working = false
+            cards = pets.map { Made(recipe: base, pixel: $0) }
+            if cards.isEmpty { failure = "This photo cannot be pixelated: try the look-alike." }
+        }
     }
 
-    private func save(makeMine: Bool) {
+    /// Look-alike variants: other eyes, cheeks and mouths (the breed's face stays).
+    static func variant(_ r: PetRecipe, _ k: Int, breed: Bool) -> PetRecipe {
+        guard k > 0 else { return r }
+        var v = r
+        let eyes: [PetEyes] = [.sparkle, .big, .dot, .oval]
+        v.eyes = eyes[((eyes.firstIndex(of: r.eyes) ?? 0) + k) % eyes.count]
+        if r.cheeks != .jowls {
+            let cheeks: [PetCheeks] = [.blush, .round, .heart, .none]
+            v.cheeks = cheeks[((cheeks.firstIndex(of: r.cheeks) ?? 0) + k / 2) % cheeks.count]
+        }
+        if !breed {
+            let mouths: [PetMouth] = [.cat, .smile, .tiny, .wide]
+            v.mouth = mouths[((mouths.firstIndex(of: r.mouth) ?? 0) + k / 3) % mouths.count]
+        }
+        return v
+    }
+
+    private func save() {
         guard let made else { return }
         var recipe = made.recipe
         recipe.name = cleanName
@@ -415,10 +632,10 @@ struct PhotoPetView: View {
     }
 }
 
-/// The preview's frames, drawn once per pet and animation.
+/// The cards' frames, drawn once per pet and animation.
 @MainActor
 final class PhotoPreviewCache {
-    private var last: (key: Key, value: Drawn)?
+    private var drawn: [Key: Drawn] = [:]
 
     struct Drawn {
         var art: PetArtwork
@@ -427,21 +644,23 @@ final class PhotoPreviewCache {
         var fps: Int
     }
 
-    private struct Key: Equatable {
-        var made: PhotoPetView.Made
+    private struct Key: Hashable {
+        var recipe: PetRecipe
+        var pixel: PixelPet?
         var kind: PetAnimationKind
     }
 
     func clip(_ made: PhotoPetView.Made, _ kind: PetAnimationKind) -> Drawn {
-        let key = Key(made: made, kind: kind)
-        if let last, last.key == key { return last.value }
+        let key = Key(recipe: made.recipe, pixel: made.pixel, kind: kind)
+        if let hit = drawn[key] { return hit }
         let art = made.pixel.flatMap { $0.sprite == nil ? nil : PixelPetRig.artwork($0) }
             ?? PetRig.artwork(made.recipe, kinds: [kind])
         let clip = art.clip(kind)
-        let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: .pixelKawaii,
-                                           roles: art.roles)
-        let value = Drawn(art: art, body: drawn.body, face: drawn.face, fps: clip.fps)
-        last = (key, value)
+        let images = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: .pixelKawaii,
+                                            roles: art.roles)
+        let value = Drawn(art: art, body: images.body, face: images.face, fps: clip.fps)
+        if drawn.count > 24 { drawn.removeAll() }
+        drawn[key] = value
         return value
     }
 }

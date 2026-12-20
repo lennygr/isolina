@@ -14,8 +14,9 @@ public enum PixelPetRig {
 
     /// `slow` (the Live Activity): the lively clips at 2 fps, 4 of their frames.
     public static func artwork(_ pet: PixelPet, fast: Bool = true, slow: Bool = false) -> PetArtwork {
-        guard let base = pet.sprite else { return PetArtwork(palette: [], frameSize: frameSize, clips: [:]) }
+        guard let drawing = pet.sprite else { return PetArtwork(palette: [], frameSize: frameSize, clips: [:]) }
         let fx = Effects(first: UInt8(pet.colors.count + 1))
+        let base = dressed(drawing, pet, fx: fx, face: true)
         let rig = Rig(base: base, pet: pet, fx: fx)
         var clips: [PetAnimationKind: PetAnimationClip] = [:]
         let face = rig.face
@@ -91,6 +92,73 @@ public enum PixelPetRig {
                 if w > 1 { sprite[eye.x + 1, low] = heart }
             }
         }
+    }
+
+    /// The pet's accessories drawn on `sprite` (`face`: the drawing at rest,
+    /// where the eyes are known, so glasses and scarf too).
+    static func dressed(_ sprite: PixelSprite, _ pet: PixelPet, fx: Effects, face: Bool) -> PixelSprite {
+        guard let worn = pet.accessories, !worn.isEmpty, let box = sprite.opaqueBounds else { return sprite }
+        var s = sprite
+        let w = pet.eyeWidth, h = pet.eyeHeight
+        let cx = face && !pet.eyes.isEmpty
+            ? (pet.eyes.map(\.x).reduce(0, +) / pet.eyes.count) + w / 2 : box.x + box.width / 2
+        var top = box.y
+        for y in box.y..<(box.y + box.height) where s[cx, y] != 0 {
+            top = y
+            break
+        }
+        let colours: [Character: UInt8] = ["p": fx.heart, "y": fx.spark, "b": fx.zzz, "o": fx.food,
+                                           "s": fx.foodShade, "k": PixelPet.outline]
+        func stamp(_ rows: [String], _ x0: Int, _ y0: Int) {
+            for (dy, row) in rows.enumerated() {
+                for (dx, ch) in row.enumerated() {
+                    if let c = colours[ch] { s[x0 + dx, y0 + dy] = c }
+                }
+            }
+        }
+        for accessory in worn {
+            switch accessory {
+            case .bow:
+                stamp(["pp.pp", "ppspp", "pp.pp"], min(cx + 3, 27), max(0, top - 1))
+            case .cap:
+                stamp(["...bbbbb...", "..bbbbbbb..", "sssssssssss"], cx - 5, max(0, top - 2))
+            case .crown:
+                stamp(["y.y.y", "yyyyy", "yoyoy"], cx - 2, max(0, top - 2))
+            case .heartGlasses where face:
+                for eye in pet.eyes {
+                    for x in (eye.x - 1)...(eye.x + w) {
+                        s[x, eye.y - 1] = fx.heart
+                        s[x, eye.y + h] = fx.heart
+                    }
+                    for y in eye.y..<(eye.y + h) {
+                        s[eye.x - 1, y] = fx.heart
+                        s[eye.x + w, y] = fx.heart
+                    }
+                }
+                let sorted = pet.eyes.sorted { $0.x < $1.x }
+                if sorted.count == 2 {
+                    for x in (sorted[0].x + w + 1)..<max(sorted[0].x + w + 1, sorted[1].x - 1) {
+                        s[x, sorted[0].y] = fx.heart
+                    }
+                }
+            case .scarf where face:
+                let y0 = (pet.eyes.map(\.y).max() ?? box.y + 6) + h + 4
+                var right = 0
+                for x in 0..<s.width where s[x, y0] != 0 {
+                    right = x
+                    if s[x, y0] != PixelPet.outline { s[x, y0] = fx.food }
+                    if s[x, y0 + 1] != 0, s[x, y0 + 1] != PixelPet.outline { s[x, y0 + 1] = fx.foodShade }
+                }
+                if right > 2 {
+                    s[right - 2, y0 + 2] = fx.food
+                    s[right - 2, y0 + 3] = fx.food
+                    s[right - 3, y0 + 2] = fx.foodShade
+                }
+            default:
+                break
+            }
+        }
+        return s
     }
 
     struct Effects {
@@ -214,6 +282,14 @@ public enum PixelPetRig {
             case .blink:
                 return [base, base, base, base, with(.closed)]
             case .sleep:
+                // A real photo lying down, when added.
+                if let lying = pet.pose("sleep").map({ PixelPetRig.dressed($0, pet, fx: fx, face: false) }) {
+                    let box = lying.opaqueBounds ?? self.box
+                    var a = lying, b = squashed(lying, 1)
+                    zed(&a, box.x + box.width - 1, box.y - 3, big: false)
+                    zed(&b, box.x + box.width, box.y - 5, big: true)
+                    return [a, b]
+                }
                 var a = with(.closed), b = with(.closed, squashed(base, 1))
                 zed(&a, right - 1, top - 3, big: false)
                 zed(&b, right, top - 5, big: true)
@@ -233,8 +309,19 @@ public enum PixelPetRig {
         func lively(_ kind: PetAnimationKind) -> [PixelSprite]? {
             switch kind {
             case .run:
+                // A real photo from the side, when added: it trots with a bob.
+                if let side = pet.pose("run").map({ PixelPetRig.dressed($0, pet, fx: fx, face: false) }) {
+                    let box = side.opaqueBounds ?? self.box
+                    return (0..<8).map { i in
+                        var s = shifted(side, dx: i % 4 < 2 ? 0 : 1, dy: i % 2 == 0 ? 0 : -1)
+                        if i % 2 == 1 { stamp(&s, ["xx"], box.x - 3, box.y + box.height * 3 / 5, fx.zzz) }
+                        return s
+                    }
+                }
+                // From the drawing at rest: leaning into the run, hopping.
                 return (0..<8).map { i in
-                    var s = shifted(with(.open), dx: i % 4 < 2 ? 0 : 1, dy: i % 2 == 0 ? 0 : -1)
+                    var s = shifted(swayed(with(.open), i % 2 == 0 ? 1 : 0), dx: i % 4 < 2 ? 0 : 1,
+                                    dy: i % 2 == 0 ? 0 : -1)
                     if i % 2 == 1 { stamp(&s, ["xx"], box.x - 3, waist, fx.zzz) }
                     return s
                 }

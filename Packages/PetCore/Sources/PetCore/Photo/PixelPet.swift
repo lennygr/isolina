@@ -18,9 +18,28 @@ public struct PixelPet: Codable, Hashable, Sendable {
     public var eyeWidth: Int
     public var eyeHeight: Int { eyeWidth > 1 ? 3 : 2 }
 
+    /// Real poses from more photos ("Improve the poses"): "run" (from the
+    /// side) and "sleep" (lying down), in the same format as `data`. Without
+    /// them `PixelPetRig` makes every pose from the drawing at rest.
+    public var poses: [String: Data]? = nil
+    /// Worn things added in "Touch up" (bow, cap, crown, heart glasses,
+    /// scarf), drawn by `PixelPetRig` in its effect colours.
+    public var accessories: [PetAccessory]? = nil
+
     public init(species: PetSpecies, colors: [UInt32], sprite: PixelSprite, eyes: [PixelPoint], eyeWidth: Int) {
         self.species = species
         self.colors = colors
+        data = Self.encode(sprite)
+        self.eyes = eyes
+        self.eyeWidth = eyeWidth
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case species = "s", colors = "c", data = "d", eyes = "e", eyeWidth = "w", poses = "p", accessories = "a"
+    }
+
+    /// Run-length encoded (0) or two indices per byte (1), whichever is shorter.
+    static func encode(_ sprite: PixelSprite) -> Data {
         let pixels = sprite.pixels
         let rle = SpriteCodec.rle(pixels)
         var packed: [UInt8] = []
@@ -28,13 +47,18 @@ public struct PixelPet: Codable, Hashable, Sendable {
             let low: UInt8 = i + 1 < pixels.count ? pixels[i + 1] & 0x0F : 0
             packed.append(pixels[i] << 4 | low)
         }
-        data = rle.count <= packed.count ? Data([0] + rle) : Data([1] + packed)
-        self.eyes = eyes
-        self.eyeWidth = eyeWidth
+        return rle.count <= packed.count ? Data([0] + rle) : Data([1] + packed)
     }
 
-    enum CodingKeys: String, CodingKey {
-        case species = "s", colors = "c", data = "d", eyes = "e", eyeWidth = "w"
+    /// A real pose ("run", "sleep"), if one was added.
+    public func pose(_ name: String) -> PixelSprite? {
+        poses?[name].flatMap { decode($0) }
+    }
+
+    public mutating func setPose(_ name: String, _ sprite: PixelSprite?) {
+        var all = poses ?? [:]
+        all[name] = sprite.map(Self.encode)
+        poses = all.isEmpty ? nil : all
     }
 
     /// Palette indices of the roles.
@@ -52,7 +76,9 @@ public struct PixelPet: Codable, Hashable, Sendable {
     }
 
     /// The drawing at rest, or nil if the data is damaged.
-    public var sprite: PixelSprite? {
+    public var sprite: PixelSprite? { decode(data) }
+
+    func decode(_ data: Data) -> PixelSprite? {
         let size = PixelPetRig.frameSize
         let count = size.width * size.height
         let bytes = [UInt8](data.dropFirst())

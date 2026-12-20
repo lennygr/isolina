@@ -260,13 +260,19 @@ final class PetActivityController {
 
     private func makeState(animation: PetAnimationKind, epoch: Date) -> PetActivityAttributes.ContentState {
         let pet = activePet
-        return PetActivityAttributes.ContentState(
+        var state = PetActivityAttributes.ContentState(
             animation: animation, mode: AppSettings.current.mode, epoch: epoch.flooredToSecond,
             pet: PetPayload(id: pet.id, name: pet.name, style: pet.style,
                             // The name already travels once: not again inside the recipe.
                             recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe },
                             // Pets from a photo: their drawing (a few hundred bytes).
                             pixel: pet.pixel))
+        // The extra poses ("Improve the poses") only while the state stays
+        // well under the 4 KB of a Live Activity: else the island makes them.
+        if state.pet?.pixel?.poses != nil, ((try? JSONEncoder().encode(state))?.count ?? 0) > 3_800 {
+            state.pet?.pixel?.poses = nil
+        }
+        return state
     }
 
     private func makeAttributes(pet: PetLibrary.Entry, settings: AppSettings, startedAt: Date) -> PetActivityAttributes {

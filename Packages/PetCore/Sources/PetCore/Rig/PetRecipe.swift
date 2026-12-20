@@ -101,10 +101,14 @@ public struct PetColors: Codable, Hashable, Sendable {
 
 public enum PetBody: String, Codable, CaseIterable, Hashable, Sendable {
     case round, chubby, slim, egg, ghost, blob
+    /// Long and low (dachshund, corgi, basset).
+    case long
 }
 
 public enum PetEars: String, Codable, CaseIterable, Hashable, Sendable {
     case none, cat, fox, bunny, bear, mouse, puppy, unicorn, dragon, frog
+    /// Long hanging ears (basset, beagle, spaniel, dachshund).
+    case lop
 }
 
 public enum PetTail: String, Codable, CaseIterable, Hashable, Sendable {
@@ -117,6 +121,8 @@ public enum PetEyes: String, Codable, CaseIterable, Hashable, Sendable {
 
 public enum PetCheeks: String, Codable, CaseIterable, Hashable, Sendable {
     case none, blush, round, heart
+    /// Droopy cheeks (bulldog, pug, saint bernard).
+    case jowls
 }
 
 public enum PetMouth: String, Codable, CaseIterable, Hashable, Sendable {
