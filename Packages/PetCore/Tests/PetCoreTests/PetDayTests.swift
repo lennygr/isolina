@@ -167,7 +167,8 @@ struct PetDayTests {
             if activity.prop != nil {
                 #expect(after != before, "\(activity) shows its \(String(describing: activity.prop))")
             }
-            #expect(dressed.palette.count == art.palette.count + DayDressing.order.count)
+            // Nothing to draw: the artwork as it was.
+            #expect(dressed.palette.count == art.palette.count + (activity.prop == nil ? 0 : DayDressing.order.count))
         }
     }
 

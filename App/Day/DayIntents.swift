@@ -2,10 +2,15 @@ import AppIntents
 import Foundation
 import PetCore
 
-/// The activities of "the pet's day" in Shortcuts.
-extension DayActivity: @retroactive AppEnum {
-    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Activity"
-    public static let caseDisplayRepresentations: [DayActivity: DisplayRepresentation] = [
+/// The activities of "the pet's day" in Shortcuts. AppIntents reads only
+/// enums of the app itself (not of PetCore): a copy with the same names.
+enum PetActivityChoice: String, AppEnum {
+    case idle, sleeping, wakingUp, breakfast, working, studying, reading, walking, running, workout, cycling, swimming, sunbathing, shopping, lunch, snack, nap, cooking, dinner, aperitif, relaxing, driving, train, plane, party, yoga, gaming, charging, lowBattery, powerSaving, dancing, gardening, picnic
+
+    var activity: DayActivity { DayActivity(rawValue: rawValue) ?? .idle }
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Activity"
+    static let caseDisplayRepresentations: [PetActivityChoice: DisplayRepresentation] = [
         .idle: "Purring softly",
         .sleeping: "Sweet dreams",
         .wakingUp: "Waking up",
@@ -49,11 +54,11 @@ struct SetPetActivityIntent: LiveActivityIntent {
     static let description: IntentDescription? = IntentDescription("Your pet does this for an hour, then goes back to automatic.")
 
     @Parameter(title: "Activity")
-    var activity: DayActivity
+    var activity: PetActivityChoice
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        DayController.shared.choose(activity)
+        DayController.shared.choose(activity.activity)
         await PetActivityController.shared.dayChanged()
         return .result()
     }

@@ -147,7 +147,7 @@ public enum ChibiPixelizer {
         let kawaii = centers.map(\.kawaii)
         let fur = kawaii[0]
         let dark = fur.l < 0.55
-        let outline = Oklab(l: max(0.2, min(0.36, fur.l * 0.42)), chroma: min(0.08, fur.chroma * 0.9 + 0.015),
+        let outline = Oklab(l: max(0.27, min(0.36, fur.l * 0.42)), chroma: min(0.08, fur.chroma * 0.9 + 0.015),
                             hue: fur.chroma < 0.025 ? 320 : fur.hue).rgba.rgb
         let eyeColor = realEyeColor(image, pose?.eyes ?? []) ?? (dark ? 0xFFDB7A : 0x3A2A4C)
         let colors = [outline] + kawaii.map(\.rgba.rgb) + [eyeColor, 0xFFFFFF, 0xFF8FB1]
