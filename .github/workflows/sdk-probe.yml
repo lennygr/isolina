@@ -316,6 +316,13 @@ jobs:
             grep -rnE "startMonitoringVisits|stopMonitoringVisits" "$H/CoreLocation.framework/Headers" | sed "s#.*/Headers/##" | head
             echo "== NSMotionUsageDescription anywhere in the SDK or Xcode =="
             grep -rlE "NSMotionUsageDescription" "$SDK/System/Library/Frameworks/CoreMotion.framework" "$(xcode-select -p)/../PlugIns" "$(xcode-select -p)/../SharedFrameworks" 2>/dev/null | head -5
+            echo "== HealthKit 5c details =="
+            grep -nE "workoutType|categoryTypeForIdentifier" "$H/HealthKit.framework/Headers/HKObjectType.h" | head -6
+            grep -nE "initWithSampleType|updateHandler|HKObserverQueryCompletionHandler" "$H/HealthKit.framework/Headers/HKObserverQuery.h" | head -6
+            grep -nE "@property.*workoutActivityType|@property.*(startDate|endDate)" "$H/HealthKit.framework/Headers/HKWorkout.h" "$H/HealthKit.framework/Headers/HKSample.h" | head -6
+            grep -nE "@property.*value" "$H/HealthKit.framework/Headers/HKCategorySample.h" | head -3
+            grep -nE "executeQuery|stopQuery|authorizationStatusForType" "$H/HealthKit.framework/Headers/HKHealthStore.h" | head -5
+            grep -rnE "healthkit" "$(xcode-select -p)/../SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/XCBSpecifications.ideplugin/Contents/Resources/CoreBuildSystem.xcspec" 2>/dev/null | head -5
           } > "$OUT/phase5b.txt" 2>&1
           cat "$OUT/phase5b.txt"
       - name: Upload
