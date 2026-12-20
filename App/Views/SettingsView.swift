@@ -167,8 +167,8 @@ struct SettingsView: View {
                 Task { await controller.applySettings() }
             }
             .onChange(of: notesSignature) { _, _ in
-                let pet = pet, settings = AppSettings.current
-                Task { await PetNotes.reschedule(pet: pet, settings: settings) }
+                let entry = pet, settings = AppSettings.current
+                Task { await PetNotes.reschedule(pet: entry, settings: settings) }
             }
         }
     }

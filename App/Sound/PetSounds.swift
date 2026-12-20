@@ -44,7 +44,7 @@ enum PetSounds {
 }
 
 /// Sound files for what plays with the app closed: notifications and Live
-/// Activity alerts can only play files, from `Library/Sounds`. CAF IMA4 at
+/// Activity alerts can only play files, from `Library/Sounds`. CAF µLaw at
 /// 16 kHz, a few KB each, named after the voice: a new voice writes new ones.
 enum PetSoundFiles {
     static var folder: URL {
