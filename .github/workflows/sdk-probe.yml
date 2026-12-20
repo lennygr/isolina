@@ -312,6 +312,10 @@ jobs:
             grep -nE "func enableBackgroundDelivery|func requestAuthorization\(toShare|struct HKSampleQueryDescriptor|func result\(for|struct HKWorkoutActivityType|var workoutActivityType|static func workoutType" "$OUT/HealthKit.swiftinterface" | head -20
             echo "== Info.plist keys (all frameworks) =="
             grep -rhoE "NS(Motion|LocationAlwaysAndWhenInUse|LocationAlwaysUsage|HealthShare|HealthUpdate)UsageDescription|com\.apple\.developer\.healthkit[a-z.-]*" "$H/CoreMotion.framework" "$H/CoreLocation.framework" "$H/HealthKit.framework" 2>/dev/null | sort -u
+            echo "== Visits (any CoreLocation header) =="
+            grep -rnE "startMonitoringVisits|stopMonitoringVisits" "$H/CoreLocation.framework/Headers" | sed "s#.*/Headers/##" | head
+            echo "== NSMotionUsageDescription anywhere in the SDK or Xcode =="
+            grep -rlE "NSMotionUsageDescription" "$SDK/System/Library/Frameworks/CoreMotion.framework" "$(xcode-select -p)/../PlugIns" "$(xcode-select -p)/../SharedFrameworks" 2>/dev/null | head -5
           } > "$OUT/phase5b.txt" 2>&1
           cat "$OUT/phase5b.txt"
       - name: Upload
