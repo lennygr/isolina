@@ -1,3 +1,5 @@
 "CFBundleDisplayName" = "Isolina";
 "NSCameraUsageDescription" = "To take a photo of your pet and turn it into a little pixel pet. The photo stays on this iPhone.";
 "NSLocationWhenInUseUsageDescription" = "For the weather around you (umbrella, sunglasses, scarf): only an approximate position, used and not kept.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "So that your pet notices when you arrive home, at work, at the gym or at the seaside, also with the app closed. Isolina keeps only the places you mark, never where you have been.";
+"NSMotionUsageDescription" = "So that your pet walks, runs, cycles or drives when you do. The data stays on this iPhone.";

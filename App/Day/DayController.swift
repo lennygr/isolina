@@ -27,6 +27,7 @@ final class DayController {
         var weatherAt: Date?
         var birthday: DateComponents?
         var chargingSince: Date?
+        var places: [DayPlace]?
     }
 
     private(set) var decision = DayDecision(activity: .idle, reason: .idle, until: nil, wear: [])
@@ -34,6 +35,8 @@ final class DayController {
     private var saved = Saved()
     @ObservationIgnored private var observing = false
     @ObservationIgnored private let location = DayLocation()
+    @ObservationIgnored private let whereNow = DayWhere()
+    @ObservationIgnored private let motion = DayMotion()
     private static let key = "day.state"
 
     var options: DayOptions {
@@ -42,6 +45,7 @@ final class DayController {
             let weatherOn = newValue.weather && !saved.options.weather
             saved.options = newValue
             save()
+            startSensors()
             refresh()
             if weatherOn { Task { await updateWeather(force: true) } }
         }
@@ -67,6 +71,45 @@ final class DayController {
             saved = loaded
         }
         decision = PetDayEngine.decide(input(at: Date()))
+        whereNow.onChange = { DayController.shared.refresh() }
+        motion.onChange = { DayController.shared.refresh() }
+        // Launched by iOS for a place (region, visit): the manager must exist.
+        if Self.isActive { startSensors() }
+    }
+
+    /// "My places".
+    var places: [DayPlace] {
+        get { saved.places ?? [] }
+        set {
+            saved.places = newValue
+            save()
+            startSensors()
+        }
+    }
+
+    var placesStatus: CLAuthorizationStatus { whereNow.status }
+    var motionAllowed: Bool { DayMotion.status != .denied && DayMotion.status != .restricted }
+    var motionAvailable: Bool { DayMotion.isAvailable }
+
+    /// Places and Motion follow their switches (permissions asked only here).
+    func startSensors() {
+        if saved.options.places { whereNow.start(saved.places ?? []) } else { whereNow.stop() }
+        if saved.options.motion, foreground { motion.start() } else { motion.stop() }
+    }
+
+    /// App open: live motion. In the background iOS stops it anyway.
+    @ObservationIgnored private var foreground = false
+
+    func appBecameActive() {
+        foreground = true
+        startSensors()
+        refresh()
+    }
+
+    func appWentToBackground() {
+        foreground = false
+        motion.stop()
+        scheduleBackgroundRefresh()
     }
 
     // MARK: Actions
@@ -110,6 +153,8 @@ final class DayController {
     /// Woken in the background (app refresh): weather, decision, island, next wake-up.
     func backgroundRefresh() async {
         await updateWeather(force: false)
+        if saved.options.motion { await motion.recent() }
+        whereNow.check()
         refresh(force: true)
         scheduleBackgroundRefresh()
     }
@@ -171,6 +216,9 @@ final class DayController {
         s.powerSaving = ProcessInfo.processInfo.isLowPowerModeEnabled
         s.headphones = outputs.contains { [AVAudioSession.Port.headphones, .bluetoothA2DP].contains($0) }
         s.carPlay = outputs.contains(.carAudio)
+        s.place = saved.options.places ? whereNow.place : nil
+        s.placeActivity = saved.options.places ? whereNow.placeActivity : nil
+        s.motion = saved.options.motion ? motion.current : nil
         if s.charging != signals.charging { learnFromCharging(started: s.charging) }
         signals = s
     }

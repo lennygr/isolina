@@ -207,4 +207,24 @@ struct PetDayPlacesTests {
         #expect(DayMotionSample(walking: true, confidence: 0).motion == nil)
         #expect(DayMotionSample(stationary: true, confidence: 2).motion == nil)
     }
+
+    @Test func placesAndMotionInTheEngine() {
+        let at10 = PetDayTests.date(14, 10, 0)
+        func with(_ s: DaySignals) -> DayDecision {
+            PetDayTests.decide(at10) {
+                $0.options.places = true
+                $0.options.motion = true
+                $0.signals = s
+            }
+        }
+        #expect(with(DaySignals(place: .beach)).activity == .swimming)
+        #expect(with(DaySignals(place: .beach)).reason == .place(.beach))
+        #expect(with(DaySignals(place: .home)).reason == .routine)
+        var mine = DaySignals(place: .custom)
+        mine.placeActivity = .gardening
+        #expect(with(mine).activity == .gardening)
+        #expect(with(DaySignals(motion: .running, place: .work)).activity == .running)
+        // Off: ignored.
+        #expect(PetDayTests.decide(at10) { $0.signals = DaySignals(motion: .running) }.reason == .routine)
+    }
 }

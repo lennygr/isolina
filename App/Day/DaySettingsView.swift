@@ -22,8 +22,20 @@ struct DaySettingsView: View {
                 Text("Phone reactions: charging it eats, low battery it is tired, Low Power Mode it sleeps with a mask, headphones it dances, CarPlay it drives. Weather: an approximate position goes to Open-Meteo, nothing is kept.")
             }
             Section {
-                Toggle("Places", isOn: .constant(false)).disabled(true)
-                Toggle("Motion", isOn: .constant(false)).disabled(true)
+                Toggle("Places", isOn: toggle(\.places))
+                    .accessibilityIdentifier("day.places")
+                NavigationLink {
+                    PlacesView()
+                } label: {
+                    Text("My places")
+                }
+                Toggle("Motion", isOn: toggle(\.motion))
+                    .disabled(!day.motionAvailable)
+                    .accessibilityIdentifier("day.motion")
+            } footer: {
+                Text("Places: at home, at work, at the gym, at the seaside… the pet does what you do there. It needs Location \"Always\": with \"While using the app\" it works only while Isolina is open. Motion: walking it goes for a stroll, running it runs, by bike it cycles, by car it drives; live with the app open, from the last minutes when iOS wakes the app. Everything stays on the iPhone.")
+            }
+            Section {
                 Toggle("Focus", isOn: .constant(false)).disabled(true)
                 Toggle("Workouts", isOn: .constant(false)).disabled(true)
             } header: {
@@ -50,6 +62,7 @@ struct DaySettingsView: View {
             }
             Section {
                 LabeledContent("Location") { Text(locationText) }
+                LabeledContent("Motion") { Text(day.motionAllowed ? LocalizedStringKey("Allowed or not asked yet") : LocalizedStringKey("Denied")) }
                 if let w = day.weather {
                     LabeledContent("Weather") {
                         Text(verbatim: "\(Int(w.temperature.rounded())) °C")
@@ -70,7 +83,7 @@ struct DaySettingsView: View {
     }
 
     private var locationText: LocalizedStringKey {
-        switch day.locationStatus {
+        switch day.options.places ? day.placesStatus : day.locationStatus {
         case .authorizedAlways: "Always"
         case .authorizedWhenInUse: "While using the app"
         case .denied, .restricted: "Not allowed"

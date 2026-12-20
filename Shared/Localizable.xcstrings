@@ -51,6 +51,16 @@
         }
       }
     },
+    "A larger radius notices the place sooner but less precisely (iOS works best from 100–200 m).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un raggio più grande riconosce il luogo prima ma con meno precisione (iOS funziona meglio da 100–200 m)."
+          }
+        }
+      }
+    },
     "A photo of your pet": {
       "localizations": {
         "it": {
@@ -121,12 +131,42 @@
         }
       }
     },
+    "Add a place": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un luogo"
+          }
+        }
+      }
+    },
+    "Address or place": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo o luogo"
+          }
+        }
+      }
+    },
     "After 8 hours": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Dopo 8 ore"
+          }
+        }
+      }
+    },
+    "Airport": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aeroporto"
           }
         }
       }
@@ -147,6 +187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tutto il pet nell'inquadratura"
+          }
+        }
+      }
+    },
+    "Allowed or not asked yet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consentito o non ancora chiesto"
           }
         }
       }
@@ -257,6 +307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo App Group"
+          }
+        }
+      }
+    },
+    "Arriving at one of these places, the pet changes within a few minutes, also with the app closed. Elsewhere it guesses from the map (beach, shops, restaurants…). Isolina keeps no history of where you have been.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando arrivi in uno di questi luoghi il pet cambia entro pochi minuti, anche ad app chiusa. Altrove indovina dalla mappa (spiaggia, negozi, ristoranti…). Isolina non conserva la cronologia dei tuoi spostamenti."
           }
         }
       }
@@ -457,6 +517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coniglietto"
+          }
+        }
+      }
+    },
+    "Café": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bar"
           }
         }
       }
@@ -831,6 +901,16 @@
         }
       }
     },
+    "Denied": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negato"
+          }
+        }
+      }
+    },
     "Diagnostics": {
       "localizations": {
         "it": {
@@ -1131,6 +1211,16 @@
         }
       }
     },
+    "Follows the routine": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segue la routine"
+          }
+        }
+      }
+    },
     "Fonts and animation": {
       "localizations": {
         "it": {
@@ -1251,6 +1341,16 @@
         }
       }
     },
+    "Gym": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palestra"
+          }
+        }
+      }
+    },
     "Hamster": {
       "localizations": {
         "it": {
@@ -1347,6 +1447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ciao! Sono %@"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa"
           }
         }
       }
@@ -1527,6 +1637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservata solo su questo iPhone."
+          }
+        }
+      }
+    },
+    "Kind": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
           }
         }
       }
@@ -1961,6 +2081,26 @@
         }
       }
     },
+    "My own place": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mio luogo"
+          }
+        }
+      }
+    },
+    "My places": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I miei luoghi"
+          }
+        }
+      }
+    },
     "My routine": {
       "localizations": {
         "it": {
@@ -2037,6 +2177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avanti"
+          }
+        }
+      }
+    },
+    "Nightlife": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locali notturni"
           }
         }
       }
@@ -2271,6 +2421,16 @@
         }
       }
     },
+    "Park": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parco"
+          }
+        }
+      }
+    },
     "Partying": {
       "localizations": {
         "it": {
@@ -2421,6 +2581,16 @@
         }
       }
     },
+    "Places: at home, at work, at the gym, at the seaside… the pet does what you do there. It needs Location \"Always\": with \"While using the app\" it works only while Isolina is open. Motion: walking it goes for a stroll, running it runs, by bike it cycles, by car it drives; live with the app open, from the last minutes when iOS wakes the app. Everything stays on the iPhone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luoghi: a casa, al lavoro, in palestra, al mare… il pet fa quello che fai tu lì. Serve Posizione \"Sempre\": con \"Mentre usi l'app\" funziona solo ad app aperta. Movimento: se cammini va a spasso, se corri corre, in bici pedala, in auto guida; in tempo reale ad app aperta, dagli ultimi minuti quando iOS risveglia l'app. Tutto resta sull'iPhone."
+          }
+        }
+      }
+    },
     "Plain": {
       "localizations": {
         "it": {
@@ -2521,6 +2691,16 @@
         }
       }
     },
+    "Radius": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggio"
+          }
+        }
+      }
+    },
     "Reading": {
       "localizations": {
         "it": {
@@ -2597,6 +2777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rinomina"
+          }
+        }
+      }
+    },
+    "Restaurant": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ristorante"
           }
         }
       }
@@ -2691,12 +2881,32 @@
         }
       }
     },
+    "School": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scuola"
+          }
+        }
+      }
+    },
     "Screen": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Schermo"
+          }
+        }
+      }
+    },
+    "Seaside": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mare"
           }
         }
       }
@@ -2757,6 +2967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fa shopping"
+          }
+        }
+      }
+    },
+    "Shops": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negozi"
           }
         }
       }
@@ -2967,6 +3187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ricomincia da capo"
+          }
+        }
+      }
+    },
+    "Station": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stazione"
           }
         }
       }
@@ -3197,6 +3427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
+          }
+        }
+      }
+    },
+    "The pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pet"
           }
         }
       }
@@ -3587,6 +3827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ad app chiusa il pet cambia attività da solo negli orari principali della giornata (Live Activity programmate in anticipo) e quando iOS risveglia l'app. Per orari precisi usa l'app Comandi: Automazione › Ora del giorno › \"Imposta l'attività del pet\" o \"Pet in automatico\"."
+          }
+        }
+      }
+    },
+    "Work": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lavoro"
           }
         }
       }
