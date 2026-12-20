@@ -199,13 +199,11 @@ struct HomeView: View {
     private func select(_ kind: PetAnimationKind) {
         animation = kind
         epoch = Date()
-        PetSounds.play(PetSoundCue.cue(for: kind), for: pet, text: PetText.caption(kind))
         Task { await controller.setAnimation(kind) }
     }
 
     private func cuddle() {
         taps += 1
-        PetSounds.cuddle(taps, pet: pet)
         let symbols = ["heart.fill", "sparkle", "heart.fill"]
         let spark = HeartSpark(x: CGFloat.random(in: -70...70), symbol: symbols[taps % symbols.count])
         hearts.append(spark)

@@ -307,7 +307,7 @@ final class PetActivityController {
             next.epoch = at.flooredToSecond
             let alert = AlertConfiguration(title: LocalizedStringResource("\(petName) is back!"),
                                            body: LocalizedStringResource("Fresh from a nap, back in the island."),
-                                           sound: PetSoundFiles.alertSound(pet: activePet, settings: settings))
+                                           sound: .named("isolina-plin.wav"))
             do {
                 _ = try ActivityService.schedule(attributes: attributes, state: next, at: at, alert: alert)
                 defaults.set(at, forKey: Key.successorAt)

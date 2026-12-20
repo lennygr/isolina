@@ -20,6 +20,7 @@ struct IsolinaApp: App {
         // refused a file, the error says why.
         LaunchFontReport.before = PulseFonts.checks + PulseFonts.fastChecks
         LaunchFontReport.registrations = PulseFonts.registerBundled(in: .main)
+        LegacySoundCleanup.runOnce()
     }
 
     var body: some Scene {
@@ -41,9 +42,6 @@ struct IsolinaApp: App {
                         }
                     }
                     await controller.appBecameActive()
-                    // The pet's notes: new random moments at every launch.
-                    await PetNotes.reschedule(pet: library.entryOrDefault(id: AppSettings.current.petID),
-                                              settings: AppSettings.current)
                 }
             }
         }
