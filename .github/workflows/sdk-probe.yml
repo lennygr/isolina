@@ -2,7 +2,8 @@ name: SDK probe
 
 # Dumps the public API surface of the Apple SDKs on the runner (ActivityKit,
 # WidgetKit, SwiftUI, AppIntents, ImagePlayground, Vision, AVFAudio,
-# UserNotifications) so that the code
+# UserNotifications, CoreLocation, MapKit, CoreMotion, HealthKit,
+# BackgroundTasks) so that the code
 # is written against the real SDK, not against memory.
 on:
   workflow_dispatch:
@@ -231,6 +232,57 @@ jobs:
             done
           } > "$OUT/audio2.txt" 2>&1
           cat "$OUT/audio2.txt"
+      - name: Phase 5 and photo pets (location, motion, health, focus, Vision labels)
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          for fw in CoreLocation MapKit HealthKit BackgroundTasks UIKit Foundation; do
+            f=$(find "$SDK/System/Library/Frameworks/$fw.framework" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" 2>/dev/null | head -1)
+            [ -n "$f" ] && cp "$f" "$OUT/$fw.swiftinterface"
+          done
+          H="$SDK/System/Library/Frameworks"
+          {
+            echo "== CoreLocation swift =="
+            grep -nE "class CLMonitor|struct CLMonitor|CircularGeographicCondition|struct CLLocationUpdate|liveUpdates|CLBackgroundActivitySession|CLServiceSession|func requestMonitor|events|add\(_ condition|func remove\(" "$OUT/CoreLocation.swiftinterface" | head -60
+            echo "== CoreLocation headers =="
+            grep -nE "startMonitoringVisits|didVisit|CLVisit|requestAlwaysAuthorization|requestWhenInUseAuthorization|allowsBackgroundLocationUpdates|startMonitoringSignificantLocationChanges|authorizationStatus|kCLAuthorizationStatusAuthorizedAlways|accuracyAuthorization|reducedAccuracy|CLLocationManagerDelegate" "$H/CoreLocation.framework/Headers/CLLocationManager.h" "$H/CoreLocation.framework/Headers/CLVisit.h" "$H/CoreLocation.framework/Headers/CLLocationManagerDelegate.h" | head -50
+            echo "== MapKit =="
+            grep -nE "MKPointOfInterestCategory[A-Z][a-zA-Z]+ |pointOfInterestCategory|MKLocalPointsOfInterestRequest|initWithCenterCoordinate:\(CLLocationCoordinate2D\)coordinate radius|pointOfInterestFilter|MKPointOfInterestFilter|initIncludingCategories" "$H/MapKit.framework/Headers/MKPointOfInterestCategory.h" "$H/MapKit.framework/Headers/MKLocalPointsOfInterestRequest.h" "$H/MapKit.framework/Headers/MKMapItem.h" "$H/MapKit.framework/Headers/MKPointOfInterestFilter.h" | head -90
+            grep -nE "class MKReverseGeocodingRequest|class MKGeocodingRequest|class MKLocalSearch|func start\(|var mapItems|MKLocalSearchCompleter|resultTypes|struct MKAddress|class MKAddress" "$OUT/MapKit.swiftinterface" "$H/MapKit.framework/Headers/MKLocalSearch.h" "$H/MapKit.framework/Headers/MKLocalSearchCompleter.h" 2>/dev/null | head -40
+            echo "== CoreMotion =="
+            grep -nE "CMMotionActivityManager|isActivityAvailable|authorizationStatus|queryActivityStartingFromDate|startActivityUpdatesToQueue|stopActivityUpdates|@property.*(stationary|walking|running|automotive|cycling|unknown)|CMMotionActivityConfidence" "$H/CoreMotion.framework/Headers/CMMotionActivityManager.h" "$H/CoreMotion.framework/Headers/CMMotionActivity.h" | head -30
+            echo "== HealthKit =="
+            grep -nE "enableBackgroundDeliveryForType|HKUpdateFrequency(Immediate|Hourly)|isHealthDataAvailable|requestAuthorizationToShareTypes|HKObserverQuery|initWithSampleType|HKCategoryTypeIdentifierSleepAnalysis|HKCategoryValueSleepAnalysis[A-Za-z]+ |HKWorkoutActivityType(Running|Walking|Cycling|Swimming|TraditionalStrengthTraining|FunctionalStrengthTraining|Yoga|HighIntensityIntervalTraining|Dance) " "$H/HealthKit.framework/Headers/HKHealthStore.h" "$H/HealthKit.framework/Headers/HKObserverQuery.h" "$H/HealthKit.framework/Headers/HKTypeIdentifiers.h" "$H/HealthKit.framework/Headers/HKCategoryValues.h" "$H/HealthKit.framework/Headers/HKWorkout.h" "$H/HealthKit.framework/Headers/HKWorkoutActivityType.h" 2>/dev/null | head -60
+            grep -nE "enableBackgroundDelivery|func requestAuthorization\(toShare|struct HKSampleQueryDescriptor|struct HKAnchoredObjectQueryDescriptor|HKQueryDescriptor" "$OUT/HealthKit.swiftinterface" | head -20
+            echo "== BackgroundTasks =="
+            grep -nE "BGAppRefreshTaskRequest|registerForTaskWithIdentifier|submitTaskRequest|earliestBeginDate|setTaskCompletedWithSuccess|expirationHandler" "$H/BackgroundTasks.framework/Headers/"*.h | head -20
+            echo "== AppIntents focus filter =="
+            grep -nE "protocol SetFocusFilterIntent|FocusFilterAppContext|var appContext|suggestedFocusFilters|static var current|public struct FocusFilterSuggestionContext|protocol AppShortcutsProvider|protocol AppIntent |func perform\(\) async throws" "$OUT/AppIntents.swiftinterface" | head -30
+            echo "== ActivityKit start date / end =="
+            grep -nE "start: Foundation.Date|startDate|func end\(|dismissalPolicy|ActivityUIDismissalPolicy|static var activities|pushType|activityState" "$OUT/ActivityKit.swiftinterface" | head -30
+            echo "== UIKit battery / Foundation low power =="
+            grep -nE "batteryMonitoringEnabled|batteryState|batteryLevel|UIDeviceBatteryStateDidChangeNotification|UIDeviceBatteryLevelDidChangeNotification" "$H/UIKit.framework/Headers/UIDevice.h" | head
+            grep -nE "lowPowerModeEnabled|NSProcessInfoPowerStateDidChangeNotification" "$H/Foundation.framework/Headers/NSProcessInfo.h" | head
+            echo "== AVAudioSession route (headphones, CarPlay) =="
+            grep -nE "currentRoute|AVAudioSessionRouteChangeNotification|AVAudioSessionPort(Headphones|BluetoothA2DP|BluetoothHFP|BluetoothLE|CarAudio|AirPlay) " "$H/AVFAudio.framework/Headers/AVAudioSession.h" "$H/AVFAudio.framework/Headers/AVAudioSessionTypes.h" "$H/AVFAudio.framework/Headers/AVAudioSessionRoute.h" | head -20
+            echo "== Vision classify / human pose =="
+            grep -nE "struct ClassifyImageRequest|supportedIdentifiers|struct DetectHumanBodyPoseRequest|struct HumanBodyPoseObservation|enum JointName|case (nose|neck|leftEye|rightEye|leftEar|rightEar|root|leftHip|rightHip|leftShoulder|rightShoulder|leftEarBottom|leftEarTop|tailTop|tailBottom|leftFrontPaw|leftBackPaw)\b|struct ClassificationObservation|var instanceIndex|allInstances|instanceMask|func generateMask|func generateMaskedImage|func generateScaledMaskForImage" "$OUT/Vision.swiftinterface" | head -70
+            echo "== Info.plist keys =="
+            grep -rhoE "NS(LocationAlwaysAndWhenInUse|LocationWhenInUse|Motion|HealthShare|HealthUpdate)UsageDescription" "$H/CoreLocation.framework/Headers" "$H/CoreMotion.framework/Headers" "$H/HealthKit.framework/Headers" 2>/dev/null | sort -u
+          } > "$OUT/phase5.txt" 2>&1
+          cat "$OUT/phase5.txt"
+          # The labels VNClassifyImageRequest knows (macOS: same taxonomy as iOS), for dog and cat breeds.
+          cat > /tmp/labels.swift <<'SWIFT'
+          import Vision
+          let request = VNClassifyImageRequest()
+          let ids = (try? request.supportedIdentifiers()) ?? []
+          print("count \(ids.count)")
+          print(ids.joined(separator: "\n"))
+          SWIFT
+          sed -i '' 's/^          //' /tmp/labels.swift
+          swift /tmp/labels.swift > "$OUT/vision-labels.txt" 2>&1 || true
+          head -3 "$OUT/vision-labels.txt"
+          wc -l "$OUT/vision-labels.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
