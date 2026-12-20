@@ -1,7 +1,8 @@
 name: SDK probe
 
 # Dumps the public API surface of the Apple SDKs on the runner (ActivityKit,
-# WidgetKit, SwiftUI, AppIntents, ImagePlayground, Vision) so that the code
+# WidgetKit, SwiftUI, AppIntents, ImagePlayground, Vision, AVFAudio,
+# UserNotifications) so that the code
 # is written against the real SDK, not against memory.
 on:
   workflow_dispatch:
@@ -170,6 +171,47 @@ jobs:
             grep -nE "CIKMeans|kMeans|areaAverage|CIAreaAverage|func render\\(|createCGImage" "$OUT/CoreImage.swiftinterface" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIFilterBuiltins.h" "$SDK/System/Library/Frameworks/CoreImage.framework/Headers/CIContext.h" 2>/dev/null | head -30
           } > "$OUT/memory.txt" 2>&1
           cat "$OUT/memory.txt"
+      - name: Audio and notification headers
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          AV="$SDK/System/Library/Frameworks/AVFAudio.framework/Headers"
+          UN="$SDK/System/Library/Frameworks/UserNotifications.framework/Headers"
+          for fw in AVFAudio UserNotifications; do
+            f=$(find "$SDK/System/Library/Frameworks/$fw.framework" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" 2>/dev/null | head -1)
+            [ -n "$f" ] && cp "$f" "$OUT/$fw.swiftinterface"
+          done
+          {
+            echo "== AVAudioSourceNode.h =="
+            cat "$AV/AVAudioSourceNode.h"
+            echo "== AVAudioEngine.h =="
+            grep -nE "attachNode:|connect:\(AVAudioNode \*\)node1 to:\(AVAudioNode \*\)node2 format:|mainMixerNode|startAndReturnError|- \(void\)pause|- \(void\)stop|isRunning|AVAudioEngineConfigurationChangeNotification|- \(void\)prepare" "$AV/AVAudioEngine.h"
+            echo "== AVAudioMixing / mixer =="
+            grep -nE "outputVolume|float volume" "$AV/AVAudioMixerNode.h" "$AV/AVAudioMixing.h"
+            echo "== AVAudioFormat =="
+            grep -nE "initStandardFormatWithSampleRate:\(double\)sampleRate channels" "$AV/AVAudioFormat.h"
+            echo "== AVAudioSession =="
+            grep -nE "AVAudioSessionCategoryAmbient|AVAudioSessionModeDefault|setCategory:\(AVAudioSessionCategory\)category mode:|setActive:\(BOOL\)active withOptions|AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation|AVAudioSessionInterruptionNotification" "$AV/AVAudioSession.h" "$AV/AVAudioSessionTypes.h" | head -30
+            grep -nE -B8 "AVAudioSessionCategoryAmbient " "$AV/AVAudioSessionTypes.h" | head -30
+            echo "== AVFAudio swiftinterface =="
+            grep -nE "setCategory|AVAudioSourceNode|renderBlock" "$OUT/AVFAudio.swiftinterface" | head -20
+            f=$(find "$SDK/System/Library/Frameworks/CoreAudioTypes.framework" -name "arm64e-apple-ios.swiftinterface" | head -1)
+            grep -nE "struct UnsafeMutableAudioBufferListPointer|public init\(_ |unsafeMutablePointer" "$f" | head -8
+            echo "== UNNotificationSound.h =="
+            cat "$UN/UNNotificationSound.h"
+            echo "== UNUserNotificationCenter.h =="
+            grep -nE "currentNotificationCenter|requestAuthorizationWithOptions|getNotificationSettingsWithCompletionHandler|addNotificationRequest|removePendingNotificationRequestsWithIdentifiers|getPendingNotificationRequestsWithCompletionHandler|UNAuthorizationOption(Sound|Alert) " "$UN/UNUserNotificationCenter.h"
+            echo "== UNNotificationTrigger.h =="
+            grep -nE "UNCalendarNotificationTrigger|triggerWithDateMatchingComponents|UNTimeIntervalNotificationTrigger" "$UN/UNNotificationTrigger.h"
+            echo "== UNNotificationContent.h / Request =="
+            grep -nE "@property.*sound|threadIdentifier|UNMutableNotificationContent :" "$UN/UNNotificationContent.h" | head -12
+            grep -nE "requestWithIdentifier" "$UN/UNNotificationRequest.h"
+            echo "== afconvert / afinfo =="
+            which afconvert afinfo
+            afconvert -hf 2>&1 | grep -iE "'caff'|'m4af'|'WAVE'" | head -10
+            afconvert -hf 2>&1 | grep -A2 -E "^'caff'" | head -6
+          } > "$OUT/audio.txt" 2>&1
+          cat "$OUT/audio.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
