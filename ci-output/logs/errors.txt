@@ -1,0 +1,29 @@
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+} (error = Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedDescription=Simulator device failed to launch com.leonardo.isolina., NSUnderlyingError=0x75e9e01bc0 {Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={NSLocalizedDescription=Application launch for 'com.leonardo.isolina' did not return a process handle nor launch error.}}})
+/Users/runner/work/isolina/isolina/Tests/IsolinaUITests/IslandScreenshotTests.swift:306: error: -[IsolinaUITests.IslandScreenshotTests testBudgetAchille] : Failed to get launch progress for <XCUIApplicationImpl: 0x109e56900 com.leonardo.isolina at /Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Build/Products/Release-iphonesimulator/Isolina.app>: Simulator device failed to launch com.leonardo.isolina. No such process. (Underlying Error: Application launch for 'com.leonardo.isolina' did not return a process handle nor launch error. No such process)
+2026-12-20 19:17:30.895 xcodebuild[8343:34674]  iOSSimulator: 📱<DVTiPhoneSimulator (0x7a1de25600), iPhone 18 Pro Max, unknown class, 27.2 (24B8117), 8032D466-0CD8-413E-84DF-4E303703E126> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126)" UserInfo={NSLocalizedDescription=DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126), NSUnderlyingError=0x7a1b516e20 {Error Domain=DTServiceHubClient Code=2 "Connection to Simulator service hub (11457) interrupted. Simulator service hub IS still alive." UserInfo={NSLocalizedDescription=Connection to Simulator service hub (11457) interrupted. Simulator service hub IS still alive.}}})
+2026-12-20 19:33:14.109 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:33:59.323 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:35:24.680 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:36:29.636 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:37:33.715 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:38:07.966 xcodebuild[13578:45922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:41:41.945 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:41:52.950 xcodebuild[39282:114185] [MT] IDELaunchReport: 58607a58f2912b40:58607a58f2912d80:Launching Isolina Finished with error: Simulator device failed to launch com.leonardo.isolina.
+2026-12-20 19:41:52.954 xcodebuild[39282:114185] [MT] IDELaunchReport: 58607a58f2912b40:58607a58f2912b40: Finished with error: Simulator device failed to launch com.leonardo.isolina.
+2026-12-20 19:41:56.798 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:42:16.428 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:43:17.814 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:43:36.693 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:44:41.679 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:44:58.681 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:45:59.909 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:46:16.465 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:47:27.837 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:47:44.118 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:48:47.674 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 19:49:09.381 xcodebuild[39282:114185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetAchille]' failed (20.049 seconds).
+Test Suite 'IslandScreenshotTests' failed at 2026-12-20 19:50:08.383.
+Test Suite 'IsolinaUITests.xctest' failed at 2026-12-20 19:50:08.384.
+Test Suite 'Selected tests' failed at 2026-12-20 19:50:08.384.

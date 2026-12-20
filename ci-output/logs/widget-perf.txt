@@ -1,0 +1,60 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-20 19:33:53.668 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=7.8 footprintMB=9.2 peakMB=9.2 pet=nuvola
+2026-12-20 19:33:53.682 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=10.2 peakMB=10.2 shared pet=nuvola
+2026-12-20 19:33:55.048 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=15.2 peakMB=17.7 shared pet=nuvola
+2026-12-20 19:33:55.049 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=15.2 peakMB=17.7 shared pet=nuvola
+2026-12-20 19:33:55.264 Df IsolinaWidgets[27139:143d8] [com.leonardo.isolina.widgets:perf] after footprintMB=15.3 peakMB=17.7
+2026-12-20 19:34:05.927 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=1.7 footprintMB=15.0 peakMB=17.7 pet=nuvola
+2026-12-20 19:34:05.933 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=15.0 peakMB=17.7 shared pet=nuvola
+2026-12-20 19:34:08.039 Df IsolinaWidgets[27139:14399] [com.leonardo.isolina.widgets:perf] after footprintMB=15.4 peakMB=17.7
+2026-12-20 19:34:09.253 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=15.3 peakMB=17.7 shared pet=nuvola
+2026-12-20 19:34:09.258 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=15.3 peakMB=17.7 shared pet=nuvola
+2026-12-20 19:34:10.818 Df IsolinaWidgets[27139:14399] [com.leonardo.isolina.widgets:perf] after footprintMB=15.4 peakMB=17.7
+2026-12-20 19:35:33.556 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=1.5 footprintMB=18.8 peakMB=18.8 pet=nuvola
+2026-12-20 19:35:33.563 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.8 peakMB=18.8 shared pet=nuvola
+2026-12-20 19:35:35.299 Df IsolinaWidgets[27139:160cf] [com.leonardo.isolina.widgets:perf] after footprintMB=20.1 peakMB=20.1
+2026-12-20 19:35:36.603 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.7 peakMB=21.6 shared pet=nuvola
+2026-12-20 19:35:36.604 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.7 peakMB=21.6 shared pet=nuvola
+2026-12-20 19:35:38.149 Df IsolinaWidgets[27139:143d8] [com.leonardo.isolina.widgets:perf] after footprintMB=18.8 peakMB=21.6
+2026-12-20 19:36:06.455 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=claySticker fps=1 frames=10 unique=4 ms=10.3 footprintMB=18.8 peakMB=21.6 pet=scintilla
+2026-12-20 19:36:06.469 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=claySticker fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.8 peakMB=21.6 shared pet=scintilla
+2026-12-20 19:36:08.014 Df IsolinaWidgets[27139:143a2] [com.leonardo.isolina.widgets:perf] after footprintMB=19.0 peakMB=21.6
+2026-12-20 19:36:39.988 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=claySticker fps=1 frames=10 unique=4 ms=3.4 footprintMB=19.7 peakMB=21.6 pet=scintilla
+2026-12-20 19:36:39.990 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=claySticker fps=1 frames=10 unique=4 ms=0.0 footprintMB=19.2 peakMB=21.6 shared pet=scintilla
+2026-12-20 19:36:41.606 Df IsolinaWidgets[27139:160cf] [com.leonardo.isolina.widgets:perf] after footprintMB=20.3 peakMB=21.6
+2026-12-20 19:36:43.235 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=claySticker fps=1 frames=10 unique=4 ms=0.0 footprintMB=19.1 peakMB=22.0 shared pet=scintilla
+2026-12-20 19:36:43.236 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=claySticker fps=1 frames=10 unique=4 ms=0.0 footprintMB=19.1 peakMB=22.0 shared pet=scintilla
+2026-12-20 19:36:44.838 Df IsolinaWidgets[27139:160cf] [com.leonardo.isolina.widgets:perf] after footprintMB=19.3 peakMB=22.0
+2026-12-20 19:37:16.916 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=2 unique=2 ms=2.2 footprintMB=19.0 peakMB=22.0 pet=custom-22ec8acd
+2026-12-20 19:37:16.923 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=2 unique=2 ms=0.0 footprintMB=18.5 peakMB=22.0 shared pet=custom-22ec8acd
+2026-12-20 19:38:19.096 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=2.4 footprintMB=18.6 peakMB=22.0 pet=scintilla
+2026-12-20 19:38:19.098 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.7 peakMB=22.0 shared pet=scintilla
+2026-12-20 19:38:19.112 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.9 peakMB=22.0
+2026-12-20 19:38:21.698 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=sleep style=pixelKawaii fps=1 frames=5 unique=5 ms=2.0 footprintMB=18.8 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:21.699 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=sleep style=pixelKawaii fps=1 frames=5 unique=5 ms=0.0 footprintMB=18.8 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:24.100 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=run style=pixelKawaii fps=2 frames=4 unique=4 ms=19.4 footprintMB=18.6 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:24.102 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=run style=pixelKawaii fps=2 frames=4 unique=4 ms=0.0 footprintMB=18.6 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:24.114 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.7 peakMB=22.1
+2026-12-20 19:38:27.841 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=softPastel fps=1 frames=10 unique=4 ms=1.6 footprintMB=18.9 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:27.842 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=softPastel fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.9 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:29.505 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.9 peakMB=22.1
+2026-12-20 19:38:29.971 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=sleep style=softPastel fps=1 frames=5 unique=5 ms=2.6 footprintMB=19.1 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:29.972 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=sleep style=softPastel fps=1 frames=5 unique=5 ms=0.0 footprintMB=18.9 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:32.164 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=run style=softPastel fps=2 frames=4 unique=4 ms=2.6 footprintMB=18.9 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:32.166 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=run style=softPastel fps=2 frames=4 unique=4 ms=0.0 footprintMB=18.6 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:32.171 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.6 peakMB=22.1
+2026-12-20 19:38:34.977 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=claySticker fps=1 frames=10 unique=4 ms=1.9 footprintMB=18.8 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:34.977 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=claySticker fps=1 frames=10 unique=4 ms=0.0 footprintMB=18.8 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:37.456 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=sleep style=claySticker fps=1 frames=5 unique=5 ms=10.7 footprintMB=19.0 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:37.457 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=sleep style=claySticker fps=1 frames=5 unique=5 ms=0.0 footprintMB=18.8 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:37.466 Df IsolinaWidgets[27139:175c5] [com.leonardo.isolina.widgets:perf] after footprintMB=18.9 peakMB=22.1
+2026-12-20 19:38:40.173 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=run style=claySticker fps=2 frames=4 unique=4 ms=5.4 footprintMB=18.8 peakMB=22.1 pet=scintilla
+2026-12-20 19:38:40.181 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=run style=claySticker fps=2 frames=4 unique=4 ms=0.0 footprintMB=18.6 peakMB=22.1 shared pet=scintilla
+2026-12-20 19:38:41.840 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.8 peakMB=22.1
+2026-12-20 19:38:42.916 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=idle style=pixelKawaii fps=1 frames=2 unique=2 ms=0.3 footprintMB=18.6 peakMB=22.1 pet=photo-sample
+2026-12-20 19:38:42.917 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=idle style=pixelKawaii fps=1 frames=2 unique=2 ms=0.0 footprintMB=18.6 peakMB=22.1 shared pet=photo-sample
+2026-12-20 19:38:44.617 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=18.8 peakMB=22.1
+2026-12-20 19:38:46.584 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=lock clip=run style=pixelKawaii fps=2 frames=4 unique=4 ms=1.1 footprintMB=18.6 peakMB=22.1 pet=photo-sample
+2026-12-20 19:38:46.585 Df IsolinaWidgets[27139:1436e] [com.leonardo.isolina.widgets:perf] render slot=island clip=run style=pixelKawaii fps=2 frames=4 unique=4 ms=0.0 footprintMB=18.6 peakMB=22.1 shared pet=photo-sample
+2026-12-20 19:38:49.214 Df IsolinaWidgets[27139:175c4] [com.leonardo.isolina.widgets:perf] after footprintMB=19.3 peakMB=22.1
