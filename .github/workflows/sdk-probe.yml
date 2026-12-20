@@ -212,6 +212,25 @@ jobs:
             afconvert -hf 2>&1 | grep -A2 -E "^'caff'" | head -6
           } > "$OUT/audio.txt" 2>&1
           cat "$OUT/audio.txt"
+      - name: Audio Swift names
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          AV="$SDK/System/Library/Frameworks/AVFAudio.framework/Headers"
+          {
+            echo "== setCategory / setActive / sharedInstance =="
+            grep -rnE "setCategory|setActive:\(BOOL\)active error|\(AVAudioSession ?\*\)sharedInstance" "$AV" | head -20
+            echo "== Category / Mode typedefs =="
+            grep -rnE "typedef NSString ?\* ?AVAudioSession(Category|Mode)\b" "$AV" | head -6
+            echo "== Swift interfaces =="
+            for sym in "struct UnsafeMutableAudioBufferListPointer" "struct OSAllocatedUnfairLock" "struct Mutex"; do
+              grep -rlE "$sym" "$SDK/usr/lib/swift" "$SDK/System/Library/Frameworks" --include="*.swiftinterface" 2>/dev/null | head -2 | while read -r f; do
+                echo "-- $sym in ${f#$SDK/}"
+                grep -nE "$sym|public init\(_ abl|public var count|public subscript|func withLock(IfAvailable)?\b|func withLockIfAvailable|public init\(initialState|public init\(uncheckedState" "$f" | head -14
+              done
+            done
+          } > "$OUT/audio2.txt" 2>&1
+          cat "$OUT/audio2.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
