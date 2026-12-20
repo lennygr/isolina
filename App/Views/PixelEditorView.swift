@@ -1,4 +1,5 @@
 import PetCore
+import PetCoreUI
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -106,11 +107,7 @@ struct PixelEditorView: View {
                             colorIndex = index
                             erasing = false
                         } label: {
-                            Circle()
-                                .fill(color(pet.colors[i - 1]))
-                                .frame(width: 32, height: 32)
-                                .overlay(Circle().stroke(index == colorIndex && !erasing ? Theme.rose : Color.white,
-                                                         lineWidth: 3))
+                            swatch(pet.colors[i - 1], on: index == colorIndex && !erasing)
                         }
                         .accessibilityLabel(Text("Colour \(i)"))
                         .accessibilityAddTraits(index == colorIndex ? .isSelected : [])
@@ -127,6 +124,14 @@ struct PixelEditorView: View {
                     .foregroundStyle(Theme.plum)
             }
         }
+    }
+
+    private func swatch(_ rgb: UInt32, on: Bool) -> some View {
+        let ring: Color = on ? Theme.rose : Color.white
+        return Circle()
+            .fill(color(rgb))
+            .frame(width: 32, height: 32)
+            .overlay(Circle().stroke(ring, lineWidth: 3))
     }
 
     private func color(_ rgb: UInt32) -> Color {

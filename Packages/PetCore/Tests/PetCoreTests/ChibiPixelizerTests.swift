@@ -7,7 +7,7 @@ import Testing
 struct ChibiPixelizerTests {
     static let tabby = PhotoPetTests.tabby
     /// The synthetic tabby's eyes (head centred at 150, 100).
-    static let pose = PhotoPose(eyes: [PhotoPoint(x: 125, y: 95), PhotoPoint(x: 175, y: 95)])
+    static let pose = PhotoPose(eyes: [PhotoPoint(x: 125, y: 95), PhotoPoint(x: 175, y: 95)])!
 
     @Test(arguments: PixelizeOptions.variants(round: 0) + PixelizeOptions.variants(round: 1))
     func cleanDrawing(options: PixelizeOptions) throws {
