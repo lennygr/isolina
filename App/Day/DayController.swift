@@ -282,8 +282,8 @@ final class DayController {
         guard !observing else { return }
         observing = true
         UIDevice.current.isBatteryMonitoringEnabled = true
-        // Never interrupts the music it listens for.
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        // Ambient always mixes: it never interrupts the music it listens for.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
         let center = NotificationCenter.default
         let names: [Notification.Name] = [UIDevice.batteryStateDidChangeNotification,
                                           UIDevice.batteryLevelDidChangeNotification,
