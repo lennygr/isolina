@@ -146,7 +146,7 @@ struct IslandStrollTests {
                     #expect(pose.center.y > min(from.y, to.y) - 1e-6 && pose.center.y < max(from.y, to.y) + 1e-6)
                 case .act(let act, let at, _):
                     #expect(act != .hop && pose.center == at)
-                case .hidden, .peek:
+                case .hidden, .peek, .rest:
                     break
                 }
             }

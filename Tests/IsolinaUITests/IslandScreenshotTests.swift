@@ -296,6 +296,24 @@ final class IslandScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    /// CPU of the Home with the courtyard pet ("In all the app"): the app logs
+    /// its use every 5 s (`uiTestCpuLog`), the workflow collects it.
+    @MainActor
+    func testCourtyardCpu() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "YES", "-settings.walkMode", "app",
+                                      "-uiTestCpuLog", "YES", "-settings.autoRestart", "NO"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        pause(10)
+        shot("61-courtyard-1")
+        pause(12)
+        shot("61-courtyard-2")
+        pause(10)
+        app.terminate()
+    }
+
     /// Widget cost: the app cycles a rig pet through the styles and some clips
     /// (`uiTestPerfSweep`) while the island shows it; the widget logs drawing
     /// time and memory, collected by the workflow (`log show`).

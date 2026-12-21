@@ -6,6 +6,7 @@ import PetCoreUI
 struct RootView: View {
     @State private var showOnboarding = !UserDefaults.standard.bool(forKey: AppSettings.Key.onboardingDone)
     @AppStorage(AppSettings.Key.walk) private var walk = true
+    @AppStorage(AppSettings.Key.walkMode) private var walkMode = WalkMode.app.rawValue
     @AppStorage(AppSettings.Key.islandOutline) private var outline = false
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
     @Environment(PetLibraryStore.self) private var store
@@ -23,7 +24,8 @@ struct RootView: View {
         .environment(\.petLivePreview, true)
         .overlay {
             if (walk || outline) && !showOnboarding {
-                IslandWalkOverlay(pet: store.entryOrDefault(id: petID), walks: walk, outline: outline)
+                IslandWalkOverlay(pet: store.entryOrDefault(id: petID), mode: WalkMode.current(walk: walk, mode: walkMode),
+                                  outline: outline)
             }
         }
         // The status bar would sit right where the pet walks.

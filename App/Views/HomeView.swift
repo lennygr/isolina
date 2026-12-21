@@ -68,6 +68,7 @@ struct HomeView: View {
                 .padding(.top, walk ? 34 : 0)
             }
             .scrollIndicators(.hidden)
+            .courtyardScrolling()
             .background(CandyBackground())
         }
         .onAppear {

@@ -35,6 +35,8 @@ public struct IslandStroll: Sendable {
         public var upsideDown: Bool
         public var phase: Phase
         public var visible: Bool { phase != .hidden }
+        /// Less than 1 crossing the middle of the screen (the courtyard).
+        public var opacity: Double = 1
     }
 
     /// The island, in window points.
@@ -70,7 +72,7 @@ public struct IslandStroll: Sendable {
 
     // MARK: - Geometry
 
-    var belowY: CGFloat { island.maxY + Self.belowGap + size / 2 }
+    public var belowY: CGFloat { island.maxY + Self.belowGap + size / 2 }
 
     /// Below the island: `f` = 0 at its left end, 1 at its right end.
     func below(_ f: Double) -> CGPoint {
@@ -128,6 +130,8 @@ public struct IslandStroll: Sendable {
             case jump(from: CGPoint, to: CGPoint, out: Bool)
             case walk([CGPoint])
             case act(Act, at: CGPoint, facingLeft: Bool)
+            /// A pause in the courtyard, in a pose of its own (the day's activity).
+            case rest(PetAnimationKind, at: CGPoint, facingLeft: Bool)
         }
 
         var duration: Double
@@ -241,6 +245,9 @@ public struct IslandStroll: Sendable {
             if !calm { q.y -= CGFloat(abs(sin(u * .pi * 2)) * min(1, 4 * k, 4 * (1 - k))) * 2.5 }
             return Pose(center: q, kind: kind(.run, .happy), clipTime: u, facingLeft: dx < 0, upsideDown: false,
                         phase: .walking)
+        case .rest(let wanted, let at, let facingLeft):
+            return Pose(center: at, kind: kinds.contains(wanted) ? wanted : kind(.idle), clipTime: u,
+                        facingLeft: facingLeft, upsideDown: false, phase: .acting(.look))
         case .act(let act, let at, let facingLeft):
             var p = at
             if act == .hop && !calm { p.y -= CGFloat(abs(sin(u * .pi * 2))) * 8 }

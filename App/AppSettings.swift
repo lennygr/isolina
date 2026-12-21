@@ -15,6 +15,8 @@ struct AppSettings: Sendable {
         static let onboardingDone = "settings.onboardingDone"
         /// Wandering pet: it walks around the real Dynamic Island while the app is open.
         static let walk = "settings.walk"
+        /// Where it walks when on (`WalkMode`): around the island or in all the app.
+        static let walkMode = "settings.walkMode"
         /// Diagnostics: outline where the app thinks the island is.
         static let islandOutline = "diagnostics.islandOutline"
         /// UI tests (CI): a fixed wandering-pet stroll (seed).

@@ -65,6 +65,7 @@ struct PetDetailView: View {
         }
         .sheet(item: $editing) {
             PetMakerView(pet: $0)
+                .hidesCourtyard()
                 .environment(store)
                 .environment(controller)
         }

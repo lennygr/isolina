@@ -321,6 +321,16 @@
         }
       }
     },
+    "Around the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intorno all'isola"
+          }
+        }
+      }
+    },
     "Arriving at one of these places, the pet changes within a few minutes, also with the app closed. Elsewhere it guesses from the map (beach, shops, restaurants…). Isolina keeps no history of where you have been.": {
       "localizations": {
         "it": {
@@ -1567,6 +1577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nelle impostazioni"
+          }
+        }
+      }
+    },
+    "In all the app": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In tutta l'app"
           }
         }
       }
@@ -3441,6 +3461,16 @@
         }
       }
     },
+    "Switched off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spento"
+          }
+        }
+      }
+    },
     "Tail": {
       "localizations": {
         "it": {
@@ -3827,6 +3857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pet giramondo"
+          }
+        }
+      }
+    },
+    "Wandering pet: with the app open, the pet comes out of the Dynamic Island and walks around it; in all the app it now and then comes down and strolls along the edges of the screens, doing the day's activity. It never blocks a tap: cuddles are on the big pet and in the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet giramondo: con l'app aperta il pet esce dalla Dynamic Island e ci gira intorno; in tutta l'app ogni tanto scende e passeggia lungo i bordi delle schermate, facendo l'attività della giornata. Non blocca mai un tocco: le coccole sono sul pet grande e nell'isola."
           }
         }
       }

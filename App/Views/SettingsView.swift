@@ -13,6 +13,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.artChannel) private var artChannel: ArtChannel = .auto
     @AppStorage(AppSettings.Key.diagnostics) private var diagnostics = false
     @AppStorage(AppSettings.Key.walk) private var walk = true
+    @AppStorage(AppSettings.Key.walkMode) private var walkMode = WalkMode.app.rawValue
 
     private var signature: String {
         "\(mode.rawValue)|\(autoRestart)|\(quietHours)|\(wakeNotification)|\(artChannel.rawValue)|\(diagnostics)"
@@ -27,7 +28,17 @@ struct SettingsView: View {
                             Text(modeName(mode)).tag(mode)
                         }
                     }
-                    Toggle("Wandering pet", isOn: $walk)
+                    Picker("Wandering pet", selection: Binding(
+                        get: { WalkMode.current(walk: walk, mode: walkMode) },
+                        set: { mode in
+                            walk = mode != .off
+                            if mode != .off { walkMode = mode.rawValue }
+                        })) {
+                        Text("Switched off").tag(WalkMode.off)
+                        Text("Around the island").tag(WalkMode.island)
+                        Text("In all the app").tag(WalkMode.app)
+                    }
+                    .accessibilityIdentifier("settings.walkMode")
                 } header: {
                     Text("In the island")
                 } footer: {
@@ -37,7 +48,7 @@ struct SettingsView: View {
                                 .foregroundStyle(Theme.rose)
                         }
                         Text("Animated: up to two frames per second in the island and on the Lock Screen, using only public APIs. Still: one pose, saves a little battery.")
-                        Text("Wandering pet: with the app open, the pet comes out of the Dynamic Island, walks around it and plays next to it. Tap it for a heart.")
+                        Text("Wandering pet: with the app open, the pet comes out of the Dynamic Island and walks around it; in all the app it now and then comes down and strolls along the edges of the screens, doing the day's activity. It never blocks a tap: cuddles are on the big pet and in the island.")
                     }
                 }
 
