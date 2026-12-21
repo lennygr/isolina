@@ -121,6 +121,16 @@
         }
       }
     },
+    "Activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività"
+          }
+        }
+      }
+    },
     "Activity": {
       "localizations": {
         "it": {
@@ -2417,6 +2427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scimmia"
+          }
+        }
+      }
+    },
+    "Mood": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umore"
           }
         }
       }

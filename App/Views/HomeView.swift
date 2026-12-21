@@ -26,7 +26,9 @@ struct HomeView: View {
     private var dayActivity: DayActivity? {
         DayController.isActive && day.decision.reason != .idle ? day.decision.activity : nil
     }
-    private var shown: PetAnimationKind { cheering ? .happy : (dayActivity?.animation ?? animation) }
+    private var shown: PetAnimationKind {
+        cheering ? .happy : (dayActivity == nil ? animation : day.decision.animation)
+    }
     private var shownImages: (body: [CGImage], face: [CGImage]) {
         let images = cheering ? store.islandImages(pet, .happy)
             : store.dayImages(pet, dayActivity, wear: DayController.isActive ? day.decision.wear : [], kind: shown)
@@ -222,8 +224,10 @@ struct HomeView: View {
         }
     }
 
-    /// "What is Nuvola doing?": the activity and why, "Automatic" or the
-    /// choice made by hand with the time left, and every activity to choose.
+    /// "What is Nuvola doing?": the activity and why, then three rows:
+    /// "Automatic" (with its reason), "Mood" (the 11 animations) and
+    /// "Activities" (the day's ones, dancing too). A choice by hand lasts an
+    /// hour, with the time left.
     private var daySection: some View {
         let d = day.decision
         return VStack(alignment: .leading, spacing: 12) {
@@ -231,12 +235,12 @@ struct HomeView: View {
                 .font(.title3.weight(.bold))
                 .foregroundStyle(Theme.plum)
             HStack(spacing: 12) {
-                Image(systemName: DayTexts.icon(d.activity))
+                Image(systemName: d.mood == nil ? DayTexts.icon(d.activity) : "face.smiling")
                     .font(.title2)
                     .foregroundStyle(Theme.rose)
                     .frame(width: 36)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: PetText.caption(d.activity))
+                    Text(verbatim: d.mood.map { PetText.caption($0) } ?? PetText.caption(d.activity))
                         .font(.headline)
                     Text(verbatim: DayTexts.reason(d.reason))
                         .font(.subheadline)
@@ -256,18 +260,33 @@ struct HomeView: View {
             .foregroundStyle(Theme.plum)
             .padding(12)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.75)))
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    dayChoice(Text("Automatic"), icon: "wand.and.stars", on: day.manual == nil) { day.choose(nil) }
-                        .accessibilityIdentifier("day.automatic")
-                    ForEach(DayActivity.pickable, id: \.self) { a in
-                        dayChoice(Text(verbatim: PetText.caption(a)), icon: DayTexts.icon(a),
-                                  on: day.manual?.activity == a) { day.choose(a) }
-                    }
+            Button { day.choose(nil) } label: {
+                Label("Automatic", systemImage: "wand.and.stars")
+                    .font(.subheadline.weight(.bold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(Capsule().fill(day.manual == nil ? Theme.pink.opacity(0.55) : Color.white.opacity(0.6)))
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Theme.plum)
+            .accessibilityAddTraits(day.manual == nil ? .isSelected : [])
+            .accessibilityIdentifier("day.automatic")
+            choiceRow(Text("Mood")) {
+                ForEach(art.availableAnimations, id: \.self) { kind in
+                    dayChoice(Text(verbatim: PetText.animationName(kind)),
+                              frames: store.islandImages(pet, kind).body,
+                              on: day.manual?.mood == kind) { day.choose(mood: kind) }
+                        .accessibilityIdentifier("day.mood.\(kind.rawValue)")
                 }
             }
-            .scrollIndicators(.hidden)
-            .sensoryFeedback(.selection, trigger: day.manual?.activity)
+            choiceRow(Text("Activities")) {
+                ForEach(DayActivity.pickable, id: \.self) { a in
+                    dayChoice(Text(verbatim: PetText.caption(a)),
+                              frames: store.dayImages(pet, a, wear: [], kind: a.animation).body,
+                              on: day.manual?.mood == nil && day.manual?.activity == a) { day.choose(a) }
+                        .accessibilityIdentifier("day.activity.\(a.rawValue)")
+                }
+            }
             NavigationLink {
                 DiaryView(petName: pet.name)
             } label: {
@@ -277,21 +296,38 @@ struct HomeView: View {
         }
     }
 
-    private func dayChoice(_ label: Text, icon: String, on: Bool, action: @escaping () -> Void) -> some View {
+    private func choiceRow(_ title: Text, @ViewBuilder _ content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            title
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Theme.plum.opacity(0.7))
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 8) { content() }
+            }
+            .scrollIndicators(.hidden)
+            .sensoryFeedback(.selection, trigger: day.manual)
+        }
+    }
+
+    /// A choice with the pet doing it, animated (slowly, cheaply: 1 fps).
+    private func dayChoice(_ label: Text, frames: [CGImage], on: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 6) {
-                Image(systemName: icon).font(.title3)
+            VStack(spacing: 4) {
+                PetStageView(frames: frames, pixels: art.frameSize, pointsPerPixel: 1.5, epoch: epoch,
+                             framesPerSecond: 2, calm: true)
+                    .frame(width: 48, height: 48)
                 label
                     .font(.caption.weight(.bold))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
             }
             .foregroundStyle(Theme.plum)
-            .frame(width: 84, height: 74)
+            .frame(width: 84, height: 96)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(on ? Theme.pink.opacity(0.55) : Color.white.opacity(0.6)))
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 

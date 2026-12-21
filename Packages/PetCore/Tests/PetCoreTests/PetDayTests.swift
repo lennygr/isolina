@@ -66,6 +66,11 @@ struct PetDayTests {
         }
         #expect(d(all, manual: manual).activity == .yoga)
         #expect(d(all, manual: manual).until == manual.until)
+        // A mood by hand: its animation, no activity object, for an hour.
+        let mood = PetDayEngine.Manual(activity: .idle, until: noon.addingTimeInterval(3600), mood: .dance)
+        #expect(d(all, manual: mood).animation == .dance && d(all, manual: mood).reason == .manual)
+        #expect(d(all, manual: mood).activity == .idle && d(all, manual: mood).mood == .dance)
+        #expect(d(all, manual: manual).mood == nil && d(all, manual: manual).animation == .stretch)
         // The manual choice is over after 1 hour.
         let expired = PetDayEngine.Manual(activity: .yoga, until: noon.addingTimeInterval(-1))
         #expect(d(all, manual: expired).activity == .charging)

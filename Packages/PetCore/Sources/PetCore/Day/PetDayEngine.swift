@@ -18,13 +18,20 @@ public struct DayDecision: Hashable, Sendable {
     /// When it changes by itself (manual choice, routine slot); nil: when a signal changes.
     public var until: Date?
     public var wear: [DayWear]
+    /// A mood chosen by hand ("Mood": one of the 11 animations) instead of an activity.
+    public var mood: PetAnimationKind?
 
-    public init(activity: DayActivity, reason: DayReason, until: Date?, wear: [DayWear]) {
+    public init(activity: DayActivity, reason: DayReason, until: Date?, wear: [DayWear],
+                mood: PetAnimationKind? = nil) {
         self.activity = activity
         self.reason = reason
         self.until = until
         self.wear = wear
+        self.mood = mood
     }
+
+    /// The pose: the mood chosen by hand, else the activity's.
+    public var animation: PetAnimationKind { mood ?? activity.animation }
 }
 
 /// "The pet's day": what the pet does now, from the strongest reason down:
@@ -39,10 +46,13 @@ public enum PetDayEngine {
     public struct Manual: Hashable, Sendable, Codable {
         public var activity: DayActivity
         public var until: Date
+        /// One of the 11 animations chosen in "Mood" (the activity is then idle).
+        public var mood: PetAnimationKind?
 
-        public init(activity: DayActivity, until: Date) {
+        public init(activity: DayActivity, until: Date, mood: PetAnimationKind? = nil) {
             self.activity = activity
             self.until = until
+            self.mood = mood
         }
 
         public static let duration: TimeInterval = 3600
@@ -75,7 +85,9 @@ public enum PetDayEngine {
 
     public static func decide(_ input: Input) -> DayDecision {
         let (activity, reason, until) = choose(input)
-        return DayDecision(activity: activity, reason: reason, until: until, wear: wear(input, activity: activity))
+        let mood = reason == .manual ? input.manual?.mood : nil
+        return DayDecision(activity: activity, reason: reason, until: until, wear: wear(input, activity: activity),
+                           mood: mood)
     }
 
     static func choose(_ input: Input) -> (DayActivity, DayReason, Date?) {

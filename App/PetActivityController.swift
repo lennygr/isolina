@@ -417,8 +417,9 @@ final class PetActivityController {
         if DayController.isActive {
             let d = day ?? DayController.shared.decision
             if d.reason != .idle {
-                state.animation = d.activity.animation
-                state.activity = d.activity
+                state.animation = d.animation
+                // A mood chosen by hand: its own pose and caption, no object.
+                state.activity = d.mood == nil ? d.activity : nil
             }
             state.wear = d.wear.isEmpty ? nil : d.wear
         }

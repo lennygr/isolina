@@ -171,6 +171,14 @@ final class DayController {
         refresh(force: true)
     }
 
+    /// "Mood": one of the 11 animations by hand, for an hour.
+    func choose(mood: PetAnimationKind) {
+        saved.manual = PetDayEngine.Manual(activity: .idle, until: Date().addingTimeInterval(PetDayEngine.Manual.duration),
+                                           mood: mood)
+        save()
+        refresh(force: true)
+    }
+
     /// "My routine": times set by hand (nil: learned again).
     func setRoutine(weekday: DayRoutine.Times?, weekend: DayRoutine.Times?) {
         saved.learner.manualWeekday = weekday
