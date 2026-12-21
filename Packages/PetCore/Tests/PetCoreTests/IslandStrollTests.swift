@@ -98,7 +98,7 @@ struct IslandStrollTests {
                 switch segment.move {
                 case .act, .peek: #expect((2...4).contains(segment.duration))
                 case .hidden: #expect(segment.duration <= 2)
-                case .walk, .jump: break
+                case .walk, .jump, .rest: break
                 }
             }
         }

@@ -166,8 +166,9 @@ final class IslandScreenshotTests: XCTestCase {
     @MainActor
     func testHomePetAnimatesAfterSwitch() throws {
         let app = XCUIApplication()
+        // No "-settings.petID": a launch argument would win over every choice made in the app.
         app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
-                                      "-settings.petID", "nuvola", "-uiTestSamplePets", "YES"]
+                                      "-uiTestSamplePets", "YES"]
         app.launch()
         pause(3)
         dismissSystemAlerts()
@@ -201,11 +202,15 @@ final class IslandScreenshotTests: XCTestCase {
                 XCTFail("no big pet for \(name)")
                 continue
             }
-            let first = stage.screenshot().pngRepresentation
-            pause(1.3)
-            let second = stage.screenshot().pngRepresentation
+            XCTAssertTrue(app.staticTexts[name].firstMatch.waitForExistence(timeout: 3), "the Home does not show \(name)")
+            // A few looks over 3 s: a slow pose may keep one frame for a second.
+            var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+            for _ in 0..<4 {
+                pause(0.75)
+                frames.insert(stage.screenshot().pngRepresentation)
+            }
             shot("45-home-\(name)")
-            XCTAssertNotEqual(first, second, "the big pet stands still after choosing \(name)")
+            XCTAssertGreaterThan(frames.count, 1, "the big pet stands still after choosing \(name)")
         }
     }
 
