@@ -281,6 +281,16 @@
         }
       }
     },
+    "Animal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animale"
+          }
+        }
+      }
+    },
     "Animated": {
       "localizations": {
         "it": {
@@ -587,6 +597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pennello"
+          }
+        }
+      }
+    },
+    "Build": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corporatura"
           }
         }
       }
@@ -1411,6 +1431,16 @@
         }
       }
     },
+    "Floppy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendenti"
+          }
+        }
+      }
+    },
     "Fluffy": {
       "localizations": {
         "it": {
@@ -2061,6 +2091,16 @@
         }
       }
     },
+    "Large": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        }
+      }
+    },
     "Large dog": {
       "localizations": {
         "it": {
@@ -2261,6 +2301,16 @@
         }
       }
     },
+    "Long-eared": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunghe"
+          }
+        }
+      }
+    },
     "Look-alike": {
       "localizations": {
         "it": {
@@ -2417,6 +2467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Misuro…"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medio"
           }
         }
       }
@@ -3231,6 +3291,16 @@
         }
       }
     },
+    "Pointed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A punta"
+          }
+        }
+      }
+    },
     "Precise Location is off: Isolina may not tell your places apart. Turn it on in Settings.": {
       "localizations": {
         "it": {
@@ -3437,6 +3507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ristorante"
+          }
+        }
+      }
+    },
+    "Restore as it was": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina com'era"
           }
         }
       }
@@ -3747,6 +3827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snello"
+          }
+        }
+      }
+    },
+    "Small": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccolo"
           }
         }
       }
@@ -4437,6 +4527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tartaruga"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla modifica"
           }
         }
       }

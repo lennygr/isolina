@@ -79,9 +79,10 @@ public enum DayDressing {
     }
 
     /// `art` with the activity's object (on its animation) and the worn things (on every clip).
-    public static func dress(_ art: PetArtwork, activity: DayActivity?, wear: [DayWear]) -> PetArtwork {
+    public static func dress(_ art: PetArtwork, activity: DayActivity?, wear: [DayWear],
+                             accessories: [PetAccessory] = []) -> PetArtwork {
         let prop = activity?.prop
-        guard prop != nil || !wear.isEmpty else { return art }
+        guard prop != nil || !wear.isEmpty || !accessories.isEmpty else { return art }
         let first = art.palette.count
         guard first + order.count <= 256 else { return art }
         var index: [Character: UInt8] = [:]
@@ -91,7 +92,8 @@ public enum DayDressing {
         for (kind, clip) in art.clips {
             let withProp = kind == activity?.animation ? prop : nil
             let frames = clip.frames.enumerated().map { step, frame in
-                dressed(frame, prop: withProp, wear: wear, eye: art.roles.eye, index: index, step: step)
+                dressed(frame, prop: withProp, wear: wear, eye: art.roles.eye, index: index, step: step,
+                        accessories: accessories)
             }
             clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: clip.face, fps: clip.fps)
         }
@@ -100,8 +102,13 @@ public enum DayDressing {
         return out
     }
 
+    /// The accessories of a "Model + colours" pet, on every frame.
+    public static func accessorize(_ art: PetArtwork, _ accessories: [PetAccessory]) -> PetArtwork {
+        dress(art, activity: nil, wear: [], accessories: accessories)
+    }
+
     static func dressed(_ frame: PixelSprite, prop: DayProp?, wear: [DayWear], eye: Int,
-                        index: [Character: UInt8], step: Int) -> PixelSprite {
+                        index: [Character: UInt8], step: Int, accessories: [PetAccessory] = []) -> PixelSprite {
         guard let box = frame.opaqueBounds else { return frame }
         var s = frame
         let pet = frame
@@ -176,6 +183,28 @@ public enum DayDressing {
                         }
                     }
                 }
+            }
+        }
+        for item in accessories {
+            switch item {
+            case .bow: put(["pp.pp", "pprpp", "pp.pp"], min(cx + 3, w - 5), max(0, top - 1))
+            case .cap: put(["...bbbbb...", "..bbbbbbb..", "lllllllllll"], cx - 5, max(0, top - 2))
+            case .crown: put(["y.y.y", "yyyyy", "yryry"], cx - 2, max(0, top - 2))
+            case .heartGlasses:
+                if !eyes.isEmpty {
+                    for x in (eyeLeft - 1)...(eyeRight + 1) {
+                        s[x, eyeTop - 1] = index["p"]!
+                        s[x, eyeBottom + 1] = index["p"]!
+                    }
+                }
+            case .scarf:
+                let y0 = min(h - 2, eyeBottom + 5)
+                for x in 0..<w where pet[x, y0] != 0 {
+                    s[x, y0] = index["r"]!
+                    if pet[x, y0 + 1] != 0 { s[x, y0 + 1] = index["r"]! }
+                }
+            case .headphones:
+                headphones()
             }
         }
         for item in wear {
