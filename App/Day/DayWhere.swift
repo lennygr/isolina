@@ -23,17 +23,23 @@ final class DayWhere: NSObject, CLLocationManagerDelegate {
     }
 
     var status: CLAuthorizationStatus { manager.authorizationStatus }
+    var accuracy: CLAccuracyAuthorization { manager.accuracyAuthorization }
 
-    /// Turned on: asks "Always" (if not asked yet) and watches the places.
+    /// Turned on: asks "While using the app" first, then "Always" (as iOS
+    /// expects), and watches the places.
     func start(_ places: [DayPlace]) {
         self.places = places
         running = true
+        askAlways()
+        watch()
+    }
+
+    private func askAlways() {
         switch manager.authorizationStatus {
-        case .notDetermined: manager.requestAlwaysAuthorization()
+        case .notDetermined: manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse: manager.requestAlwaysAuthorization()
         default: break
         }
-        watch()
     }
 
     func stop() {
@@ -122,7 +128,12 @@ final class DayWhere: NSObject, CLLocationManagerDelegate {
     // MARK: CLLocationManagerDelegate
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        Task { @MainActor in self.watch() }
+        Task { @MainActor in
+            // Right after "While using the app": the "Always" question.
+            if self.running, self.status == .authorizedWhenInUse { self.askAlways() }
+            self.watch()
+            self.onChange?()
+        }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {

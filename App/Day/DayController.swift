@@ -93,6 +93,7 @@ final class DayController {
     }
 
     var placesStatus: CLAuthorizationStatus { whereNow.status }
+    var placesAccuracyReduced: Bool { whereNow.accuracy == .reducedAccuracy }
     var motionAllowed: Bool { DayMotion.status != .denied && DayMotion.status != .restricted }
     var motionAvailable: Bool { DayMotion.isAvailable }
 

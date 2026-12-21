@@ -1,15 +1,19 @@
 import CoreLocation
 import PetCore
 import SwiftUI
+import UIKit
 
 /// "My places": home, work, gym, school and places of one's own, found by
 /// address or name, each with a radius. Only these points stay on the phone.
 struct PlacesView: View {
     private var day: DayController { DayController.shared }
     @State private var adding = false
+    /// Permissions change in Settings: read again when the app comes back.
+    @State private var tick = 0
 
     var body: some View {
         Form {
+            permissionSection
             Section {
                 ForEach(day.places) { place in
                     NavigationLink {
@@ -40,6 +44,48 @@ struct PlacesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $adding) {
             NavigationStack { PlaceSearchView() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            tick += 1
+        }
+    }
+
+    /// "Always": why, where it stands, and the way to Settings.
+    private var permissionSection: some View {
+        let _ = tick
+        let status = day.placesStatus
+        return Section {
+            LabeledContent("Location") {
+                Text(statusText(status))
+                    .foregroundStyle(status == .authorizedAlways ? Color.green : Color.orange)
+            }
+            .accessibilityIdentifier("places.permission")
+            if status == .authorizedAlways || status == .authorizedWhenInUse, day.placesAccuracyReduced {
+                Label("Precise Location is off: Isolina may not tell your places apart. Turn it on in Settings.",
+                      systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+            }
+            if status != .authorizedAlways {
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                } label: {
+                    Label("Open Settings", systemImage: "gear")
+                }
+                .accessibilityIdentifier("places.openSettings")
+            }
+        } header: {
+            Text("Permission")
+        } footer: {
+            Text("With \"Always\", iOS wakes Isolina when you arrive at or leave one of your places, also with the app closed. With \"While using the app\", the pet changes only when you open it. In Settings: Isolina › Location › Always, and Precise Location on.")
+        }
+    }
+
+    private func statusText(_ status: CLAuthorizationStatus) -> LocalizedStringKey {
+        switch status {
+        case .authorizedAlways: "Always"
+        case .authorizedWhenInUse: "While using the app"
+        case .denied, .restricted: "Not allowed"
+        default: "Not asked yet"
         }
     }
 }

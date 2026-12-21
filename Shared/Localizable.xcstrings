@@ -2581,6 +2581,16 @@
         }
       }
     },
+    "Permission": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permesso"
+          }
+        }
+      }
+    },
     "Permissions": {
       "localizations": {
         "it": {
@@ -2737,6 +2747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gioca ai videogiochi"
+          }
+        }
+      }
+    },
+    "Precise Location is off: Isolina may not tell your places apart. Turn it on in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione esatta è spenta: Isolina potrebbe confondere i tuoi luoghi. Attivala in Impostazioni."
           }
         }
       }
@@ -3997,6 +4017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Occhiolino"
+          }
+        }
+      }
+    },
+    "With \"Always\", iOS wakes Isolina when you arrive at or leave one of your places, also with the app closed. With \"While using the app\", the pet changes only when you open it. In Settings: Isolina › Location › Always, and Precise Location on.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con «Sempre», iOS risveglia Isolina quando arrivi o lasci uno dei tuoi luoghi, anche con l'app chiusa. Con «Mentre usi l'app», il pet cambia solo quando la apri. In Impostazioni: Isolina › Posizione › Sempre, e Posizione esatta attiva."
           }
         }
       }
