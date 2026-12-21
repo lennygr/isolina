@@ -20,6 +20,7 @@ struct RootView: View {
             SettingsView(showOnboarding: $showOnboarding)
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
         }
+        .petImports()
         // In the app the island previews animate with code, not with timer masks.
         .environment(\.petLivePreview, true)
         .overlay {

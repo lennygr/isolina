@@ -64,6 +64,17 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        BackupView()
+                    } label: {
+                        Label("Backup and import", systemImage: "externaldrive.fill")
+                    }
+                    .accessibilityIdentifier("backup.settings")
+                } footer: {
+                    Text("Save your pets in a file, or bring them from another iPhone.")
+                }
+
+                Section {
                     Toggle("Comes back by itself", isOn: $autoRestart)
                     Toggle("Not at night (22–8)", isOn: $quietHours)
                         .disabled(!autoRestart)

@@ -141,6 +141,18 @@ final class DayController {
         save()
     }
 
+    /// A backup's parts (nil: kept as they are).
+    func restore(options: DayOptions?, routine: DayLearner?, places: [DayPlace]?, diary: DayDiary?) {
+        if let routine { saved.learner = routine }
+        if let diary { saved.diary = diary }
+        if let places { saved.places = places }
+        if let options { saved.options = options }
+        save()
+        guard options != nil || places != nil || routine != nil else { return }
+        if Self.isActive { startSensors() }
+        refresh()
+    }
+
     /// Health woke the app: a new workout.
     func healthChanged() async {
         await health.update()

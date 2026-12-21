@@ -20,6 +20,8 @@ struct PetDetailView: View {
     @State private var newName = ""
     /// Pets from a photo: the original, if it was kept.
     @State private var keptPhoto: CGImage?
+    /// Created pets: the `.petpack` to share.
+    @State private var packFile: URL?
 
     var body: some View {
         NavigationStack {
@@ -198,6 +200,13 @@ struct PetDetailView: View {
                         .frame(maxWidth: .infinity)
                 }
             }
+            if let packFile {
+                ShareLink(item: packFile) {
+                    Label("Export", systemImage: "square.and.arrow.up")
+                        .frame(maxWidth: .infinity)
+                }
+                .accessibilityIdentifier("detail.export")
+            }
             Button(role: .destructive) {
                 confirmDelete = true
             } label: {
@@ -207,6 +216,7 @@ struct PetDetailView: View {
         }
         .buttonStyle(.bordered)
         .font(.subheadline.weight(.bold))
+        .task(id: entry) { packFile = BackupCenter.shared.packFile(petID: entry.id) }
     }
 
     private func islandModel(_ entry: PetLibrary.Entry, art: PetArtwork) -> PetIslandModel {

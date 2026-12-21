@@ -251,12 +251,52 @@
         }
       }
     },
+    "Already here": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già presente"
+          }
+        }
+      }
+    },
+    "Already in the library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già nella libreria"
+          }
+        }
+      }
+    },
+    "Also restore": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina anche"
+          }
+        }
+      }
+    },
     "Always": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Sempre"
+          }
+        }
+      }
+    },
+    "Always included: every pet you made, favourites, styles and the active pet.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre inclusi: tutti i pet che hai creato, i preferiti, gli stili e il pet attivo."
           }
         }
       }
@@ -461,6 +501,36 @@
         }
       }
     },
+    "Backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        }
+      }
+    },
+    "Backup and import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup e importa"
+          }
+        }
+      }
+    },
+    "Backup of %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup del %@"
+          }
+        }
+      }
+    },
     "Beak": {
       "localizations": {
         "it": {
@@ -627,6 +697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bar"
+          }
+        }
+      }
+    },
+    "Can't import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile importare"
           }
         }
       }
@@ -1101,6 +1181,16 @@
         }
       }
     },
+    "Diary": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario"
+          }
+        }
+      }
+    },
     "Dogs and cats": {
       "localizations": {
         "it": {
@@ -1317,6 +1407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stimata dallo schermo"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta"
           }
         }
       }
@@ -1601,6 +1701,16 @@
         }
       }
     },
+    "Full backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup completo"
+          }
+        }
+      }
+    },
     "Fur": {
       "localizations": {
         "it": {
@@ -1871,6 +1981,26 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa"
+          }
+        }
+      }
+    },
+    "Import from Files": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa da File"
+          }
+        }
+      }
+    },
     "Improve the poses": {
       "localizations": {
         "it": {
@@ -2081,6 +2211,16 @@
         }
       }
     },
+    "Keep both": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienili entrambi"
+          }
+        }
+      }
+    },
     "Keep the original photo": {
       "localizations": {
         "it": {
@@ -2151,6 +2291,16 @@
         }
       }
     },
+    "Last backup: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo backup: %@"
+          }
+        }
+      }
+    },
     "Last opening": {
       "localizations": {
         "it": {
@@ -2177,6 +2327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imparati dalle ultime 4 settimane (all'inizio, orari standard)."
+          }
+        }
+      }
+    },
+    "Learned routine": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routine imparata"
           }
         }
       }
@@ -2961,6 +3121,16 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "it": {
@@ -3251,6 +3421,16 @@
         }
       }
     },
+    "Pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet"
+          }
+        }
+      }
+    },
     "Phone reactions": {
       "localizations": {
         "it": {
@@ -3377,6 +3557,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anteprima"
+          }
+        }
+      }
+    },
+    "Privacy: \"My places\" holds the addresses you marked (home, work…). Keep the file in a safe place and share it only with yourself.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy: \"I miei luoghi\" contiene gli indirizzi che hai segnato (casa, lavoro…). Tieni il file in un posto sicuro e condividilo solo con te stesso."
           }
         }
       }
@@ -3561,6 +3751,16 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci"
+          }
+        }
+      }
+    },
     "Restaurant": {
       "localizations": {
         "it": {
@@ -3641,12 +3841,42 @@
         }
       }
     },
+    "Save a backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un backup"
+          }
+        }
+      }
+    },
+    "Save a backup of your pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un backup dei tuoi pet"
+          }
+        }
+      }
+    },
     "Save to the library": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Salva nella libreria"
+          }
+        }
+      }
+    },
+    "Save your pets in a file, or bring them from another iPhone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva i tuoi pet in un file, o portali da un altro iPhone."
           }
         }
       }
@@ -4351,6 +4581,16 @@
         }
       }
     },
+    "The file stays where you put it: Files, iCloud Drive, AirDrop or Messages. Isolina sends nothing anywhere.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file resta dove lo metti tu: File, iCloud Drive, AirDrop o Messaggi. Isolina non invia nulla da nessuna parte."
+          }
+        }
+      }
+    },
     "The island will update the next time you open the app.": {
       "localizations": {
         "it": {
@@ -4457,6 +4697,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non c'era nessuna Live Activity: era stata chiusa e rimossa, quindi il pet era uscito dall'isola."
+          }
+        }
+      }
+    },
+    "This file can't be read.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non riesco a leggere questo file."
+          }
+        }
+      }
+    },
+    "This file comes from a newer Isolina: update the app to open it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file viene da un'Isolina più recente: aggiorna l'app per aprirlo."
+          }
+        }
+      }
+    },
+    "This file is not an Isolina pet or it is damaged.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file non è un pet di Isolina, oppure è danneggiato."
           }
         }
       }
@@ -5037,6 +5307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La giornata del tuo pet"
+          }
+        }
+      }
+    },
+    "Your pets live only on this iPhone: a backup brings them back after a reinstall or on a new phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi pet vivono solo su questo iPhone: un backup li riporta dopo una reinstallazione o su un nuovo telefono."
           }
         }
       }

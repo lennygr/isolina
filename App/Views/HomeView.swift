@@ -64,6 +64,7 @@ struct HomeView: View {
                         animationPicker
                     }
                     IslandPreviewsSection(model: previewModel)
+                    BackupReminderCard()
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 32)
