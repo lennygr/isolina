@@ -250,6 +250,42 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// "What is it doing?": Automatic, a mood and an activity (dancing), each
+    /// with the big pet moving.
+    @MainActor
+    func testDayChoices() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO", "-uiTestAutoStart", "YES",
+                                      "-uiTestDayActive", "YES", "-settings.petID", "gallery-bao"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout: 5))
+        for id in ["day.mood.sleep", "day.activity.dancing", "day.automatic"] {
+            let button = app.buttons[id].firstMatch
+            var tries = 0
+            while !(button.exists && button.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+            if !button.isHittable { app.swipeLeft() }
+            guard button.exists else {
+                XCTFail("no \(id)")
+                continue
+            }
+            button.tap()
+            pause(1)
+            shot("47-day-\(id)")
+            app.swipeDown()
+            app.swipeDown()
+            pause(1)
+            var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+            for _ in 0..<4 {
+                pause(0.6)
+                frames.insert(stage.screenshot().pngRepresentation)
+            }
+            XCTAssertGreaterThan(frames.count, 1, "the big pet stands still after \(id)")
+        }
+    }
+
     /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
     /// a photo, pixelated and as a look-alike; then it becomes the pet and the
     /// island shows it.
