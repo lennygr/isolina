@@ -17,7 +17,7 @@ enum PhotoPreviews {
             .sorted { $0.path < $1.path }
         guard !files.isEmpty else { return [] }
         var md = ["## Pet da foto: prima e dopo", "",
-                  "Foto CC0 in `Tests/Fixtures`. Da sinistra: la foto, i 3 \"Pixel dalla foto\", il \"Somigliante\".", ""]
+                  "Foto CC0 in `Tests/Fixtures`. Da sinistra: la foto, \"Modello + colori\", i 3 \"Fedele alla foto\", il \"Somigliante\".", ""]
         for file in files {
             guard let source = CGImageSourceCreateWithURL(file as CFURL, nil),
                   let photo = CGImageSourceCreateImageAtIndex(source, 0, nil) else { continue }
@@ -34,6 +34,18 @@ enum PhotoPreviews {
                 var stills: [CGImage] = pets.compactMap { pet in
                     let art = PixelPetRig.artwork(pet, fast: false)
                     return SpriteImage.cgImages([art.clip(.idle).frames[0]], palette: art.palette).first
+                }
+                var modelPoses: [CGImage] = []
+                if let animal = guesses.first?.animal,
+                   let art = PhotoModels.artwork(PhotoModels.pet(animal: animal, analysis: PhotoLook.analyze(cut.image),
+                                                                 breed: breed?.parts), fast: false) {
+                    let kinds: [PetAnimationKind] = [.idle, .sleep, .eat, .run, .wave, .love, .happy, .dance]
+                    modelPoses = kinds.compactMap { kind in
+                        let clip = art.clip(kind)
+                        let frame = clip.frames[min(1, clip.frames.count - 1)]
+                        return SpriteImage.cgImages([frame], palette: art.palette).first
+                    }
+                    if let first = modelPoses.first { stills.insert(first, at: 0) }
                 }
                 if let look = PhotoLook.analyze(cut.image) {
                     var recipe = PhotoLook.recipe(species: species, analysis: look, name: "")
@@ -57,13 +69,24 @@ enum PhotoPreviews {
                 .background(Color(white: 0.92))
                 let file = "photo_\(name)_\(suffix).png"
                 if let img = PetPreviewsTool.render(row, scale: 2) { PetPreviewsTool.writePNG(img, out, file) }
+                // "Model + colours": its poses (idle, sleep, eat, run, wave, love, happy, dance).
+                let posesFile = "photo_\(name)_\(suffix)_model.png"
+                let poses = modelPoses
+                if !poses.isEmpty, let img = PetPreviewsTool.render(HStack(spacing: 4) {
+                    ForEach(poses.indices, id: \.self) { i in
+                        PixelImageView(poses[i], size: CGSize(width: 96, height: 96)).background(Color.white)
+                    }
+                }.padding(6).background(Color(white: 0.92)), scale: 2) {
+                    PetPreviewsTool.writePNG(img, out, posesFile)
+                }
                 let warn = issues.isEmpty ? "nessun avviso" : "avvisi: " + issues.map(\.rawValue).joined(separator: ", ")
                 md += ["**\(name), \(label)**: ritaglio \(cut.how), occhi \(cut.pose == nil ? "non trovati" : "trovati"), "
                     + "razza \(breed?.label ?? "-"), \(warn)", "",
                        "Specie (prime 3): " + (guesses.isEmpty ? "non riconosciuta"
                            : guesses.map { "\($0.animal.rawValue) \($0.percent)%" }.joined(separator: ", "))
                            + expectation(name, guesses), "",
-                       "![\(name) \(label)](\(file))", ""]
+                       "![\(name) \(label)](\(file))", "",
+                       modelPoses.isEmpty ? "" : "Modello + colori, le pose: ![\(name) modello](\(posesFile))", ""]
             }
         }
         return md

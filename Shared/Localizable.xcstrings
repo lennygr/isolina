@@ -1131,6 +1131,16 @@
         }
       }
     },
+    "Ears and beak": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orecchie e becco"
+          }
+        }
+      }
+    },
     "Ears and cheeks": {
       "localizations": {
         "it": {
@@ -1247,6 +1257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Occhi in su"
+          }
+        }
+      }
+    },
+    "Faithful to the photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fedele alla foto"
           }
         }
       }
@@ -1567,6 +1587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pranza"
+          }
+        }
+      }
+    },
+    "Head and body": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testa e corpo"
           }
         }
       }
@@ -2361,6 +2391,16 @@
         }
       }
     },
+    "Model + colours": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello + colori"
+          }
+        }
+      }
+    },
     "Model table": {
       "localizations": {
         "it": {
@@ -2601,6 +2641,16 @@
         }
       }
     },
+    "No spots": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna macchia"
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "it": {
@@ -2717,6 +2767,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attive"
+          }
+        }
+      }
+    },
+    "On the body": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul corpo"
+          }
+        }
+      }
+    },
+    "On the head": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulla testa"
           }
         }
       }
@@ -3711,6 +3781,16 @@
         }
       }
     },
+    "Spots colour": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore delle macchie"
+          }
+        }
+      }
+    },
     "StandBy": {
       "localizations": {
         "it": {
@@ -4337,6 +4417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "Where the spots are": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove sono le macchie"
           }
         }
       }

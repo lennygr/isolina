@@ -52,6 +52,10 @@ enum PetArtResolver {
                                          kinds: [state.animation]) {
             return ResolvedArt(artwork: art, source: .builtIn)
         }
+        if let model = pet.model, let art = PhotoModels.artwork(model, calmFast: PetRig.calmFast(pet.style),
+                                                                 slow: true, kinds: [state.animation]) {
+            return ResolvedArt(artwork: art, source: .recipe)
+        }
         if let pixel = pet.pixel, pixel.sprite != nil {
             return ResolvedArt(artwork: PixelPetRig.artwork(pixel, slow: true), source: .recipe)
         }

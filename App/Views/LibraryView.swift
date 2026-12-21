@@ -74,7 +74,7 @@ struct LibraryView: View {
             }
             .sheet(isPresented: $fromPhoto) {
                 PhotoPetView(mode: UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet)
-                             ? .pixelate : .lookAlike)
+                             ? .pixelate : .model)
                     .hidesCourtyard()
                     .environment(store)
                     .environment(controller)

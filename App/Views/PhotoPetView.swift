@@ -17,7 +17,8 @@ import SwiftUI
 /// The photo is not kept unless asked.
 struct PhotoPetView: View {
     enum Mode: CaseIterable, Identifiable, Hashable {
-        case lookAlike, pixelate, cartoon
+        /// "Model + colours": the species' hand-drawn model in the photo's colours.
+        case model, lookAlike, pixelate, cartoon
         var id: Self { self }
     }
 
@@ -29,6 +30,7 @@ struct PhotoPetView: View {
     struct Made: Equatable {
         var recipe: PetRecipe
         var pixel: PixelPet?
+        var model: PhotoModelPet? = nil
     }
 
     @Environment(PetLibraryStore.self) private var store
@@ -69,11 +71,20 @@ struct PhotoPetView: View {
     @State private var drawings = PhotoPreviewCache()
     @State private var makerPet: PetLibrary.CustomPet?
 
-    init(mode: Mode = .lookAlike) {
+    init(mode: Mode = .model) {
         _mode = State(initialValue: mode)
     }
 
-    private var modes: [Mode] { supportsImagePlayground ? Mode.allCases : [.lookAlike, .pixelate] }
+    /// "Faithful to the photo" only when the photo passed the quality check.
+    private var modes: [Mode] {
+        Mode.allCases.filter { option in
+            switch option {
+            case .cartoon: supportsImagePlayground
+            case .pixelate: photo?.issues.isEmpty ?? true
+            default: true
+            }
+        }
+    }
     private var cleanName: String {
         let typed = PetLibrary.cleanName(name)
         return typed.isEmpty ? PetLibrary.cleanName(PetNames.species(species)) : typed
@@ -133,6 +144,7 @@ struct PhotoPetView: View {
             }
         }
         .onChange(of: species) { if step == .create { makeCards() } }
+        .onChange(of: animal) { if step == .create && mode == .model { makeCards() } }
         .task {
             // UI tests (CI): a synthetic cut-out cat instead of a photo.
             guard photo == nil, UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet) else { return }
@@ -455,7 +467,11 @@ struct PhotoPetView: View {
                 .font(.title3.weight(.heavy))
                 .foregroundStyle(Theme.plum)
             if let current = made {
-                if current.pixel != nil {
+                if current.model != nil {
+                    cardView(current)
+                    animationPills
+                    modelEditor
+                } else if current.pixel != nil {
                     PixelEditorView(pet: Binding(get: { made?.pixel ?? current.pixel! },
                                                  set: { made?.pixel = $0 }))
                 } else {
@@ -477,6 +493,67 @@ struct PhotoPetView: View {
             .buttonStyle(CandyButtonStyle())
             .accessibilityIdentifier("photo.next")
         }
+    }
+
+    /// Colours by zone and where the spots are, seen on the poses above.
+    private var modelEditor: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            colour("Fur", \.fur)
+            colour("Belly", \.belly)
+            colour("Ears and beak", \.accent)
+            colour("Spots colour", \.patch)
+            colour("Eyes", \.eyes)
+            Text("Where the spots are")
+                .font(.headline)
+                .foregroundStyle(Theme.plum)
+            ScrollView(.horizontal) {
+                HStack(spacing: 6) {
+                    ForEach(PhotoModelPet.Spots.allCases, id: \.self) { option in
+                        pill(Text(spotsName(option)), on: made?.model?.spots == option) {
+                            made?.model?.spots = option
+                        }
+                        .accessibilityIdentifier("photo.spots.\(option.rawValue)")
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.7)))
+    }
+
+    private func colour(_ title: LocalizedStringKey, _ key: WritableKeyPath<PhotoModelPet, UInt32>) -> some View {
+        ColorPicker(selection: Binding<CGColor>(
+            get: { Self.cgColor(made?.model?[keyPath: key] ?? 0x888888) },
+            set: { new in if let hex = Self.hex(new) { made?.model?[keyPath: key] = hex } }
+        ), supportsOpacity: false) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.plum)
+        }
+    }
+
+    private func spotsName(_ spots: PhotoModelPet.Spots) -> LocalizedStringKey {
+        switch spots {
+        case .none: "No spots"
+        case .head: "On the head"
+        case .body: "On the body"
+        case .both: "Head and body"
+        case .stripes: "Stripes"
+        }
+    }
+
+    static func cgColor(_ hex: UInt32) -> CGColor {
+        CGColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+
+    static func hex(_ color: CGColor) -> UInt32? {
+        guard let srgb = CGColorSpace(name: CGColorSpace.sRGB),
+              let c = color.converted(to: srgb, intent: .defaultIntent, options: nil)?.components, c.count >= 3
+        else { return nil }
+        func byte(_ v: CGFloat) -> UInt32 { UInt32(max(0, min(255, (v * 255).rounded()))) }
+        return byte(c[0]) << 16 | byte(c[1]) << 8 | byte(c[2])
     }
 
     // MARK: 4. Name
@@ -530,14 +607,16 @@ struct PhotoPetView: View {
 
     private func title(_ mode: Mode) -> LocalizedStringKey {
         switch mode {
+        case .model: "Model + colours"
         case .lookAlike: "Look-alike"
-        case .pixelate: "Pixel from the photo"
+        case .pixelate: "Faithful to the photo"
         case .cartoon: "Cartoon"
         }
     }
 
     private func icon(_ mode: Mode) -> String {
         switch mode {
+        case .model: "pawprint.fill"
         case .lookAlike: "heart.text.square.fill"
         case .pixelate: "square.grid.3x3.fill"
         case .cartoon: "paintbrush.pointed.fill"
@@ -608,7 +687,8 @@ struct PhotoPetView: View {
     private func startCreating() {
         round = 0
         step = .create
-        if mode == .cartoon && cartoon == nil { mode = .lookAlike }
+        if mode == .cartoon && cartoon == nil { mode = .model }
+        if mode == .pixelate && !(photo?.issues.isEmpty ?? true) { mode = .model }
         makeCards()
     }
 
@@ -644,6 +724,11 @@ struct PhotoPetView: View {
             cards = (0..<3).map { Made(recipe: Self.variant(base, round * 3 + $0, breed: breed != nil), pixel: nil) }
             return
         }
+        if mode == .model {
+            let pet = PhotoModels.pet(animal: animal ?? Self.animal(for: species), analysis: look, breed: breed?.parts)
+            cards = (0..<3).map { Made(recipe: base, pixel: nil, model: Self.variant(pet, round * 3 + $0)) }
+            return
+        }
         working = true
         let image = source.image, pose = source.pose, kind = species
         let options = PixelizeOptions.variants(round: round)
@@ -656,6 +741,31 @@ struct PhotoPetView: View {
             cards = pets.map { Made(recipe: base, pixel: $0) }
             if cards.isEmpty { failure = "This photo cannot be pixelated: try the look-alike." }
         }
+    }
+
+    /// The animal for a species picked without a guess.
+    static func animal(for species: PetSpecies) -> PhotoAnimal {
+        switch species {
+        case .cat: .cat
+        case .dog: .mediumDog
+        case .bunny: .rabbit
+        case .hamster: .hamster
+        case .penguin: .penguin
+        case .bear, .redPanda: .bear
+        case .frog: .frog
+        default: .smallBird
+        }
+    }
+
+    /// Model variants: the photo's look first, then other places for the spots
+    /// and a lighter or darker belly.
+    static func variant(_ pet: PhotoModelPet, _ k: Int) -> PhotoModelPet {
+        guard k > 0 else { return pet }
+        var v = pet
+        let spots = PhotoModelPet.Spots.allCases
+        v.spots = spots[((spots.firstIndex(of: pet.spots) ?? 0) + k) % spots.count]
+        if k % 2 == 0 { v.belly = PhotoModels.mix(pet.fur, 0xFFFFFF, k % 4 == 0 ? 0.35 : 0.8) }
+        return v
     }
 
     /// Look-alike variants: other eyes, cheeks and mouths (the breed's face stays).
@@ -679,7 +789,7 @@ struct PhotoPetView: View {
         guard let made else { return }
         var recipe = made.recipe
         recipe.name = cleanName
-        let pet = PetLibrary.CustomPet(recipe: recipe, pixel: made.pixel)
+        let pet = PetLibrary.CustomPet(recipe: recipe, pixel: made.model == nil ? made.pixel : nil, model: made.model)
         store.update { $0.save(pet) }
         if keepPhoto, let photoData { PhotoPetPipeline.keep(photoData, for: pet.id) }
         if makeMine {
@@ -705,13 +815,15 @@ final class PhotoPreviewCache {
     private struct Key: Hashable {
         var recipe: PetRecipe
         var pixel: PixelPet?
+        var model: PhotoModelPet?
         var kind: PetAnimationKind
     }
 
     func clip(_ made: PhotoPetView.Made, _ kind: PetAnimationKind) -> Drawn {
-        let key = Key(recipe: made.recipe, pixel: made.pixel, kind: kind)
+        let key = Key(recipe: made.recipe, pixel: made.pixel, model: made.model, kind: kind)
         if let hit = drawn[key] { return hit }
-        let art = made.pixel.flatMap { $0.sprite == nil ? nil : PixelPetRig.artwork($0) }
+        let art = made.model.flatMap { PhotoModels.artwork($0, kinds: [kind]) }
+            ?? made.pixel.flatMap { $0.sprite == nil ? nil : PixelPetRig.artwork($0) }
             ?? PetRig.artwork(made.recipe, kinds: [kind])
         let clip = art.clip(kind)
         let images = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: .pixelKawaii,

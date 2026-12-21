@@ -403,8 +403,8 @@ final class PetActivityController {
             pet: PetPayload(id: pet.id, name: pet.name, style: pet.style,
                             // The name already travels once: not again inside the recipe.
                             recipe: pet.recipe.map { var recipe = $0; recipe.name = ""; return recipe },
-                            // Pets from a photo: their drawing (a few hundred bytes).
-                            pixel: pet.pixel))
+                            // Pets from a photo: their drawing (a few hundred bytes), or their model.
+                            pixel: pet.model == nil ? pet.pixel : nil, model: pet.model))
         // "The pet's day": the activity (its pose, object and text) and what it wears.
         if DayController.isActive {
             let d = day ?? DayController.shared.decision

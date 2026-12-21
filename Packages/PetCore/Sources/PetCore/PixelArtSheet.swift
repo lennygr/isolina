@@ -54,6 +54,58 @@ public struct PixelArtSheet: Sendable {
         self.clips = clips
         self.fastClips = fastClips
     }
+
+    /// Frames packed by `Tools/art/photo_models.py`: runs of a symbol ("f12"
+    /// = 12 pixels of f, one pixel without a number), "~" where the frame
+    /// equals the earlier frame it names (empty: from transparent).
+    public init(symbols: String, palette: [UInt32], frameSize: PixelSize,
+                packed: [(name: String, ref: String, data: String)], clips: [String: Clip],
+                fastClips: [String: Clip] = [:]) {
+        let table = PixelGridDecoder.lookup(symbols: symbols)
+        var frames: [String: PixelSprite] = [:]
+        let count = frameSize.width * frameSize.height
+        for frame in packed {
+            var pixels = frames[frame.ref]?.pixels ?? [UInt8](repeating: 0, count: count)
+            var i = 0
+            var chars = frame.data.makeIterator()
+            var pending = chars.next()
+            while let symbol = pending {
+                var run = 0
+                pending = chars.next()
+                while let digit = pending, let d = digit.wholeNumberValue {
+                    run = run * 10 + d
+                    pending = chars.next()
+                }
+                let n = max(1, run)
+                if symbol != "~" {
+                    let value = table[symbol] ?? 0
+                    for k in i..<min(count, i + n) { pixels[k] = value }
+                }
+                i += n
+            }
+            frames[frame.name] = PixelSprite(width: frameSize.width, height: frameSize.height, pixels: pixels)
+        }
+        self.palette = palette.map(RGBA.init(hex:))
+        self.frameSize = frameSize
+        self.frames = frames
+        self.clips = clips
+        self.fastClips = fastClips
+    }
+
+    init(palette: [RGBA], frameSize: PixelSize, frames: [String: PixelSprite], clips: [String: Clip],
+         fastClips: [String: Clip]) {
+        self.palette = palette
+        self.frameSize = frameSize
+        self.frames = frames
+        self.clips = clips
+        self.fastClips = fastClips
+    }
+
+    /// The same drawings with other colours (and, if given, other pixels).
+    public func recolored(_ palette: [RGBA], frames change: ((PixelSprite) -> PixelSprite)? = nil) -> PixelArtSheet {
+        PixelArtSheet(palette: palette, frameSize: frameSize, frames: change.map { frames.mapValues($0) } ?? frames,
+                      clips: clips, fastClips: fastClips)
+    }
 }
 
 /// Small generic badges (hearts, zzz, sparkles) shown next to the pet.

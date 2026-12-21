@@ -38,14 +38,25 @@ struct FeatureMatrixTests {
             pets.append(Pet(kind: "hand-drawn", payload: payload(id: dog.id, recipe: dog.recipe, pixel: dog.pixel),
                             custom: dog))
         }
+        // Pets from a species model ("Model + photo colours"): spots, stripes, a fish.
+        let looks: [(String, PetSpecies, PhotoModelPet.Spots)] = [("dog_medium_floppy", .dog, .both),
+                                                                 ("cat", .cat, .stripes), ("fish", .mochi, .none)]
+        for (i, (id, species, spots)) in looks.enumerated() {
+            var model = PhotoModels.defaults(id)
+            model.spots = spots
+            model.fur = 0xC98A4B
+            let pet = PetLibrary.CustomPet(id: "custom-model0\(i)", recipe: PetRecipe(name: "Modello", species: species),
+                                           model: model)
+            pets.append(Pet(kind: "model", payload: payload(id: pet.id, recipe: pet.recipe, model: model), custom: pet))
+        }
         return pets
     }()
 
-    static func payload(id: String, recipe: PetRecipe, pixel: PixelPet? = nil) -> PetPayload {
+    static func payload(id: String, recipe: PetRecipe, pixel: PixelPet? = nil, model: PhotoModelPet? = nil) -> PetPayload {
         var travelling = recipe
         let name = recipe.name
         travelling.name = ""
-        return PetPayload(id: id, name: name, style: .pixelKawaii, recipe: travelling, pixel: pixel)
+        return PetPayload(id: id, name: name, style: .pixelKawaii, recipe: travelling, pixel: pixel, model: model)
     }
 
     /// The island presentations and the frames each one draws.
