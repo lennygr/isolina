@@ -354,6 +354,25 @@ jobs:
             grep -nE "struct ClassifyImageRequest|var supportedIdentifiers|func perform\(on|struct ClassificationObservation|var identifier|var confidence" "$OUT/Vision.swiftinterface" | head -12
           } > "$OUT/fixes5.txt" 2>&1
           cat "$OUT/fixes5.txt"
+      - name: Places import (map, share, visits)
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          H="$SDK/System/Library/Frameworks"
+          f=$(find "$H/_MapKit_SwiftUI.framework" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+          [ -n "$f" ] && cp "$f" "$OUT/MapKit_SwiftUI.swiftinterface"
+          {
+            echo "== _MapKit_SwiftUI =="
+            echo "file: $f"
+            [ -n "$f" ] && grep -nE "public struct Map |public init\(position:|public init\(initialPosition:|struct Marker|struct MapCircle|struct MapCameraPosition|static func region\(|static func item\(|public init\(center: CoreLocation|func mapStyle|struct MapInteractionModes|func stroke|func foregroundStyle" "$f" | head -40
+            echo "== MapKit headers =="
+            grep -rnE "@interface MKMapView|@interface MKCircle |circleWithCenterCoordinate|@interface MKPointAnnotation|@interface MKCoordinateRegion|MKCoordinateRegionMakeWithDistance" "$H/MapKit.framework/Headers" | sed "s#.*/Headers/##" | head
+            echo "== CLVisit =="
+            grep -nE "@property.*(arrivalDate|departureDate|coordinate|horizontalAccuracy)" "$H/CoreLocation.framework/Headers/CLVisit.h" | head
+            echo "== Contacts formatter =="
+            grep -nE "stringFromPostalAddress|style:" "$H/Contacts.framework/Headers/CNPostalAddressFormatter.h" | head
+          } > "$OUT/places4.txt" 2>&1
+          cat "$OUT/places4.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
