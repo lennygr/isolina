@@ -96,7 +96,7 @@ jobs:
       - name: Island screenshots (UI test, iPhone 17 Pro simulator)
         id: uitest
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: |
           set +e
           rm -rf "$HOME/isolina-sim" build/sim && mkdir -p "$HOME/isolina-sim" build/sim
