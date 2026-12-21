@@ -66,6 +66,16 @@ enum WidgetPerf {
         return model
     }
 
+    /// Home and Lock Screen widgets: the timeline built, with the memory (CI budget).
+    static func homeWidget(entries: Int, pet: String) {
+        let memory = footprint()
+        log.notice("""
+            homewidget entries=\(entries) footprintMB=\(memory.now, format: .fixed(precision: 1)) \
+            peakMB=\(memory.peak, format: .fixed(precision: 1)) pet=\(pet, privacy: .public)
+            """)
+        logAfter()
+    }
+
     private static let lock = NSLock()
     nonisolated(unsafe) private static var afterPending = false
 

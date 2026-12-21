@@ -121,6 +121,16 @@
         }
       }
     },
+    "Active pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet attivo"
+          }
+        }
+      }
+    },
     "Activities": {
       "localizations": {
         "it": {
@@ -851,6 +861,16 @@
         }
       }
     },
+    "Choose the pet the widget shows.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il pet che mostra il widget."
+          }
+        }
+      }
+    },
     "Chubby": {
       "localizations": {
         "it": {
@@ -1027,6 +1047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coroncina"
+          }
+        }
+      }
+    },
+    "Cuddle the pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coccola il pet"
           }
         }
       }
@@ -4571,6 +4601,16 @@
         }
       }
     },
+    "The diary fills up as the day goes by.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il diario si riempie durante la giornata."
+          }
+        }
+      }
+    },
     "The diary stays on this iPhone and keeps 7 days.": {
       "localizations": {
         "it": {
@@ -4687,6 +4727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La foto sembra mossa."
+          }
+        }
+      }
+    },
+    "Then at %@: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle %@: %@"
           }
         }
       }
@@ -5251,6 +5301,16 @@
         }
       }
     },
+    "Your pet and what it is doing, animated like in the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo pet e cosa sta facendo, animato come nell'isola."
+          }
+        }
+      }
+    },
     "Your pet dances, then goes back to automatic after an hour (or with Back to automatic).": {
       "localizations": {
         "it": {
@@ -5667,6 +5727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'hai scelto tu"
+          }
+        }
+      }
+    },
+    "♥ Cuddle": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "♥ Coccola"
           }
         }
       }

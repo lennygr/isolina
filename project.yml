@@ -47,6 +47,7 @@ targets:
     sources:
       - path: Widgets
       - path: Shared
+      - path: App/Day/DayTexts.swift
     dependencies:
       - package: PetCore
         product: PetCore
@@ -68,6 +69,7 @@ targets:
       - path: Shared/PetActivityAttributes.swift
       - path: Shared/AppGroup.swift
       - path: Shared/PetArtResolver.swift
+      - path: Shared/WidgetTimeline.swift
     dependencies:
       - package: PetCore
         product: PetCore

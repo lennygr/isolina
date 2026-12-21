@@ -10,15 +10,31 @@ struct RootView: View {
     @AppStorage(AppSettings.Key.islandOutline) private var outline = false
     @AppStorage(AppSettings.Key.petID) private var petID = BuiltInPets.nuvola.id
     @Environment(PetLibraryStore.self) private var store
+    /// 0: Home. A tap on a widget opens it.
+    @State private var tab = 0
 
     var body: some View {
-        TabView {
+        if UserDefaults.standard.bool(forKey: "uiTestWidgetGallery") {
+            WidgetGalleryView()
+        } else {
+            tabs
+        }
+    }
+
+    private var tabs: some View {
+        TabView(selection: $tab) {
             HomeView()
                 .tabItem { Label("Pet", systemImage: "pawprint.fill") }
+                .tag(0)
             LibraryView()
                 .tabItem { Label("Library", systemImage: "square.grid.2x2.fill") }
+                .tag(1)
             SettingsView(showOnboarding: $showOnboarding)
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+                .tag(2)
+        }
+        .onOpenURL { url in
+            if url.scheme == "isolina" { tab = 0 }
         }
         .petImports()
         // In the app the island previews animate with code, not with timer masks.

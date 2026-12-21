@@ -242,6 +242,7 @@ final class PetActivityController {
     /// The active pet changed (or its style): the island switches at once,
     /// with an update instead of a new activity.
     func petChanged() async {
+        WidgetFeed.publish()
         refresh()
         guard let current else { return }
         let state = makeState(animation: current.animation, epoch: Date())

@@ -245,6 +245,7 @@ final class DayController {
         decision = next
         saved.diary.record(next, at: now)
         save()
+        WidgetFeed.publish()
         guard Self.isActive else { return }
         Task { await PetActivityController.shared.dayChanged() }
     }

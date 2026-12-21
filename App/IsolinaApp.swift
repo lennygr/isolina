@@ -50,9 +50,11 @@ struct IsolinaApp: App {
                         await DayController.shared.updateWeather(force: false)
                     }
                     await controller.appBecameActive()
+                    WidgetFeed.publish()
                 }
-            } else if phase == .background, DayController.isActive {
-                DayController.shared.appWentToBackground()
+            } else if phase == .background {
+                WidgetFeed.publish()
+                if DayController.isActive { DayController.shared.appWentToBackground() }
             }
         }
         // Woken in the background: the pet's day goes on with the app closed.

@@ -250,6 +250,62 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Home Screen, Lock Screen and StandBy widgets of every kind of pet, drawn
+    /// by the widget's own views in the app (the simulator cannot add widgets),
+    /// with the memory of one timeline's drawings (budget: 20 MB).
+    @MainActor
+    func testWidgets() throws {
+        for id in ["nuvola", "scintilla", "custom-micio", "custom-modello", "custom-achille", "gallery-bao",
+                   "gallery-gelly", "gallery-boba"] {
+            let app = XCUIApplication()
+            app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                          "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                          "-uiTestSamplePets", "YES", "-uiTestWidgetGallery", "YES",
+                                          "-settings.petID", id]
+            app.launch()
+            let memory = app.staticTexts["widget.memory"].firstMatch
+            guard memory.waitForExistence(timeout: 10) else {
+                XCTFail("no widget gallery for \(id)")
+                continue
+            }
+            pause(1.5)
+            let line = memory.label
+            print("widget \(id): \(line)")
+            shot("48-widgets-\(id)")
+            let parts = Dictionary(uniqueKeysWithValues: line.split(separator: " ").compactMap { part -> (String, Double)? in
+                let kv = part.split(separator: "=")
+                guard kv.count == 2, let v = Double(kv[1]) else { return nil }
+                return (String(kv[0]), v)
+            })
+            XCTAssertLessThan(parts["imagesMB"] ?? 99, 20, "widget images over budget: \(id) \(line)")
+            XCTAssertLessThan(parts["deltaMB"] ?? 99, 20, "widget memory over budget: \(id) \(line)")
+            app.terminate()
+        }
+    }
+
+    /// Settings › Backup and import: the backup screen with the places' privacy note.
+    @MainActor
+    func testBackup() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO", "-uiTestAutoStart", "YES",
+                                      "-uiTestSamplePets", "YES"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        let link = app.buttons["backup.settings"].firstMatch
+        var tries = 0
+        while !(link.exists && link.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(link.exists, "no Backup in Settings")
+        link.tap()
+        pause(1)
+        let places = app.switches["backup.places"].firstMatch
+        if places.waitForExistence(timeout: 3) { places.tap() }
+        pause(1)
+        shot("49-backup")
+        XCTAssertTrue(app.buttons["backup.share"].firstMatch.waitForExistence(timeout: 3), "no backup to share")
+    }
+
     /// "What is it doing?": Automatic, a mood and an activity (dancing), each
     /// with the big pet moving. ("Dance" is among the activities: `DayActivity.pickable`.)
     @MainActor
