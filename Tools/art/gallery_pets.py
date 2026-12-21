@@ -789,14 +789,15 @@ class Riso(Food):
     def shape(self, g, ox, oy, p):
         e, poly, _ = at(ox, oy)
         f, s, no, nl, um, o = (self.c(k) for k in ("f", "s", "n", "N", "u", "o"))
-        tri = (poly([(16, 3.2), (28.6, 25.8), (3.4, 25.8)]) | e(16, 24.4, 12.4, 4.6) | e(16, 7.2, 3.6, 3.6)
-               | e(8.0, 22.6, 4.4, 4.6) | e(24.0, 22.6, 4.4, 4.6))
+        # triangolo vero, con gli angoli appena arrotondati
+        tri = (poly([(14.6, 3.2), (17.4, 3.2), (29.2, 26.6), (2.8, 26.6)])
+               | e(4.8, 25.4, 2.2, 2.0) | e(27.2, 25.4, 2.2, 2.0))
         part(g, tri, f)
         shade_bottom(g, tri, f, s, depth=2)
-        g.paint_where(poly([(11.2, 20.6), (20.8, 20.6), (20.8, 29.4), (11.2, 29.4)]), no, (f, s, o))
+        g.paint_where(poly([(11.6, 21.0), (20.4, 21.0), (20.4, 29.4), (11.6, 29.4)]), no, (f, s, o))
         for x in range(12, 21):
             g.set(x + ox, 21 + oy, nl)
-        part(g, e(16, 9.2, 1.6, 1.4), um)
+        part(g, e(16, 9.6, 1.6, 1.4), um)
         eyes_open(g, (11 + ox, 19 + ox), 13 + oy, self.c("e"), self.c("l"))
         if p.mouth == "shut":
             for x, y in ((15, 17), (16, 18), (17, 17)):
