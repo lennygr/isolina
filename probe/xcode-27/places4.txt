@@ -1,0 +1,54 @@
+== _MapKit_SwiftUI ==
+file: /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_MapKit_SwiftUI.framework/Modules/_MapKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftinterface
+198:@_Concurrency::MainActor @preconcurrency public struct Marker<Label> : _MapKit_SwiftUI::MapContent where Label : SwiftUICore::View {
+476:  @_Concurrency::MainActor @preconcurrency public init(initialPosition: _MapKit_SwiftUI::MapCameraPosition, bounds: _MapKit_SwiftUI::MapCameraBounds? = nil, interactionModes: _MapKit_SwiftUI::MapInteractionModes = .all, scope: SwiftUICore::Namespace.SwiftUICore::ID? = nil) where Content == _MapKit_SwiftUI::MapContentView<Swift::Never, _MapKit_SwiftUI::EmptyMapContent>
+478:  @_Concurrency::MainActor @preconcurrency public init(position: SwiftUICore::Binding<_MapKit_SwiftUI::MapCameraPosition>, bounds: _MapKit_SwiftUI::MapCameraBounds? = nil, interactionModes: _MapKit_SwiftUI::MapInteractionModes = .all, scope: SwiftUICore::Namespace.SwiftUICore::ID? = nil) where Content == _MapKit_SwiftUI::MapContentView<Swift::Never, _MapKit_SwiftUI::EmptyMapContent>
+492:  @_Concurrency::MainActor @preconcurrency public init(initialPosition: _MapKit_SwiftUI::MapCameraPosition, bounds: _MapKit_SwiftUI::MapCameraBounds? = nil, interactionModes: _MapKit_SwiftUI::MapInteractionModes = .all, selection: SwiftUICore::Binding<_MapKit_SwiftUI::MapFeature?>, scope: SwiftUICore::Namespace.SwiftUICore::ID? = nil) where Content == _MapKit_SwiftUI::MapContentView<_MapKit_SwiftUI::MapFeature, _MapKit_SwiftUI::EmptyMapContent>
+494:  @_Concurrency::MainActor @preconcurrency public init(position: SwiftUICore::Binding<_MapKit_SwiftUI::MapCameraPosition>, bounds: _MapKit_SwiftUI::MapCameraBounds? = nil, interactionModes: _MapKit_SwiftUI::MapInteractionModes = .all, selection: SwiftUICore::Binding<_MapKit_SwiftUI::MapFeature?>, scope: SwiftUICore::Namespace.SwiftUICore::ID? = nil) where Content == _MapKit_SwiftUI::MapContentView<_MapKit_SwiftUI::MapFeature, _MapKit_SwiftUI::EmptyMapContent>
+815:public struct MapCameraPosition : Swift::Equatable {
+820:  public static func region(_ region: MapKit::MKCoordinateRegion) -> _MapKit_SwiftUI::MapCameraPosition
+822:  public static func item(_ item: MapKit::MKMapItem, allowsAutomaticPitch: Swift::Bool = true) -> _MapKit_SwiftUI::MapCameraPosition
+889:  @_Concurrency::MainActor @preconcurrency public func mapStyle(_ value: _MapKit_SwiftUI::MapStyle) -> some SwiftUICore::View
+933:public struct MapCircle {
+946:public struct MapInteractionModes : Swift::OptionSet {
+1076:  @_Concurrency::MainActor @preconcurrency public func stroke(_ content: some ShapeStyle, lineWidth: CoreFoundation::CGFloat = 1) -> some _MapKit_SwiftUI::MapContent
+1078:  @_Concurrency::MainActor @preconcurrency public func stroke(lineWidth: CoreFoundation::CGFloat = 1) -> some _MapKit_SwiftUI::MapContent
+1080:  @_Concurrency::MainActor @preconcurrency public func stroke(_ content: some ShapeStyle, style: SwiftUICore::StrokeStyle) -> some _MapKit_SwiftUI::MapContent
+1082:  @_Concurrency::MainActor @preconcurrency public func strokeStyle(style: SwiftUICore::StrokeStyle) -> some _MapKit_SwiftUI::MapContent
+1084:  @_Concurrency::MainActor @preconcurrency public func foregroundStyle(_ content: some ShapeStyle) -> some _MapKit_SwiftUI::MapContent
+== MapKit headers ==
+MKGeoJSONSerialization.h:42:@interface MKPointAnnotation (MKGeoJSONSerialization) <MKGeoJSONObject>
+MKCircle.h:16:@interface MKCircle : MKShape <MKOverlay>
+MKCircle.h:18:+ (instancetype)circleWithCenterCoordinate:(CLLocationCoordinate2D)coord
+MKPointAnnotation.h:16:@interface MKPointAnnotation : MKShape
+MKGeometry.h:41:MK_EXTERN MKCoordinateRegion MKCoordinateRegionMakeWithDistance(CLLocationCoordinate2D centerCoordinate, CLLocationDistance latitudinalMeters, CLLocationDistance longitudinalMeters) __TVOS_AVAILABLE(9_2);
+MapKit.apinotes:106:- Name: MKCoordinateRegionMakeWithDistance
+MapKit.apinotes:271:  - Name: MKCoordinateRegionMakeWithDistance
+MapKit.apinotes:272:    SwiftName: MKCoordinateRegionMakeWithDistance
+MKMapView.h:73:@interface MKMapView : UIView <NSCoding>
+MKMapView.h:76:@interface MKMapView : NSView <NSCoding>
+== CLVisit ==
+36:@property (nonatomic, readonly, copy) NSDate *arrivalDate;
+45:@property (nonatomic, readonly, copy) NSDate *departureDate;
+53:@property (nonatomic, readonly) CLLocationCoordinate2D coordinate;
+63:@property (nonatomic, readonly) CLLocationAccuracy horizontalAccuracy;
+== Contacts formatter ==
+41:+ (NSString *)stringFromPostalAddress:(CNPostalAddress *)postalAddress style:(CNPostalAddressFormatterStyle)style;
+47: * @discussion This behaves like +stringFromPostalAddress: except it returns an attributed string. Includes attribute keys CNPostalAddressPropertyAttribute and CNPostalAddressLocalizedPropertyNameAttribute.
+54:+ (NSAttributedString *)attributedStringFromPostalAddress:(CNPostalAddress *)postalAddress style:(CNPostalAddressFormatterStyle)style withDefaultAttributes:(NSDictionary *)attributes;
+69:- (NSString *)stringFromPostalAddress:(CNPostalAddress *)postalAddress;
+74: * @discussion This behaves like +stringFromPostalAddress: except it returns an attributed string. Includes attribute keys CNPostalAddressPropertyAttribute and CNPostalAddressLocalizedPropertyNameAttribute.
+52: * If using a CNContact instance where you are not certain of the keys that were fetched, use isKeyAvailable: or areKeysAvailable:. If these return NO you need to refetch the contact by the contact identifier with the keys you want to fetch. Accessing a property that was not fetched will throw CNContactPropertyNotFetchedExceptionName.
+106:- (BOOL)isKeyAvailable:(NSString *)key;
+109:- (BOOL)areKeysAvailable:(NSArray <id<CNKeyDescriptor>>*)keyDescriptors;
+13:@protocol CNContactPickerDelegate;
+36:@property (nonatomic, weak, nullable) id <CNContactPickerDelegate> delegate;
+65:@protocol CNContactPickerDelegate <NSObject>
+80:- (void)contactPicker:(CNContactPickerViewController *)picker didSelectContactProperty:(CNContactProperty *)contactProperty;
+== Vision classify details ==
+305:  public var confidence: Swift::Float {
+492:  func perform(on image: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+501:  public func perform(on image: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result
+2262:  public var supportedIdentifiers: [Swift::String] {
+2307:  public var supportedIdentifiers: [Swift::String]? {
+2745:  public var supportedIdentifiers: [Vision::RecognizeAnimalsRequest.Vision::Identifier] {

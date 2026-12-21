@@ -1,0 +1,57 @@
+== setCategory / setActive / sharedInstance ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:13:  # AVAudioSession setCategory
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:14:  - Selector: 'setCategory:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:15:    SwiftName: setCategory(_:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:17:  - Selector: 'setCategory:withOptions:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:18:    SwiftName: setCategory(_:options:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:20:  - Selector: 'setCategory:mode:options:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:21:    SwiftName: setCategory(_:mode:options:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:23:  - Selector: 'setCategory:mode:routeSharingPolicy:options:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:24:    SwiftName: setCategory(_:mode:policy:options:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:175:    # AVAudioSession setCategory
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:176:    - Selector: 'setCategory:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:177:      SwiftName: setCategory(_:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:179:    - Selector: 'setCategory:withOptions:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:180:      SwiftName: setCategory(_:with:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:182:    - Selector: 'setCategory:mode:options:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:183:      SwiftName: setCategory(_:mode:options:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:185:    - Selector: 'setCategory:mode:routeSharingPolicy:options:error:'
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVFAudio.apinotes:186:      SwiftName: setCategory(_:mode:routeSharingPolicy:options:)
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:38:+ (AVAudioSession *)sharedInstance API_AVAILABLE(ios(3.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:46:- (BOOL)setCategory:(AVAudioSessionCategory)category error:(NSError **)outError API_AVAILABLE(ios(3.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+== Category / Mode typedefs ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:93:typedef NSString *AVAudioSessionCategory NS_STRING_ENUM;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:136:typedef NSString *AVAudioSessionMode NS_STRING_ENUM;
+== Swift interfaces ==
+-- struct UnsafeMutableAudioBufferListPointer in usr/lib/swift/CoreAudio.swiftmodule/arm64e-apple-ios.swiftinterface
+24:public struct UnsafeMutableAudioBufferListPointer {
+27:  public var count: Swift::Int {
+46:  @_borrowed public subscript(index: CoreAudio::UnsafeMutableAudioBufferListPointer.CoreAudio::Index) -> CoreAudio::UnsafeMutableAudioBufferListPointer.CoreAudio::Element {
+64:    public var count: Swift::Int {
+91:  @_borrowed public subscript(index: CoreAudioTypes::AudioChannelLayout.CoreAudio::UnsafeMutablePointer.CoreAudio::Index) -> CoreAudioTypes::AudioChannelLayout.CoreAudio::UnsafeMutablePointer.CoreAudio::Element {
+105:    public var count: Swift::Int {
+128:  @_borrowed public subscript(index: CoreAudioTypes::AudioChannelLayout.CoreAudio::UnsafePointer.CoreAudio::Index) -> CoreAudioTypes::AudioChannelLayout.CoreAudio::UnsafePointer.CoreAudio::Element {
+173:    public var count: Swift::Int {
+176:    public subscript(index: CoreAudio::ManagedAudioChannelLayout.CoreAudio::ChannelDescriptions.CoreAudio::Index) -> CoreAudio::ManagedAudioChannelLayout.CoreAudio::ChannelDescriptions.CoreAudio::Element {
+-- struct OSAllocatedUnfairLock in usr/lib/swift/os.swiftmodule/arm64e-apple-ios.swiftinterface
+2379:public struct OSAllocatedUnfairLockFlags : Swift::OptionSet, Swift::RawRepresentable {
+2395:@frozen public struct OSAllocatedUnfairLock<State> : @unchecked Swift::Sendable {
+2397:  @_alwaysEmitIntoClient public init(uncheckedState initialState: State) {
+2437:  @_alwaysEmitIntoClient public func withLock<R>(_ body: @Sendable (inout State) throws -> R) rethrows -> R where R : Swift::Sendable {
+2441:  @_alwaysEmitIntoClient public func withLock<R>(flags: os::OSAllocatedUnfairLockFlags, _ body: @Sendable (inout State) throws -> R) rethrows -> R where R : Swift::Sendable {
+2444:  @_alwaysEmitIntoClient internal func withLockIfAvailableUncheckedInternal<R>(_ body: (inout State) throws -> R) rethrows -> R? {
+2455:  @_alwaysEmitIntoClient public func withLockIfAvailableUnchecked<R>(_ body: (inout State) throws -> R) rethrows -> R? {
+2458:  @_alwaysEmitIntoClient public func withLockIfAvailable<R>(_ body: @Sendable (inout State) throws -> R) rethrows -> R? where R : Swift::Sendable {
+2498:  @_alwaysEmitIntoClient public func withLock<R>(_ body: @Sendable () throws -> R) rethrows -> R where R : Swift::Sendable {
+2502:  @_alwaysEmitIntoClient public func withLock<R>(flags: os::OSAllocatedUnfairLockFlags, _ body: @Sendable () throws -> R) rethrows -> R where R : Swift::Sendable {
+2505:  @_alwaysEmitIntoClient public func withLockIfAvailableUnchecked<R>(_ body: () throws -> R) rethrows -> R? {
+2508:  @_alwaysEmitIntoClient public func withLockIfAvailable<R>(_ body: @Sendable () throws -> R) rethrows -> R? where R : Swift::Sendable {
+2539:  @_alwaysEmitIntoClient public init(initialState: State) { self.init(uncheckedState: initialState) }
+-- struct Mutex in usr/lib/swift/Synchronization.swiftmodule/arm64e.x1-apple-ios.swiftinterface
+7839:@frozen @_staticExclusiveOnly public struct Mutex<Value> : ~Swift::Copyable where Value : ~Copyable {
+7855:  @_alwaysEmitIntoClient @_transparent public borrowing func withLock<Result, E>(_ body: (inout sending Value) throws(E) -> sending Result) throws(E) -> sending Result where E : Swift::Error, Result : ~Copyable {
+7865:  @_alwaysEmitIntoClient @_transparent public borrowing func withLockIfAvailable<Result, E>(_ body: (inout sending Value) throws(E) -> sending Result) throws(E) -> sending Result? where E : Swift::Error, Result : ~Copyable {
+-- struct Mutex in usr/lib/swift/Synchronization.swiftmodule/arm64e-apple-ios.swiftinterface
+7839:@frozen @_staticExclusiveOnly public struct Mutex<Value> : ~Swift::Copyable where Value : ~Copyable {
+7855:  @_alwaysEmitIntoClient @_transparent public borrowing func withLock<Result, E>(_ body: (inout sending Value) throws(E) -> sending Result) throws(E) -> sending Result where E : Swift::Error, Result : ~Copyable {
+7865:  @_alwaysEmitIntoClient @_transparent public borrowing func withLockIfAvailable<Result, E>(_ body: (inout sending Value) throws(E) -> sending Result) throws(E) -> sending Result? where E : Swift::Error, Result : ~Copyable {

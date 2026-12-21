@@ -1,0 +1,57 @@
+== AVAudioSession other audio ==
+AVAudioSession.h:436:	secondaryAudioShouldBeSilencedHint instead of this property. The otherAudioPlaying property
+AVAudioSession.h:438:    AVAudioSessionCategoryAmbient) is playing, whereas the secondaryAudioShouldBeSilencedHint
+AVAudioSession.h:442:@property (readonly, getter=isOtherAudioPlaying) BOOL otherAudioPlaying API_AVAILABLE(ios(6.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+AVAudioSession.h:450:	Note: This property is closely related to AVAudioSessionSilenceSecondaryAudioHintNotification.
+AVAudioSession.h:452:@property (readonly) BOOL secondaryAudioShouldBeSilencedHint API_AVAILABLE(ios(8.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+AVAudioSession.h:483:@property (readonly) AVAudioSessionRouteDescription *currentRoute
+AVAudioSessionTypes.h:181: audio books.  For more information, see the related category option AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers. */
+AVAudioSessionTypes.h:187: AVAudioSessionCategoryOptionDuckOthers and AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers */
+AVAudioSessionTypes.h:237:OS_EXPORT NSNotificationName const  AVAudioSessionRouteChangeNotification API_AVAILABLE(ios(6.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+AVAudioSessionTypes.h:262:	property secondaryAudioShouldBeSilencedHint.
+AVAudioSessionTypes.h:264:OS_EXPORT NSNotificationName const  AVAudioSessionSilenceSecondaryAudioHintNotification API_AVAILABLE(ios(8.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+AVAudioSessionTypes.h:273:	Observers of this notification should also observe AVAudioSessionRouteChangeNotification since a route change
+AVAudioSessionTypes.h:354:/// keys for AVAudioSessionRouteChangeNotification
+AVAudioSessionTypes.h:360:/// keys for AVAudioSessionSilenceSecondaryAudioHintNotification
+AVAudioSessionTypes.h:361:/// value is an NSNumber representing an AVAudioSessionSilenceSecondaryAudioHintType
+AVAudioSessionTypes.h:362:OS_EXPORT NSString *const AVAudioSessionSilenceSecondaryAudioHintTypeKey API_AVAILABLE(ios(8.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+AVAudioSessionTypes.h:420:/// Values for AVAudioSessionRouteChangeReasonKey in AVAudioSessionRouteChangeNotification's
+AVAudioSessionTypes.h:468:	///			MixWithOthers defaults to false, but can be set to true, allowing other applications to
+AVAudioSessionTypes.h:472:	///			MixWithOthers defaults to false, but can be set to true, allowing other applications to
+AVAudioSessionTypes.h:477:	///			MixWithOthers defaults to false and cannot be changed.
+AVAudioSessionTypes.h:479:	///		MixWithOthers is only valid with ``AVAudioSessionCategoryPlayAndRecord``,
+AVAudioSessionTypes.h:482:    AVAudioSessionCategoryOptionMixWithOthers            = 0x1,
+AVAudioSessionTypes.h:494:	///		(``AVAudioSessionCategoryOptionMixWithOthers`` will be set).
+AVAudioSessionTypes.h:533:	///		When a session with InterruptSpokenAudioAndMixWithOthers set goes active, then if there is
+AVAudioSessionTypes.h:539:	///		InterruptSpokenAudioAndMixWithOthers defaults to off. Note that the other app's audio will
+AVAudioSessionTypes.h:542:	///		make your category mixable with others (``AVAudioSessionCategoryOptionMixWithOthers``
+AVAudioSessionTypes.h:549:	AVAudioSessionCategoryOptionInterruptSpokenAudioAndMixWithOthers API_AVAILABLE(ios(9.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos) = 0x11,
+AVAudioSessionTypes.h:710:/// Values for AVAudioSessionSilenceSecondaryAudioHintTypeKey in
+AVAudioSessionTypes.h:711:/// AVAudioSessionSilenceSecondaryAudioHintNotification's userInfo dictionary, to indicate whether
+AVAudioSessionTypes.h:713:typedef NS_ENUM(NSUInteger, AVAudioSessionSilenceSecondaryAudioHintType) {
+== UTType ==
+44:  public var preferredFilenameExtension: Swift::String? {
+88:  public init(exportedAs identifier: Swift::String, conformingTo parentType: UniformTypeIdentifiers::UTType? = nil)
+89:  public init(importedAs identifier: Swift::String, conformingTo parentType: UniformTypeIdentifiers::UTType? = nil)
+271:  public static var json: UniformTypeIdentifiers::UTType {
+== Files ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/libswiftUniformTypeIdentifiers.tbd
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/UniformTypeIdentifiers.swiftmodule
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UniformTypeIdentifiers.framework
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers.tbd
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UniformTypeIdentifiers.framework/Headers/UniformTypeIdentifiers.h
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/UniformTypeIdentifiers.framework/Headers/UniformTypeIdentifiers.apinotes
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI.tbd
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework/Modules/_AppIntents_SwiftUI.swiftmodule
+-- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework/Modules/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftinterface
+192:        self.init(intent: intent) { Text(titleResource) }
+-- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftinterface
+88:  public init(exportedAs identifier: Swift::String, conformingTo parentType: UniformTypeIdentifiers::UTType? = nil)
+89:  public init(importedAs identifier: Swift::String, conformingTo parentType: UniformTypeIdentifiers::UTType? = nil)
+== Button(intent:) ==
+_AppIntents_SwiftUI: /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/_AppIntents_SwiftUI.framework/Modules/_AppIntents_SwiftUI.swiftmodule/arm64e-apple-ios.swiftinterface
+186:  nonisolated public init<I>(intent: I, @SwiftUICore::ViewBuilder label: () -> Label) where I : AppIntents::AppIntent
+192:        self.init(intent: intent) { Text(titleResource) }
+237:  nonisolated public init<I>(isOn: Swift::Bool, intent: I, @SwiftUICore::ViewBuilder label: () -> Label) where I : AppIntents::AppIntent
+_AppIntents_WidgetKit: 

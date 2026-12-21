@@ -1,0 +1,314 @@
+== CoreLocation swiftinterface files ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/usr/lib/swift/CoreLocation.swiftmodule/arm64e-apple-ios.swiftinterface
+44:  public struct Event : Swift::Sendable {
+117:  public struct Events : _Concurrency::AsyncSequence, Swift::Sendable {
+138:  public struct CircularGeographicCondition : CoreLocation::CLCondition, Swift::Sendable {
+145:  public func add(_ Condition: any CoreLocation::CLCondition, identifier: Swift::String)
+146:  public func add(_ condition: any CoreLocation::CLCondition, identifier: Swift::String, assuming state: CoreLocation::CLMonitor.CoreLocation::Event.CoreLocation::State)
+147:  public func remove(_ identifier: Swift::String)
+193:final public class CLServiceSession : Swift::Sendable {
+194:  public init(authorization: CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement)
+195:  public init(authorization: CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement, fullAccuracyPurposeKey: Swift::String)
+201:extension CoreLocation::CLServiceSession {
+229:    public typealias Element = CoreLocation::CLServiceSession.CoreLocation::Diagnostic
+231:      public mutating func next() async throws -> CoreLocation::CLServiceSession.CoreLocation::Diagnostics.CoreLocation::Element?
+234:      public typealias Element = CoreLocation::CLServiceSession.CoreLocation::Diagnostics.CoreLocation::Element
+239:    final public func makeAsyncIterator() -> CoreLocation::CLServiceSession.CoreLocation::Diagnostics.CoreLocation::Iterator
+242:    public typealias AsyncIterator = CoreLocation::CLServiceSession.CoreLocation::Diagnostics.CoreLocation::Iterator
+248:  final public var diagnostics: CoreLocation::CLServiceSession.CoreLocation::Diagnostics {
+256:    public static func == (a: CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement, b: CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement) -> Swift::Bool
+329:  public static func liveUpdates(_ configuration: CoreLocation::CLLocationUpdate.CoreLocation::LiveConfiguration = .default) -> CoreLocation::CLLocationUpdate.CoreLocation::Updates
+352:final public class CLBackgroundActivitySession : Swift::Sendable {
+360:extension CoreLocation::CLBackgroundActivitySession {
+382:    public typealias Element = CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostic
+384:      public mutating func next() async throws -> CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostics.CoreLocation::Element?
+388:      public typealias Element = CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostics.CoreLocation::Element
+394:    final public func makeAsyncIterator() -> CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostics.CoreLocation::Iterator
+398:    public typealias AsyncIterator = CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostics.CoreLocation::Iterator
+405:  final public var diagnostics: CoreLocation::CLBackgroundActivitySession.CoreLocation::Diagnostics {
+411:extension CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement : Swift::Equatable {}
+414:extension CoreLocation::CLServiceSession.CoreLocation::AuthorizationRequirement : Swift::Hashable {}
+== CoreLocation regions and visits ==
+175: *  significantLocationChangeMonitoringAvailable
+180:+ (BOOL)significantLocationChangeMonitoringAvailable API_AVAILABLE(ios(4.0), macos(10.7)) API_UNAVAILABLE(watchos, tvos);
+183: *  isMonitoringAvailableForClass:
+189:+ (BOOL)isMonitoringAvailableForClass:(Class)regionClass API_AVAILABLE(ios(7.0), macos(10.10)) API_UNAVAILABLE(watchos, tvos);
+195: *      Deprecated. Use +isMonitoringAvailableForClass: instead.
+197:+ (BOOL)regionMonitoringAvailable API_DEPRECATED_WITH_REPLACEMENT("+isMonitoringAvailableForClass:", ios(4.0, 7.0), macos(10.8, 10.10)) API_UNAVAILABLE(watchos, tvos);
+203: *      Deprecated. Use +isMonitoringAvailableForClass: and -authorizationStatus instead.
+205:+ (BOOL)regionMonitoringEnabled API_DEPRECATED("Use +isMonitoringAvailableForClass: and -authorizationStatus instead", ios(4.0, 6.0), macos(10.8, 10.10)) API_UNAVAILABLE(watchos, tvos);
+420: *  maximumRegionMonitoringDistance
+427:@property (readonly, nonatomic) CLLocationDistance maximumRegionMonitoringDistance API_AVAILABLE(ios(4.0), macos(10.8)) API_UNAVAILABLE(watchos, tvos, visionos);
+430: *  monitoredRegions
+437:@property (readonly, nonatomic, copy) NSSet<__kindof CLRegion *> *monitoredRegions API_AVAILABLE(ios(4.0), macos(10.8)) API_UNAVAILABLE(watchos, tvos, visionos);
+609: *  requestLocation
+630:- (void)requestLocation API_AVAILABLE(ios(9.0), macos(10.14));
+668: *  stopMonitoringSignificantLocationChanges
+674:- (void)stopMonitoringSignificantLocationChanges API_AVAILABLE(ios(4.0), macos(10.7)) API_UNAVAILABLE(watchos, tvos, visionos);
+695: *  startMonitoringForRegion:desiredAccuracy:
+707: *      This is done asynchronously and may not be immediately reflected in monitoredRegions.
+709:- (void)startMonitoringForRegion:(CLRegion *)region
+710:				 desiredAccuracy:(CLLocationAccuracy)accuracy API_DEPRECATED_WITH_REPLACEMENT("-startMonitoringForRegion:", ios(4.0, 6.0), macos(10.15, 10.15)) API_UNAVAILABLE(watchos, tvos, visionos);
+713: *  stopMonitoringForRegion:
+716: *      Stop monitoring the specified region.  It is valid to call stopMonitoringForRegion: for a region that was registered
+719: *      This is done asynchronously and may not be immediately reflected in monitoredRegions.
+721:- (void)stopMonitoringForRegion:(CLRegion *)region API_DEPRECATED_WITH_REPLACEMENT("Use CLMonitor to start or stop monitoring constraint", ios(5.0, API_TO_BE_DEPRECATED), macos(10.8, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos, tvos, visionos);
+724: *  startMonitoringForRegion:
+733: *      This is done asynchronously and may not be immediately reflected in monitoredRegions.
+735:- (void)startMonitoringForRegion:(CLRegion *)region API_DEPRECATED_WITH_REPLACEMENT("Use CLMonitor to start or stop monitoring constraint", ios(5.0, API_TO_BE_DEPRECATED), macos(10.8, API_TO_BE_DEPRECATED)) API_UNAVAILABLE(watchos, tvos, visionos);
+39: *    This method is deprecated. If locationManager:didUpdateLocations: is
+44:		   fromLocation:(CLLocation *)oldLocation API_AVAILABLE(macos(10.6)) API_DEPRECATED("Implement -locationManager:didUpdateLocations: instead", ios(2.0, 6.0)) API_UNAVAILABLE(watchos, tvos, visionos);
+47: *  locationManager:didUpdateLocations:
+57:	 didUpdateLocations:(NSArray<CLLocation *> *)locations API_AVAILABLE(ios(6.0), macos(10.9));
+78: *  locationManager:didDetermineState:forRegion:
+85:	  didDetermineState:(CLRegionState)state forRegion:(CLRegion *)region API_AVAILABLE(ios(7.0), macos(10.10)) API_UNAVAILABLE(watchos, tvos, visionos);
+120: *  locationManager:didEnterRegion:
+127:		 didEnterRegion:(CLRegion *)region API_AVAILABLE(ios(4.0), macos(10.8)) API_UNAVAILABLE(watchos, tvos, visionos);
+130: *  locationManager:didExitRegion:
+137:		  didExitRegion:(CLRegion *)region API_AVAILABLE(ios(4.0), macos(10.8)) API_UNAVAILABLE(watchos, tvos, visionos);
+140: *  locationManager:didFailWithError:
+146:	   didFailWithError:(NSError *)error;
+149: *  locationManager:monitoringDidFailForRegion:withError:
+155:monitoringDidFailForRegion:(nullable CLRegion *)region
+164:- (void)locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status API_DEPRECATED_WITH_REPLACEMENT("-locationManagerDidChangeAuthorization:", ios(4.2, 14.0), macos(10.7, 11.0), watchos(1.0, 7.0), tvos(9.0, 14.0)) API_UNAVAILABLE(visionos);
+167: *  locationManagerDidChangeAuthorization:
+173:- (void)locationManagerDidChangeAuthorization:(CLLocationManager *)manager API_AVAILABLE(ios(14.0), macos(11.0), watchos(7.0), tvos(14.0));
+214: *  locationManager:didVisit:
+221:- (void)locationManager:(CLLocationManager *)manager didVisit:(CLVisit *)visit API_AVAILABLE(ios(8.0), macos(10.15)) API_UNAVAILABLE(watchos, tvos, visionos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLCircularRegion.h:27: *  initWithCenter:radius:identifier:
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLCircularRegion.h:34:- (instancetype)initWithCenter:(CLLocationCoordinate2D)center
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLCircularRegion.h:44:@property (readonly, atomic) CLLocationCoordinate2D center;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLCircularRegion.h:52:@property (readonly, atomic) CLLocationDistance radius;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:23:	CLRegionStateUnknown,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:24:	CLRegionStateInside,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:25:	CLRegionStateOutside
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:73:@property (readonly, atomic) CLLocationCoordinate2D center API_DEPRECATED("Please see CLCircularRegion", ios(4.0, 7.0), macos(10.7, 10.10)) API_UNAVAILABLE(tvos, visionos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:83:@property (readonly, atomic) CLLocationDistance radius API_DEPRECATED("Please see CLCircularRegion", ios(4.0, 7.0), macos(10.7, 10.10)) API_UNAVAILABLE(tvos, visionos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:91:@property (readonly, nonatomic, copy) NSString *identifier API_AVAILABLE(ios(4.0), macos(10.7));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:100:@property (atomic, assign) BOOL notifyOnEntry API_AVAILABLE(ios(7.0), macos(10.10));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/CoreLocation.framework/Headers/CLRegion.h:109:@property (atomic, assign) BOOL notifyOnExit API_AVAILABLE(ios(7.0), macos(10.10));
+36:@property (nonatomic, readonly, copy) NSDate *arrivalDate;
+45:@property (nonatomic, readonly, copy) NSDate *departureDate;
+53:@property (nonatomic, readonly) CLLocationCoordinate2D coordinate;
+63:@property (nonatomic, readonly) CLLocationAccuracy horizontalAccuracy;
+== MapKit search ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:22:// after this method returns do not affect the request used in -startWithCompletionHandler:
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:23:- (instancetype)initWithRequest:(MKLocalSearchRequest *)request NS_DESIGNATED_INITIALIZER;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:26:// after this method returns do not affect the request used in -startWithCompletionHandler:
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:27:- (instancetype)initWithPointsOfInterestRequest:(MKLocalPointsOfInterestRequest *)request NS_DESIGNATED_INITIALIZER API_AVAILABLE(ios(14.0), macos(11.0), tvos(14.0), watchos(7.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:29:// Any calls to -startWithCompletionHandler: while -[MKLocalSearch isSearching] will fail.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearch.h:31:- (void)startWithCompletionHandler:(NS_SWIFT_UI_ACTOR MKLocalSearchCompletionHandler)completionHandler;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:17:typedef NS_OPTIONS(NSUInteger, MKLocalSearchResultType) {
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:18:    MKLocalSearchResultTypeAddress = 1 << 0,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:19:    MKLocalSearchResultTypePointOfInterest = 1 << 1,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:20:    MKLocalSearchResultTypePhysicalFeature API_AVAILABLE(ios(18.0), visionos(2.0), tvos(18.0), macos(15.0), watchos(11.0)) = 1 << 2
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:27:- (instancetype)initWithNaturalLanguageQuery:(NSString *)naturalLanguageQuery API_AVAILABLE(ios(13.0), tvos(13.0), macos(10.15), watchos(6.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:28:- (instancetype)initWithNaturalLanguageQuery:(NSString *)naturalLanguageQuery region:(MKCoordinateRegion)region API_AVAILABLE(ios(13.0), tvos(13.0), macos(10.15), watchos(6.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:30:@property (nonatomic, copy, nullable) NSString *naturalLanguageQuery;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:31:@property (nonatomic, assign) MKCoordinateRegion region;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:32:@property (nonatomic, assign) MKLocalSearchRegionPriority regionPriority API_AVAILABLE(ios(18.0), visionos(2.0), tvos(18.0), macos(15.0), watchos(11.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchRequest.h:34:@property (nonatomic, assign) MKLocalSearchResultType resultTypes API_AVAILABLE(ios(13.0), macos(10.15), tvos(13.0), watchos(6.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/MapKit.framework/Headers/MKLocalSearchResponse.h:19:@property (nonatomic, readonly) NSArray<MKMapItem *> *mapItems;
+28:@property (nonatomic, readonly) MKPlacemark *placemark API_DEPRECATED("Use location, address and addressRepresentations instead", ios(6.0, 26.0), visionos(1.0, 26.0), tvos(9.2, 26.0), macos(10.9, 26.0), watchos(2.0, 26.0));
+32:@property (nonatomic, readonly) CLLocation *location API_AVAILABLE(ios(26.0), visionos(26.0), tvos(26.0), macos(26.0), watchos(26.0));
+33:@property (nonatomic, readonly, nullable) MKAddress *address API_AVAILABLE(ios(26.0), visionos(26.0), tvos(26.0), macos(26.0), watchos(26.0));
+34:@property (nonatomic, readonly, nullable) MKAddressRepresentations *addressRepresentations API_AVAILABLE(ios(26.0), visionos(26.0), tvos(26.0), macos(26.0), watchos(26.0));
+36:@property (nonatomic, copy, nullable) NSString *name;
+46:- (instancetype)initWithPlacemark:(MKPlacemark *)placemark API_DEPRECATED("Use init(location:address:)", ios(6.0, 26.0), visionos(1.0, 26.0), tvos(9.2, 26.0), macos(10.9, 26.0), watchos(2.0, 26.0));
+56:  public var locations: [CoreFoundation::CGFloat] {
+73:@property (nonatomic, readonly, strong) NSString *title;
+74:@property (nonatomic, readonly, strong) NSArray<NSValue *> *titleHighlightRanges; // NSValue-wrapped NSRanges
+76:@property (nonatomic, readonly, strong) NSString *subtitle;
+77:@property (nonatomic, readonly, strong) NSArray<NSValue *> *subtitleHighlightRanges; // NSValue-wrapped NSRanges
+== CoreMotion swift + plist ==
+== HealthKit ==
+HealthKit.apinotes
+HealthKit.h
+HKActivitySummary.h
+HKActivitySummaryQuery.h
+HKAnchoredObjectQuery.h
+HKAppleSleepingBreathingDisturbancesClassification.h
+HKAppleWalkingSteadinessClassification.h
+HKAttachment.h
+HKAttachmentStore.h
+HKAudiogramSample.h
+HKAudiogramSensitivityPoint.h
+HKAudiogramSensitivityPointClampingRange.h
+HKAudiogramSensitivityTest.h
+HKCategorySample.h
+HKCategoryValues.h
+HKCDADocumentSample.h
+HKCharacteristicObjects.h
+HKCharacteristicValues.h
+HKClinicalCoding.h
+HKClinicalRecord.h
+HKClinicalType.h
+HKContactsLensSpecification.h
+HKContactsPrescription.h
+HKCorrelation.h
+HKCorrelationQuery.h
+HKCumulativeQuantitySample.h
+HKCumulativeQuantitySeriesSample.h
+HKDefines.h
+HKDeletedObject.h
+HKDevice.h
+HKDiscreteQuantitySample.h
+HKDocumentQuery.h
+HKDocumentSample.h
+HKElectrocardiogram.h
+HKElectrocardiogramQuery.h
+HKFHIRRelease.h
+HKFHIRResource.h
+HKFHIRVersion.h
+HKGAD7Assessment.h
+HKGlassesLensSpecification.h
+HKGlassesPrescription.h
+HKHealthConceptIdentifier.h
+HKHealthStore.h
+HKHeartbeatSeriesBuilder.h
+HKHeartbeatSeriesQuery.h
+HKHeartbeatSeriesSample.h
+HKLensSpecification.h
+HKLiveWorkoutBuilder.h
+HKLiveWorkoutDataSource.h
+HKLiveWorkoutZoneUpdate.h
+HKMedicationConcept.h
+HKMedicationDoseEvent.h
+HKMetadata.h
+HKMetadataEnums.h
+HKObject.h
+HKObjectType.h
+HKObserverQuery.h
+HKPHQ9Assessment.h
+HKQuantity.h
+HKQuantityAggregationStyle.h
+HKQuantitySample.h
+HKQuantitySeriesSampleBuilder.h
+HKQuantitySeriesSampleQuery.h
+HKQuery.h
+HKQueryAnchor.h
+HKQueryDescriptor.h
+HKSample.h
+HKSampleQuery.h
+HKScoredAssessment.h
+HKSeriesBuilder.h
+HKSeriesSample.h
+HKSource.h
+HKSourceQuery.h
+HKSourceRevision.h
+HKStateOfMind.h
+HKStatistics.h
+HKStatisticsCollectionQuery.h
+HKStatisticsQuery.h
+HKTypeIdentifiers.h
+HKUnit.h
+HKCategoryValues.h:230: @abstract      Set of values that may be used for HKCategorySamples with the HKCategoryTypeIdentifierSleepAnalysis
+HKCategoryValues.h:240: @constant      HKCategoryValueSleepAnalysisInBed               The user is in bed.
+HKCategoryValues.h:241: @constant      HKCategoryValueSleepAnalysisAsleepUnspecified   The user is asleep and no specific stage is specified.
+HKCategoryValues.h:242: @constant      HKCategoryValueSleepAnalysisAwake               The user is awake.
+HKCategoryValues.h:243: @constant      HKCategoryValueSleepAnalysisAsleepCore          Corresponds to Stages 1 and 2 of AASM scoring model.
+HKCategoryValues.h:244: @constant      HKCategoryValueSleepAnalysisAsleepDeep          Corresponds to Stage 3 of AASM scoring model.
+HKCategoryValues.h:245: @constant      HKCategoryValueSleepAnalysisAsleepREM           Corresponds to REM stage of AASM scoring model.
+HKCategoryValues.h:248:    HKCategoryValueSleepAnalysisInBed = 0,
+HKCategoryValues.h:249:    HKCategoryValueSleepAnalysisAsleepUnspecified API_AVAILABLE(ios(16.0), watchos(9.0), macCatalyst(16.0), macos(13.0)) = 1,
+HKCategoryValues.h:250:    HKCategoryValueSleepAnalysisAsleep API_DEPRECATED_WITH_REPLACEMENT("HKCategoryValueSleepAnalysisAsleepUnspecified", ios(8.0, 16.0), watchos(2.0, 9.0), macCatalyst(13.0, 16.0), macos(13.0, 13.0)) = HKCategoryValueSleepAnalysisAsleepUnspecified,
+HKCategoryValues.h:251:    HKCategoryValueSleepAnalysisAwake API_AVAILABLE(ios(10.0), watchos(3.0), macCatalyst(13.0), macos(13.0)) = 2,
+HKCategoryValues.h:252:    HKCategoryValueSleepAnalysisAsleepCore API_AVAILABLE(ios(16.0), watchos(9.0), macCatalyst(16.0), macos(13.0)) = 3,
+HKCategoryValues.h:253:    HKCategoryValueSleepAnalysisAsleepDeep API_AVAILABLE(ios(16.0), watchos(9.0), macCatalyst(16.0), macos(13.0)) = 4,
+HKCategoryValues.h:254:    HKCategoryValueSleepAnalysisAsleepREM API_AVAILABLE(ios(16.0), watchos(9.0), macCatalyst(16.0), macos(13.0)) = 5,
+HKWorkoutActivityType.h:27: @constant      HKWorkoutActivityTypeFunctionalStrengthTraining     Primarily free weights and/or body weight and/or
+HKWorkoutActivityType.h:48: @constant      HKWorkoutActivityTypeTraditionalStrengthTraining    Primarily machines and/or free weights
+HKWorkoutActivityType.h:53: @constant      HKWorkoutActivityTypeSocialDance                    Dances done in social settings like swing, salsa and
+HKWorkoutActivityType.h:71:    HKWorkoutActivityTypeCycling = 13,
+HKWorkoutActivityType.h:72:    HKWorkoutActivityTypeDance API_DEPRECATED_WITH_REPLACEMENT("Use HKWorkoutActivityTypeSocialDance or HKWorkoutActivityTypeCardioDance", ios(8.0, 14.0), watchos(2.0, 7.0)) = 14,
+HKWorkoutActivityType.h:78:    HKWorkoutActivityTypeFunctionalStrengthTraining = 20,
+HKWorkoutActivityType.h:95:    HKWorkoutActivityTypeRunning = 37,
+HKWorkoutActivityType.h:104:    HKWorkoutActivityTypeSwimming = 46,
+HKWorkoutActivityType.h:108:    HKWorkoutActivityTypeTraditionalStrengthTraining = 50,
+HKWorkoutActivityType.h:110:    HKWorkoutActivityTypeWalking = 52,
+HKWorkoutActivityType.h:115:    HKWorkoutActivityTypeYoga = 57,
+HKWorkoutActivityType.h:121:    HKWorkoutActivityTypeHighIntensityIntervalTraining API_AVAILABLE(ios(10.0), watchos(3.0), macCatalyst(13.0), macos(13.0)) = 63,
+HKWorkoutActivityType.h:135:    HKWorkoutActivityTypeCardioDance API_AVAILABLE(ios(14.0), watchos(7.0), macCatalyst(14.0), macos(13.0)) = 77,
+HKWorkoutActivityType.h:136:    HKWorkoutActivityTypeSocialDance API_AVAILABLE(ios(14.0), watchos(7.0), macCatalyst(14.0), macos(13.0)) = 78,
+HealthKit.h:101:#import <HealthKit/HKWorkoutSession.h>
+HKHealthStore.h:29:@class HKWorkoutSession;
+HKHealthStore.h:41: @method        isHealthDataAvailable
+HKHealthStore.h:44:                supported will result in errors with the HKErrorHealthDataUnavailable code.  Call isHealthDataAvailable
+HKHealthStore.h:47:+ (BOOL)isHealthDataAvailable;
+HKHealthStore.h:66: @method        requestAuthorizationToShareTypes:readTypes:completion:
+HKHealthStore.h:82:- (void)requestAuthorizationToShareTypes:(nullable NSSet<HKSampleType *> *)typesToShare
+HKHealthStore.h:108:                the same collections of types are passed to requestAuthorizationToShareTypes:readTypes:completion:.
+HKHealthStore.h:119: @discussion    When an app extension calls requestAuthorizationToShareTypes:readTypes:completion:, the parent application
+HKHealthStore.h:309:@property (copy, nullable) void (^NS_SWIFT_SENDABLE workoutSessionMirroringStartHandler)(HKWorkoutSession *mirroredSession) API_AVAILABLE(ios(17.0));
+HKHealthStore.h:328:- (void)startWorkoutSession:(HKWorkoutSession *)workoutSession API_DEPRECATED("Use HKWorkoutSession's start method", watchos(2.0, 5.0)) API_UNAVAILABLE(ios, macCatalyst, macos);
+HKHealthStore.h:334:                transition to HKWorkoutSessionStateEnded. Once a workout session is ended, it cannot be reused to start
+HKHealthStore.h:337:- (void)endWorkoutSession:(HKWorkoutSession *)workoutSession API_DEPRECATED("Use HKWorkoutSession's end method", watchos(2.0, 5.0)) API_UNAVAILABLE(ios, macCatalyst, macos);
+HKHealthStore.h:343:                will transition to HKWorkoutSessionStatePaused. An HKWorkoutEventTypePause will be generated and
+HKHealthStore.h:346:- (void)pauseWorkoutSession:(HKWorkoutSession *)workoutSession API_DEPRECATED("Use HKWorkoutSession's pause method", watchos(3.0, 5.0)) API_UNAVAILABLE(ios);
+HKHealthStore.h:352:                will transition to HKWorkoutSessionStateRunning. An HKWorkoutEventTypeResume will be generated and
+HKHealthStore.h:355:- (void)resumeWorkoutSession:(HKWorkoutSession *)workoutSession API_DEPRECATED("Use HKWorkoutSession's resume method", watchos(3.0, 5.0)) API_UNAVAILABLE(ios);
+HKHealthStore.h:363:                this configuration object to create an HKWorkoutSession and start it with -startWorkoutSession:.
+HKHealthStore.h:372:- (void)recoverActiveWorkoutSessionWithCompletion:(void (^NS_SWIFT_SENDABLE)(HKWorkoutSession * _Nullable_result session, NSError * _Nullable error))completion API_AVAILABLE(ios(26.0), watchos(5.0)) API_UNAVAILABLE(macCatalyst, macos, visionos);
+HKHealthStore.h:380: @method        enableBackgroundDeliveryForType:frequency:withCompletion:
+HKHealthStore.h:388:- (void)enableBackgroundDeliveryForType:(HKObjectType *)type frequency:(HKUpdateFrequency)frequency withCompletion:(void (^NS_SWIFT_SENDABLE)(BOOL success, NSError * _Nullable error))completion NS_SWIFT_ASYNC_THROWS_ON_FALSE(1) API_AVAILABLE(watchos(8.0), macCatalyst(13.0), macos(13.0));
+HKQuery.h:200: @method        predicateForSamplesWithStartDate:endDate:options:
+HKQuery.h:209:+ (NSPredicate *)predicateForSamplesWithStartDate:(nullable NSDate *)startDate endDate:(nullable NSDate *)endDate options:(HKQueryOptions)options;
+HKLiveWorkoutBuilder.h:18:@class HKWorkoutSession;
+HKLiveWorkoutBuilder.h:95:@property (weak, readonly) HKWorkoutSession *workoutSession;
+HKWorkoutBuilder.h:91: @discussion    Creates a new HKWorkoutBuilder unconnected to any HKWorkoutSession or any sources of data.
+HKDefines.h:71:    HKUpdateFrequencyImmediate = 1,
+HKWorkoutSession.h:2://  HKWorkoutSession.h
+HKWorkoutSession.h:22:@protocol HKWorkoutSessionDelegate;
+HKWorkoutSession.h:25: @enum          HKWorkoutSessionState
+HKWorkoutSession.h:28:typedef NS_ENUM(NSInteger, HKWorkoutSessionState) {
+HKWorkoutSession.h:29:    HKWorkoutSessionStateNotStarted = 1,
+187:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> [HealthKit::HKActivitySummary]
+229:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> HealthKit::HKAnchoredObjectQueryDescriptor<Sample>.HealthKit::Result
+409:public struct HKSampleQueryDescriptor<Sample> : Swift::Sendable where Sample : HealthKit::HKSample {
+420:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> [Sample]
+431:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> [HealthKit::HKSource]
+445:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> HealthKit::HKStatisticsCollection
+482:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> HealthKit::HKStatistics?
+494:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> [HealthKit::HKUserAnnotatedMedication]
+509:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> [HealthKit::HKVerifiableClinicalRecord]
+527:  public func result(for healthStore: HealthKit::HKHealthStore) async throws -> HealthKit::HKWorkoutEffortRelationshipQueryDescriptor.HealthKit::Result
+593:  func result(for healthStore: HealthKit::HKHealthStore) async throws -> Self.Output
+738:  public func requestAuthorization(toShare typesToShare: Swift::Set<HealthKit::HKSampleType>, read typesToRead: Swift::Set<HealthKit::HKObjectType>) async throws
+== Info.plist keys (all frameworks) ==
+NSHealthShareUsageDescription
+NSHealthUpdateUsageDescription
+NSLocationAlwaysAndWhenInUseUsageDescription
+== Visits (any CoreLocation header) ==
+CLLocationManager+CLVisitExtensions.h:18: *  startMonitoringVisits
+CLLocationManager+CLVisitExtensions.h:23: *    their delegates.  This will continue until -stopMonitoringVisits is sent
+CLLocationManager+CLVisitExtensions.h:29:- (void)startMonitoringVisits API_AVAILABLE(ios(8.0), macos(10.15)) API_UNAVAILABLE(watchos, tvos, visionos);
+CLLocationManager+CLVisitExtensions.h:32: *  stopMonitoringVisits
+CLLocationManager+CLVisitExtensions.h:36: *    -startMonitoringVisits.
+CLLocationManager+CLVisitExtensions.h:41:- (void)stopMonitoringVisits API_AVAILABLE(ios(8.0), macos(10.15)) API_UNAVAILABLE(watchos, tvos, visionos);
+== NSMotionUsageDescription anywhere in the SDK or Xcode ==
+/Applications/Xcode_27.1.app/Contents/Developer/../PlugIns/IDESwiftPackageCore.framework/Versions/A/IDESwiftPackageCore
+/Applications/Xcode_27.1.app/Contents/Developer/../PlugIns/DVTCorePlistStructDefs.dvtplugin/Contents/Resources/DVTCorePlistStructDefs.xcplugindata
+/Applications/Xcode_27.1.app/Contents/Developer/../SharedFrameworks/XCBuild.framework/Versions/A/PlugIns/XCBBuildService.bundle/Contents/PlugIns/XCBSpecifications.ideplugin/Contents/Resources/CoreBuildSystem.xcspec
+/Applications/Xcode_27.1.app/Contents/Developer/../SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/XCBSpecifications.ideplugin/Contents/Resources/CoreBuildSystem.xcspec
+/Applications/Xcode_27.1.app/Contents/Developer/../SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBTaskExecution.framework/Versions/A/SWBTaskExecution
+== HealthKit 5c details ==
+53:+ (nullable HKCategoryType *)categoryTypeForIdentifier:(HKCategoryTypeIdentifier)identifier API_DEPRECATED_WITH_REPLACEMENT("HKCategoryType(_:)", ios(8.0, API_TO_BE_DEPRECATED), watchos(2.0, API_TO_BE_DEPRECATED));
+59:+ (nullable HKCategoryType *)categoryTypeForIdentifier:(HKCategoryTypeIdentifier)identifier;
+67:+ (HKWorkoutType *)workoutType;
+15:typedef void(^HKObserverQueryCompletionHandler)(void);
+23: @method        initWithSampleType:predicate:updateHandler:
+30:- (instancetype)initWithSampleType:(HKSampleType *)sampleType
+32:                     updateHandler:(void(^NS_SWIFT_SENDABLE)(HKObserverQuery *query, HKObserverQueryCompletionHandler completionHandler, NSError * _Nullable error))updateHandler;
+35: @method        initWithQueryDescriptors:updateHandler:
+45:                           updateHandler:(void(^NS_SWIFT_SENDABLE)(HKObserverQuery *query, NSSet<HKSampleType *> * _Nullable sampleTypesAdded, HKObserverQueryCompletionHandler completionHandler, NSError * _Nullable error))updateHandler API_AVAILABLE(ios(15.0), watchos(8.0), macCatalyst(15.0), macos(13.0));
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/HealthKit.framework/Headers/HKWorkout.h:91: @property      workoutActivityType
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/HealthKit.framework/Headers/HKWorkout.h:94:@property (readonly, assign) HKWorkoutActivityType workoutActivityType;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/HealthKit.framework/Headers/HKSample.h:27:@property (readonly, strong) NSDate *startDate;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/HealthKit.framework/Headers/HKSample.h:28:@property (readonly, strong) NSDate *endDate;
+30: @property   value
+33:@property (readonly) NSInteger value;
+60: @method        authorizationStatusForType:
+63:- (HKAuthorizationStatus)authorizationStatusForType:(HKObjectType *)type;
+210: @method        executeQuery:
+223:- (void)executeQuery:(HKQuery *)query;
+226: @method        stopQuery:

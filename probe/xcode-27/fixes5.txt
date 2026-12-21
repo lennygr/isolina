@@ -1,0 +1,102 @@
+== UIKit keyboard, settings URL, pasteboard ==
+UIWindow.h:132:UIKIT_EXTERN NSNotificationName const UIKeyboardWillShowNotification API_UNAVAILABLE(tvos, watchos) NS_SWIFT_NONISOLATED;
+UIWindow.h:134:UIKIT_EXTERN NSNotificationName const UIKeyboardWillHideNotification API_UNAVAILABLE(tvos, watchos) NS_SWIFT_NONISOLATED;
+UIKit.apinotes:2569:- Name: UIKeyboardWillHideNotification
+UIKit.apinotes:2571:- Name: UIKeyboardWillShowNotification
+UIKit.apinotes:2689:- Name: UIApplicationOpenSettingsURLString
+UIKit.apinotes:3684:  - Name: UIKeyboardWillHideNotification
+UIKit.apinotes:3686:  - Name: UIKeyboardWillShowNotification
+UIKit.apinotes:3800:  - Name: UIApplicationOpenSettingsURLString
+UIKit.apinotes:3801:    SwiftName: UIApplicationOpenSettingsURLString
+UIApplication.h:641:UIKIT_EXTERN NSString *const UIApplicationOpenSettingsURLString API_AVAILABLE(ios(8.0)) API_UNAVAILABLE(watchos) NS_SWIFT_NONISOLATED;
+108:@property(nullable,nonatomic,copy) NSString *string API_UNAVAILABLE(tvos) API_UNAVAILABLE(watchos);
+111:@property(nullable,nonatomic,copy) NSURL *URL API_UNAVAILABLE(tvos) API_UNAVAILABLE(watchos);
+112:@property(nullable,nonatomic,copy) NSArray<NSURL *> *URLs API_UNAVAILABLE(tvos) API_UNAVAILABLE(watchos);
+122:@property (nonatomic, readonly) BOOL hasStrings API_UNAVAILABLE(tvos) API_UNAVAILABLE(watchos) API_AVAILABLE(ios(10.0));
+123:@property (nonatomic, readonly) BOOL hasURLs API_UNAVAILABLE(tvos) API_UNAVAILABLE(watchos) API_AVAILABLE(ios(10.0));
+== ContactsUI ==
+CNContactViewController.h:73:@property (nonatomic, copy, nullable) NSArray *displayedPropertyKeys;
+CNContactPickerViewController.h:25:@interface CNContactPickerViewController : UIViewController
+CNContactPickerViewController.h:31:@property (nonatomic, copy, nullable) NSArray<NSString*> *displayedPropertyKeys;
+CNContactPickerViewController.h:42:@property (nonatomic, copy, nullable) NSPredicate *predicateForEnablingContact; // e.g. emailAddresses.@count > 0
+CNContactPickerViewController.h:50:@property (nonatomic, copy, nullable) NSPredicate *predicateForSelectionOfContact; // e.g. emailAddresses.@count == 1
+CNContactPickerViewController.h:73:- (void)contactPickerDidCancel:(CNContactPickerViewController *)picker;
+CNContactPickerViewController.h:79:- (void)contactPicker:(CNContactPickerViewController *)picker didSelectContact:(CNContact *)contact;
+== Contacts ==
+CNContact.h:10:#import <Contacts/CNLabeledValue.h>
+CNContact.h:85:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<CNPhoneNumber*>*>             *phoneNumbers;
+CNContact.h:86:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<NSString*>*>                  *emailAddresses;
+CNContact.h:87:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<CNPostalAddress*>*>           *postalAddresses;
+CNContact.h:88:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<NSString*>*>                  *urlAddresses;
+CNContact.h:89:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<CNContactRelation*>*>         *contactRelations;
+CNContact.h:90:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<CNSocialProfile*>*>           *socialProfiles;
+CNContact.h:91:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<CNInstantMessageAddress*>*>   *instantMessageAddresses;
+CNContact.h:100:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSArray<CNLabeledValue<NSDateComponents*>*> *dates;
+CNContact.h:140:CONTACTS_EXTERN NSString * const CNContactGivenNameKey                       NS_AVAILABLE(10_11, 9_0);
+CNContact.h:162:CONTACTS_EXTERN NSString * const CNContactPostalAddressesKey                 NS_AVAILABLE(10_11, 9_0);
+CNPostalAddress.h:24:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *street;
+CNPostalAddress.h:26:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *city;
+CNPostalAddress.h:29:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *postalCode;
+CNPostalAddress.h:30:@property (readonly, copy, NS_NONATOMIC_IOSONLY) NSString *country;
+CNLabeledValue.h:2://  CNLabeledValue.h
+CNLabeledValue.h:18:@interface CNLabeledValue<ValueType : id <NSCopying, NSSecureCoding>> : NSObject <NSCopying, NSSecureCoding>
+CNLabeledValue.h:23:@property (readonly, nullable, copy, NS_NONATOMIC_IOSONLY) NSString *label;
+CNLabeledValue.h:24:@property (readonly, copy, NS_NONATOMIC_IOSONLY) ValueType value;
+CNLabeledValue.h:26:/*! Returns a new CNLabeledValue with a new identifier. */
+CNLabeledValue.h:29:/*! Initializes the CNLabeledValue with a new identifier. */
+CNLabeledValue.h:32:/*! Returns a new CNLabeledValue with the existing value and identifier. */
+CNLabeledValue.h:35:/*! Returns a new CNLabeledValue with the existing label and identifier. */
+CNLabeledValue.h:38:/*! Returns a new CNLabeledValue with the existing identifier. */
+CNLabeledValue.h:55:CONTACTS_EXTERN NSString * const CNLabelHome                             NS_AVAILABLE(10_11, 9_0);
+CNLabeledValue.h:56:CONTACTS_EXTERN NSString * const CNLabelWork                             NS_AVAILABLE(10_11, 9_0);
+CNPostalAddressFormatter.h:2://  CNPostalAddressFormatter.h
+CNPostalAddressFormatter.h:19:typedef NS_ENUM(NSInteger, CNPostalAddressFormatterStyle)
+CNPostalAddressFormatter.h:22:    CNPostalAddressFormatterStyleMailingAddress,
+CNPostalAddressFormatter.h:32:@interface CNPostalAddressFormatter : NSFormatter
+== MapKit geocoding (iOS 26) ==
+MKReverseGeocodingRequest.h:14:@interface MKReverseGeocodingRequest : NSObject
+MKReverseGeocodingRequest.h:25:- (nullable instancetype)initWithLocation:(CLLocation *)location;
+MKReverseGeocodingRequest.h:27:- (void)getMapItemsWithCompletionHandler:(NS_SWIFT_UI_ACTOR void (^)(NSArray<MKMapItem *> * _Nullable mapItems, NSError * _Nullable error))completionHandler NS_SWIFT_ASYNC_NAME(getter:mapItems());
+MKGeocodingRequest.h:15:@interface MKGeocodingRequest : NSObject
+MKGeocodingRequest.h:27:- (nullable instancetype)initWithAddressString:(NSString *)addressString;
+MKGeocodingRequest.h:29:- (void)getMapItemsWithCompletionHandler:(NS_SWIFT_UI_ACTOR void (^)(NSArray<MKMapItem *> * _Nullable mapItems, NSError * _Nullable error))completionHandler NS_SWIFT_ASYNC_NAME(getter:mapItems());
+MKMapItem.h:50:- (instancetype)initWithLocation:(CLLocation *)location address:(nullable MKAddress *)address API_AVAILABLE(ios(26.0), visionos(26.0), tvos(26.0), macos(26.0), watchos(26.0));
+23:API_DEPRECATED("Use MapKit", ios(5.0, 26.0), macos(10.8, 26.0))
+33:- (void)reverseGeocodeLocation:(CLLocation *)location completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKReverseGeocodingRequest", ios(5.0, 26.0), macos(10.8, 26.0));
+34:- (void)reverseGeocodeLocation:(CLLocation *)location preferredLocale:(nullable NSLocale *)locale completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKReverseGeocodingRequest", ios(11.0, 26.0), macos(10.13, 26.0), watchos(4.0, 26.0), tvos(11.0, 26.0));
+40:- (void)geocodeAddressDictionary:(NSDictionary *)addressDictionary completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKReverseGeocodingRequest", macos(10.8, 10.13), ios(5.0, 11.0), watchos(1.0, 4.0)) API_UNAVAILABLE(visionos);
+41:- (void)geocodeAddressString:(NSString *)addressString inRegion:(nullable CLRegion *)region completionHandler:(CLGeocodeCompletionHandler)completionHandler API_UNAVAILABLE(visionos);
+42:- (void)geocodeAddressString:(NSString *)addressString inRegion:(nullable CLRegion *)region preferredLocale:(nullable NSLocale *)locale completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKGeocodingRequest", macos(10.13, 26.0), ios(11.0, 26.0), watchos(4.0, 26.0), tvos(11.0, 26.0)) API_UNAVAILABLE(visionos);
+43:- (void)geocodeAddressString:(NSString *)addressString inRegionCenteredAt:(CLLocationCoordinate2D)centroid inRegionRadius:(CLLocationDistance)radius preferredLocale:(nullable NSLocale *)locale completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKGeocodingRequest", visionos(1.0, 26.0)) API_UNAVAILABLE(ios, macos, tvos, watchos);
+44:- (void)geocodeAddressString:(NSString *)addressString completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKGeocodingRequest", ios(5.0, 26.0), macos(10.8, 26.0));
+46:- (void)cancelGeocode API_DEPRECATED("Use MKGeocodingRequest", ios(5.0, 26.0), macos(10.8, 26.0));
+51:- (void)geocodePostalAddress:(CNPostalAddress *)postalAddress completionHandler:(CLGeocodeCompletionHandler)completionHandler API_DEPRECATED("Use MKReverseGeocodingRequest", ios(11.0, 26.0), macos(10.13, 26.0), watchos(4.0, 26.0)) API_UNAVAILABLE(tvos);
+== CoreLocation accuracy ==
+CLLocationManager.h:84:	CLAccuracyAuthorizationFullAccuracy,
+CLLocationManager.h:95:	CLAccuracyAuthorizationReducedAccuracy,
+CLLocationManager.h:241: *      CLAccuracyAuthorizationFullAccuracy.
+CLLocationManager.h:531: *  requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:
+CLLocationManager.h:547: *      NSLocationTemporaryUsageDescriptionDictionary key in your Info.plist.  The value
+CLLocationManager.h:555: *          <key>NSLocationTemporaryUsageDescriptionDictionary</key>
+CLLocationManager.h:580:- (void)requestTemporaryFullAccuracyAuthorizationWithPurposeKey:(NSString *)purposeKey completion:(void(^ _Nullable)(NSError * _Nullable))completion API_AVAILABLE(ios(14.0), macos(11.0), watchos(7.0), tvos(14.0));
+CLLocationManager.h:583: *  requestTemporaryFullAccuracyAuthorizationWithPurposeKey:
+CLLocationManager.h:590:- (void)requestTemporaryFullAccuracyAuthorizationWithPurposeKey:(NSString *)purposeKey API_AVAILABLE(ios(14.0), macos(11.0), watchos(7.0), tvos(14.0));
+== SwiftUI openURL / scroll phase ==
+17561:  nonisolated public func onScrollPhaseChange(_ action: @escaping (_ oldPhase: SwiftUICore.ScrollPhase, _ newPhase: SwiftUICore.ScrollPhase) -> Swift.Void) -> some SwiftUICore.View
+17564:  nonisolated public func onScrollPhaseChange(_ action: @escaping (_ oldPhase: SwiftUICore.ScrollPhase, _ newPhase: SwiftUICore.ScrollPhase, _ context: SwiftUI.ScrollPhaseChangeContext) -> Swift.Void) -> some SwiftUICore.View
+32250:  public var isScrolling: Swift.Bool {
+32253:  public var isScrollingHorizontally: Swift.Bool {
+32256:  public var isScrollingVertically: Swift.Bool {
+== Vision classify (Swift) ==
+305:  public var confidence: Swift::Float {
+490:  func perform(on pixelBuffer: CoreVideo::CVPixelBuffer, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+491:  func perform(on url: Foundation::URL, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+492:  func perform(on image: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+493:  func perform(on image: CoreImage::CIImage, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+494:  func perform(on sampleBuffer: CoreMedia::CMSampleBuffer, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+495:  func perform(on data: Foundation::Data, orientation: ImageIO::CGImagePropertyOrientation?) async throws -> Self.Result
+499:  public func perform(on pixelBuffer: CoreVideo::CVPixelBuffer, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result
+500:  public func perform(on url: Foundation::URL, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result
+501:  public func perform(on image: CoreGraphics::CGImage, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result
+502:  public func perform(on image: CoreImage::CIImage, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result
+503:  public func perform(on sampleBuffer: CoreMedia::CMSampleBuffer, orientation: ImageIO::CGImagePropertyOrientation? = nil) async throws -> Self.Result

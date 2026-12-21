@@ -1,0 +1,6 @@
+capabilities.plist
+en.lproj
+profile.plist
+
+/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 6s.simdevicetype/Contents/Resources/en.lproj:
+InfoPlist.strings

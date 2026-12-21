@@ -1,0 +1,251 @@
+== AVAudioSourceNode.h ==
+//
+//  AVAudioSourceNode.h
+//  AVFAudio
+//
+//  Copyright © 2018 Apple. All rights reserved.
+//
+
+#if __OBJC2__
+
+#import <AVFAudio/AVAudioNode.h>
+#import <AVFAudio/AVAudioMixing.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@class AVAudioFormat;
+
+/*! @typedef AVAudioSourceNodeRenderBlock
+    @abstract Block to supply audio data to AVAudioSourceNode
+    @param isSilence
+        The client may use this flag to indicate that the buffer it vends contains only silence.
+        The receiver of the buffer can then use the flag as a hint as to whether the buffer needs
+        to be processed or not.
+        Note that because the flag is only a hint, when setting the silence flag, the originator of
+        a buffer must also ensure that it contains silence (zeroes).
+    @param timestamp
+        The HAL time at which the audio data will be rendered. If there is a sample rate conversion
+        or time compression/expansion downstream, the sample time will not be valid.
+    @param frameCount
+        The number of sample frames of audio data requested.
+    @param outputData
+        The output data.
+
+        The caller must supply valid buffers in outputData's mBuffers' mData and mDataByteSize.
+        mDataByteSize must be consistent with frameCount. This block may provide output in those
+        specified buffers, or it may replace the mData pointers with pointers to memory which it
+        owns and guarantees will remain valid until the next render cycle.
+    @return
+        An OSStatus result code. If an error is returned, the audio data should be assumed to be
+        invalid.
+ */
+typedef OSStatus (^ NS_SWIFT_NONSENDABLE AVAudioSourceNodeRenderBlock)(BOOL *isSilence, const AudioTimeStamp *timestamp, AVAudioFrameCount frameCount, AudioBufferList *outputData) API_AVAILABLE(macos(10.15), ios(13.0), tvos(13.0), watchos(6.0)) ;
+
+/*! @typedef AVAudioSourceNodeRenderBlockRealtimeSafe
+    @abstract
+        Identical to AVAudioSourceNodeRenderBlock, with the addition of a realtime-safety
+        guarantee.
+*/
+typedef OSStatus (^AVAudioSourceNodeRenderBlockRealtimeSafe)(BOOL *isSilence, const AudioTimeStamp *timestamp, AVAudioFrameCount frameCount, AudioBufferList *outputData) CA_REALTIME_API API_AVAILABLE(macos(27.0), ios(27.0), watchos(27.0), tvos(27.0), visionos(27.0))  __SWIFT_UNAVAILABLE_MSG("Swift is not supported for use with audio realtime threads");
+
+/*!
+    @class AVAudioSourceNode
+    @abstract AVAudioSourceNode wraps a client provided block to supply audio.
+    @discussion
+        With AVAudioSourceNode the client can supply audio data for rendering through an
+        AVAudioSourceNodeRenderBlock or AVAudioSourceNodeRenderBlockRealtimeSafe block.
+        This is similar to setting the input callback on an Audio Unit with the
+        kAudioUnitProperty_SetRenderCallback property.
+ */
+NS_SWIFT_SENDABLE API_AVAILABLE(macos(10.15), ios(13.0), tvos(13.0), watchos(6.0)) 
+@interface AVAudioSourceNode : AVAudioNode <AVAudioMixing>
+
+- (instancetype)init NS_UNAVAILABLE;
+
+/*! @method initWithRenderBlock:
+    @abstract Create a node with a render block.
+    @param block
+        The block to supply audio data to the output.
+    @discussion
+        The block can be called on realtime or non-realtime threads depending on the engine’s
+        operating mode and it is the client's responsibility to handle it in a thread-safe manner.
+        When the the engine is configured for realtime use (rendering to a device, or using
+        `AVAudioEngineManualRenderingModeRealtime`) initWithRealtimeSafeRenderBlock: is preferred.
+
+        The audio format for the output bus will be set from the connection format when connecting
+        to another node.
+
+        The audio format for the block will be set to the node's output format. If node is
+        reconnected with a different output format, the audio format for the block will also change.
+ */
+- (instancetype)initWithRenderBlock:(AVAudioSourceNodeRenderBlock)block NS_DESIGNATED_INITIALIZER;
+
+/*! @method initWithRealtimeSafeRenderBlock:
+    @abstract
+        Identical to initWithRenderBlock:, but requires a realtime-safe block.
+        When the the engine is configured for realtime use (rendering to a device, or using
+        `AVAudioEngineManualRenderingModeRealtime`) this initializer is preferred.
+*/
+- (instancetype)initWithRealtimeSafeRenderBlock:(AVAudioSourceNodeRenderBlockRealtimeSafe)block NS_DESIGNATED_INITIALIZER API_AVAILABLE(macos(27.0), ios(27.0), watchos(27.0), tvos(27.0), visionos(27.0)) __SWIFT_UNAVAILABLE_MSG("Swift is not supported for use with audio realtime threads");
+
+/*! @method initWithFormat:renderBlock:
+    @abstract Create a node with a render block.
+    @param format
+        The format of the PCM audio data that will be supplied by the block.
+    @param block
+        The block to supply audio data to the output.
+    @discussion
+        The block can be called on realtime or non-realtime threads depending on the engine’s
+        operating mode and it is the client's responsibility to handle it in a thread-safe manner.
+        When the the engine is configured for realtime use (rendering to a device, or using
+        `AVAudioEngineManualRenderingModeRealtime`) initWithFormat:realtimeSafeRenderBlock: is preferred.
+
+        The audio format for the output bus will be set from the connection format when connecting
+        to another node.
+
+        AVAudioSourceNode supports different audio formats for the block and output, but only
+        Linear PCM conversions are supported (sample rate, bit depth, interleaving).
+ */
+- (instancetype)initWithFormat:(AVAudioFormat*)format renderBlock:(AVAudioSourceNodeRenderBlock)block NS_DESIGNATED_INITIALIZER;
+
+/*! @method initWithFormat:realtimeSafeRenderBlock:
+    @abstract
+        Identical to initWithFormat:renderBlock:, but requires a realtime-safe block.
+        When the the engine is configured for realtime use (rendering to a device, or using
+        `AVAudioEngineManualRenderingModeRealtime`) this initializer is preferred.
+*/
+- (instancetype)initWithFormat:(AVAudioFormat*)format realtimeSafeRenderBlock:(AVAudioSourceNodeRenderBlockRealtimeSafe)block NS_DESIGNATED_INITIALIZER API_AVAILABLE(macos(27.0), ios(27.0), watchos(27.0), tvos(27.0), visionos(27.0)) __SWIFT_UNAVAILABLE_MSG("Swift is not supported for use with audio realtime threads");
+
+@end
+
+NS_ASSUME_NONNULL_END
+
+#endif
+== AVAudioEngine.h ==
+188:/*!	@method attachNode:
+203:	[engine attachNode: _player];
+209:- (void)attachNode:(AVAudioNode *)node;
+281:- (void)connect:(AVAudioNode *)node1 to:(AVAudioNode *)node2 format:(AVAudioFormat * __nullable)format API_DEPRECATED_WITH_REPLACEMENT("connect:to:format:error:", ios(8.0, 27.0), watchos(2.0, 27.0), macos(10.10, 27.0), tvos(9.0, 27.0));
+295:- (BOOL)connect:(AVAudioNode *)node1 to:(AVAudioNode *)node2 format:(AVAudioFormat * __nullable)format error:(NSError**)error NS_SWIFT_NAME(connectNode(_:to:format:)) API_AVAILABLE(macos(27.0), ios(27.0), watchos(27.0), tvos(27.0));
+425:- (void)prepare;
+427:/*! @method startAndReturnError:
+448:- (BOOL)startAndReturnError:(NSError **)outError;
+461:- (void)pause;
+482:- (void)stop;
+532:	obtain a mixer that is connected there by default, using the "mainMixerNode" property.
+574:/*! @property mainMixerNode
+581:	If the client has never explicitly set the connection format between the mainMixerNode and
+583:	on (re)start, even after an AVAudioEngineConfigurationChangeNotification.
+585:	AVAudioEngineConfigurationChangeNotification.
+590:@property (readonly, nonatomic) AVAudioMixerNode *mainMixerNode;
+596:@property (readonly, nonatomic, getter=isRunning) BOOL running;
+652:	before accessing any of mainMixerNode, inputNode or outputNode of the engine.
+1036:/*!	@constant AVAudioEngineConfigurationChangeNotification
+1046:		 name:        AVAudioEngineConfigurationChangeNotification
+1062:extern NSString *const AVAudioEngineConfigurationChangeNotification API_AVAILABLE(macos(10.10), ios(8.0), watchos(2.0), tvos(9.0));
+== AVAudioMixing / mixer ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioMixerNode.h:27:/*! @property outputVolume
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioMixerNode.h:32:@property (nonatomic) float outputVolume;
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioMixing.h:80:@property (nonatomic) float volume;
+== AVAudioFormat ==
+88:- (nullable instancetype)initStandardFormatWithSampleRate:(double)sampleRate channels:(AVAudioChannelCount)channels;
+== AVAudioSession ==
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:67:	Allowed modes: AVAudioSessionModeDefault, AVAudioSessionModeMoviePlayback,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:195: - AVAudioSessionCategoryPlayAndRecord and AVAudioSessionModeDefault
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:211:///	- ``AVAudioSessionCategoryPlayAndRecord`` with ``AVAudioSessionModeDefault``
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:220:/// ``AVAudioSessionCategoryPlayAndRecord`` where it is only supported with ``AVAudioSessionModeDefault``.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:265:- (BOOL)setActive:(BOOL)active withOptions:(AVAudioSessionSetActiveOptions)options error:(NSError **)outError API_AVAILABLE(ios(6.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:438:    AVAudioSessionCategoryAmbient) is playing, whereas the secondaryAudioShouldBeSilencedHint
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSession.h:448:	functionality of the application. For example, a game app using AVAudioSessionCategoryAmbient
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:97:OS_EXPORT AVAudioSessionCategory const AVAudioSessionCategoryAmbient			API_AVAILABLE(ios(3.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:139:OS_EXPORT AVAudioSessionMode const AVAudioSessionModeDefault API_AVAILABLE(ios(5.0), watchos(2.0), tvos(9.0)) API_UNAVAILABLE(macos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:229:OS_EXPORT NSNotificationName const  AVAudioSessionInterruptionNotification API_AVAILABLE(ios(6.0), watchos(2.0), tvos(9.0)) API_DEPRECATED("Use AVAudioSessionDidBecomeInactiveNotification and AVAudioSessionResumptionRecommendationNotification instead", ios(6.0, 27.0), watchos(2.0, 27.0), tvos(9.0, 27.0), visionos(1.0, 27.0)) API_UNAVAILABLE(macos);
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:329:/// keys for AVAudioSessionInterruptionNotification
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:467:	///			``AVAudioSessionCategoryMultiRoute`` with ``AVAudioSessionModeDefault``:
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:481:	///		``AVAudioSessionCategoryMultiRoute`` with ``AVAudioSessionModeDefault``.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:496:	///		DuckOthers is only valid with ``AVAudioSessionCategoryAmbient``,
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:498:	///		``AVAudioSessionCategoryMultiRoute`` with ``AVAudioSessionModeDefault``.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:548:	///		``AVAudioSessionCategoryMultiRoute`` with ``AVAudioSessionModeDefault``.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:616:	///		it (e.g. certain AirPods models). It is currently compatible only with mode ``AVAudioSessionModeDefault``.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:638:/// Values for AVAudioSessionInterruptionTypeKey in AVAudioSessionInterruptionNotification's
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:645:/// Values for AVAudioSessionInterruptionOptionKey in AVAudioSessionInterruptionNotification's
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:654:    @brief   Values for AVAudioSessionInterruptionReasonKey in AVAudioSessionInterruptionNotification's userInfo dictionary.
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/AVFAudio.framework/Headers/AVAudioSessionTypes.h:707:    AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation = 1
+== AVFAudio swiftinterface ==
+grep: : No such file or directory
+== UNNotificationSound.h ==
+//
+//  UNNotificationSound.h
+//  UserNotifications
+//
+//  Copyright © 2015 Apple Inc. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+typedef NSString *UNNotificationSoundName NS_EXTENSIBLE_STRING_ENUM;
+
+API_AVAILABLE(macos(10.14), ios(10.0), watchos(3.0)) API_UNAVAILABLE(tvos)
+@interface UNNotificationSound : NSObject <NSCopying, NSSecureCoding>
+
+// The default sound used for notifications.
+@property(class, NS_NONATOMIC_IOSONLY, copy, readonly) UNNotificationSound *defaultSound;
+
+// The default sound used for incoming call notifications. Plays the ringtone and haptics specified in Settings for a 30 second duration. The parent UNNotificationContent object must be created in the notification service extension via -[UNNotificationContent contentByUpdatingWithProvider:error:] where the provider is an INStartCallIntent with a destinationType of INCallDestinationTypeNormal. Please use CallKit instead of UserNotifications for this use case when available.
+@property(class, NS_NONATOMIC_IOSONLY, copy, readonly) UNNotificationSound *defaultRingtoneSound API_AVAILABLE(ios(15.2)) API_UNAVAILABLE(macos, watchos, tvos, macCatalyst);
+
+// The default sound used for critical alerts. Critical alerts will bypass the mute switch and Do Not Disturb.
+@property(class, NS_NONATOMIC_IOSONLY, copy, readonly) UNNotificationSound *defaultCriticalSound API_AVAILABLE(ios(12.0), watchos(5.0)) API_UNAVAILABLE(tvos);
+
+// The default sound used for critical alerts with a custom audio volume level. Critical alerts will bypass the mute switch and Do Not Disturb. The audio volume is expected to be between 0.0f and 1.0f.
++ (instancetype)defaultCriticalSoundWithAudioVolume:(float)volume API_AVAILABLE(ios(12.0), watchos(5.0)) API_UNAVAILABLE(tvos);
+
+// The sound file to be played for the notification. The sound must be in the Library/Sounds folder of the app's data container or the Library/Sounds folder of an app group data container. If the file is not found in a container, the system will look in the app's bundle.
++ (instancetype)soundNamed:(UNNotificationSoundName)name API_UNAVAILABLE(watchos, tvos);
+
+// The sound file to be played for an incoming call notification. The sound must be in the Library/Sounds folder of the app's data container or the Library/Sounds folder of an app group data container. If the file is not found in a container, the system will look in the app's bundle. The sound will repeat for a total duration of 30 seconds. The haptics specified in Settings will be played along with the sound. The parent UNNotificationContent object must be created in the notification service extension via -[UNNotificationContent contentByUpdatingWithProvider:error:] where the provider is an INStartCallIntent with a destinationType of INCallDestinationTypeNormal. Please use CallKit instead of UserNotifications for this use case when available.
++ (instancetype)ringtoneSoundNamed:(UNNotificationSoundName)name API_AVAILABLE(ios(15.2)) API_UNAVAILABLE(macos, watchos, tvos, macCatalyst);
+
+// The name of a sound file to be played for an critical alert. Critical alerts will bypass the mute switch and Do Not Disturb. The sound file must be contained in the app’s bundle or in the Library/Sounds folder of the app’s data container. If files exist in both locations then the file in the app’s data container will be preferred.
++ (instancetype)criticalSoundNamed:(UNNotificationSoundName)name API_AVAILABLE(ios(12.0)) API_UNAVAILABLE(watchos, tvos);
+
+// The name of a sound file to be played for an critical alert with a custom audio volume level. Critical alerts will bypass the mute switch and Do Not Disturb. The sound file must be contained in the app’s bundle or in the Library/Sounds folder of the app’s data container. If files exist in both locations then the file in the app’s data container will be preferred. The audio volume is expected to be between 0.0f and 1.0f.
++ (instancetype)criticalSoundNamed:(UNNotificationSoundName)name withAudioVolume:(float)volume API_AVAILABLE(ios(12.0)) API_UNAVAILABLE(watchos, tvos);
+
+- (instancetype)init NS_UNAVAILABLE;
+
+@end
+
+NS_ASSUME_NONNULL_END
+== UNUserNotificationCenter.h ==
+24:    UNAuthorizationOptionSound   = (1 << 1),
+25:    UNAuthorizationOptionAlert   = (1 << 2),
+48:+ (UNUserNotificationCenter *)currentNotificationCenter;
+53:- (void)requestAuthorizationWithOptions:(UNAuthorizationOptions)options completionHandler:(void (^)(BOOL granted, NSError *__nullable error))completionHandler;
+60:- (void)getNotificationSettingsWithCompletionHandler:(void(^)(UNNotificationSettings *settings))completionHandler;
+62:// Notification requests can be scheduled to notify the user via time and location. See UNNotificationTrigger for more information. Calling -addNotificationRequest: will replace an existing notification request with the same identifier. A notification request with the identifier as an existing delivered notifications will alert for the new notification request and replace the existing delivered notification when it is triggered. The number of pending notification requests that may be scheduled by an application at any one time is limited by the system.
+63:- (void)addNotificationRequest:(UNNotificationRequest *)request withCompletionHandler:(nullable void(^)(NSError *__nullable error))completionHandler;
+66:- (void)getPendingNotificationRequestsWithCompletionHandler:(void(^)(NSArray<UNNotificationRequest *> *requests))completionHandler;
+69:- (void)removePendingNotificationRequestsWithIdentifiers:(NSArray<NSString *> *)identifiers;
+102:// The method will be called on the delegate when the application is launched in response to the user's request to view in-app notification settings. Add UNAuthorizationOptionProvidesAppNotificationSettings as an option in requestAuthorizationWithOptions:completionHandler: to add a button to inline notification settings view and the notification settings view in Settings. The notification will be nil when opened from Settings.
+== UNNotificationTrigger.h ==
+29:// UNTimeIntervalNotificationTrigger can be scheduled on the device to notify after the time interval, and optionally repeat.
+31:@interface UNTimeIntervalNotificationTrigger : UNNotificationTrigger
+41:// UNCalendarNotificationTrigger can be scheduled on the device to notify based on date and time values, and optionally repeat. For example, if a notification should be delivered at the next 8:00 AM then set the 'hour' property of dateComponents to 8. If the notification should be delivered every day at 8:00 AM then set repeats to YES.
+43:@interface UNCalendarNotificationTrigger : UNNotificationTrigger
+48:+ (instancetype)triggerWithDateMatchingComponents:(NSDateComponents *)dateComponents repeats:(BOOL)repeats;
+== UNNotificationContent.h / Request ==
+54:@property (NS_NONATOMIC_IOSONLY, readonly, copy, nullable) UNNotificationSound *sound API_UNAVAILABLE(tvos);
+60:@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *threadIdentifier API_UNAVAILABLE(tvos);
+98:@interface UNMutableNotificationContent : UNNotificationContent
+116:@property (NS_NONATOMIC_IOSONLY, readwrite, copy, nullable) UNNotificationSound *sound API_UNAVAILABLE(tvos);
+122:@property (NS_NONATOMIC_IOSONLY, readwrite, copy) NSString *threadIdentifier API_UNAVAILABLE(tvos);
+28:+ (instancetype)requestWithIdentifier:(NSString *)identifier content:(UNNotificationContent *)content trigger:(nullable UNNotificationTrigger *)trigger;
+== afconvert / afinfo ==
+/usr/bin/afconvert
+/usr/bin/afinfo
+    'm4af' = Apple MPEG-4 Audio (.m4a, .m4r)
+    'caff' = CAF (.caf, .caff)
+    'WAVE' = WAVE (.wav)
