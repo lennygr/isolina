@@ -1,0 +1,47 @@
+Executable=/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.GhjIEi5S7d/Payload/Isolina.app/Isolina
+[Dict]
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.leonardo.isolina
+-rw-r--r--  1 runner  staff  2057399 Dec 21 01:01 /Users/runner/work/isolina/isolina/build/Isolina.ipa
+     1660  12-21-2026 01:01   Payload/Isolina.app/IsolinaPulseNot5.ttf
+        0  12-21-2026 01:01   Payload/Isolina.app/Metadata.appintents/
+       53  12-21-2026 01:01   Payload/Isolina.app/Metadata.appintents/version.json
+     9818  12-21-2026 01:01   Payload/Isolina.app/Metadata.appintents/extract.actionsdata
+        0  12-21-2026 01:01   Payload/Isolina.app/PlugIns/
+        0  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/
+        0  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/_CodeSignature/
+     3727  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/_CodeSignature/CodeResources
+     1584  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulseNot2.ttf
+     1660  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulseNot5.ttf
+        0  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/it.lproj/
+    29213  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/it.lproj/Localizable.strings
+     1456  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulse10.ttf
+  1283552  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaWidgets
+     1468  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulse5.ttf
+     1548  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulse2.ttf
+      373  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/PrivacyInfo.xcprivacy
+     1700  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/IsolinaPulseNot10.ttf
+     1060  12-21-2026 01:01   Payload/Isolina.app/PlugIns/IsolinaWidgets.appex/Info.plist
+        0  12-21-2026 01:01   Payload/Isolina.app/it.lproj/
+        0  12-21-2026 01:01   Payload/Isolina.app/it.lproj/nlu.appintents/
+     2292  12-21-2026 01:01   Payload/Isolina.app/it.lproj/nlu.appintents/nlu.lzfse
+        1  12-21-2026 01:01   Payload/Isolina.app/it.lproj/nlu.appintents/9a2bbb96d21f10db8311277c1c519323.version
+    29213  12-21-2026 01:01   Payload/Isolina.app/it.lproj/Localizable.strings
+     1048  12-21-2026 01:01   Payload/Isolina.app/it.lproj/InfoPlist.strings
+    18699  12-21-2026 01:01   Payload/Isolina.app/AppIcon60x60@2x.png
+     1456  12-21-2026 01:01   Payload/Isolina.app/IsolinaPulse10.ttf
+     1468  12-21-2026 01:01   Payload/Isolina.app/IsolinaPulse5.ttf
+  2826480  12-21-2026 01:01   Payload/Isolina.app/Isolina
+   384024  12-21-2026 01:01   Payload/Isolina.app/Assets.car
+    24470  12-21-2026 01:01   Payload/Isolina.app/AppIcon76x76@2x~ipad.png
+     3244  12-21-2026 01:01   Payload/Isolina.app/isolina-quiet.wav
+     1548  12-21-2026 01:01   Payload/Isolina.app/IsolinaPulse2.ttf
+     1079  12-21-2026 01:01   Payload/Isolina.app/PrivacyInfo.xcprivacy
+     1700  12-21-2026 01:01   Payload/Isolina.app/IsolinaPulseNot10.ttf
+    79424  12-21-2026 01:01   Payload/Isolina.app/isolina-plin.wav
+     2351  12-21-2026 01:01   Payload/Isolina.app/Info.plist
+        8  12-21-2026 01:01   Payload/Isolina.app/PkgInfo
+---------                     -------
+  4732798                     48 files
