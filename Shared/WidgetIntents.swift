@@ -37,7 +37,7 @@ struct PetWidgetQuery: EntityQuery {
 /// The widget's settings: which pet.
 struct PetWidgetIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Pet"
-    static let description = IntentDescription("Choose the pet the widget shows.")
+    static let description: IntentDescription? = IntentDescription("Choose the pet the widget shows.")
 
     @Parameter(title: "Pet")
     var pet: PetWidgetEntity?

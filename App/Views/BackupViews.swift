@@ -193,7 +193,7 @@ struct ImportPreviewView: View {
 }
 
 extension View {
-    /// Files opened with Isolina (Files, share sheet, AirDrop): the import preview.
+    /// The import preview of a file opened with Isolina, and its errors.
     func petImports() -> some View {
         modifier(PetImports())
     }
@@ -204,9 +204,6 @@ private struct PetImports: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onOpenURL { url in
-                if url.isFileURL { center.open(url) }
-            }
             .sheet(item: $center.pending) { pending in
                 ImportPreviewView(pending: pending)
             }

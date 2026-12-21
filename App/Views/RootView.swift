@@ -34,7 +34,8 @@ struct RootView: View {
                 .tag(2)
         }
         .onOpenURL { url in
-            if url.scheme == "isolina" { tab = 0 }
+            // A widget: the Home. A file (Files, share sheet, AirDrop): the import preview.
+            if url.isFileURL { BackupCenter.shared.open(url) } else if url.scheme == "isolina" { tab = 0 }
         }
         .petImports()
         // In the app the island previews animate with code, not with timer masks.
