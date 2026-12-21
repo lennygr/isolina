@@ -30,14 +30,20 @@ def fetch(url):
     raise RuntimeError("still 429: " + url)
 
 def get(params):
-    return json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+    """Retries while Commons search says it is too busy."""
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        data = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+        if data.get("error", {}).get("code") != "cirrussearch-too-busy-error":
+            return data
+    return data
 
 def search(query):
     """The first big enough JPEG/PNG whose metadata says CC0 or public domain."""
     for extra in ("hastemplate:Cc-zero", "hastemplate:PD-self", ""):
         data = get({"action": "query", "format": "json", "generator": "search",
                     "gsrsearch": f"{query} filetype:bitmap {extra}".strip(), "gsrnamespace": 6,
-                    "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|extmetadata|size",
+                    "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
                     "iiurlwidth": 1024})
         pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
         print(f"  {query!r} {extra!r}: {len(pages)} results;", ", ".join(
@@ -51,7 +57,8 @@ def search(query):
             lic = meta.get("LicenseShortName", {}).get("value", "")
             if not lic.lower().startswith(OK) or info.get("width", 0) < 600:
                 continue
-            if not info.get("thumburl", "").lower().endswith((".jpg", ".jpeg", ".png")):
+            if info.get("mime") not in ("image/jpeg", "image/png") or not info.get("thumburl"):
+                print("  skip:", info.get("mime"), info.get("thumburl", "")[-60:])
                 continue
             return (p["title"], info, lic, meta)
     return None
@@ -69,7 +76,7 @@ def main(out):
             rows.append(f"| `{name}` | nessuna foto CC0 trovata per \"{query}\" | |")
             continue
         title, info, lic, meta = found
-        ext = ".png" if info["thumburl"].lower().endswith(".png") else ".jpg"
+        ext = ".png" if info["mime"] == "image/png" else ".jpg"
         try:
             data = fetch(info["thumburl"])
         except Exception as e:
