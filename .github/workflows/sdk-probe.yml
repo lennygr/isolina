@@ -377,6 +377,20 @@ jobs:
             grep -nE "public var identifier|public var confidence|var supportedIdentifiers|func perform\\(on image: CoreGraphics" "$OUT/Vision.swiftinterface" | head
           } > "$OUT/places4.txt" 2>&1
           cat "$OUT/places4.txt"
+      - name: Music, files and widgets
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          H="$SDK/System/Library/Frameworks"
+          f=$(find "$H/UniformTypeIdentifiers.framework" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+          [ -n "$f" ] && cp "$f" "$OUT/UniformTypeIdentifiers.swiftinterface"
+          {
+            echo "== AVAudioSession other audio =="
+            grep -nE "otherAudioPlaying|secondaryAudioShouldBeSilencedHint|SilenceSecondaryAudioHint|MixWithOthers|setCategory:\(AVAudioSessionCategory\)category withOptions|currentRoute|RouteChangeNotification" "$H/AVFAudio.framework/Headers/AVAudioSession.h" "$H/AVFAudio.framework/Headers/AVAudioSessionTypes.h" | sed "s#.*/Headers/##" | head -30
+            echo "== UTType =="
+            [ -n "$f" ] && grep -nE "init\(exportedAs|init\(importedAs|public var preferredFilenameExtension|static var json" "$f" | head
+          } > "$OUT/music6.txt" 2>&1
+          cat "$OUT/music6.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
