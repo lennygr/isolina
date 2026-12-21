@@ -282,6 +282,23 @@ final class PetActivityController {
     /// UI tests: the library id of the pet from a photo (`uiTestScenario`).
     static let photoSampleID = "custom-micio"
 
+    /// UI tests (`uiTestSamplePets`): a pet from a photo and one from the Pet
+    /// Maker, so that every kind of pet can be chosen in the library.
+    static func addSamplePets() {
+        guard UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestSamplePets) else { return }
+        let store = PetLibraryStore.shared
+        if !store.library.custom.contains(where: { $0.id == photoSampleID }),
+           let pixel = PhotoPixelizer.pixelate(sampleCat(), species: .cat), let look = PhotoLook.analyze(sampleCat()) {
+            let recipe = PhotoLook.recipe(species: .cat, analysis: look, name: "Micio")
+            store.update { $0.save(PetLibrary.CustomPet(id: photoSampleID, recipe: recipe, pixel: pixel)) }
+        }
+        if !store.library.custom.contains(where: { $0.id == "custom-handmade" }) {
+            var recipe = PetMakerView.starterRecipe()
+            recipe.name = "Fatto a mano"
+            store.update { $0.save(PetLibrary.CustomPet(id: "custom-handmade", recipe: recipe)) }
+        }
+    }
+
     /// UI tests (CI, `uiTestPerfSweep`): a rig pet in every style, in calm and
     /// lively clips, one update every 2.5 s, so the widget logs its drawing
     /// time and memory. Keeps running while the test shows the island.

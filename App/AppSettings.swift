@@ -31,6 +31,8 @@ struct AppSettings: Sendable {
         /// UI tests (CI): "Pet from a photo" opens with a synthetic cut-out cat
         /// (no photo picker, no Vision).
         static let uiTestPhotoPet = "uiTestPhotoPet"
+        /// UI tests: a pet from a photo ("Micio") and one from the Pet Maker ("Fatto a mano") in the library.
+        static let uiTestSamplePets = "uiTestSamplePets"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
         static let fpsProbe = "diagnostics.fpsProbe"
     }

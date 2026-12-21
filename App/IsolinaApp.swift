@@ -22,6 +22,7 @@ struct IsolinaApp: App {
         LaunchFontReport.before = PulseFonts.checks + PulseFonts.fastChecks
         LaunchFontReport.registrations = PulseFonts.registerBundled(in: .main)
         LegacySoundCleanup.runOnce()
+        PetActivityController.addSamplePets()
     }
 
     var body: some Scene {

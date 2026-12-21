@@ -161,6 +161,54 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// The big pet on the Home keeps moving after the pet is changed in the
+    /// library, for every kind of pet (with "the pet's day" on, as on the phone).
+    @MainActor
+    func testHomePetAnimatesAfterSwitch() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-settings.petID", "nuvola", "-uiTestSamplePets", "YES"]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        let library = app.tabBars.buttons["Libreria"], home = app.tabBars.buttons["Pet"]
+        guard library.waitForExistence(timeout: 5) else { return XCTFail("no library tab") }
+        // Recipe (Scintilla), photo (Micio), Pet Maker (Fatto a mano), the house dogs, Nuvola.
+        for name in ["Scintilla", "Micio", "Fatto a mano", "Achille", "Leo", "Nuvola"] {
+            library.tap()
+            pause(1)
+            let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+            var tries = 0
+            while !(card.exists && card.isHittable) && tries < 8 {
+                app.swipeUp()
+                tries += 1
+            }
+            guard card.exists else {
+                XCTFail("no card \(name)")
+                continue
+            }
+            card.tap()
+            pause(1.5)
+            let choose = app.buttons["Scegli \(name)"].firstMatch
+            if choose.waitForExistence(timeout: 3) { choose.tap() }
+            pause(1)
+            app.swipeDown(velocity: .fast)
+            pause(1)
+            (home.exists ? home : app.tabBars.buttons.element(boundBy: 0)).tap()
+            pause(1.5)
+            let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+            guard stage.waitForExistence(timeout: 3) else {
+                XCTFail("no big pet for \(name)")
+                continue
+            }
+            let first = stage.screenshot().pngRepresentation
+            pause(1.3)
+            let second = stage.screenshot().pngRepresentation
+            shot("45-home-\(name)")
+            XCTAssertNotEqual(first, second, "the big pet stands still after choosing \(name)")
+        }
+    }
+
     /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
     /// a photo, pixelated and as a look-alike; then it becomes the pet and the
     /// island shows it.
