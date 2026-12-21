@@ -64,6 +64,8 @@ jobs:
           diff -u Packages/PetCore/Sources/PetCore/BuiltIn/NuvolaArt.generated.swift build/NuvolaArt.check.swift
           .venv/bin/python Tools/art/house_dogs.py --out build/HouseDogsArt.check.swift
           diff -u Packages/PetCore/Sources/PetCore/BuiltIn/HouseDogsArt.generated.swift build/HouseDogsArt.check.swift
+          .venv/bin/python Tools/art/gallery_pets.py --out build/GalleryCheck
+          diff -r Packages/PetCore/Sources/PetCore/BuiltIn/Gallery build/GalleryCheck
 
       - name: PetCore tests
         id: spm

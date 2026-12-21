@@ -18,7 +18,25 @@ public enum BuiltInPets {
         StarterPets.definition(id: $0.id, recipe: $0.recipe)
     }
 
-    public static var all: [PetDefinition] { [nuvola] + starters }
+    /// The gallery (`Tools/art/gallery_pets.py`): drawn by hand like Nuvola.
+    public static let gallery: [PetDefinition] = BuiltInArt.galleryCatalog.map {
+        PetDefinition(id: $0.id, name: $0.name, species: gallerySpecies[$0.id] ?? .other, style: .pixelKawaii,
+                      palette: $0.sheet.palette, animations: PetArtwork(sheet: $0.sheet).availableAnimations,
+                      author: "Isolina", version: 1)
+    }
+
+    /// The gallery's category of a pet: dogsCats, cuddly, fantasy or food.
+    public static func galleryCategory(id: String) -> String? {
+        BuiltInArt.galleryCatalog.first { $0.id == id }?.category
+    }
+
+    static let gallerySpecies: [String: PetSpecies] = [
+        "gallery-bao": .dog, "gallery-kiko": .dog, "gallery-luna": .cat, "gallery-koko": .bear,
+        "gallery-gelly": .mochi, "gallery-fiammy": .dragon, "gallery-boba": .mochi, "gallery-riso": .mochi,
+        "gallery-cupi": .mochi,
+    ]
+
+    public static var all: [PetDefinition] { [nuvola] + starters + gallery }
 
     public static func definition(id: String) -> PetDefinition? {
         all.first { $0.id == id }
@@ -32,7 +50,7 @@ public enum BuiltInPets {
         case nuvola.id: (BuiltInArt.nuvola, .nuvola)
         case "custom-achille": (BuiltInArt.achille, BuiltInArt.achilleRoles)
         case "custom-leo": (BuiltInArt.leo, BuiltInArt.leoRoles)
-        default: nil
+        default: BuiltInArt.galleryCatalog.first { $0.id == id }.map { ($0.sheet, $0.roles) }
         }
     }
 
