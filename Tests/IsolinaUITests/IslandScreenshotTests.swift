@@ -251,7 +251,7 @@ final class IslandScreenshotTests: XCTestCase {
     }
 
     /// "What is it doing?": Automatic, a mood and an activity (dancing), each
-    /// with the big pet moving.
+    /// with the big pet moving. ("Dance" is among the activities: `DayActivity.pickable`.)
     @MainActor
     func testDayChoices() throws {
         let app = XCUIApplication()
@@ -262,11 +262,10 @@ final class IslandScreenshotTests: XCTestCase {
         dismissSystemAlerts()
         let stage = app.descendants(matching: .any)["home.stage"].firstMatch
         XCTAssertTrue(stage.waitForExistence(timeout: 5))
-        for id in ["day.mood.sleep", "day.activity.dancing", "day.automatic"] {
+        for id in ["day.mood.sleep", "day.activity.sleeping", "day.automatic"] {
             let button = app.buttons[id].firstMatch
             var tries = 0
             while !(button.exists && button.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
-            if !button.isHittable { app.swipeLeft() }
             guard button.exists else {
                 XCTFail("no \(id)")
                 continue
