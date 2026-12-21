@@ -382,7 +382,9 @@ jobs:
           OUT="probe/${{ matrix.runner }}"
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           H="$SDK/System/Library/Frameworks"
-          f=$(find "$H/UniformTypeIdentifiers.framework" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+          f=$(find "$SDK" -path "*UniformTypeIdentifiers.swiftmodule*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+          [ -z "$f" ] && f=$(find "$SDK" -path "*UniformTypeIdentifiers*" -name "*.swiftinterface" 2>/dev/null | head -1)
+          echo "UTType interface: $f"
           [ -n "$f" ] && cp "$f" "$OUT/UniformTypeIdentifiers.swiftinterface"
           {
             echo "== AVAudioSession other audio =="
