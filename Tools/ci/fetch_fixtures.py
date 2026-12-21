@@ -40,6 +40,11 @@ def search(query):
                     "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|extmetadata|size",
                     "iiurlwidth": 1024})
         pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+        print(f"  {query!r} {extra!r}: {len(pages)} results;", ", ".join(
+            f"{(p.get('imageinfo') or [{}])[0].get('extmetadata', {}).get('LicenseShortName', {}).get('value', '?')}"
+            f"/{(p.get('imageinfo') or [{}])[0].get('width', 0)}" for p in pages[:6]))
+        if "error" in data or "warnings" in data:
+            print("  api:", json.dumps(data.get("error") or data.get("warnings"))[:300])
         for p in pages:
             info = (p.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
