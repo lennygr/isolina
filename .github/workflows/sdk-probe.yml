@@ -391,6 +391,12 @@ jobs:
             grep -nE "otherAudioPlaying|secondaryAudioShouldBeSilencedHint|SilenceSecondaryAudioHint|MixWithOthers|setCategory:\(AVAudioSessionCategory\)category withOptions|currentRoute|RouteChangeNotification" "$H/AVFAudio.framework/Headers/AVAudioSession.h" "$H/AVFAudio.framework/Headers/AVAudioSessionTypes.h" | sed "s#.*/Headers/##" | head -30
             echo "== UTType =="
             [ -n "$f" ] && grep -nE "init\(exportedAs|init\(importedAs|public var preferredFilenameExtension|static var json" "$f" | head
+            echo "== Button(intent:) =="
+            for m in _AppIntents_SwiftUI _AppIntents_WidgetKit; do
+              g=$(find "$SDK" -path "*$m.swiftmodule*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+              echo "$m: $g"
+              [ -n "$g" ] && cp "$g" "$OUT/$m.swiftinterface" && grep -nE "init\(intent|init<I>\(.*intent" "$g" | head
+            done
           } > "$OUT/music6.txt" 2>&1
           cat "$OUT/music6.txt"
       - name: Upload
