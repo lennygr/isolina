@@ -358,7 +358,18 @@ struct PlaceSuggestionSection: View {
                     PlaceSuggestions.decline()
                     onAnswer()
                 }
+                .buttonStyle(.borderless)
                 .accessibilityIdentifier("places.suggestion.no")
+            }
+            // On the row, not on the Section: a sheet on a List section does not open.
+            .sheet(isPresented: $editing) {
+                NavigationStack {
+                    PlaceEditor(place: place, isNew: true) {
+                        PlaceSuggestions.accepted()
+                        editing = false
+                        onAnswer()
+                    }
+                }
             }
         } header: {
             Text(suggestion.kind == .work ? "Is this place Work?" : "Is this place Home?")
@@ -366,15 +377,6 @@ struct PlaceSuggestionSection: View {
             Text(suggestion.kind == .work
                  ? "You spent a weekday here. Only this point stays on the phone."
                  : "You spent the night here. Only this point stays on the phone.")
-        }
-        .sheet(isPresented: $editing) {
-            NavigationStack {
-                PlaceEditor(place: place, isNew: true) {
-                    PlaceSuggestions.accepted()
-                    editing = false
-                    onAnswer()
-                }
-            }
         }
     }
 

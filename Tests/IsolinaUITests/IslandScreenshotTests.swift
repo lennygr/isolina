@@ -232,6 +232,12 @@ final class IslandScreenshotTests: XCTestCase {
         }
         tab.tap()
         pause(3)
+        shot("70-photo-pixelate")
+        let model = app.buttons["photo.mode.model"].firstMatch
+        if model.waitForExistence(timeout: 3) {
+            model.tap()
+            pause(2)
+        }
         shot("70-photo-model")
         let lookAlike = app.buttons["photo.mode.lookAlike"].firstMatch
         if lookAlike.waitForExistence(timeout: 3) {
