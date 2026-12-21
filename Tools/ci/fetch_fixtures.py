@@ -4,16 +4,14 @@ whose own metadata says CC0 or public domain. Writes the photos (at most
 1024 px) and sources.md (file page, author, licence) to the output folder.
 Run by .github/workflows/fixtures.yml; a person checks them before they go
 to Tests/Fixtures."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "isolina-ci-fixtures/1.0 (test photos)"}
 WANTED = [
-    ("dog-small", "chihuahua dog"), ("dog-large", "golden retriever dog"), ("dog-black", "black labrador dog"),
-    ("cat-black", "black cat"), ("rabbit", "domestic rabbit"), ("hamster", "hamster"),
-    ("guinea-pig", "guinea pig"), ("bird-small", "budgerigar"), ("parrot", "parrot"),
-    ("turtle", "tortoise"), ("chicken", "hen chicken"), ("fish", "goldfish"),
-    ("lizard", "gecko"), ("horse", "horse"), ("cat-dog", "cat and dog"),
+    ("turtle", "Testudo hermanni"), ("turtle-water", "red-eared slider"), ("fish", "goldfish aquarium"),
+    ("lizard", "Eublepharis macularius"), ("horse", "horse pasture"), ("bird-budgie", "Melopsittacus undulatus"),
+    ("cat-tabby", "tabby cat"),
 ]
 OK = ("cc0", "public domain", "pd", "cc-zero")
 
@@ -84,7 +82,7 @@ def main(out):
             continue
         with open(os.path.join(out, name + ext), "wb") as f:
             f.write(data)
-        artist = meta.get("Artist", {}).get("value", "?").replace("|", "/").replace("\n", " ")[:200]
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "?")).replace("|", "/").replace("\n", " ")[:200]
         rows.append(f"| `{name}{ext}` | [{title}]({info.get('descriptionurl', '')}), {artist} | {lic} |")
         print(name, title, lic)
     with open(os.path.join(out, "sources.md"), "w") as f:
