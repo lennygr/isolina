@@ -214,6 +214,42 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// The big pet on the Home with "the pet's day" on (as on the phone), for
+    /// every kind of pet (rig, Nuvola, photo, model, Pet Maker, house dogs,
+    /// gallery), then again as with Reduce Motion: it always moves.
+    @MainActor
+    func testHomePetAnimatesWithDay() throws {
+        let pets = ["nuvola", "scintilla", "mochi", "custom-micio", "custom-modello", "custom-handmade",
+                    "custom-achille", "custom-leo", "gallery-bao", "gallery-kiko", "gallery-luna", "gallery-capi",
+                    "gallery-koko", "gallery-lilo", "gallery-gelly", "gallery-fiammy", "gallery-kitsu",
+                    "gallery-boba", "gallery-riso", "gallery-cupi"]
+        for calm in [false, true] {
+            for id in calm ? ["nuvola", "scintilla", "custom-micio", "custom-modello", "custom-achille", "gallery-gelly"] : pets {
+                let app = XCUIApplication()
+                app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                              "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                              "-uiTestSamplePets", "YES", "-settings.petID", id,
+                                              "-uiTestReduceMotion", calm ? "YES" : "NO"]
+                app.launch()
+                pause(2)
+                dismissSystemAlerts()
+                let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+                guard stage.waitForExistence(timeout: 5) else {
+                    XCTFail("no big pet for \(id)")
+                    continue
+                }
+                var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+                for _ in 0..<4 {
+                    pause(calm ? 1.0 : 0.6)
+                    frames.insert(stage.screenshot().pngRepresentation)
+                }
+                shot("46-home-day-\(id)\(calm ? "-calm" : "")")
+                XCTAssertGreaterThan(frames.count, 1, "the big pet stands still: \(id)\(calm ? ", Reduce Motion" : "")")
+                app.terminate()
+            }
+        }
+    }
+
     /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
     /// a photo, pixelated and as a look-alike; then it becomes the pet and the
     /// island shows it.

@@ -30,11 +30,12 @@ struct HomeView: View {
     private var shownImages: (body: [CGImage], face: [CGImage]) {
         let images = cheering ? store.islandImages(pet, .happy)
             : store.dayImages(pet, dayActivity, wear: DayController.isActive ? day.decision.wear : [], kind: shown)
-        guard images.body.count <= 1 else { return images }
+        // Identical poses share one image: count the different ones.
+        guard Set(images.body.map(ObjectIdentifier.init)).count <= 1 else { return images }
         // A single frame would stand still: the closest lively clip instead.
         for kind in [PetAnimationKind.idle, .happy, .blink] {
             let other = store.islandImages(pet, kind)
-            if other.body.count > 1 { return other }
+            if Set(other.body.map(ObjectIdentifier.init)).count > 1 { return other }
         }
         return images
     }
@@ -104,7 +105,8 @@ struct HomeView: View {
                 .frame(width: 280, height: 280)
             PetStageView(frames: shownImages.body, pixels: art.frameSize,
                          pointsPerPixel: 6, epoch: epoch,
-                         framesPerSecond: art.clip(shown).fps > 1 ? Double(art.clip(shown).fps) : 2)
+                         framesPerSecond: art.clip(shown).fps > 1 ? Double(art.clip(shown).fps) : 2,
+                         calm: UserDefaults.standard.bool(forKey: "uiTestReduceMotion"))
                 .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)|\(dayActivity?.rawValue ?? "")|\(stageToken)")
             ForEach(hearts) { FloatingHeart(spark: $0) }
         }

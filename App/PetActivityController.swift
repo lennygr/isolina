@@ -292,6 +292,14 @@ final class PetActivityController {
             let recipe = PhotoLook.recipe(species: .cat, analysis: look, name: "Micio")
             store.update { $0.save(PetLibrary.CustomPet(id: photoSampleID, recipe: recipe, pixel: pixel)) }
         }
+        // "Model + colours": the dog model in the sample's colours.
+        if !store.library.custom.contains(where: { $0.id == "custom-modello" }), let look = PhotoLook.analyze(sampleCat()) {
+            let recipe = PhotoLook.recipe(species: .dog, analysis: look, name: "Modellino")
+            store.update {
+                $0.save(PetLibrary.CustomPet(id: "custom-modello", recipe: recipe,
+                                             model: PhotoModels.pet(animal: .mediumDog, analysis: look)))
+            }
+        }
         if !store.library.custom.contains(where: { $0.id == "custom-handmade" }) {
             var recipe = PetMakerView.starterRecipe()
             recipe.name = "Fatto a mano"

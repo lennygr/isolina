@@ -111,7 +111,8 @@ final class PetLibraryStore {
         let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style, kind: kind)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = artwork(entry)
-        let clip = art.clip(kind)
+        // Never one pose only in the app (`livened` adds a blink).
+        let clip = art.clip(kind).livened(art.roles)
         let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
                                            roles: art.roles)
         if imageCache.count > 200 {
@@ -148,7 +149,8 @@ final class PetLibraryStore {
                            activity: activity, wear: wear)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = DayDressing.dress(artwork(entry), activity: activity, wear: wear)
-        let clip = art.clip(kind)
+        // Never one pose only in the app (`livened` adds a blink).
+        let clip = art.clip(kind).livened(art.roles)
         let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
                                            roles: art.roles)
         if imageCache.count > 200 {

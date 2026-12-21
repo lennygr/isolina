@@ -16,7 +16,11 @@ final class DayController {
     static let refreshTaskID = "com.leonardo.isolina.day"
 
     /// Off in UI tests (CI): they choose the animation themselves.
-    static var isActive: Bool { !UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) }
+    /// UI tests turn it off (`uiTestAutoStart`) unless they ask for it (`uiTestDayActive`).
+    static var isActive: Bool {
+        !UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart)
+            || UserDefaults.standard.bool(forKey: "uiTestDayActive")
+    }
 
     struct Saved: Codable {
         var options = DayOptions()
