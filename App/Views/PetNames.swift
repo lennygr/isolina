@@ -155,6 +155,17 @@ enum PetNames {
         }
     }
 
+    static func category(_ c: LibraryCategory) -> String {
+        switch c {
+        case .dogsCats: String(localized: "Dogs and cats")
+        case .cuddly: String(localized: "Cuddly animals")
+        case .fantasy: String(localized: "Fantasy")
+        case .food: String(localized: "Kawaii food")
+        case .mine: String(localized: "My pets")
+        case .created: String(localized: "Made by me")
+        }
+    }
+
     static func accessory(_ a: PetAccessory) -> String {
         switch a {
         case .bow: String(localized: "Bow")

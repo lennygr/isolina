@@ -961,6 +961,16 @@
         }
       }
     },
+    "Cuddly animals": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animali teneri"
+          }
+        }
+      }
+    },
     "Curl": {
       "localizations": {
         "it": {
@@ -1087,6 +1097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostica"
+          }
+        }
+      }
+    },
+    "Dogs and cats": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cani e gatti"
           }
         }
       }
@@ -1367,6 +1387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dentino"
+          }
+        }
+      }
+    },
+    "Fantasy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fantasy"
           }
         }
       }
@@ -2041,6 +2071,16 @@
         }
       }
     },
+    "Kawaii food": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cibo kawaii"
+          }
+        }
+      }
+    },
     "Keep the original photo": {
       "localizations": {
         "it": {
@@ -2391,6 +2431,16 @@
         }
       }
     },
+    "Made by me": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creati da me"
+          }
+        }
+      }
+    },
     "Make a new pet": {
       "localizations": {
         "it": {
@@ -2627,6 +2677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un mio luogo"
+          }
+        }
+      }
+    },
+    "My pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I miei pet"
           }
         }
       }
@@ -3637,6 +3697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerca un animale"
+          }
+        }
+      }
+    },
+    "Search pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un pet"
           }
         }
       }

@@ -30,6 +30,11 @@ public enum BuiltInPets {
         BuiltInArt.galleryCatalog.first { $0.id == id }?.category
     }
 
+    /// The gallery pet's own animal ("carlino", "capibara"…), for the search.
+    public static func gallerySpeciesName(id: String) -> String? {
+        BuiltInArt.galleryCatalog.first { $0.id == id }?.species
+    }
+
     static let gallerySpecies: [String: PetSpecies] = [
         "gallery-bao": .dog, "gallery-kiko": .dog, "gallery-luna": .cat, "gallery-koko": .bear,
         "gallery-gelly": .mochi, "gallery-fiammy": .dragon, "gallery-boba": .mochi, "gallery-riso": .mochi,
