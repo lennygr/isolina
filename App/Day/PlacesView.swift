@@ -1,4 +1,5 @@
 import CoreLocation
+import MapKit
 import PetCore
 import SwiftUI
 import UIKit
@@ -14,6 +15,9 @@ struct PlacesView: View {
     var body: some View {
         Form {
             permissionSection
+            if let suggestion {
+                PlaceSuggestionSection(suggestion: suggestion) { tick += 1 }
+            }
             Section {
                 ForEach(day.places) { place in
                     NavigationLink {
@@ -48,6 +52,11 @@ struct PlacesView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             tick += 1
         }
+    }
+
+    private var suggestion: DayPlaceSuggestion? {
+        let _ = tick
+        return PlaceSuggestions.current
     }
 
     /// "Always": why, where it stands, and the way to Settings.
@@ -96,31 +105,59 @@ struct PlaceSearchView: View {
     @State private var query = ""
     @State private var results: [DayPlaceSearch.Result] = []
     @State private var searching = false
+    @State private var note: LocalizedStringKey?
+    @State private var chosen: DayPlaceSearch.Result?
+    /// From the contact card: after saving one, the others stay to save.
+    @State private var fromCard = false
 
     var body: some View {
         List {
             Section {
-                TextField("Address or place", text: $query)
+                TextField("Address, place or Maps link", text: $query)
                     .textContentType(.fullStreetAddress)
                     .submitLabel(.search)
-                    .onSubmit { Task { await search() } }
+                    .onSubmit { Task { await search(query) } }
                     .accessibilityIdentifier("places.query")
+                Button {
+                    Task { await fromContactCard() }
+                } label: {
+                    Label("From my contact card", systemImage: "person.crop.circle")
+                }
+                .accessibilityIdentifier("places.fromCard")
+                PasteButton(payloadType: String.self) { strings in
+                    let text = strings.first ?? ""
+                    Task { @MainActor in
+                        query = text
+                        await search(text)
+                    }
+                }
+                .accessibilityIdentifier("places.paste")
+            } footer: {
+                Text("In Apple Maps or Google Maps: Share › Copy, then Paste here. From your contact card: the Home and Work addresses, without typing.")
             }
             Section {
                 if searching { ProgressView() }
+                if let note { Text(note).foregroundStyle(.secondary) }
                 ForEach(results) { r in
-                    NavigationLink {
-                        PlaceEditor(place: DayPlace(name: r.name, kind: r.kind ?? .home, latitude: r.latitude,
-                                                    longitude: r.longitude),
-                                    isNew: true) { dismiss() }
+                    Button {
+                        chosen = r
                     } label: {
-                        Text(verbatim: r.name)
+                        Label {
+                            Text(verbatim: r.name)
+                        } icon: {
+                            Image(systemName: PlaceTexts.icon(r.kind ?? .home))
+                        }
                     }
                 }
             }
         }
         .navigationTitle(Text("Add a place"))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $chosen) { r in
+            PlaceEditor(place: DayPlace(name: r.name, kind: r.kind ?? .home, latitude: r.latitude,
+                                        longitude: r.longitude),
+                        isNew: true) { saved(r) }
+        }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }
@@ -128,12 +165,61 @@ struct PlaceSearchView: View {
         }
     }
 
-    private func search() async {
-        let q = query.trimmingCharacters(in: .whitespaces)
+    private func saved(_ r: DayPlaceSearch.Result) {
+        results.removeAll { $0.id == r.id }
+        if fromCard, !results.isEmpty { chosen = nil } else { dismiss() }
+    }
+
+    private func search(_ text: String) async {
+        let q = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return }
         searching = true
+        note = nil
+        fromCard = false
+        defer { searching = false }
+        if MapLink.firstURL(in: q) != nil {
+            switch await MapLinkResolver.resolve(q) {
+            case .point(let lat, let lon, let name):
+                results = [DayPlaceSearch.Result(name: name ?? String(localized: "Shared place"),
+                                                 latitude: lat, longitude: lon, kind: nil)]
+            case .search(let words):
+                results = await DayPlaceSearch.search(words, near: nil)
+            case nil:
+                results = []
+                note = "This link does not say where the place is. Try the address."
+            }
+            return
+        }
         results = await DayPlaceSearch.search(q, near: nil)
-        searching = false
+        if results.isEmpty { note = "Nothing found." }
+    }
+
+    /// Each address of the card, found on the map, named Home or Work by its label.
+    private func fromContactCard() async {
+        let addresses = await ContactAddressPicker.pick()
+        guard !addresses.isEmpty else { return }
+        searching = true
+        note = nil
+        defer { searching = false }
+        var found: [DayPlaceSearch.Result] = []
+        for a in addresses {
+            guard var r = await DayPlaceSearch.search(a.text, near: nil).first else { continue }
+            r.kind = a.kind ?? r.kind
+            switch a.kind {
+            case .home?: r.name = String(localized: "Home")
+            case .work?: r.name = String(localized: "Work")
+            default: r.name = a.text
+            }
+            found.append(r)
+        }
+        // Home first, then Work.
+        results = found.sorted { rank($0.kind) < rank($1.kind) }
+        fromCard = true
+        if results.isEmpty { note = "The addresses of this card were not found on the map." }
+    }
+
+    private func rank(_ kind: DaySignals.Place?) -> Int {
+        kind == .home ? 0 : kind == .work ? 1 : 2
     }
 }
 
@@ -147,6 +233,11 @@ struct PlaceEditor: View {
 
     var body: some View {
         Form {
+            Section {
+                PlaceMap(place: place)
+                    .frame(height: 180)
+                    .listRowInsets(EdgeInsets())
+            }
             Section {
                 TextField("Name", text: $place.name)
                 Picker("Kind", selection: $place.kind) {
@@ -223,5 +314,72 @@ enum PlaceTexts {
         case .park: "tree.fill"
         case .custom: "mappin"
         }
+    }
+}
+
+/// The place on the map, with its radius: to check it is the right one.
+struct PlaceMap: View {
+    let place: DayPlace
+
+    private var center: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
+    }
+
+    var body: some View {
+        Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: 900,
+                                                        longitudinalMeters: 900)),
+            interactionModes: [.pan, .zoom]) {
+            MapCircle(center: center, radius: place.radius)
+                .foregroundStyle(Color.accentColor.opacity(0.15))
+                .stroke(Color.accentColor, lineWidth: 1)
+            Marker(place.name, coordinate: center)
+        }
+        .accessibilityIdentifier("places.map")
+    }
+}
+
+/// "Is this place Home?" from a long stay noticed by iOS.
+struct PlaceSuggestionSection: View {
+    let suggestion: DayPlaceSuggestion
+    let onAnswer: () -> Void
+    @State private var editing = false
+
+    var body: some View {
+        Section {
+            PlaceMap(place: place)
+                .frame(height: 150)
+                .listRowInsets(EdgeInsets())
+            HStack {
+                Button("Yes") { editing = true }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("places.suggestion.yes")
+                Spacer()
+                Button("No") {
+                    PlaceSuggestions.decline()
+                    onAnswer()
+                }
+                .accessibilityIdentifier("places.suggestion.no")
+            }
+        } header: {
+            Text(suggestion.kind == .work ? "Is this place Work?" : "Is this place Home?")
+        } footer: {
+            Text(suggestion.kind == .work
+                 ? "You spent a weekday here. Only this point stays on the phone."
+                 : "You spent the night here. Only this point stays on the phone.")
+        }
+        .sheet(isPresented: $editing) {
+            NavigationStack {
+                PlaceEditor(place: place, isNew: true) {
+                    PlaceSuggestions.accepted()
+                    editing = false
+                    onAnswer()
+                }
+            }
+        }
+    }
+
+    private var place: DayPlace {
+        DayPlace(name: suggestion.kind == .work ? String(localized: "Work") : String(localized: "Home"), kind: suggestion.kind,
+                 latitude: suggestion.latitude, longitude: suggestion.longitude)
     }
 }

@@ -161,6 +161,16 @@
         }
       }
     },
+    "Address, place or Maps link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo, luogo o link di Mappe"
+          }
+        }
+      }
+    },
     "After 8 hours": {
       "localizations": {
         "it": {
@@ -1321,6 +1331,16 @@
         }
       }
     },
+    "From my contact card": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalla mia scheda Contatti"
+          }
+        }
+      }
+    },
     "From the front, at the height of its eyes": {
       "localizations": {
         "it": {
@@ -1571,6 +1591,16 @@
         }
       }
     },
+    "In Apple Maps or Google Maps: Share › Copy, then Paste here. From your contact card: the Home and Work addresses, without typing.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Mappe di Apple o Google Maps: Condividi › Copia, poi Incolla qui. Dalla tua scheda Contatti: gli indirizzi di Casa e Lavoro, senza scrivere."
+          }
+        }
+      }
+    },
     "In Settings": {
       "localizations": {
         "it": {
@@ -1627,6 +1657,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra il test D, che deve lampeggiare."
+          }
+        }
+      }
+    },
+    "Is this place Home?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo posto è Casa?"
+          }
+        }
+      }
+    },
+    "Is this place Work?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo posto è Lavoro?"
           }
         }
       }
@@ -2311,6 +2361,16 @@
         }
       }
     },
+    "No": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
     "No Live Activities": {
       "localizations": {
         "it": {
@@ -2417,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assente"
+          }
+        }
+      }
+    },
+    "Nothing found.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato."
           }
         }
       }
@@ -3111,6 +3181,16 @@
         }
       }
     },
+    "Shared place": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luogo condiviso"
+          }
+        }
+      }
+    },
     "Shift change after 8 hours: starts %@": {
       "localizations": {
         "it": {
@@ -3561,6 +3641,16 @@
         }
       }
     },
+    "The addresses of this card were not found on the map.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli indirizzi di questa scheda non sono stati trovati sulla mappa."
+          }
+        }
+      }
+    },
     "The cartoon could not be turned into pixels: try again or pixelate the photo.": {
       "localizations": {
         "it": {
@@ -3717,6 +3807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "È il tuo pet"
+          }
+        }
+      }
+    },
+    "This link does not say where the place is. Try the address.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo link non dice dov'è il luogo. Prova con l'indirizzo."
           }
         }
       }
@@ -4107,6 +4207,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allenamenti: quando un allenamento viene salvato in Salute (iPhone o Apple Watch, di solito alla fine) il pet corre, pedala, nuota o si allena per 45 minuti; mentre corri, Movimento lo vede in tempo reale. Le tue notti di sonno insegnano \"La mia routine\". Solo lettura, niente esce dall'iPhone."
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sì"
+          }
+        }
+      }
+    },
+    "You spent a weekday here. Only this point stays on the phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci hai passato una giornata feriale. Resta sul telefono solo questo punto."
+          }
+        }
+      }
+    },
+    "You spent the night here. Only this point stays on the phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci hai passato la notte. Resta sul telefono solo questo punto."
           }
         }
       }

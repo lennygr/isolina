@@ -296,6 +296,47 @@ final class IslandScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    /// "My places": permission state, the "Is this place Home?" guess, and a
+    /// pasted Apple Maps link found without typing an address.
+    @MainActor
+    func testPlacesImport() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-uiTestPlaceSuggestion", "YES",
+                                      "-settings.autoRestart", "NO"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        let tab = app.tabBars.buttons["Impostazioni"]
+        (tab.waitForExistence(timeout: 3) ? tab : app.tabBars.buttons.element(boundBy: 2)).tap()
+        let day = app.descendants(matching: .any).matching(identifier: "day.settings").firstMatch
+        var tries = 0
+        while !(day.exists && day.isHittable) && tries < 10 { app.swipeUp(); tries += 1 }
+        day.tap()
+        pause(1)
+        let places = app.buttons["I miei luoghi"]
+        tries = 0
+        while !(places.exists && places.isHittable) && tries < 10 { app.swipeUp(); tries += 1 }
+        places.tap()
+        pause(2)
+        shot("62-places")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "places.permission").firstMatch.exists)
+        XCTAssertTrue(app.buttons["places.suggestion.yes"].exists)
+        app.buttons["places.suggestion.yes"].tap()
+        pause(2)
+        shot("62-places-suggestion")
+        app.buttons["places.save"].tap()
+        pause(1)
+        app.buttons["places.add"].tap()
+        pause(1)
+        let field = app.textFields["places.query"]
+        field.tap()
+        field.typeText("Ufficio https://maps.apple.com/?ll=41.9028,12.4964\n")
+        pause(3)
+        shot("62-places-link")
+        XCTAssertTrue(app.buttons["Ufficio"].waitForExistence(timeout: 5))
+        app.terminate()
+    }
+
     /// CPU of the Home with the courtyard pet ("In all the app"): the app logs
     /// its use every 5 s (`uiTestCpuLog`), the workflow collects it.
     @MainActor

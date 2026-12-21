@@ -156,10 +156,67 @@ final class DayWhere: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {
         let c = visit.coordinate, accuracy = visit.horizontalAccuracy
-        let left = visit.departureDate != .distantFuture
+        let arrival = visit.arrivalDate, departure = visit.departureDate
+        let left = departure != .distantFuture
         Task { @MainActor in
-            if left { self.set(nil, nil) } else { await self.locate(c, accuracy: accuracy) }
+            if left {
+                self.set(nil, nil)
+                if arrival != .distantPast, accuracy < 200 {
+                    PlaceSuggestions.notice(latitude: c.latitude, longitude: c.longitude, arrival: arrival,
+                                            departure: departure, places: self.places)
+                }
+            } else {
+                await self.locate(c, accuracy: accuracy)
+            }
         }
+    }
+}
+
+/// "Is this place Home?": one guess at a time from a long stay, kept only on
+/// the phone (its point, and the points turned down).
+@MainActor
+enum PlaceSuggestions {
+    private static let currentKey = "day.placeSuggestion"
+    private static let declinedKey = "day.placeDeclined"
+    private static var sampleDone = false
+
+    static var current: DayPlaceSuggestion? {
+        get {
+            if let data = UserDefaults.standard.data(forKey: currentKey),
+               let s = try? JSONDecoder().decode(DayPlaceSuggestion.self, from: data) { return s }
+            // UI tests: a sample guess (Rome).
+            return UserDefaults.standard.bool(forKey: "uiTestPlaceSuggestion") && !sampleDone
+                ? DayPlaceSuggestion(kind: .home, latitude: 41.8902, longitude: 12.4922) : nil
+        }
+        set {
+            UserDefaults.standard.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: currentKey)
+        }
+    }
+
+    static var declined: [DayPlaceSuggestion] {
+        guard let data = UserDefaults.standard.data(forKey: declinedKey) else { return [] }
+        return (try? JSONDecoder().decode([DayPlaceSuggestion].self, from: data)) ?? []
+    }
+
+    static func notice(latitude: Double, longitude: Double, arrival: Date, departure: Date, places: [DayPlace]) {
+        guard UserDefaults.standard.data(forKey: currentKey) == nil,
+              let guess = DayPlaceSuggestion.guess(latitude: latitude, longitude: longitude, arrival: arrival,
+                                                   departure: departure, places: places, declined: declined)
+        else { return }
+        current = guess
+    }
+
+    static func decline() {
+        guard let s = current else { return }
+        let list = Array((declined + [s]).suffix(10))
+        UserDefaults.standard.set(try? JSONEncoder().encode(list), forKey: declinedKey)
+        sampleDone = true
+        current = nil
+    }
+
+    static func accepted() {
+        current = nil
+        sampleDone = true
     }
 }
 
