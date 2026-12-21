@@ -325,6 +325,35 @@ jobs:
             grep -rnE "healthkit" "$(xcode-select -p)/../SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/XCBSpecifications.ideplugin/Contents/Resources/CoreBuildSystem.xcspec" 2>/dev/null | head -5
           } > "$OUT/phase5b.txt" 2>&1
           cat "$OUT/phase5b.txt"
+      - name: Fixes after phase 5 (keyboard, contacts, geocoding, settings URL)
+        run: |
+          OUT="probe/${{ matrix.runner }}"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          H="$SDK/System/Library/Frameworks"
+          for fw in ContactsUI Contacts; do
+            f=$(find "$H/$fw.framework" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+            [ -n "$f" ] && cp "$f" "$OUT/$fw.swiftinterface"
+          done
+          {
+            echo "== UIKit keyboard, settings URL, pasteboard =="
+            grep -rnE "UIKeyboardWillShowNotification|UIKeyboardWillHideNotification|UIApplicationOpenSettingsURLString|UIApplicationOpenNotificationSettingsURLString" "$H/UIKit.framework/Headers" | sed "s#.*/Headers/##" | head
+            grep -nE "@property.*(string|URL|hasStrings|hasURLs)\b" "$H/UIKit.framework/Headers/UIPasteboard.h" | head
+            echo "== ContactsUI =="
+            grep -rnE "@interface CNContactPickerViewController|predicateForEnablingContact|predicateForSelectionOfContact|displayedPropertyKeys|contactPicker:\(CNContactPickerViewController \*\)picker didSelectContact:|contactPickerDidCancel" "$H/ContactsUI.framework/Headers" | sed "s#.*/Headers/##" | head
+            echo "== Contacts =="
+            grep -rnE "postalAddresses|CNLabelHome|CNLabelWork|@property.*(street|city|postalCode|country)\b|CNPostalAddressFormatter|stringFromPostalAddress|CNLabeledValue|@property.*label\b|@property.*value\b|CNContactPostalAddressesKey|CNContactGivenNameKey" "$H/Contacts.framework/Headers/CNContact.h" "$H/Contacts.framework/Headers/CNPostalAddress.h" "$H/Contacts.framework/Headers/CNLabeledValue.h" "$H/Contacts.framework/Headers/CNPostalAddressFormatter.h" "$H/Contacts.framework/Headers/CNContact+Predicates.h" 2>/dev/null | sed "s#.*/Headers/##" | head -30
+            echo "== MapKit geocoding (iOS 26) =="
+            grep -nE "class MKGeocodingRequest|class MKReverseGeocodingRequest|init\?\(addressString|init\?\(location|var mapItems|func getMapItems|class MKAddress|var fullAddress|var shortAddress|init\(location: CoreLocation" "$OUT/MapKit.swiftinterface" | head -20
+            grep -rnE "initWithAddressString|getMapItemsWithCompletionHandler|@interface MKGeocodingRequest|@interface MKReverseGeocodingRequest|initWithLocation:\(CLLocation" "$H/MapKit.framework/Headers" | sed "s#.*/Headers/##" | head -10
+            grep -nE "geocodePostalAddress|geocodeAddressString|API_DEPRECATED" "$H/CoreLocation.framework/Headers/CLGeocoder.h" | head -10
+            echo "== CoreLocation accuracy =="
+            grep -nE "requestTemporaryFullAccuracyAuthorizationWithPurposeKey|CLAccuracyAuthorization(FullAccuracy|ReducedAccuracy)|NSLocationTemporaryUsageDescriptionDictionary" "$H/CoreLocation.framework/Headers/CLLocationManager.h" "$H/CoreLocation.framework/Headers/CLLocation.h" | sed "s#.*/Headers/##" | head
+            echo "== SwiftUI openURL / scroll phase =="
+            grep -nE "struct OpenURLAction|func callAsFunction\(_ url: Foundation.URL\)|func onScrollPhaseChange|var isScrolling" "$OUT/../xcode-27/SwiftUI.swiftinterface" 2>/dev/null | head -5
+            echo "== Vision classify (Swift) =="
+            grep -nE "struct ClassifyImageRequest|var supportedIdentifiers|func perform\(on|struct ClassificationObservation|var identifier|var confidence" "$OUT/Vision.swiftinterface" | head -12
+          } > "$OUT/fixes5.txt" 2>&1
+          cat "$OUT/fixes5.txt"
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
