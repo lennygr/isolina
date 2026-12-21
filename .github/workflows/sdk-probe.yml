@@ -382,8 +382,8 @@ jobs:
           OUT="probe/${{ matrix.runner }}"
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           H="$SDK/System/Library/Frameworks"
-          f=$(find "$SDK" -path "*UniformTypeIdentifiers.swiftmodule*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
-          [ -z "$f" ] && f=$(find "$SDK" -path "*UniformTypeIdentifiers*" -name "*.swiftinterface" 2>/dev/null | head -1)
+          f=$(find "$SDK/" -path "*UniformTypeIdentifiers.swiftmodule*" -name "*.swiftinterface" 2>/dev/null | head -1)
+          [ -z "$f" ] && f=$(find "$SDK/" -path "*UniformTypeIdentifiers*" -name "*.swiftinterface" 2>/dev/null | head -1)
           echo "UTType interface: $f"
           [ -n "$f" ] && cp "$f" "$OUT/UniformTypeIdentifiers.swiftinterface"
           {
@@ -392,14 +392,14 @@ jobs:
             echo "== UTType =="
             [ -n "$f" ] && grep -nE "init\(exportedAs|init\(importedAs|public var preferredFilenameExtension|static var json" "$f" | head
             echo "== Files =="
-            find "$SDK" \( -iname "*AppIntents_SwiftUI*" -o -iname "*UniformTypeIdentifiers*" \) 2>/dev/null | head -20
-            for g in $(find "$SDK" -path "*AppIntents_SwiftUI*" -name "*.swiftinterface" 2>/dev/null | head -2) $(find "$SDK" -path "*UniformTypeIdentifiers*" -name "*.swiftinterface" 2>/dev/null | head -2); do
+            find "$SDK/" \( -iname "*AppIntents_SwiftUI*" -o -iname "*UniformTypeIdentifiers*" \) 2>/dev/null | head -20
+            for g in $(find "$SDK/" -path "*AppIntents_SwiftUI*" -name "*.swiftinterface" 2>/dev/null | head -2) $(find "$SDK/" -path "*UniformTypeIdentifiers*" -name "*.swiftinterface" 2>/dev/null | head -2); do
               echo "-- $g"
               grep -nE "init\(intent|exportedAs|importedAs" "$g" | head -8
             done
             echo "== Button(intent:) =="
             for m in _AppIntents_SwiftUI _AppIntents_WidgetKit; do
-              g=$(find "$SDK" -path "*$m.swiftmodule*" -name "arm64e-apple-ios.swiftinterface" 2>/dev/null | head -1)
+              g=$(find "$SDK/" -path "*$m.swiftmodule*" -name "*.swiftinterface" 2>/dev/null | head -1)
               echo "$m: $g"
               [ -n "$g" ] && cp "$g" "$OUT/$m.swiftinterface" && grep -nE "init\(intent|init<I>\(.*intent" "$g" | head
             done
