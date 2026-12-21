@@ -23,6 +23,8 @@ enum PhotoPetPipeline {
         var labels: [(identifier: String, confidence: Double)] = []
         /// Small, blurred or dark: advice shown before creating.
         var issues: [PhotoQuality.Issue] = []
+        /// The three likeliest animals, with a percentage (empty: not recognised).
+        var guesses: [SpeciesGuess.Guess] = []
     }
 
     enum Failure: Error {
@@ -111,8 +113,10 @@ enum PhotoPetPipeline {
         let classes = (try? await handler.perform(ClassifyImageRequest())) ?? []
         let labels = classes.filter { $0.confidence > 0.05 }.map { (identifier: $0.identifier,
                                                                      confidence: Double($0.confidence)) }
+        let guesses = SpeciesGuess.top(labels, recognised: label.map { (identifier: $0.identifier,
+                                                                        confidence: Double($0.confidence)) })
         return Cutout(image: image, photo: photo, species: species, eyes: eyes, pose: photoPose, labels: labels,
-                      issues: PhotoQuality.check(image))
+                      issues: PhotoQuality.check(image), guesses: guesses)
     }
 
     /// Only with "Keep the original photo": in the app's own folder, never shared.

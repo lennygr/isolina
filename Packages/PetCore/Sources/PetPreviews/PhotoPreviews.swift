@@ -26,7 +26,8 @@ enum PhotoPreviews {
                 let cut = cutout(image)
                 let issues = PhotoQuality.check(cut.image)
                 let breed = BreedLook.best(cut.labels)
-                let species = breed?.parts.species ?? .cat
+                let guesses = SpeciesGuess.top(cut.labels)
+                let species = guesses.first?.animal.species ?? breed?.parts.species ?? .mochi
                 let pets = PixelizeOptions.variants(round: 0).compactMap {
                     ChibiPixelizer.pixelate(cut.image, species: species, pose: cut.pose, options: $0)
                 }
@@ -58,7 +59,11 @@ enum PhotoPreviews {
                 if let img = PetPreviewsTool.render(row, scale: 2) { PetPreviewsTool.writePNG(img, out, file) }
                 let warn = issues.isEmpty ? "nessun avviso" : "avvisi: " + issues.map(\.rawValue).joined(separator: ", ")
                 md += ["**\(name), \(label)**: ritaglio \(cut.how), occhi \(cut.pose == nil ? "non trovati" : "trovati"), "
-                    + "razza \(breed?.label ?? "-"), \(warn)", "", "![\(name) \(label)](\(file))", ""]
+                    + "razza \(breed?.label ?? "-"), \(warn)", "",
+                       "Specie (prime 3): " + (guesses.isEmpty ? "non riconosciuta"
+                           : guesses.map { "\($0.animal.rawValue) \($0.percent)%" }.joined(separator: ", "))
+                           + expectation(name, guesses), "",
+                       "![\(name) \(label)](\(file))", ""]
             }
         }
         return md
@@ -83,6 +88,18 @@ enum PhotoPreviews {
             out.append(("piccola", "piccola", img))
         }
         return out
+    }
+
+    /// The animal the file name says (dog-…, cat-…, rabbit…): is it among the three?
+    static func expectation(_ name: String, _ guesses: [SpeciesGuess.Guess]) -> String {
+        let expected: [String: Set<PhotoAnimal>] = [
+            "dog": [.smallDog, .mediumDog, .largeDog], "cat": [.cat], "chelsea": [.cat], "rabbit": [.rabbit],
+            "hamster": [.hamster], "guinea": [.guineaPig, .hamster], "bird": [.smallBird, .parrot],
+            "parrot": [.parrot, .smallBird], "turtle": [.turtle], "chicken": [.chicken], "fish": [.fish],
+            "lizard": [.lizard], "horse": [.horse],
+        ]
+        guard let key = expected.keys.first(where: { name.hasPrefix($0) }), let wanted = expected[key] else { return "" }
+        return guesses.contains { wanted.contains($0.animal) } ? " — atteso \(key): **sì**" : " — atteso \(key): **NO**"
     }
 
     struct Cut {

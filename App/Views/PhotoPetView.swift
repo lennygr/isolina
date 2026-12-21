@@ -51,6 +51,11 @@ struct PhotoPetView: View {
     /// The photo file, in memory only: written only with "Keep the original photo".
     @State private var photoData: Data?
     @State private var species: PetSpecies = .cat
+    /// The animal recognised (or found by the person), and Vision's three guesses.
+    @State private var animal: PhotoAnimal?
+    @State private var guesses: [SpeciesGuess.Guess] = []
+    @State private var findingAnimal = false
+    @State private var animalQuery = ""
     @State private var cards: [Made] = []
     @State private var card = 0
     @State private var round = 0
@@ -134,6 +139,9 @@ struct PhotoPetView: View {
             photo = PhotoPetPipeline.Cutout(image: PetActivityController.sampleCat(), photo: nil, species: .cat,
                                             eyes: [])
             species = .cat
+            guesses = SpeciesGuess.top([(identifier: "kitten", confidence: 0.8), (identifier: "rodent", confidence: 0.12),
+                                        (identifier: "rabbit", confidence: 0.08)])
+            animal = guesses.first?.animal
             step = .create
             makeCards()
         }
@@ -387,15 +395,56 @@ struct PhotoPetView: View {
             Text("Species")
                 .font(.headline)
                 .foregroundStyle(Theme.plum)
+            if guesses.isEmpty && animal == nil {
+                Text("Isolina did not recognise the animal: find it here.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             ScrollView(.horizontal) {
                 HStack(spacing: 6) {
-                    ForEach(PetSpecies.allCases.filter { $0 != .other }, id: \.self) { option in
-                        pill(Text(verbatim: PetNames.species(option)), on: option == species) { species = option }
+                    ForEach(guesses, id: \.animal) { g in
+                        pill(Text(verbatim: "\(PetNames.animal(g.animal)) \(g.percent)%"), on: g.animal == animal) {
+                            pick(g.animal)
+                        }
+                        .accessibilityIdentifier("photo.species.\(g.animal.rawValue)")
                     }
+                    if let animal, !guesses.contains(where: { $0.animal == animal }) {
+                        pill(Text(verbatim: PetNames.animal(animal)), on: true) {}
+                    }
+                    pill(Text("None of these"), on: findingAnimal) { findingAnimal.toggle() }
+                        .accessibilityIdentifier("photo.species.none")
                 }
             }
             .scrollIndicators(.hidden)
+            if findingAnimal {
+                TextField("Search an animal", text: $animalQuery)
+                    .textFieldStyle(.roundedBorder)
+                    .accessibilityIdentifier("photo.species.search")
+                ScrollView(.horizontal) {
+                    HStack(spacing: 6) {
+                        ForEach(foundAnimals, id: \.self) { option in
+                            pill(Text(verbatim: PetNames.animal(option)), on: option == animal) { pick(option) }
+                        }
+                    }
+                }
+                .scrollIndicators(.hidden)
+            }
         }
+    }
+
+    private var foundAnimals: [PhotoAnimal] {
+        let q = animalQuery.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return PhotoAnimal.allCases }
+        return PhotoAnimal.allCases.filter {
+            PetNames.animal($0).range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        }
+    }
+
+    private func pick(_ option: PhotoAnimal) {
+        animal = option
+        species = option.species
+        findingAnimal = false
+        animalQuery = ""
     }
 
     // MARK: 3. Touch up
@@ -536,10 +585,19 @@ struct PhotoPetView: View {
         do {
             let cut = try await PhotoPetPipeline.cutout(image, subject: subject)
             photo = cut
-            if let found = cut.species {
+            guesses = cut.guesses
+            animal = nil
+            findingAnimal = cut.guesses.isEmpty
+            if let top = cut.guesses.first {
+                animal = top.animal
+                species = top.animal.species
+            } else if let found = cut.species {
                 species = found
             } else if let breed = BreedLook.best(cut.labels) {
                 species = breed.parts.species
+            } else {
+                // Not recognised: never a cat by default; a neutral pet until one is chosen.
+                species = .mochi
             }
             if cut.issues.isEmpty { startCreating() }
         } catch {

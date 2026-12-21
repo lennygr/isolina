@@ -421,6 +421,16 @@
         }
       }
     },
+    "Bear": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orso"
+          }
+        }
+      }
+    },
     "Bear cub": {
       "localizations": {
         "it": {
@@ -601,6 +611,16 @@
         }
       }
     },
+    "Cat": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatto"
+          }
+        }
+      }
+    },
     "Change language": {
       "localizations": {
         "it": {
@@ -627,6 +647,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guance"
+          }
+        }
+      }
+    },
+    "Chicken": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallina"
+          }
+        }
+      }
+    },
+    "Chinchilla": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cincillà"
           }
         }
       }
@@ -767,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile avviare l'Attività in tempo reale: %@"
+          }
+        }
+      }
+    },
+    "Cow": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mucca"
           }
         }
       }
@@ -971,6 +1021,16 @@
         }
       }
     },
+    "Donkey": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asino"
+          }
+        }
+      }
+    },
     "Dots": {
       "localizations": {
         "it": {
@@ -1017,6 +1077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guance cadenti"
+          }
+        }
+      }
+    },
+    "Duck": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papera"
           }
         }
       }
@@ -1211,12 +1281,32 @@
         }
       }
     },
+    "Ferret": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furetto"
+          }
+        }
+      }
+    },
     "Festivities": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Feste"
+          }
+        }
+      }
+    },
+    "Fish": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesce"
           }
         }
       }
@@ -1391,12 +1481,32 @@
         }
       }
     },
+    "Goat": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capra"
+          }
+        }
+      }
+    },
     "Good light, not against the light": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Buona luce, non in controluce"
+          }
+        }
+      }
+    },
+    "Guinea pig": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcellino d'India"
           }
         }
       }
@@ -1511,6 +1621,16 @@
         }
       }
     },
+    "Hedgehog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riccio"
+          }
+        }
+      }
+    },
     "Hello": {
       "localizations": {
         "it": {
@@ -1547,6 +1667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corno, becco e ali"
+          }
+        }
+      }
+    },
+    "Horse": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cavallo"
           }
         }
       }
@@ -1651,6 +1781,16 @@
         }
       }
     },
+    "Insect": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insetto"
+          }
+        }
+      }
+    },
     "Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows test D, which must blink.": {
       "localizations": {
         "it": {
@@ -1717,6 +1857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isolina"
+          }
+        }
+      }
+    },
+    "Isolina did not recognise the animal: find it here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolina non ha riconosciuto l'animale: cercalo qui."
           }
         }
       }
@@ -1807,6 +1957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lingua"
+          }
+        }
+      }
+    },
+    "Large dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane grande"
           }
         }
       }
@@ -1927,6 +2087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test dal vivo"
+          }
+        }
+      }
+    },
+    "Lizard or gecko": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucertola o geco"
           }
         }
       }
@@ -2151,6 +2321,16 @@
         }
       }
     },
+    "Medium dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane medio"
+          }
+        }
+      }
+    },
     "Mirror": {
       "localizations": {
         "it": {
@@ -2187,6 +2367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tabella dei modelli"
+          }
+        }
+      }
+    },
+    "Monkey": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scimmia"
           }
         }
       }
@@ -2421,6 +2611,16 @@
         }
       }
     },
+    "None of these": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è nessuno di questi"
+          }
+        }
+      }
+    },
     "Not allowed": {
       "localizations": {
         "it": {
@@ -2611,12 +2811,32 @@
         }
       }
     },
+    "Panda": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panda"
+          }
+        }
+      }
+    },
     "Park": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Parco"
+          }
+        }
+      }
+    },
+    "Parrot": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pappagallo"
           }
         }
       }
@@ -2747,6 +2967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reazioni del telefono: in carica mangia, con la batteria bassa è stanco, col Risparmio energetico dorme con la mascherina, con le cuffie balla, con CarPlay guida. Meteo: una posizione approssimativa va a Open-Meteo, non si conserva niente."
+          }
+        }
+      }
+    },
+    "Pig": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maiale"
           }
         }
       }
@@ -2907,6 +3137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimette il tuo pet nella Dynamic Island."
+          }
+        }
+      }
+    },
+    "Rabbit": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coniglio"
           }
         }
       }
@@ -3131,6 +3371,16 @@
         }
       }
     },
+    "Search an animal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un animale"
+          }
+        }
+      }
+    },
     "Seaside": {
       "localizations": {
         "it": {
@@ -3187,6 +3437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Luogo condiviso"
+          }
+        }
+      }
+    },
+    "Sheep": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pecora"
           }
         }
       }
@@ -3291,6 +3551,26 @@
         }
       }
     },
+    "Small bird": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uccellino"
+          }
+        }
+      }
+    },
+    "Small dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane piccolo"
+          }
+        }
+      }
+    },
     "Smile": {
       "localizations": {
         "it": {
@@ -3347,6 +3627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merenda!"
+          }
+        }
+      }
+    },
+    "Snake": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serpente"
           }
         }
       }
@@ -3917,6 +4207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attivo"
+          }
+        }
+      }
+    },
+    "Turtle": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartaruga"
           }
         }
       }
