@@ -422,17 +422,18 @@ def f_draw(m: Fish, p: Pose) -> Grid:
     for k in (-1, 1):  # strisce del corpo
         g.paint_where(E(cx + 2.4 + k * 2.4, cy - 0.6, 0.8, ry - 1.4), BP, (F,))
     up = {"r1": 1, "r2": 2, "r3": 3, "both": 2}.get(p.paw, 0)
-    fin = POLY([(cx + 0.4, cy + 1.0), (cx + 3.4, cy + 2.4 - up * 1.6), (cx + 3.0, cy + 4.0)])
+    fin = POLY([(cx + 2.4, cy + 2.0), (cx + 5.6, cy + 3.0 - up * 1.6), (cx + 4.6, cy + 4.6)])
     part(g, fin, A)
-    ix, iy = int(round(cx - rx * 0.45)), int(round(cy - 1.4 + p.head_dy))
-    eyes(g, (ix - 2, ix + 2), iy, p.eyes, 2)
+    ix, iy = int(round(cx - rx * 0.3)), int(round(cy - 2.0 + p.head_dy))
+    g.paint_where(E(ix + 0.5, iy + 1.6, 4.2, 2.6), F, (HP, BP))  # muso pulito
+    eyes(g, (ix - 3, ix + 3), iy, p.eyes, 2)
     my = iy + 3
     if p.mouth in ("open", "yawn", "chew", "tongue"):
         g.set(ix, my, N); g.set(ix + 1, my, N); g.set(ix, my + 1, PK); g.set(ix + 1, my + 1, N)
     else:
         g.set(ix, my, N); g.set(ix + 1, my, N)
     if p.eyes in ("happy", "heart", "closed"):
-        g.set(ix - 3, iy + 2, PK); g.set(ix + 4, iy + 2, PK)
+        g.set(ix - 4, iy + 2, PK); g.set(ix + 5, iy + 2, PK)
     return g
 
 
@@ -598,9 +599,10 @@ def insect_draw(p: Pose) -> Grid:
         g.set(int(round(hx + s * 3.6 - 0.5)), int(round(hy - 7.2)), A)
     head = E(hx, hy, 4.4, 3.6)
     part(g, head, W)
-    g.paint_where(E(hx, hy - 1.6, 3.0, 1.4), HP, (W,))
+    g.paint_where(E(hx, hy - 2.2, 3.0, 1.0), HP, (W,))
+    g.paint_where(E(hx, hy + 0.4, 3.4, 2.2), A, (W,))  # musetto chiaro: gli occhi si vedono
     ix, iy = int(round(hx - 0.5)), int(round(hy))
-    eyes(g, (ix - 2, ix + 2), iy - 1, p.eyes, 2, lid=W)
+    eyes(g, (ix - 2, ix + 2), iy - 1, p.eyes, 2, lid=A)
     if p.mouth in ("open", "yawn", "tongue"):
         mouth(g, ix, iy + 1, "open")
     else:
