@@ -150,13 +150,38 @@ final class DayController {
     /// App open: live motion. In the background iOS stops it anyway.
     @ObservationIgnored private var foreground = false
 
+    /// While the app is open: music every 5 s, the decision every 30 s (the clock).
+    @ObservationIgnored private var liveTask: Task<Void, Never>?
+    /// When other music was last heard: it counts for 30 s more.
+    @ObservationIgnored private var musicHeard: Date?
+
     func appBecameActive() {
         foreground = true
         startSensors()
         refresh()
+        liveTask?.cancel()
+        liveTask = Task { @MainActor [weak self] in
+            var tick = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(5))
+                guard let self, !Task.isCancelled else { return }
+                tick += 1
+                let music = self.musicPlaying()
+                if music != self.signals.music || tick % 6 == 0 { self.refresh() }
+            }
+        }
+    }
+
+    /// Other apps' music, without ever interrupting it (ambient, mixed).
+    private func musicPlaying() -> Bool {
+        let now = Date()
+        if AVAudioSession.sharedInstance().isOtherAudioPlaying { musicHeard = now }
+        return musicHeard.map { now.timeIntervalSince($0) < 30 } ?? false
     }
 
     func appWentToBackground() {
+        liveTask?.cancel()
+        liveTask = nil
         foreground = false
         motion.stop()
         scheduleBackgroundRefresh()
@@ -257,10 +282,13 @@ final class DayController {
         guard !observing else { return }
         observing = true
         UIDevice.current.isBatteryMonitoringEnabled = true
+        // Never interrupts the music it listens for.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
         let center = NotificationCenter.default
         let names: [Notification.Name] = [UIDevice.batteryStateDidChangeNotification,
                                           UIDevice.batteryLevelDidChangeNotification,
-                                          .NSProcessInfoPowerStateDidChange, AVAudioSession.routeChangeNotification]
+                                          .NSProcessInfoPowerStateDidChange, AVAudioSession.routeChangeNotification,
+                                          AVAudioSession.silenceSecondaryAudioHintNotification]
         for name in names {
             center.addObserver(forName: name, object: nil, queue: .main) { _ in
                 Task { @MainActor in DayController.shared.refresh() }
@@ -279,6 +307,7 @@ final class DayController {
         s.powerSaving = ProcessInfo.processInfo.isLowPowerModeEnabled
         s.headphones = outputs.contains { [AVAudioSession.Port.headphones, .bluetoothA2DP].contains($0) }
         s.carPlay = outputs.contains(.carAudio)
+        s.music = musicPlaying()
         s.place = saved.options.places ? whereNow.place : nil
         s.placeActivity = saved.options.places ? whereNow.placeActivity : nil
         s.motion = saved.options.motion ? motion.current : nil

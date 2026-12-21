@@ -46,6 +46,7 @@ enum DayTexts {
         case .powerSaving: String(localized: "Low Power Mode is on")
         case .headphones: String(localized: "headphones are connected")
         case .carPlay: String(localized: "CarPlay is connected")
+        case .music: String(localized: "music is playing")
         case .workout: String(localized: "you are working out")
         case .focus: String(localized: "because of your Focus")
         case .motion(let m):

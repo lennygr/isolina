@@ -12,6 +12,8 @@ public enum DayWear: String, Codable, CaseIterable, Hashable, Sendable {
     case umbrella, sunglasses, winterHat, snow
     // Festivities and seasons.
     case santaHat, partyHat, carnivalMask, hearts, bunnyEars, witchHat, birthdayCrown
+    // The phone: headphones without music, the bowl while it sleeps on the charger.
+    case headphones, bowl
 }
 
 /// Draws props and worn things on any pet's frames (rig, photo, hand-drawn):
@@ -128,6 +130,11 @@ public enum DayDressing {
         let eyeLeft = eyes.map(\.x).min() ?? (cx - 5), eyeRight = eyes.map(\.x).max() ?? (cx + 5)
         let w = frame.width, h = frame.height
 
+        func headphones() {
+            for x in (cx - 7)...(cx + 7) { s[x, max(0, top - 1)] = index["k"]! }
+            put(["pp", "pp", "pp"], eyeLeft - 4, eyeTop - 1)
+            put(["pp", "pp", "pp"], eyeRight + 3, eyeTop - 1)
+        }
         if let prop {
             switch prop {
             case .sleepMask:
@@ -136,9 +143,7 @@ public enum DayDressing {
                 }
                 for x in (eyeLeft - 2)...(eyeRight + 2) { s[x, eyeTop - 2] = index["k"]! }
             case .headphones:
-                for x in (cx - 7)...(cx + 7) { s[x, max(0, top - 1)] = index["k"]! }
-                put(["pp", "pp", "pp"], eyeLeft - 4, eyeTop - 1)
-                put(["pp", "pp", "pp"], eyeRight + 3, eyeTop - 1)
+                headphones()
             default:
                 if let p = pattern(prop) {
                     let pw = p.rows.map(\.count).max() ?? 0, ph = p.rows.count
@@ -219,6 +224,12 @@ public enum DayDressing {
                 put(["...k...", "..kvk..", "..kkk..", ".kkkkk.", "kkkkkkk"], cx - 3, max(0, top - 4))
             case .birthdayCrown:
                 put(["y.y.y", "yyyyy", "yryby"], cx - 2, max(0, top - 2))
+            case .headphones:
+                headphones()
+            case .bowl:
+                // Beside the pet lying down, on the floor line.
+                put([".nnnn.", "kooook", "kbbbbk", ".kkkk."], max(0, box.x - 5), min(h - 4, box.y + box.height - 4),
+                    behind: true)
             }
         }
         return s

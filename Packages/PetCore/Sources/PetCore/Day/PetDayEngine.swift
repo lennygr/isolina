@@ -3,7 +3,7 @@ import Foundation
 /// Why the pet is doing what it does ("Has lunch: it's lunchtime").
 public enum DayReason: Hashable, Sendable, Codable {
     case manual
-    case charging, lowBattery, powerSaving, headphones, carPlay
+    case charging, lowBattery, powerSaving, headphones, carPlay, music
     case workout(DaySignals.Workout)
     case focus(DaySignals.Focus)
     case motion(DaySignals.Motion)
@@ -93,14 +93,17 @@ public enum PetDayEngine {
     static func choose(_ input: Input) -> (DayActivity, DayReason, Date?) {
         let now = input.now, o = input.options, s = input.signals
         if let manual = input.manual, manual.until > now { return (manual.activity, .manual, manual.until) }
+        let clock = routineNow(input)
+        // Sleep wins over charging: at bedtime it sleeps (with its bowl by it, see `wear`).
+        if o.reactions && s.charging, let night = bedtime(input, routine: clock) { return night }
         if o.reactions {
             if s.charging { return (.charging, .charging, nil) }
             if s.batteryLow { return (.lowBattery, .lowBattery, nil) }
             if s.powerSaving { return (.powerSaving, .powerSaving, nil) }
-            if s.headphones { return (.dancing, .headphones, nil) }
+            // Headphones alone are worn (`wear`): it dances only to music.
+            if s.music { return (.dancing, .music, nil) }
             if s.carPlay { return (.driving, .carPlay, nil) }
         }
-        let clock = routineNow(input)
         if o.workouts, let w = s.workout {
             let a: DayActivity = switch w {
             case .running: .running
@@ -126,6 +129,13 @@ public enum PetDayEngine {
         }
         if o.routine { return (clock.activity, .routine, clock.until) }
         return (.idle, .idle, nil)
+    }
+
+    /// Bedtime: the Sleep Focus, or the routine's sleeping slot.
+    static func bedtime(_ input: Input, routine: (activity: DayActivity, until: Date?)) -> (DayActivity, DayReason, Date?)? {
+        if input.options.focus, input.signals.focus == .sleep { return (.sleeping, .focus(.sleep), nil) }
+        if input.options.routine, routine.activity == .sleeping { return (.sleeping, .routine, routine.until) }
+        return nil
     }
 
     /// The routine's activity now and when its slot ends.
@@ -182,6 +192,11 @@ public enum PetDayEngine {
         let costume = input.options.festivities ? festivity(input.now, calendar: input.calendar,
                                                             birthdays: input.birthdays) : nil
         if let costume { out.append(costume) }
+        let s = input.signals
+        // Headphones without music: worn, whatever it does.
+        if s.headphones && activity.prop != .headphones { out.append(.headphones) }
+        // Charging while asleep: its bowl beside it.
+        if s.charging && input.options.reactions && activity == .sleeping { out.append(.bowl) }
         if input.options.weather, let w = input.weather {
             let hat = costume.map { [.santaHat, .partyHat, .bunnyEars, .witchHat, .birthdayCrown].contains($0) } ?? false
             if w.isSnow { out.append(.snow) }

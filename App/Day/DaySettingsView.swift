@@ -72,6 +72,12 @@ struct DaySettingsView: View {
                 } label: {
                     Text("My routine")
                 }
+                NavigationLink {
+                    MusicGuideView()
+                } label: {
+                    Text("Dance with your music")
+                }
+                .accessibilityIdentifier("day.musicGuide")
                 DatePicker(selection: Binding(
                     get: {
                         let b = day.birthday ?? DateComponents(month: 1, day: 1)

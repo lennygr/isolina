@@ -15,6 +15,8 @@ public struct DaySignals: Hashable, Sendable, Codable {
     public var batteryLow = false
     public var powerSaving = false
     public var headphones = false
+    /// Another app is playing music (`AVAudioSession.isOtherAudioPlaying`).
+    public var music = false
     public var carPlay = false
     public var workout: Workout?
     public var focus: Focus?
@@ -25,7 +27,8 @@ public struct DaySignals: Hashable, Sendable, Codable {
 
     public init(charging: Bool = false, batteryLow: Bool = false, powerSaving: Bool = false, headphones: Bool = false,
                 carPlay: Bool = false, workout: Workout? = nil, focus: Focus? = nil, motion: Motion? = nil,
-                place: Place? = nil) {
+                place: Place? = nil, music: Bool = false) {
+        self.music = music
         self.charging = charging
         self.batteryLow = batteryLow
         self.powerSaving = powerSaving

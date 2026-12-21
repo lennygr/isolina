@@ -161,6 +161,26 @@
         }
       }
     },
+    "Add the action Isolina › Dance to the music, then Done.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l'azione Isolina › Balla, poi Fine."
+          }
+        }
+      }
+    },
+    "Add the action Isolina › Pet on automatic, then Done.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l'azione Isolina › Pet in automatico, poi Fine."
+          }
+        }
+      }
+    },
     "Address or place": {
       "localizations": {
         "it": {
@@ -417,6 +437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torna alle %@"
+          }
+        }
+      }
+    },
+    "Back to automatic": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna automatico"
           }
         }
       }
@@ -691,6 +721,16 @@
         }
       }
     },
+    "Choose App, then pick Spotify, Music or YouTube Music (as many as you like).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli App, poi seleziona Spotify, Musica o YouTube Music (anche più di una)."
+          }
+        }
+      }
+    },
     "Choose a photo": {
       "localizations": {
         "it": {
@@ -927,6 +967,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ballo"
+          }
+        }
+      }
+    },
+    "Dance to the music": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balla"
+          }
+        }
+      }
+    },
+    "Dance with your music": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balla con la tua musica"
           }
         }
       }
@@ -2581,6 +2641,16 @@
         }
       }
     },
+    "New Automation › App, the same music apps.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova automazione › App, le stesse app della musica."
+          }
+        }
+      }
+    },
     "New pet": {
       "localizations": {
         "it": {
@@ -2851,12 +2921,32 @@
         }
       }
     },
+    "Open Shortcuts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Comandi"
+          }
+        }
+      }
+    },
     "Open in the Pet Maker": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Apri nel Pet Maker"
+          }
+        }
+      }
+    },
+    "Open the Shortcuts app and tap Automation, then New Automation.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri l'app Comandi e tocca Automazione, poi Nuova automazione."
           }
         }
       }
@@ -3481,6 +3571,26 @@
         }
       }
     },
+    "Select Is Closed and Run Immediately.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona È chiusa ed Esegui subito."
+          }
+        }
+      }
+    },
+    "Select Is Opened and Run Immediately, then tap Next.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona È aperta ed Esegui subito, poi tocca Avanti."
+          }
+        }
+      }
+    },
     "Set by you.": {
       "localizations": {
         "it": {
@@ -4041,6 +4151,16 @@
         }
       }
     },
+    "The automations run on the iPhone. Nothing about your music leaves it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le automazioni girano sull'iPhone. Niente della tua musica esce dal telefono."
+          }
+        }
+      }
+    },
     "The cartoon could not be turned into pixels: try again or pixelate the photo.": {
       "localizations": {
         "it": {
@@ -4441,6 +4561,26 @@
         }
       }
     },
+    "When I close it": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando la chiudo"
+          }
+        }
+      }
+    },
+    "When I open the music app": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando apro l'app della musica"
+          }
+        }
+      }
+    },
     "Where the spots are": {
       "localizations": {
         "it": {
@@ -4571,6 +4711,16 @@
         }
       }
     },
+    "With the app open, the pet dances by itself while music plays from another app, and goes back to automatic 30 seconds after it stops. With the app closed iOS does not tell apps about music: two automations of the Shortcuts app do it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con l'app aperta il pet balla da solo mentre un'altra app suona musica, e torna automatico 30 secondi dopo che si ferma. Con l'app chiusa iOS non avvisa le app della musica: ci pensano due automazioni dell'app Comandi."
+          }
+        }
+      }
+    },
     "Work": {
       "localizations": {
         "it": {
@@ -4657,6 +4807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il tuo pet"
+          }
+        }
+      }
+    },
+    "Your pet dances, then goes back to automatic after an hour (or with Back to automatic).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pet balla, poi torna automatico dopo un'ora (o con Torna automatico)."
           }
         }
       }
@@ -4837,6 +4997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "è l'ora giusta"
+          }
+        }
+      }
+    },
+    "music is playing": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "c'è musica"
           }
         }
       }
