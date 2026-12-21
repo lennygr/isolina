@@ -24,6 +24,7 @@ final class PetLibraryStore {
         var id: String
         var recipe: PetRecipe?
         var pixel: PixelPet? = nil
+        var model: PhotoModelPet? = nil
         var style: PetRenderStyle?
         var kind: PetAnimationKind?
         /// Thumbnails: the first frame only.
@@ -85,13 +86,14 @@ final class PetLibraryStore {
     // MARK: Drawings (cached: the rig draws every frame from the recipe)
 
     func artwork(_ entry: PetLibrary.Entry) -> PetArtwork {
-        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style)
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style)
         if let hit = artCache[key] { return hit }
         // Drawn by hand (Nuvola, Achille, Leo): their sheet before the photo drawing.
         let hand = BuiltInPets.handDrawn(id: entry.id) == nil ? nil
             : BuiltInPets.artwork(id: entry.id, calmFast: PetRig.calmFast(entry.style))
+        let model = entry.model.flatMap { PhotoModels.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
         let pixel = entry.pixel.flatMap { $0.sprite == nil ? nil : PixelPetRig.artwork($0) }
-        let art = hand ?? pixel ?? entry.recipe.map { PetRig.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
+        let art = hand ?? model ?? pixel ?? entry.recipe.map { PetRig.artwork($0, calmFast: PetRig.calmFast(entry.style)) }
             ?? BuiltInPets.artwork(id: entry.id)
             ?? PetArtResolver.placeholder
         if artCache.count > 64 { artCache.removeAll() }
@@ -106,7 +108,7 @@ final class PetLibraryStore {
 
     /// Body and face frames of `kind` for the island presentations (each pose drawn once).
     func islandImages(_ entry: PetLibrary.Entry, _ kind: PetAnimationKind) -> (body: [CGImage], face: [CGImage]) {
-        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style, kind: kind)
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style, kind: kind)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = artwork(entry)
         let clip = art.clip(kind)
@@ -124,7 +126,7 @@ final class PetLibraryStore {
     /// The first frame of `kind` only (grids and pickers): a whole clip
     /// already drawn is reused, otherwise only that frame is drawn.
     func thumbnail(_ entry: PetLibrary.Entry, _ kind: PetAnimationKind) -> CGImage? {
-        let clipKey = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style, kind: kind)
+        let clipKey = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style, kind: kind)
         if let hit = imageCache[clipKey]?.first { return hit }
         var key = clipKey
         key.thumbnail = true
@@ -142,7 +144,7 @@ final class PetLibraryStore {
     func dayImages(_ entry: PetLibrary.Entry, _ activity: DayActivity?, wear: [DayWear],
                    kind: PetAnimationKind) -> (body: [CGImage], face: [CGImage]) {
         guard activity != nil || !wear.isEmpty else { return islandImages(entry, kind) }
-        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, style: entry.style, kind: kind,
+        let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style, kind: kind,
                            activity: activity, wear: wear)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = DayDressing.dress(artwork(entry), activity: activity, wear: wear)

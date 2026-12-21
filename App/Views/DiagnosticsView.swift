@@ -12,6 +12,7 @@ struct DiagnosticsView: View {
     @Environment(PetActivityController.self) private var controller
     @Environment(PetLibraryStore.self) private var library
     @State private var checks = PulseFonts.checks + PulseFonts.fastChecks
+    @State private var measuring = false
     @State private var start = Date().flooredToSecond.addingTimeInterval(-60)
     @AppStorage(AppSettings.Key.fpsProbe) private var fpsProbe = false
     @AppStorage(AppSettings.Key.walk) private var walk = true
@@ -110,6 +111,24 @@ struct DiagnosticsView: View {
                         }
                     }
                 }
+                LabeledContent("Limit (open + scheduled)") {
+                    if let m = controller.measuredLimit {
+                        Text(verbatim: "\(m)")
+                    } else {
+                        Text("\(controller.activityLimit) (not measured yet)")
+                    }
+                }
+                Button {
+                    measuring = true
+                    Task {
+                        _ = await controller.measureLimit()
+                        measuring = false
+                    }
+                } label: {
+                    if measuring { Text("Measuring…") } else { Text("Measure the limit") }
+                }
+                .disabled(measuring)
+                .accessibilityIdentifier("diagnostics.measureLimit")
                 LabeledContent("App Group") {
                     if let id = controller.appGroupID { Text(verbatim: id) } else { Text("Not available") }
                 }
@@ -119,7 +138,7 @@ struct DiagnosticsView: View {
             } header: {
                 Text("Live Activities")
             } footer: {
-                Text("The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data.")
+                Text("The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data. Isolina keeps open and scheduled activities at least one below the limit; the measurement schedules test activities far ahead and ends them at once.")
             }
         }
         .accessibilityIdentifier("diagnostics.fonts")

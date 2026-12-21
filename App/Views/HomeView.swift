@@ -15,6 +15,9 @@ struct HomeView: View {
     @State private var taps = 0
     @State private var working = false
     @State private var epoch = Date()
+    /// Bumped when the Home comes back or the pet changes: the big pet is
+    /// made again, so its animation never stays frozen.
+    @State private var stageToken = 0
 
     private var pet: PetLibrary.Entry { store.entryOrDefault(id: petID) }
     private var art: PetArtwork { store.artwork(pet) }
@@ -25,8 +28,15 @@ struct HomeView: View {
     }
     private var shown: PetAnimationKind { cheering ? .happy : (dayActivity?.animation ?? animation) }
     private var shownImages: (body: [CGImage], face: [CGImage]) {
-        cheering ? store.islandImages(pet, .happy)
+        let images = cheering ? store.islandImages(pet, .happy)
             : store.dayImages(pet, dayActivity, wear: DayController.isActive ? day.decision.wear : [], kind: shown)
+        guard images.body.count <= 1 else { return images }
+        // A single frame would stand still: the closest lively clip instead.
+        for kind in [PetAnimationKind.idle, .happy, .blink] {
+            let other = store.islandImages(pet, kind)
+            if other.body.count > 1 { return other }
+        }
+        return images
     }
     private var inIsland: Bool { controller.current != nil }
 
@@ -58,11 +68,18 @@ struct HomeView: View {
                 .padding(.top, walk ? 34 : 0)
             }
             .scrollIndicators(.hidden)
+            .courtyardScrolling()
             .background(CandyBackground())
         }
         .onAppear {
             controller.refresh()
             if let current = controller.current { animation = current.animation }
+            stageToken += 1
+            epoch = Date()
+        }
+        .onChange(of: petID) {
+            stageToken += 1
+            epoch = Date()
         }
     }
 
@@ -88,7 +105,7 @@ struct HomeView: View {
             PetStageView(frames: shownImages.body, pixels: art.frameSize,
                          pointsPerPixel: 6, epoch: epoch,
                          framesPerSecond: art.clip(shown).fps > 1 ? Double(art.clip(shown).fps) : 2)
-                .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)|\(dayActivity?.rawValue ?? "")")
+                .id("\(pet.id)|\(pet.style.rawValue)|\(shown.rawValue)|\(dayActivity?.rawValue ?? "")|\(stageToken)")
             ForEach(hearts) { FloatingHeart(spark: $0) }
         }
         .frame(height: 250)
@@ -99,6 +116,7 @@ struct HomeView: View {
         .accessibilityLabel(Text(verbatim: "\(pet.name), \(PetText.caption(shown))"))
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(Text("Double tap to cuddle"))
+        .accessibilityIdentifier("home.stage")
     }
 
     @ViewBuilder private var status: some View {

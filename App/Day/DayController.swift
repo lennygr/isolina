@@ -93,6 +93,7 @@ final class DayController {
     }
 
     var placesStatus: CLAuthorizationStatus { whereNow.status }
+    var placesAccuracyReduced: Bool { whereNow.accuracy == .reducedAccuracy }
     var motionAllowed: Bool { DayMotion.status != .denied && DayMotion.status != .restricted }
     var motionAvailable: Bool { DayMotion.isAvailable }
 
@@ -187,7 +188,11 @@ final class DayController {
         readSignals()
         let now = Date()
         let next = PetDayEngine.decide(input(at: now))
-        guard next != decision || force else { return }
+        guard next != decision || force else {
+            // Woken all the same (Focus, place, reactions): no pet piles up.
+            if Self.isActive { Task { await PetActivityController.shared.tidy(keepScheduled: true) } }
+            return
+        }
         decision = next
         saved.diary.record(next, at: now)
         save()

@@ -161,6 +161,59 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// The big pet on the Home keeps moving after the pet is changed in the
+    /// library, for every kind of pet (with "the pet's day" on, as on the phone).
+    @MainActor
+    func testHomePetAnimatesAfterSwitch() throws {
+        let app = XCUIApplication()
+        // No "-settings.petID": a launch argument would win over every choice made in the app.
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                      "-uiTestSamplePets", "YES"]
+        app.launch()
+        pause(3)
+        dismissSystemAlerts()
+        let library = app.tabBars.buttons["Libreria"], home = app.tabBars.buttons["Pet"]
+        guard library.waitForExistence(timeout: 5) else { return XCTFail("no library tab") }
+        // Recipe (Scintilla), photo (Micio), Pet Maker (Fatto a mano), the house dogs, Nuvola.
+        for name in ["Scintilla", "Micio", "Fatto a mano", "Achille", "Leo", "Nuvola"] {
+            library.tap()
+            pause(1)
+            let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+            var tries = 0
+            while !(card.exists && card.isHittable) && tries < 8 {
+                app.swipeUp()
+                tries += 1
+            }
+            guard card.exists else {
+                XCTFail("no card \(name)")
+                continue
+            }
+            card.tap()
+            pause(1.5)
+            let choose = app.buttons["Scegli \(name)"].firstMatch
+            if choose.waitForExistence(timeout: 3) { choose.tap() }
+            pause(1)
+            app.swipeDown(velocity: .fast)
+            pause(1)
+            (home.exists ? home : app.tabBars.buttons.element(boundBy: 0)).tap()
+            pause(1.5)
+            let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+            guard stage.waitForExistence(timeout: 3) else {
+                XCTFail("no big pet for \(name)")
+                continue
+            }
+            XCTAssertTrue(app.staticTexts[name].firstMatch.waitForExistence(timeout: 3), "the Home does not show \(name)")
+            // A few looks over 3 s: a slow pose may keep one frame for a second.
+            var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+            for _ in 0..<4 {
+                pause(0.75)
+                frames.insert(stage.screenshot().pngRepresentation)
+            }
+            shot("45-home-\(name)")
+            XCTAssertGreaterThan(frames.count, 1, "the big pet stands still after choosing \(name)")
+        }
+    }
+
     /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
     /// a photo, pixelated and as a look-alike; then it becomes the pet and the
     /// island shows it.
@@ -180,6 +233,12 @@ final class IslandScreenshotTests: XCTestCase {
         tab.tap()
         pause(3)
         shot("70-photo-pixelate")
+        let model = app.buttons["photo.mode.model"].firstMatch
+        if model.waitForExistence(timeout: 3) {
+            model.tap()
+            pause(2)
+        }
+        shot("70-photo-model")
         let lookAlike = app.buttons["photo.mode.lookAlike"].firstMatch
         if lookAlike.waitForExistence(timeout: 3) {
             lookAlike.tap()
@@ -245,6 +304,65 @@ final class IslandScreenshotTests: XCTestCase {
             shot("60-walk-\(i)")
             pause(1.2)
         }
+        app.terminate()
+    }
+
+    /// "My places": permission state, the "Is this place Home?" guess, and a
+    /// pasted Apple Maps link found without typing an address.
+    @MainActor
+    func testPlacesImport() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-uiTestPlaceSuggestion", "YES",
+                                      "-settings.autoRestart", "NO"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        let tab = app.tabBars.buttons["Impostazioni"]
+        (tab.waitForExistence(timeout: 3) ? tab : app.tabBars.buttons.element(boundBy: 2)).tap()
+        let day = app.descendants(matching: .any).matching(identifier: "day.settings").firstMatch
+        var tries = 0
+        while !(day.exists && day.isHittable) && tries < 10 { app.swipeUp(); tries += 1 }
+        day.tap()
+        pause(1)
+        let places = app.buttons["I miei luoghi"]
+        tries = 0
+        while !(places.exists && places.isHittable) && tries < 10 { app.swipeUp(); tries += 1 }
+        places.tap()
+        pause(2)
+        shot("62-places")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "places.permission").firstMatch.exists)
+        XCTAssertTrue(app.buttons["places.suggestion.yes"].exists)
+        app.buttons["places.suggestion.yes"].tap()
+        pause(2)
+        shot("62-places-suggestion")
+        app.buttons["places.save"].tap()
+        pause(1)
+        app.buttons["places.add"].tap()
+        pause(1)
+        let field = app.textFields["places.query"]
+        field.tap()
+        field.typeText("Ufficio https://maps.apple.com/?ll=41.9028,12.4964\n")
+        pause(3)
+        shot("62-places-link")
+        XCTAssertTrue(app.buttons["Ufficio"].waitForExistence(timeout: 5))
+        app.terminate()
+    }
+
+    /// CPU of the Home with the courtyard pet ("In all the app"): the app logs
+    /// its use every 5 s (`uiTestCpuLog`), the workflow collects it.
+    @MainActor
+    func testCourtyardCpu() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "YES", "-settings.walkMode", "app",
+                                      "-uiTestCpuLog", "YES", "-settings.autoRestart", "NO"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        pause(10)
+        shot("61-courtyard-1")
+        pause(12)
+        shot("61-courtyard-2")
+        pause(10)
         app.terminate()
     }
 

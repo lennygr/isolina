@@ -28,6 +28,43 @@ enum PetNames {
         }
     }
 
+    /// The animals "Create from photo" recognises (or lets one find).
+    static func animal(_ a: PhotoAnimal) -> String {
+        switch a {
+        case .smallDog: String(localized: "Small dog")
+        case .mediumDog: String(localized: "Medium dog")
+        case .largeDog: String(localized: "Large dog")
+        case .cat: String(localized: "Cat")
+        case .rabbit: String(localized: "Rabbit")
+        case .hamster: String(localized: "Hamster")
+        case .guineaPig: String(localized: "Guinea pig")
+        case .ferret: String(localized: "Ferret")
+        case .chinchilla: String(localized: "Chinchilla")
+        case .smallBird: String(localized: "Small bird")
+        case .parrot: String(localized: "Parrot")
+        case .chicken: String(localized: "Chicken")
+        case .duck: String(localized: "Duck")
+        case .fish: String(localized: "Fish")
+        case .turtle: String(localized: "Turtle")
+        case .lizard: String(localized: "Lizard or gecko")
+        case .snake: String(localized: "Snake")
+        case .frog: String(localized: "Frog")
+        case .horse: String(localized: "Horse")
+        case .donkey: String(localized: "Donkey")
+        case .cow: String(localized: "Cow")
+        case .pig: String(localized: "Pig")
+        case .sheep: String(localized: "Sheep")
+        case .goat: String(localized: "Goat")
+        case .hedgehog: String(localized: "Hedgehog")
+        case .fox: String(localized: "Fox")
+        case .bear: String(localized: "Bear")
+        case .panda: String(localized: "Panda")
+        case .penguin: String(localized: "Penguin")
+        case .monkey: String(localized: "Monkey")
+        case .insect: String(localized: "Insect")
+        }
+    }
+
     static func body(_ b: PetBody) -> String {
         switch b {
         case .round: String(localized: "Round")

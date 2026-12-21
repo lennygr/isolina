@@ -98,7 +98,7 @@ struct IslandStrollTests {
                 switch segment.move {
                 case .act, .peek: #expect((2...4).contains(segment.duration))
                 case .hidden: #expect(segment.duration <= 2)
-                case .walk, .jump: break
+                case .walk, .jump, .rest: break
                 }
             }
         }
@@ -146,7 +146,7 @@ struct IslandStrollTests {
                     #expect(pose.center.y > min(from.y, to.y) - 1e-6 && pose.center.y < max(from.y, to.y) + 1e-6)
                 case .act(let act, let at, _):
                     #expect(act != .hop && pose.center == at)
-                case .hidden, .peek:
+                case .hidden, .peek, .rest:
                     break
                 }
             }

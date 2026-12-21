@@ -1,0 +1,29 @@
+name: Fixture photos
+
+# Test photos for "Create from photo" (CC0 or public domain only), published
+# to branch ci-fixtures for a person to check before Tests/Fixtures.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/fixtures.yml
+      - Tools/ci/fetch_fixtures.py
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Tools/ci/fetch_fixtures.py fixtures
+      - name: Publish to branch ci-fixtures
+        run: |
+          git config user.name "isolina-ci"
+          git config user.email "isolina-ci@users.noreply.github.com"
+          git checkout --orphan ci-fixtures
+          git rm -rf --cached . > /dev/null
+          git add -f fixtures
+          git commit -m "Fixture photos" > /dev/null
+          git push -f origin ci-fixtures

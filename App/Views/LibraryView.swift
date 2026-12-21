@@ -51,6 +51,7 @@ struct LibraryView: View {
                 .padding(.bottom, 32)
             }
             .scrollIndicators(.hidden)
+            .courtyardScrolling()
             .background(CandyBackground())
             .navigationTitle(Text("Library"))
             .sheet(item: $selected) { entry in
@@ -61,6 +62,7 @@ struct LibraryView: View {
             }
             .sheet(item: $making) { pet in
                 PetMakerView(pet: pet)
+                    .hidesCourtyard()
                     .environment(store)
                     .environment(controller)
             }
@@ -72,7 +74,8 @@ struct LibraryView: View {
             }
             .sheet(isPresented: $fromPhoto) {
                 PhotoPetView(mode: UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestPhotoPet)
-                             ? .pixelate : .lookAlike)
+                             ? .pixelate : .model)
+                    .hidesCourtyard()
                     .environment(store)
                     .environment(controller)
             }

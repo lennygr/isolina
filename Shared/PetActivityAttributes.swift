@@ -23,9 +23,11 @@ struct PetPayload: Codable, Hashable, Sendable {
     /// Pets from a photo: the drawing at rest (a few hundred bytes), drawn
     /// instead of the recipe.
     var pixel: PixelPet? = nil
+    /// Pets from a species model: the model and its colours (under 200 bytes).
+    var model: PhotoModelPet? = nil
 
     enum CodingKeys: String, CodingKey {
-        case id = "i", name = "n", style = "s", recipe = "r", pixel = "x"
+        case id = "i", name = "n", style = "s", recipe = "r", pixel = "x", model = "m"
     }
 }
 

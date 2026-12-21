@@ -31,6 +31,16 @@
         }
       }
     },
+    "%lld (not measured yet)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld (non ancora misurato)"
+          }
+        }
+      }
+    },
     "A bit sleepy": {
       "localizations": {
         "it": {
@@ -147,6 +157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indirizzo o luogo"
+          }
+        }
+      }
+    },
+    "Address, place or Maps link": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo, luogo o link di Mappe"
           }
         }
       }
@@ -311,6 +331,16 @@
         }
       }
     },
+    "Around the island": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intorno all'isola"
+          }
+        }
+      }
+    },
     "Arriving at one of these places, the pet changes within a few minutes, also with the app closed. Elsewhere it guesses from the map (beach, shops, restaurants…). Isolina keeps no history of where you have been.": {
       "localizations": {
         "it": {
@@ -387,6 +417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Becco"
+          }
+        }
+      }
+    },
+    "Bear": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orso"
           }
         }
       }
@@ -571,6 +611,16 @@
         }
       }
     },
+    "Cat": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatto"
+          }
+        }
+      }
+    },
     "Change language": {
       "localizations": {
         "it": {
@@ -597,6 +647,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guance"
+          }
+        }
+      }
+    },
+    "Chicken": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallina"
+          }
+        }
+      }
+    },
+    "Chinchilla": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cincillà"
           }
         }
       }
@@ -737,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile avviare l'Attività in tempo reale: %@"
+          }
+        }
+      }
+    },
+    "Cow": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mucca"
           }
         }
       }
@@ -941,6 +1021,16 @@
         }
       }
     },
+    "Donkey": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asino"
+          }
+        }
+      }
+    },
     "Dots": {
       "localizations": {
         "it": {
@@ -991,6 +1081,16 @@
         }
       }
     },
+    "Duck": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papera"
+          }
+        }
+      }
+    },
     "Dynamic Island": {
       "localizations": {
         "it": {
@@ -1027,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orecchie"
+          }
+        }
+      }
+    },
+    "Ears and beak": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orecchie e becco"
           }
         }
       }
@@ -1151,6 +1261,16 @@
         }
       }
     },
+    "Faithful to the photo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fedele alla foto"
+          }
+        }
+      }
+    },
     "Fang": {
       "localizations": {
         "it": {
@@ -1181,12 +1301,32 @@
         }
       }
     },
+    "Ferret": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furetto"
+          }
+        }
+      }
+    },
     "Festivities": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Feste"
+          }
+        }
+      }
+    },
+    "Fish": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesce"
           }
         }
       }
@@ -1301,6 +1441,16 @@
         }
       }
     },
+    "From my contact card": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalla mia scheda Contatti"
+          }
+        }
+      }
+    },
     "From the front, at the height of its eyes": {
       "localizations": {
         "it": {
@@ -1351,12 +1501,32 @@
         }
       }
     },
+    "Goat": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capra"
+          }
+        }
+      }
+    },
     "Good light, not against the light": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Buona luce, non in controluce"
+          }
+        }
+      }
+    },
+    "Guinea pig": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcellino d'India"
           }
         }
       }
@@ -1421,6 +1591,16 @@
         }
       }
     },
+    "Head and body": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testa e corpo"
+          }
+        }
+      }
+    },
     "Headphones": {
       "localizations": {
         "it": {
@@ -1471,6 +1651,16 @@
         }
       }
     },
+    "Hedgehog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riccio"
+          }
+        }
+      }
+    },
     "Hello": {
       "localizations": {
         "it": {
@@ -1507,6 +1697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corno, becco e ali"
+          }
+        }
+      }
+    },
+    "Horse": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cavallo"
           }
         }
       }
@@ -1551,12 +1751,32 @@
         }
       }
     },
+    "In Apple Maps or Google Maps: Share › Copy, then Paste here. From your contact card: the Home and Work addresses, without typing.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Mappe di Apple o Google Maps: Condividi › Copia, poi Incolla qui. Dalla tua scheda Contatti: gli indirizzi di Casa e Lavoro, senza scrivere."
+          }
+        }
+      }
+    },
     "In Settings": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Nelle impostazioni"
+          }
+        }
+      }
+    },
+    "In all the app": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In tutta l'app"
           }
         }
       }
@@ -1591,12 +1811,42 @@
         }
       }
     },
+    "Insect": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insetto"
+          }
+        }
+      }
+    },
     "Inside the app iOS draws timers with the system font, so A–H show digits here: that is expected, and the app animates the pet with code. The island does use the font: with “Show where the pixels come from” on, the expanded island shows test D, which must blink.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Dentro l'app iOS disegna i timer con il font di sistema, quindi qui A–H mostrano cifre: è normale, e l'app anima il pet con il codice. L'isola invece usa il font: con «Mostra da dove arrivano i pixel» attivo, l'isola espansa mostra il test D, che deve lampeggiare."
+          }
+        }
+      }
+    },
+    "Is this place Home?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo posto è Casa?"
+          }
+        }
+      }
+    },
+    "Is this place Work?": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo posto è Lavoro?"
           }
         }
       }
@@ -1637,6 +1887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isolina"
+          }
+        }
+      }
+    },
+    "Isolina did not recognise the animal: find it here.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isolina non ha riconosciuto l'animale: cercalo qui."
           }
         }
       }
@@ -1731,6 +1991,16 @@
         }
       }
     },
+    "Large dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane grande"
+          }
+        }
+      }
+    },
     "Last opening": {
       "localizations": {
         "it": {
@@ -1767,6 +2037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Libreria"
+          }
+        }
+      }
+    },
+    "Limit (open + scheduled)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite (aperte + programmate)"
           }
         }
       }
@@ -1837,6 +2117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test dal vivo"
+          }
+        }
+      }
+    },
+    "Lizard or gecko": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucertola o geco"
           }
         }
       }
@@ -2041,6 +2331,36 @@
         }
       }
     },
+    "Measure the limit": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misura il limite"
+          }
+        }
+      }
+    },
+    "Measuring…": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misuro…"
+          }
+        }
+      }
+    },
+    "Medium dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane medio"
+          }
+        }
+      }
+    },
     "Mirror": {
       "localizations": {
         "it": {
@@ -2071,12 +2391,32 @@
         }
       }
     },
+    "Model + colours": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello + colori"
+          }
+        }
+      }
+    },
     "Model table": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Tabella dei modelli"
+          }
+        }
+      }
+    },
+    "Monkey": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scimmia"
           }
         }
       }
@@ -2251,6 +2591,16 @@
         }
       }
     },
+    "No": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
     "No Live Activities": {
       "localizations": {
         "it": {
@@ -2291,12 +2641,32 @@
         }
       }
     },
+    "No spots": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna macchia"
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Nessuna"
+          }
+        }
+      }
+    },
+    "None of these": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è nessuno di questi"
           }
         }
       }
@@ -2361,6 +2731,16 @@
         }
       }
     },
+    "Nothing found.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato."
+          }
+        }
+      }
+    },
     "Nothing yet on this day.": {
       "localizations": {
         "it": {
@@ -2387,6 +2767,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attive"
+          }
+        }
+      }
+    },
+    "On the body": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul corpo"
+          }
+        }
+      }
+    },
+    "On the head": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulla testa"
           }
         }
       }
@@ -2481,12 +2881,32 @@
         }
       }
     },
+    "Panda": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panda"
+          }
+        }
+      }
+    },
     "Park": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Parco"
+          }
+        }
+      }
+    },
+    "Parrot": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pappagallo"
           }
         }
       }
@@ -2517,6 +2937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pinguino"
+          }
+        }
+      }
+    },
+    "Permission": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permesso"
           }
         }
       }
@@ -2611,6 +3041,16 @@
         }
       }
     },
+    "Pig": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maiale"
+          }
+        }
+      }
+    },
     "Pixel from the photo": {
       "localizations": {
         "it": {
@@ -2677,6 +3117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gioca ai videogiochi"
+          }
+        }
+      }
+    },
+    "Precise Location is off: Isolina may not tell your places apart. Turn it on in Settings.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione esatta è spenta: Isolina potrebbe confondere i tuoi luoghi. Attivala in Impostazioni."
           }
         }
       }
@@ -2757,6 +3207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimette il tuo pet nella Dynamic Island."
+          }
+        }
+      }
+    },
+    "Rabbit": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coniglio"
           }
         }
       }
@@ -2981,6 +3441,16 @@
         }
       }
     },
+    "Search an animal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un animale"
+          }
+        }
+      }
+    },
     "Seaside": {
       "localizations": {
         "it": {
@@ -3027,6 +3497,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condividi la giornata"
+          }
+        }
+      }
+    },
+    "Shared place": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luogo condiviso"
+          }
+        }
+      }
+    },
+    "Sheep": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pecora"
           }
         }
       }
@@ -3131,6 +3621,26 @@
         }
       }
     },
+    "Small bird": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uccellino"
+          }
+        }
+      }
+    },
+    "Small dog": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cane piccolo"
+          }
+        }
+      }
+    },
     "Smile": {
       "localizations": {
         "it": {
@@ -3187,6 +3697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merenda!"
+          }
+        }
+      }
+    },
+    "Snake": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serpente"
           }
         }
       }
@@ -3257,6 +3777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Macchiolina"
+          }
+        }
+      }
+    },
+    "Spots colour": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore delle macchie"
           }
         }
       }
@@ -3401,6 +3931,16 @@
         }
       }
     },
+    "Switched off": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spento"
+          }
+        }
+      }
+    },
     "Tail": {
       "localizations": {
         "it": {
@@ -3471,6 +4011,16 @@
         }
       }
     },
+    "The addresses of this card were not found on the map.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli indirizzi di questa scheda non sono stati trovati sulla mappa."
+          }
+        }
+      }
+    },
     "The cartoon could not be turned into pixels: try again or pixelate the photo.": {
       "localizations": {
         "it": {
@@ -3501,6 +4051,16 @@
         }
       }
     },
+    "The island will update the next time you open the app.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'isola si aggiorna alla prossima apertura dell'app."
+          }
+        }
+      }
+    },
     "The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.": {
       "localizations": {
         "it": {
@@ -3517,6 +4077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
+          }
+        }
+      }
+    },
+    "The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data. Isolina keeps open and scheduled activities at least one below the limit; the measurement schedules test activities far ahead and ends them at once.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity. Isolina tiene le attività aperte e programmate almeno una sotto il limite; la misura programma attività di prova lontane nel tempo e le chiude subito."
           }
         }
       }
@@ -3607,6 +4177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "È il tuo pet"
+          }
+        }
+      }
+    },
+    "This link does not say where the place is. Try the address.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo link non dice dov'è il luogo. Prova con l'indirizzo."
           }
         }
       }
@@ -3711,6 +4291,16 @@
         }
       }
     },
+    "Turtle": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tartaruga"
+          }
+        }
+      }
+    },
     "Unicorn": {
       "localizations": {
         "it": {
@@ -3771,6 +4361,16 @@
         }
       }
     },
+    "Wandering pet: with the app open, the pet comes out of the Dynamic Island and walks around it; in all the app it now and then comes down and strolls along the edges of the screens, doing the day's activity. It never blocks a tap: cuddles are on the big pet and in the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet giramondo: con l'app aperta il pet esce dalla Dynamic Island e ci gira intorno; in tutta l'app ogni tanto scende e passeggia lungo i bordi delle schermate, facendo l'attività della giornata. Non blocca mai un tocco: le coccole sono sul pet grande e nell'isola."
+          }
+        }
+      }
+    },
     "Wandering pet: with the app open, the pet comes out of the Dynamic Island, walks around it and plays next to it. Tap it for a heart.": {
       "localizations": {
         "it": {
@@ -3817,6 +4417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "Where the spots are": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove sono le macchie"
           }
         }
       }
@@ -3901,6 +4511,16 @@
         }
       }
     },
+    "With \"Always\", iOS wakes Isolina when you arrive at or leave one of your places, also with the app closed. With \"While using the app\", the pet changes only when you open it. In Settings: Isolina › Location › Always, and Precise Location on.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con «Sempre», iOS risveglia Isolina quando arrivi o lasci uno dei tuoi luoghi, anche con l'app chiusa. Con «Mentre usi l'app», il pet cambia solo quando la apri. In Impostazioni: Isolina › Posizione › Sempre, e Posizione esatta attiva."
+          }
+        }
+      }
+    },
     "With other activities": {
       "localizations": {
         "it": {
@@ -3977,6 +4597,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allenamenti: quando un allenamento viene salvato in Salute (iPhone o Apple Watch, di solito alla fine) il pet corre, pedala, nuota o si allena per 45 minuti; mentre corri, Movimento lo vede in tempo reale. Le tue notti di sonno insegnano \"La mia routine\". Solo lettura, niente esce dall'iPhone."
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sì"
+          }
+        }
+      }
+    },
+    "You spent a weekday here. Only this point stays on the phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci hai passato una giornata feriale. Resta sul telefono solo questo punto."
+          }
+        }
+      }
+    },
+    "You spent the night here. Only this point stays on the phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci hai passato la notte. Resta sul telefono solo questo punto."
           }
         }
       }

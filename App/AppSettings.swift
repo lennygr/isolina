@@ -15,6 +15,8 @@ struct AppSettings: Sendable {
         static let onboardingDone = "settings.onboardingDone"
         /// Wandering pet: it walks around the real Dynamic Island while the app is open.
         static let walk = "settings.walk"
+        /// Where it walks when on (`WalkMode`): around the island or in all the app.
+        static let walkMode = "settings.walkMode"
         /// Diagnostics: outline where the app thinks the island is.
         static let islandOutline = "diagnostics.islandOutline"
         /// UI tests (CI): a fixed wandering-pet stroll (seed).
@@ -31,6 +33,8 @@ struct AppSettings: Sendable {
         /// UI tests (CI): "Pet from a photo" opens with a synthetic cut-out cat
         /// (no photo picker, no Vision).
         static let uiTestPhotoPet = "uiTestPhotoPet"
+        /// UI tests: a pet from a photo ("Micio") and one from the Pet Maker ("Fatto a mano") in the library.
+        static let uiTestSamplePets = "uiTestSamplePets"
         /// Diagnostics and CI: the compact island shows the frame-rate probe.
         static let fpsProbe = "diagnostics.fpsProbe"
     }

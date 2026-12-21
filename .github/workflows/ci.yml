@@ -96,7 +96,7 @@ jobs:
       - name: Island screenshots (UI test, iPhone 17 Pro simulator)
         id: uitest
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: |
           set +e
           rm -rf "$HOME/isolina-sim" build/sim && mkdir -p "$HOME/isolina-sim" build/sim
@@ -127,6 +127,10 @@ jobs:
             --predicate 'subsystem == "com.leonardo.isolina.widgets" AND category == "perf"' \
             > build/logs/widget-perf.txt 2>&1
           python3 Tools/ci/summarize_perf.py build/logs/widget-perf.txt | tee build/sim/widget-perf.md
+          # App CPU on the Home with the courtyard pet (testCourtyardCpu, App/Views/Courtyard.swift).
+          xcrun simctl spawn "$UDID" log show --last 40m --style compact \
+            --predicate 'subsystem == "com.leonardo.isolina" AND category == "cpu"' \
+            > build/sim/home-cpu.txt 2>&1
           # Did iOS end the widget process (memory, crash)? The system's own words.
           xcrun simctl spawn "$UDID" log show --last 40m --style compact \
             --predicate 'eventMessage CONTAINS "IsolinaWidgets" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "memory" OR eventMessage CONTAINS[c] "kill" OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "exit" OR eventMessage CONTAINS[c] "terminat")' \

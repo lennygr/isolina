@@ -25,21 +25,34 @@ enum ActivityService {
 
     /// Starts a Live Activity now.
     static func request(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) throws -> String {
-        try Activity.request(attributes: attributes, content: ActivityContent(state: state, staleDate: nil),
-                             pushType: nil).id
+        try Activity.request(attributes: attributes, content: content(state), pushType: nil).id
+    }
+
+    /// The newest activity is the most relevant: if, with the app closed,
+    /// several are live for a while, the island shows the latest.
+    static func content(_ state: PetActivityAttributes.ContentState) -> ActivityContent<PetActivityAttributes.ContentState> {
+        ActivityContent(state: state, staleDate: nil, relevanceScore: max(0, state.epoch.timeIntervalSince1970 / 1e6))
+    }
+
+    /// iOS refused because too many activities are open or scheduled.
+    static func isTooMany(_ error: Error) -> Bool {
+        switch error as? ActivityAuthorizationError {
+        case .targetMaximumExceeded?, .globalMaximumExceeded?: true
+        default: false
+        }
     }
 
     /// Asks the system to start a Live Activity at `date`, even with the app
     /// in the background (iOS 26).
     static func schedule(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState,
                          at date: Date, alert: AlertConfiguration) throws -> String {
-        try Activity.request(attributes: attributes, content: ActivityContent(state: state, staleDate: nil),
+        try Activity.request(attributes: attributes, content: content(state),
                              pushType: nil, style: .standard, alertConfiguration: alert, start: date).id
     }
 
     static func update(id: String, state: PetActivityAttributes.ContentState) async {
         for activity in Activity<PetActivityAttributes>.activities where activity.id == id {
-            await activity.update(ActivityContent(state: state, staleDate: nil))
+            await activity.update(content(state))
         }
     }
 
