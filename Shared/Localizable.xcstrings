@@ -31,6 +31,16 @@
         }
       }
     },
+    "%lld (not measured yet)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld (non ancora misurato)"
+          }
+        }
+      }
+    },
     "A bit sleepy": {
       "localizations": {
         "it": {
@@ -1771,6 +1781,16 @@
         }
       }
     },
+    "Limit (open + scheduled)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite (aperte + programmate)"
+          }
+        }
+      }
+    },
     "Little dragon": {
       "localizations": {
         "it": {
@@ -2037,6 +2057,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Font delle maschere (app)"
+          }
+        }
+      }
+    },
+    "Measure the limit": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misura il limite"
+          }
+        }
+      }
+    },
+    "Measuring…": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misuro…"
           }
         }
       }
@@ -3501,6 +3541,16 @@
         }
       }
     },
+    "The island will update the next time you open the app.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'isola si aggiorna alla prossima apertura dell'app."
+          }
+        }
+      }
+    },
     "The outline is drawn where the app thinks the island is: if it matches, the black island covers the pink fill and an even ring shows around it.": {
       "localizations": {
         "it": {
@@ -3517,6 +3567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity."
+          }
+        }
+      }
+    },
+    "The pending activity is intended: iOS starts it when the current one reaches 8 hours. Without the App Group (free signing) the pet travels inside the Live Activity data. Isolina keeps open and scheduled activities at least one below the limit; the measurement schedules test activities far ahead and ends them at once.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'attività in attesa è voluta: iOS la avvia quando quella attuale arriva a 8 ore. Senza App Group (firma gratuita) il pet viaggia dentro i dati della Live Activity. Isolina tiene le attività aperte e programmate almeno una sotto il limite; la misura programma attività di prova lontane nel tempo e le chiude subito."
           }
         }
       }

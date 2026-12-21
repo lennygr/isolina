@@ -26,7 +26,20 @@ final class PetActivityController {
         static let currentID = "state.currentID"
         /// Live Activities scheduled for the routine's changes: id -> start.
         static let dayScheduled = "state.dayScheduled"
+        /// The most activities iOS accepted (measured on this phone).
+        static let measuredLimit = "state.activityLimit"
     }
+
+    /// The limit of open + scheduled activities: measured, or assumed.
+    var activityLimit: Int { LiveActivityBudget.limit(measured: measuredLimit) }
+    var measuredLimit: Int? {
+        _ = stateVersion
+        let v = defaults.integer(forKey: Key.measuredLimit)
+        return v > 0 ? v : nil
+    }
+
+    /// The friendly message when iOS refuses (never the technical error).
+    static let laterMessage = String(localized: "The island will update the next time you open the app.")
 
     private var defaults: UserDefaults { .standard }
 
@@ -85,9 +98,11 @@ final class PetActivityController {
         let chainStart = current != nil ? (defaults.object(forKey: Key.chainStart) as? Date ?? now) : now
         let attributes = makeAttributes(pet: pet, settings: settings, startedAt: chainStart)
         let state = makeState(animation: animation, epoch: now)
+        // Room first: only the live pet stays (ended once the new one is up).
+        await endPlanned(LiveActivityBudget.beforeRequest(items))
         let previous = Set(activities.map(\.id))
         do {
-            let id = try ActivityService.request(attributes: attributes, state: state)
+            let id = try await requestOnceMore(attributes: attributes, state: state)
             defaults.set(id, forKey: Key.currentID)
             defaults.set(now, forKey: Key.lastStart)
             defaults.set(chainStart, forKey: Key.chainStart)
@@ -98,9 +113,105 @@ final class PetActivityController {
             await scheduleFollowUps(after: now, attributes: attributes, state: state, petName: pet.name,
                                     settings: settings)
         } catch {
-            lastError = String(localized: "Could not start the Live Activity: \(error.localizedDescription)")
+            // Still refused: the pet already in the island takes the new state.
+            if let current {
+                await ActivityService.update(id: current.id, state: state)
+                lastError = nil
+            } else {
+                lastError = Self.laterMessage
+            }
         }
         refresh()
+    }
+
+    /// `request`, and if iOS says there are too many: note the limit, end
+    /// everything but the live pet, and try once more.
+    private func requestOnceMore(attributes: PetActivityAttributes,
+                                 state: PetActivityAttributes.ContentState) async throws -> String {
+        do {
+            return try ActivityService.request(attributes: attributes, state: state)
+        } catch let error where ActivityService.isTooMany(error) {
+            noteLimit()
+            let keep = newestLive(activities.filter { $0.state == .active || $0.state == .stale })?.id
+            let others = Set(activities.map(\.id)).subtracting(keep.map { [$0] } ?? [])
+            await endPlanned(others)
+            return try ActivityService.request(attributes: attributes, state: state)
+        }
+    }
+
+    /// iOS refused: as many as are open now is its limit on this phone.
+    private func noteLimit() {
+        let open = ActivityService.snapshots().filter { $0.state != .ended && $0.state != .dismissed }.count
+        guard open > 0 else { return }
+        let old = defaults.integer(forKey: Key.measuredLimit)
+        defaults.set(old > 0 ? min(old, open) : open, forKey: Key.measuredLimit)
+        stateVersion += 1
+    }
+
+    /// Diagnostics: schedules far-off activities until iOS refuses, then ends
+    /// them. Returns the limit (open + scheduled), or nil if it could not tell.
+    func measureLimit() async -> Int? {
+        refresh()
+        let pet = activePet, settings = AppSettings.current
+        let attributes = makeAttributes(pet: pet, settings: settings, startedAt: Date())
+        let at = Date().addingTimeInterval(20 * 86_400)
+        var state = makeState(animation: .idle, epoch: at)
+        state.activity = nil
+        let alert = AlertConfiguration(title: "Isolina", body: "Test", sound: .default)
+        var made: Set<String> = []
+        var found: Int?
+        for _ in 0..<20 {
+            do {
+                made.insert(try ActivityService.schedule(attributes: attributes, state: state, at: at, alert: alert))
+            } catch {
+                if ActivityService.isTooMany(error) {
+                    found = ActivityService.snapshots().filter { $0.state != .ended && $0.state != .dismissed }.count
+                }
+                break
+            }
+        }
+        await ActivityService.end(ids: made)
+        if let found { defaults.set(found, forKey: Key.measuredLimit) }
+        refresh()
+        return found
+    }
+
+    /// The activities as the budget sees them.
+    private var items: [LiveActivityBudget.Item] {
+        let days = defaults.dictionary(forKey: Key.dayScheduled) as? [String: Date] ?? [:]
+        let currentID = defaults.string(forKey: Key.currentID)
+        let lastStart = defaults.object(forKey: Key.lastStart) as? Date ?? .distantPast
+        let successorAt = defaults.object(forKey: Key.successorAt) as? Date ?? .distantFuture
+        return activities.map { a in
+            let state: LiveActivityBudget.Item.State = switch a.state {
+            case .pending: .pending
+            case .active, .stale: .active
+            default: .ended
+            }
+            if let start = days[a.id] { return .init(id: a.id, kind: .day, state: state, start: start) }
+            if a.state == .pending { return .init(id: a.id, kind: .successor, state: state, start: successorAt) }
+            return .init(id: a.id, kind: .main, state: state, start: a.id == currentID ? lastStart : .distantPast)
+        }
+    }
+
+    /// Ends `ids` and forgets them.
+    private func endPlanned(_ ids: Set<String>) async {
+        guard !ids.isEmpty else { return }
+        await ActivityService.end(ids: ids)
+        var days = defaults.dictionary(forKey: Key.dayScheduled) as? [String: Date] ?? [:]
+        for id in ids { days[id] = nil }
+        defaults.set(days, forKey: Key.dayScheduled)
+        refresh()
+    }
+
+    /// At every wake (foreground, Focus, places, Health, background refresh):
+    /// ended ones and all live ones but the newest go, the scheduled routine
+    /// changes too (planned again by `scheduleDay`).
+    func tidy(keepScheduled: Bool = false) async {
+        refresh()
+        let live = activities.filter { $0.state == .active || $0.state == .stale }
+        if let keep = newestLive(live) { defaults.set(keep.id, forKey: Key.currentID) }
+        await endPlanned(LiveActivityBudget.tidy(items, keepScheduled: keepScheduled))
     }
 
     func stop() async {
@@ -121,7 +232,7 @@ final class PetActivityController {
     /// "The pet's day" changed activity: the island follows, and the changes
     /// planned for the next hours are scheduled again.
     func dayChanged() async {
-        refresh()
+        await tidy()
         guard let current else { return }
         await ActivityService.update(id: current.id, state: makeState(animation: current.animation, epoch: Date()))
         await scheduleDay()
@@ -230,16 +341,9 @@ final class PetActivityController {
     func appBecameActive() async {
         refresh()
         recordOpening()
-        // Ended activities linger on the Lock Screen for hours: clear them.
-        let ended = Set(activities.filter { $0.state == .ended }.map(\.id))
-        if !ended.isEmpty { await ActivityService.end(ids: ended) }
-        // Never two pets in the island.
-        let live = activities.filter { $0.state == .active || $0.state == .stale }
-        if live.count > 1, let keep = newestLive(live) ?? current {
-            defaults.set(keep.id, forKey: Key.currentID)
-            await ActivityService.end(ids: Set(live.map(\.id)).subtracting([keep.id]))
-        }
-        refresh()
+        // Ended activities linger on the Lock Screen, never two pets in the
+        // island, scheduled routine changes planned again.
+        await tidy()
         guard wantsIsland, activitiesEnabled else { return }
         let lastStart = defaults.object(forKey: Key.lastStart) as? Date ?? .distantPast
         if current == nil || Date().timeIntervalSince(lastStart) > LiveActivityPolicy.refreshAge {
@@ -345,7 +449,8 @@ final class PetActivityController {
                 defaults.set(at, forKey: Key.successorAt)
                 chainEnd = LiveActivityPolicy.expiry(of: at)
             } catch {
-                lastError = String(localized: "Could not schedule the return: \(error.localizedDescription)")
+                // No technical error: the return is planned again at the next opening.
+                if ActivityService.isTooMany(error) { noteLimit() }
             }
         }
         if settings.wakeNotification {
@@ -358,9 +463,8 @@ final class PetActivityController {
 
     // MARK: - The pet's day with the app closed
 
-    /// Most Live Activities scheduled ahead for the routine. [DA VERIFICARE on
-    /// the phone: how many iOS accepts, and which one the island shows.]
-    static let dayScheduleLimit = 4
+    /// Most Live Activities scheduled ahead for the routine (within the budget).
+    static let dayScheduleLimit = LiveActivityBudget.dayChangesMax
 
     /// The routine's next changes (main ones, the next 8 hours) as Live
     /// Activities that start by themselves at their time: the pet changes
@@ -370,6 +474,8 @@ final class PetActivityController {
         let pendingOld = Set(activities.filter { $0.state == .pending && old[$0.id] != nil }.map(\.id))
         if !pendingOld.isEmpty { await ActivityService.end(ids: pendingOld) }
         var kept = old.filter { !pendingOld.contains($0.key) && $0.value <= Date() }
+        refresh()
+        let room = LiveActivityBudget.dayChanges(items.filter { !pendingOld.contains($0.id) }, limit: activityLimit)
         let day = DayController.shared
         guard DayController.isActive, wantsIsland, current != nil, day.options.routine else {
             defaults.set(kept, forKey: Key.dayScheduled)
@@ -378,7 +484,7 @@ final class PetActivityController {
         let now = Date()
         let changes = PetDayEngine.routineChanges(day.input(at: now), until: now.addingTimeInterval(8 * 3600))
             .filter { $0.activity != .idle }
-            .prefix(Self.dayScheduleLimit)
+            .prefix(min(Self.dayScheduleLimit, room))
         let settings = AppSettings.current
         let pet = activePet
         let chainStart = defaults.object(forKey: Key.chainStart) as? Date ?? now
@@ -390,9 +496,12 @@ final class PetActivityController {
             let alert = AlertConfiguration(title: LocalizedStringResource(stringLiteral: pet.name),
                                            body: LocalizedStringResource(stringLiteral: PetText.caption(planned.activity)),
                                            sound: .named("isolina-quiet.wav"))
-            if let id = try? ActivityService.schedule(attributes: attributes, state: state, at: change.start,
-                                                      alert: alert) {
-                kept[id] = change.start
+            do {
+                kept[try ActivityService.schedule(attributes: attributes, state: state, at: change.start,
+                                                  alert: alert)] = change.start
+            } catch {
+                if ActivityService.isTooMany(error) { noteLimit() }
+                break
             }
         }
         defaults.set(kept, forKey: Key.dayScheduled)
