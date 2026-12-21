@@ -371,6 +371,10 @@ jobs:
             grep -nE "@property.*(arrivalDate|departureDate|coordinate|horizontalAccuracy)" "$H/CoreLocation.framework/Headers/CLVisit.h" | head
             echo "== Contacts formatter =="
             grep -nE "stringFromPostalAddress|style:" "$H/Contacts.framework/Headers/CNPostalAddressFormatter.h" | head
+            grep -nE "isKeyAvailable|areKeysAvailable" "$H/Contacts.framework/Headers/CNContact.h" | head -3
+            grep -nE "CNContactPickerDelegate|didSelectContactProperty" "$H/ContactsUI.framework/Headers/CNContactPickerViewController.h" | head -5
+            echo "== Vision classify details =="
+            grep -nE "public var identifier|public var confidence|var supportedIdentifiers|func perform\\(on image: CoreGraphics" "$OUT/Vision.swiftinterface" | head
           } > "$OUT/places4.txt" 2>&1
           cat "$OUT/places4.txt"
       - name: Upload
