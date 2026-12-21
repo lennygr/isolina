@@ -1,0 +1,597 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Isolina.xcodeproj -scheme Isolina -configuration Release -destination id=6CA4AB16-72E9-4099-BCA3-C95983B13555 "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetNuvola" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetClay" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPastelRun" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetPhoto" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetAchille" "-only-testing:IsolinaUITests/IslandScreenshotTests/testBudgetLeo" -retry-tests-on-failure -test-iterations 2 CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PetCore: /Users/runner/work/isolina/isolina/Packages/PetCore
+
+2026-12-21 01:42:58.332 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:43:05.273997+0000 IsolinaUITests-Runner[50082:140997] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-21 01:43:13.766.
+Test Suite 'IsolinaUITests.xctest' started at 2026-12-21 01:43:13.766.
+Test Suite 'IslandScreenshotTests' started at 2026-12-21 01:43:13.767.
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetAchille]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:43:13.770
+    t =     0.11s Set Up
+objc[50082]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.scgugP/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105200310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.scgugP/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1051b4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.15s Open com.leonardo.isolina
+    t =     2.15s     Launch com.leonardo.isolina
+2026-12-21 01:43:17.214 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:43:17.214 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:43:17.353 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     9.53s         Setting up automation session
+    t =    14.27s         Wait for com.leonardo.isolina to idle
+    t =    21.97s Open com.leonardo.isolina
+    t =    21.97s     Launch com.leonardo.isolina
+    t =    21.97s         Terminate com.leonardo.isolina:51045
+2026-12-21 01:43:35.893 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:43:35.894 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:43:35.897 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:43:37.087 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:43:37.087 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:43:37.170 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    25.99s         Setting up automation session
+    t =    28.26s         Wait for com.leonardo.isolina to idle
+    t =    33.44s Waiting 2.0s for Alert (First Match) to exist
+    t =    34.50s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    34.50s         Checking existence of `Alert (First Match)`
+    t =    34.60s         Capturing element debug description
+    t =    35.45s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    35.45s         Checking existence of `Alert (First Match)`
+    t =    35.50s         Capturing element debug description
+    t =    35.50s     Checking existence of `Alert (First Match)`
+    t =    35.60s Collecting debug information to assist test failure triage
+    t =    35.60s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    35.69s Pressing Home button
+    t =    39.50s Added attachment named '80-budget-achille-compact'
+    t =    39.50s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    39.50s     Wait for com.apple.springboard to idle
+    t =    39.51s     Find the Application 'com.apple.springboard'
+    t =    39.58s     Check for interrupting elements affecting " " Application
+    t =    39.66s     Synthesize event
+    t =    39.66s         Find the Application 'com.apple.springboard'
+    t =    39.71s         Find the Application 'com.apple.springboard'
+    t =    39.77s         Find the Application 'com.apple.springboard'
+    t =    41.26s     Wait for com.apple.springboard to idle
+    t =    44.11s Added attachment named '81-budget-achille-expanded'
+    t =    44.12s Pressing Home button
+    t =    46.65s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    46.65s     Wait for com.apple.springboard to idle
+    t =    46.66s     Find the Application 'com.apple.springboard'
+    t =    46.73s     Check for interrupting elements affecting " " Application
+    t =    46.83s     Synthesize event
+    t =    46.83s         Find the Application 'com.apple.springboard'
+    t =    46.90s         Find the Application 'com.apple.springboard'
+    t =    46.97s         Find the Application 'com.apple.springboard'
+    t =    48.46s     Wait for com.apple.springboard to idle
+    t =    50.97s Pressing Home button
+    t =    53.44s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    53.44s     Wait for com.apple.springboard to idle
+    t =    53.45s     Find the Application 'com.apple.springboard'
+    t =    53.53s     Check for interrupting elements affecting " " Application
+    t =    53.61s     Synthesize event
+    t =    53.62s         Find the Application 'com.apple.springboard'
+    t =    53.68s         Find the Application 'com.apple.springboard'
+    t =    53.76s         Find the Application 'com.apple.springboard'
+    t =    55.30s     Wait for com.apple.springboard to idle
+    t =    57.81s Pressing Home button
+    t =    60.31s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    60.31s     Wait for com.apple.springboard to idle
+    t =    60.33s     Find the Application 'com.apple.springboard'
+    t =    60.40s     Check for interrupting elements affecting " " Application
+    t =    60.47s     Synthesize event
+    t =    60.48s         Find the Application 'com.apple.springboard'
+    t =    60.54s         Find the Application 'com.apple.springboard'
+    t =    60.61s         Find the Application 'com.apple.springboard'
+    t =    60.67s         Find the Application 'com.apple.springboard'
+    t =    60.74s         Find the Application 'com.apple.springboard'
+    t =    62.41s     Wait for com.apple.springboard to idle
+    t =    67.01s Added attachment named '82-budget-achille-lock'
+    t =    67.01s Pressing Home button
+    t =    69.49s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    69.50s     Wait for com.apple.springboard to idle
+    t =    69.50s     Find the Application 'com.apple.springboard'
+    t =    69.56s     Check for interrupting elements affecting " " Application
+    t =    69.63s     Synthesize event
+    t =    69.63s         Find the Application 'com.apple.springboard'
+    t =    69.69s         Find the Application 'com.apple.springboard'
+    t =    69.75s         Find the Application 'com.apple.springboard'
+    t =    71.26s     Wait for com.apple.springboard to idle
+    t =    73.87s Pressing Home button
+    t =    76.37s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetAchille]' passed (76.937 seconds).
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetClay]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:44:30.708
+    t =     0.03s Set Up
+    t =     1.55s Open com.leonardo.isolina
+    t =     1.55s     Launch com.leonardo.isolina
+    t =     1.55s         Terminate com.leonardo.isolina:51382
+2026-12-21 01:44:32.702 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:33.242 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:33.329 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:34.460 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:44:34.461 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:44:34.817 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     6.48s         Setting up automation session
+    t =     9.09s         Wait for com.leonardo.isolina to idle
+    t =    15.70s Open com.leonardo.isolina
+    t =    15.70s     Launch com.leonardo.isolina
+    t =    15.70s         Terminate com.leonardo.isolina:53383
+2026-12-21 01:44:46.646 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:46.646 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:47.323 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:44:49.648 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:44:49.648 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:44:49.974 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    21.04s         Setting up automation session
+    t =    24.07s         Wait for com.leonardo.isolina to idle
+    t =    29.31s Waiting 2.0s for Alert (First Match) to exist
+    t =    30.33s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    30.33s         Checking existence of `Alert (First Match)`
+    t =    30.43s         Capturing element debug description
+    t =    31.31s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    31.31s         Checking existence of `Alert (First Match)`
+    t =    31.44s         Capturing element debug description
+    t =    31.44s     Checking existence of `Alert (First Match)`
+    t =    31.52s Collecting debug information to assist test failure triage
+    t =    31.52s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    31.59s Pressing Home button
+    t =    35.47s Added attachment named '80-budget-clay-compact'
+    t =    35.48s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    35.48s     Wait for com.apple.springboard to idle
+    t =    35.48s     Find the Application 'com.apple.springboard'
+    t =    35.57s     Check for interrupting elements affecting " " Application
+    t =    35.64s     Synthesize event
+    t =    35.65s         Find the Application 'com.apple.springboard'
+    t =    35.70s         Find the Application 'com.apple.springboard'
+    t =    35.79s         Find the Application 'com.apple.springboard'
+    t =    37.28s     Wait for com.apple.springboard to idle
+    t =    40.17s Added attachment named '81-budget-clay-expanded'
+    t =    40.17s Pressing Home button
+    t =    42.66s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    42.66s     Wait for com.apple.springboard to idle
+    t =    42.67s     Find the Application 'com.apple.springboard'
+    t =    42.76s     Check for interrupting elements affecting " " Application
+    t =    42.84s     Synthesize event
+    t =    42.85s         Find the Application 'com.apple.springboard'
+    t =    42.93s         Find the Application 'com.apple.springboard'
+    t =    43.02s         Find the Application 'com.apple.springboard'
+    t =    44.54s     Wait for com.apple.springboard to idle
+    t =    47.06s Pressing Home button
+    t =    49.55s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    49.55s     Wait for com.apple.springboard to idle
+    t =    49.56s     Find the Application 'com.apple.springboard'
+    t =    49.65s     Check for interrupting elements affecting " " Application
+    t =    49.73s     Synthesize event
+    t =    49.74s         Find the Application 'com.apple.springboard'
+    t =    49.82s         Find the Application 'com.apple.springboard'
+    t =    49.91s         Find the Application 'com.apple.springboard'
+    t =    51.43s     Wait for com.apple.springboard to idle
+    t =    53.94s Pressing Home button
+    t =    56.42s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    56.42s     Wait for com.apple.springboard to idle
+    t =    56.42s     Find the Application 'com.apple.springboard'
+    t =    56.50s     Check for interrupting elements affecting " " Application
+    t =    56.58s     Synthesize event
+    t =    56.58s         Find the Application 'com.apple.springboard'
+    t =    56.65s         Find the Application 'com.apple.springboard'
+    t =    56.72s         Find the Application 'com.apple.springboard'
+    t =    56.78s         Find the Application 'com.apple.springboard'
+    t =    56.86s         Find the Application 'com.apple.springboard'
+    t =    58.50s     Wait for com.apple.springboard to idle
+    t =    63.17s Added attachment named '82-budget-clay-lock'
+    t =    63.17s Pressing Home button
+    t =    65.75s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    65.75s     Wait for com.apple.springboard to idle
+    t =    65.75s     Find the Application 'com.apple.springboard'
+    t =    65.82s     Check for interrupting elements affecting " " Application
+    t =    65.89s     Synthesize event
+    t =    65.90s         Find the Application 'com.apple.springboard'
+    t =    65.95s         Find the Application 'com.apple.springboard'
+    t =    66.02s         Find the Application 'com.apple.springboard'
+    t =    67.50s     Wait for com.apple.springboard to idle
+    t =    70.11s Pressing Home button
+    t =    72.59s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetClay]' passed (73.091 seconds).
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetLeo]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:45:43.799
+    t =     0.04s Set Up
+    t =     2.07s Open com.leonardo.isolina
+    t =     2.07s     Launch com.leonardo.isolina
+    t =     2.07s         Terminate com.leonardo.isolina:53905
+2026-12-21 01:45:45.898 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:45:45.898 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:45:45.899 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:45:46.961 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:45:46.961 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:45:47.287 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.49s         Setting up automation session
+    t =    10.69s         Wait for com.leonardo.isolina to idle
+    t =    16.57s Open com.leonardo.isolina
+    t =    16.57s     Launch com.leonardo.isolina
+    t =    16.57s         Terminate com.leonardo.isolina:56300
+2026-12-21 01:46:00.415 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:46:00.415 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:46:00.416 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:46:01.417 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:46:01.417 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:46:01.462 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    19.75s         Setting up automation session
+    t =    23.00s         Wait for com.leonardo.isolina to idle
+    t =    28.42s Waiting 2.0s for Alert (First Match) to exist
+    t =    29.42s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    29.42s         Checking existence of `Alert (First Match)`
+    t =    29.53s         Capturing element debug description
+    t =    30.42s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    30.43s         Checking existence of `Alert (First Match)`
+    t =    30.55s         Capturing element debug description
+    t =    30.55s     Checking existence of `Alert (First Match)`
+    t =    30.62s Collecting debug information to assist test failure triage
+    t =    30.62s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    30.70s Pressing Home button
+    t =    34.52s Added attachment named '80-budget-leo-compact'
+    t =    34.52s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    34.52s     Wait for com.apple.springboard to idle
+    t =    34.53s     Find the Application 'com.apple.springboard'
+    t =    34.60s     Check for interrupting elements affecting " " Application
+    t =    34.68s     Synthesize event
+    t =    34.69s         Find the Application 'com.apple.springboard'
+    t =    34.78s         Find the Application 'com.apple.springboard'
+    t =    34.85s         Find the Application 'com.apple.springboard'
+    t =    36.34s     Wait for com.apple.springboard to idle
+    t =    39.23s Added attachment named '81-budget-leo-expanded'
+    t =    39.24s Pressing Home button
+    t =    41.74s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    41.74s     Wait for com.apple.springboard to idle
+    t =    41.74s     Find the Application 'com.apple.springboard'
+    t =    41.90s     Check for interrupting elements affecting " " Application
+    t =    42.05s     Synthesize event
+    t =    42.06s         Find the Application 'com.apple.springboard'
+    t =    42.18s         Find the Application 'com.apple.springboard'
+    t =    42.35s         Find the Application 'com.apple.springboard'
+    t =    43.92s     Wait for com.apple.springboard to idle
+    t =    46.43s Pressing Home button
+    t =    48.93s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    48.93s     Wait for com.apple.springboard to idle
+    t =    48.94s     Find the Application 'com.apple.springboard'
+    t =    49.16s     Check for interrupting elements affecting " " Application
+    t =    49.37s     Synthesize event
+    t =    49.39s         Find the Application 'com.apple.springboard'
+    t =    49.54s         Find the Application 'com.apple.springboard'
+    t =    49.66s         Find the Application 'com.apple.springboard'
+    t =    51.21s     Wait for com.apple.springboard to idle
+    t =    53.73s Pressing Home button
+    t =    56.21s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    56.21s     Wait for com.apple.springboard to idle
+    t =    56.22s     Find the Application 'com.apple.springboard'
+    t =    56.39s     Check for interrupting elements affecting " " Application
+    t =    56.50s     Synthesize event
+    t =    56.51s         Find the Application 'com.apple.springboard'
+    t =    56.62s         Find the Application 'com.apple.springboard'
+    t =    56.73s         Find the Application 'com.apple.springboard'
+    t =    56.85s         Find the Application 'com.apple.springboard'
+    t =    56.96s         Find the Application 'com.apple.springboard'
+    t =    58.68s     Wait for com.apple.springboard to idle
+    t =    63.62s Added attachment named '82-budget-leo-lock'
+    t =    63.63s Pressing Home button
+    t =    66.38s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    66.38s     Wait for com.apple.springboard to idle
+    t =    66.39s     Find the Application 'com.apple.springboard'
+    t =    66.56s     Check for interrupting elements affecting " " Application
+    t =    66.68s     Synthesize event
+    t =    66.69s         Find the Application 'com.apple.springboard'
+    t =    66.83s         Find the Application 'com.apple.springboard'
+    t =    66.95s         Find the Application 'com.apple.springboard'
+    t =    68.54s     Wait for com.apple.springboard to idle
+    t =    71.14s Pressing Home button
+    t =    73.64s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetLeo]' passed (74.321 seconds).
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetNuvola]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:46:58.122
+    t =     0.09s Set Up
+    t =     2.64s Open com.leonardo.isolina
+    t =     2.65s     Launch com.leonardo.isolina
+    t =     2.65s         Terminate com.leonardo.isolina:56927
+2026-12-21 01:47:01.151 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:01.153 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:01.236 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:03.825 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:47:03.825 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:47:03.846 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     7.82s         Setting up automation session
+    t =    14.19s         Wait for com.leonardo.isolina to idle
+    t =    22.41s Open com.leonardo.isolina
+    t =    22.41s     Launch com.leonardo.isolina
+    t =    22.42s         Terminate com.leonardo.isolina:58545
+2026-12-21 01:47:21.242 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:21.469 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:21.494 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:47:22.220 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:47:22.220 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:47:22.343 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    26.02s         Setting up automation session
+    t =    32.11s         Wait for com.leonardo.isolina to idle
+    t =    37.96s Waiting 2.0s for Alert (First Match) to exist
+    t =    39.02s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    39.02s         Checking existence of `Alert (First Match)`
+    t =    39.12s         Capturing element debug description
+    t =    39.97s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    39.97s         Checking existence of `Alert (First Match)`
+    t =    40.08s         Capturing element debug description
+    t =    40.08s     Checking existence of `Alert (First Match)`
+    t =    40.21s Collecting debug information to assist test failure triage
+    t =    40.21s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    40.37s Pressing Home button
+    t =    44.41s Added attachment named '80-budget-nuvola-compact'
+    t =    44.42s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    44.42s     Wait for com.apple.springboard to idle
+    t =    44.77s     Find the Application 'com.apple.springboard'
+    t =    44.87s     Check for interrupting elements affecting " " Application
+    t =    45.01s     Synthesize event
+    t =    45.01s         Find the Application 'com.apple.springboard'
+    t =    45.09s         Find the Application 'com.apple.springboard'
+    t =    45.16s         Find the Application 'com.apple.springboard'
+    t =    46.65s     Wait for com.apple.springboard to idle
+    t =    49.52s Added attachment named '81-budget-nuvola-expanded'
+    t =    49.52s Pressing Home button
+    t =    52.04s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    52.04s     Wait for com.apple.springboard to idle
+    t =    52.05s     Find the Application 'com.apple.springboard'
+    t =    52.14s     Check for interrupting elements affecting " " Application
+    t =    52.26s     Synthesize event
+    t =    52.28s         Find the Application 'com.apple.springboard'
+    t =    52.34s         Find the Application 'com.apple.springboard'
+    t =    52.44s         Find the Application 'com.apple.springboard'
+    t =    53.95s     Wait for com.apple.springboard to idle
+    t =    56.46s Pressing Home button
+    t =    58.96s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    58.96s     Wait for com.apple.springboard to idle
+    t =    58.97s     Find the Application 'com.apple.springboard'
+    t =    59.10s     Check for interrupting elements affecting " " Application
+    t =    59.23s     Synthesize event
+    t =    59.24s         Find the Application 'com.apple.springboard'
+    t =    59.34s         Find the Application 'com.apple.springboard'
+    t =    59.46s         Find the Application 'com.apple.springboard'
+    t =    61.01s     Wait for com.apple.springboard to idle
+    t =    63.52s Pressing Home button
+    t =    66.01s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    66.01s     Wait for com.apple.springboard to idle
+    t =    66.02s     Find the Application 'com.apple.springboard'
+    t =    66.13s     Check for interrupting elements affecting " " Application
+    t =    66.25s     Synthesize event
+    t =    66.26s         Find the Application 'com.apple.springboard'
+    t =    66.37s         Find the Application 'com.apple.springboard'
+    t =    66.49s         Find the Application 'com.apple.springboard'
+    t =    66.61s         Find the Application 'com.apple.springboard'
+    t =    66.73s         Find the Application 'com.apple.springboard'
+    t =    68.52s     Wait for com.apple.springboard to idle
+    t =    73.52s Added attachment named '82-budget-nuvola-lock'
+    t =    73.53s Pressing Home button
+    t =    76.13s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    76.13s     Wait for com.apple.springboard to idle
+    t =    76.14s     Find the Application 'com.apple.springboard'
+    t =    76.24s     Check for interrupting elements affecting " " Application
+    t =    76.34s     Synthesize event
+    t =    76.35s         Find the Application 'com.apple.springboard'
+    t =    76.43s         Find the Application 'com.apple.springboard'
+    t =    76.53s         Find the Application 'com.apple.springboard'
+    t =    78.06s     Wait for com.apple.springboard to idle
+    t =    80.68s Pressing Home button
+    t =    83.17s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetNuvola]' passed (83.623 seconds).
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetPastelRun]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:48:21.746
+    t =     0.05s Set Up
+    t =     2.08s Open com.leonardo.isolina
+    t =     2.08s     Launch com.leonardo.isolina
+    t =     2.08s         Terminate com.leonardo.isolina:59011
+2026-12-21 01:48:23.940 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:23.942 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:23.945 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:24.899 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:48:24.899 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:48:24.998 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     6.62s         Setting up automation session
+    t =    12.00s         Wait for com.leonardo.isolina to idle
+    t =    21.12s Open com.leonardo.isolina
+    t =    21.12s     Launch com.leonardo.isolina
+    t =    21.12s         Terminate com.leonardo.isolina:60791
+2026-12-21 01:48:42.958 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:42.959 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:42.964 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:48:44.930 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:48:44.930 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:48:44.976 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    25.90s         Setting up automation session
+    t =    29.69s         Wait for com.leonardo.isolina to idle
+    t =    35.22s Waiting 2.0s for Alert (First Match) to exist
+    t =    36.29s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    36.29s         Checking existence of `Alert (First Match)`
+    t =    36.42s         Capturing element debug description
+    t =    37.23s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    37.23s         Checking existence of `Alert (First Match)`
+    t =    37.28s         Capturing element debug description
+    t =    37.28s     Checking existence of `Alert (First Match)`
+    t =    37.36s Collecting debug information to assist test failure triage
+    t =    37.36s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    37.42s Pressing Home button
+    t =    41.24s Added attachment named '80-budget-pastel-run-compact'
+    t =    41.28s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    41.28s     Wait for com.apple.springboard to idle
+    t =    41.29s     Find the Application 'com.apple.springboard'
+    t =    41.58s     Check for interrupting elements affecting " " Application
+    t =    41.95s     Synthesize event
+    t =    41.96s         Find the Application 'com.apple.springboard'
+    t =    42.10s         Find the Application 'com.apple.springboard'
+    t =    42.24s         Find the Application 'com.apple.springboard'
+    t =    43.84s     Wait for com.apple.springboard to idle
+    t =    46.79s Added attachment named '81-budget-pastel-run-expanded'
+    t =    46.81s Pressing Home button
+    t =    49.30s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    49.30s     Wait for com.apple.springboard to idle
+    t =    49.30s     Find the Application 'com.apple.springboard'
+    t =    49.47s     Check for interrupting elements affecting " " Application
+    t =    49.60s     Synthesize event
+    t =    49.61s         Find the Application 'com.apple.springboard'
+    t =    49.71s         Find the Application 'com.apple.springboard'
+    t =    49.85s         Find the Application 'com.apple.springboard'
+    t =    51.40s     Wait for com.apple.springboard to idle
+    t =    53.92s Pressing Home button
+    t =    56.41s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    56.41s     Wait for com.apple.springboard to idle
+    t =    56.43s     Find the Application 'com.apple.springboard'
+    t =    56.58s     Check for interrupting elements affecting " " Application
+    t =    56.69s     Synthesize event
+    t =    56.71s         Find the Application 'com.apple.springboard'
+    t =    56.80s         Find the Application 'com.apple.springboard'
+    t =    56.94s         Find the Application 'com.apple.springboard'
+    t =    58.45s     Wait for com.apple.springboard to idle
+    t =    60.97s Pressing Home button
+    t =    63.46s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    63.46s     Wait for com.apple.springboard to idle
+    t =    63.48s     Find the Application 'com.apple.springboard'
+    t =    63.60s     Check for interrupting elements affecting " " Application
+    t =    63.72s     Synthesize event
+    t =    63.73s         Find the Application 'com.apple.springboard'
+    t =    63.84s         Find the Application 'com.apple.springboard'
+    t =    63.95s         Find the Application 'com.apple.springboard'
+    t =    64.04s         Find the Application 'com.apple.springboard'
+    t =    64.14s         Find the Application 'com.apple.springboard'
+    t =    65.87s     Wait for com.apple.springboard to idle
+    t =    70.68s Added attachment named '82-budget-pastel-run-lock'
+    t =    70.69s Pressing Home button
+    t =    73.34s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    73.35s     Wait for com.apple.springboard to idle
+    t =    73.36s     Find the Application 'com.apple.springboard'
+    t =    73.50s     Check for interrupting elements affecting " " Application
+    t =    73.63s     Synthesize event
+    t =    73.64s         Find the Application 'com.apple.springboard'
+    t =    73.76s         Find the Application 'com.apple.springboard'
+    t =    73.89s         Find the Application 'com.apple.springboard'
+    t =    75.42s     Wait for com.apple.springboard to idle
+    t =    78.03s Pressing Home button
+    t =    80.53s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetPastelRun]' passed (81.151 seconds).
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetPhoto]' started (Iteration 1 of 2).
+    t =     0.00s Start Test at 2026-12-21 01:49:42.897
+    t =     0.08s Set Up
+    t =     2.62s Open com.leonardo.isolina
+    t =     2.63s     Launch com.leonardo.isolina
+    t =     2.63s         Terminate com.leonardo.isolina:61249
+2026-12-21 01:49:45.824 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:49:45.826 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:49:45.828 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:49:46.604 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:49:46.604 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:49:46.680 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.30s         Setting up automation session
+    t =    11.16s         Wait for com.leonardo.isolina to idle
+    t =    19.11s Open com.leonardo.isolina
+    t =    19.11s     Launch com.leonardo.isolina
+    t =    19.11s         Terminate com.leonardo.isolina:62931
+2026-12-21 01:50:02.174 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:50:02.175 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:50:02.180 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:50:03.097 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 01:50:03.098 xcodebuild[49168:138718] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 01:50:03.287 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    23.12s         Setting up automation session
+    t =    26.72s         Wait for com.leonardo.isolina to idle
+    t =    32.41s Waiting 2.0s for Alert (First Match) to exist
+    t =    33.42s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    33.43s         Checking existence of `Alert (First Match)`
+    t =    33.51s         Capturing element debug description
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    34.42s         Checking existence of `Alert (First Match)`
+    t =    34.49s         Capturing element debug description
+    t =    34.49s     Checking existence of `Alert (First Match)`
+    t =    34.59s Collecting debug information to assist test failure triage
+    t =    34.59s     Requesting snapshot of accessibility hierarchy for app with pid 16713
+    t =    34.70s Pressing Home button
+    t =    38.52s Added attachment named '80-budget-photo-compact'
+    t =    38.52s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    38.52s     Wait for com.apple.springboard to idle
+    t =    38.53s     Find the Application 'com.apple.springboard'
+    t =    38.61s     Check for interrupting elements affecting " " Application
+    t =    38.75s     Synthesize event
+    t =    38.75s         Find the Application 'com.apple.springboard'
+    t =    38.82s         Find the Application 'com.apple.springboard'
+    t =    38.91s         Find the Application 'com.apple.springboard'
+    t =    40.39s     Wait for com.apple.springboard to idle
+    t =    43.32s Added attachment named '81-budget-photo-expanded'
+    t =    43.33s Pressing Home button
+    t =    45.80s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    45.80s     Wait for com.apple.springboard to idle
+    t =    45.81s     Find the Application 'com.apple.springboard'
+    t =    45.89s     Check for interrupting elements affecting " " Application
+    t =    46.00s     Synthesize event
+    t =    46.01s         Find the Application 'com.apple.springboard'
+    t =    46.10s         Find the Application 'com.apple.springboard'
+    t =    46.24s         Find the Application 'com.apple.springboard'
+    t =    47.78s     Wait for com.apple.springboard to idle
+    t =    50.29s Pressing Home button
+    t =    52.78s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    52.78s     Wait for com.apple.springboard to idle
+    t =    52.79s     Find the Application 'com.apple.springboard'
+    t =    52.93s     Check for interrupting elements affecting " " Application
+    t =    53.06s     Synthesize event
+    t =    53.07s         Find the Application 'com.apple.springboard'
+    t =    53.24s         Find the Application 'com.apple.springboard'
+    t =    53.39s         Find the Application 'com.apple.springboard'
+    t =    54.96s     Wait for com.apple.springboard to idle
+    t =    57.47s Pressing Home button
+    t =    59.97s Press Application 'com.apple.springboard'[0.25, 0.00] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.25, 0.70] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    59.98s     Wait for com.apple.springboard to idle
+    t =    59.99s     Find the Application 'com.apple.springboard'
+    t =    60.12s     Check for interrupting elements affecting " " Application
+    t =    60.25s     Synthesize event
+    t =    60.26s         Find the Application 'com.apple.springboard'
+    t =    60.35s         Find the Application 'com.apple.springboard'
+    t =    60.46s         Find the Application 'com.apple.springboard'
+    t =    60.56s         Find the Application 'com.apple.springboard'
+    t =    60.67s         Find the Application 'com.apple.springboard'
+    t =    62.40s     Wait for com.apple.springboard to idle
+    t =    67.71s Added attachment named '82-budget-photo-lock'
+    t =    67.71s Pressing Home button
+    t =    70.44s Press Application 'com.apple.springboard'[0.50, 0.03] for 1.2 seconds
+    t =    70.44s     Wait for com.apple.springboard to idle
+    t =    70.45s     Find the Application 'com.apple.springboard'
+    t =    70.57s     Check for interrupting elements affecting " " Application
+    t =    70.68s     Synthesize event
+    t =    70.69s         Find the Application 'com.apple.springboard'
+    t =    70.79s         Find the Application 'com.apple.springboard'
+    t =    70.88s         Find the Application 'com.apple.springboard'
+    t =    72.42s     Wait for com.apple.springboard to idle
+    t =    75.01s Pressing Home button
+    t =    77.49s Tear Down
+Test Case '-[IsolinaUITests.IslandScreenshotTests testBudgetPhoto]' passed (77.951 seconds).
+Test Suite 'IslandScreenshotTests' passed at 2026-12-21 01:51:00.850.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 467.074 (467.084) seconds
+Test Suite 'IsolinaUITests.xctest' passed at 2026-12-21 01:51:00.853.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 467.074 (467.087) seconds
+Test Suite 'Selected tests' passed at 2026-12-21 01:51:00.855.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 467.074 (467.089) seconds
+2026-12-21 01:51:01.217 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.220 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.223 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.329 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.330 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.335 xcodebuild[49168:138718] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-21 01:51:01.703 xcodebuild[49168:138718] [MT] IDETestOperationsObserverDebug: 483.805 elapsed -- Testing started completed.
+2026-12-21 01:51:01.703 xcodebuild[49168:138718] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 01:51:01.703 xcodebuild[49168:138718] [MT] IDETestOperationsObserverDebug: 483.805 sec, +483.805 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/Isolina-dyqvkrxqpgmzcdevaobvvcqjqquz/Logs/Test/Test-Isolina-2026.12.21_01-42-57-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

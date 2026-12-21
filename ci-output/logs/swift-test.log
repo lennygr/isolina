@@ -1,0 +1,471 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 20]
+[2 / 21] PetCore
+[6 / 60]
+[11 / 60]
+[12 / 60]
+[14 / 60]
+[19 / 60]
+[21 / 60]
+[24 / 60]
+[25 / 60]
+[27 / 60]
+[28 / 60]
+[30 / 60]
+[33 / 60]
+[35 / 60]
+[36 / 60]
+[37 / 60]
+[41 / 60] PetCore
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:25:76: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m23 |[0;0m         "beagle": Parts(species: .dog, body: .round, ears: .lop, tail: .cat, mouth: .smile),
+[0;36m24 |[0;0m         "spaniel": Parts(species: .dog, body: .round, ears: .lop, tail: .fluffy, mouth: .smile, eyes: .big),
+[0;36m25 |[0;0m         "bulldog": Parts(species: .dog, body: .chubby, ears: .bear, tail: .none, cheeks: .jowls, mouth: .wide, eyes: .dot),
+   [0;36m|[0;0m                                                                           |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                           |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                           `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m26 |[0;0m         "pug": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .curl, cheeks: .jowls, mouth: .wide, eyes: .big),
+[0;36m27 |[0;0m         "saint_bernard": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, cheeks: .jowls, mouth: .wide),
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:30:80: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m28 |[0;0m         "newfoundland": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, cheeks: .jowls),
+[0;36m29 |[0;0m         "bernese_mountain": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, mouth: .smile),
+[0;36m30 |[0;0m         "rottweiler": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .none, mouth: .wide),
+   [0;36m|[0;0m                                                                               |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                               |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                               `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m31 |[0;0m         "pitbull": Parts(species: .dog, body: .chubby, ears: .bear, tail: .cat, mouth: .wide),
+[0;36m32 |[0;0m         "chihuahua": Parts(species: .dog, body: .slim, ears: .fox, tail: .cat, mouth: .tiny, eyes: .big),
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:48:74: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m46 |[0;0m         "weimaraner": Parts(species: .dog, body: .slim, ears: .lop, tail: .cat, mouth: .smile),
+[0;36m47 |[0;0m         "dalmatian": Parts(species: .dog, body: .slim, ears: .puppy, tail: .cat, mouth: .smile),
+[0;36m48 |[0;0m         "doberman": Parts(species: .dog, body: .slim, ears: .fox, tail: .none, mouth: .smile),
+   [0;36m|[0;0m                                                                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                         |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                         `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m49 |[0;0m         "greyhound": Parts(species: .dog, body: .slim, ears: .puppy, tail: .cat, mouth: .tiny),
+[0;36m50 |[0;0m         "kitten": Parts(species: .cat, eyes: .big),
+[42 / 60] PetCore
+[47 / 65] PetCore
+[47 / 65] PetCoreUI
+[50 / 100]
+[53 / 100]
+[56 / 100]
+[58 / 100]
+[61 / 100]
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:25:76: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m23 |[0;0m         "beagle": Parts(species: .dog, body: .round, ears: .lop, tail: .cat, mouth: .smile),
+[0;36m24 |[0;0m         "spaniel": Parts(species: .dog, body: .round, ears: .lop, tail: .fluffy, mouth: .smile, eyes: .big),
+[0;36m25 |[0;0m         "bulldog": Parts(species: .dog, body: .chubby, ears: .bear, tail: .none, cheeks: .jowls, mouth: .wide, eyes: .dot),
+   [0;36m|[0;0m                                                                           |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                           |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                           `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m26 |[0;0m         "pug": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .curl, cheeks: .jowls, mouth: .wide, eyes: .big),
+[0;36m27 |[0;0m         "saint_bernard": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, cheeks: .jowls, mouth: .wide),
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:30:80: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m28 |[0;0m         "newfoundland": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, cheeks: .jowls),
+[0;36m29 |[0;0m         "bernese_mountain": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .fluffy, mouth: .smile),
+[0;36m30 |[0;0m         "rottweiler": Parts(species: .dog, body: .chubby, ears: .puppy, tail: .none, mouth: .wide),
+   [0;36m|[0;0m                                                                               |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                               |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                               `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m31 |[0;0m         "pitbull": Parts(species: .dog, body: .chubby, ears: .bear, tail: .cat, mouth: .wide),
+[0;36m32 |[0;0m         "chihuahua": Parts(species: .dog, body: .slim, ears: .fox, tail: .cat, mouth: .tiny, eyes: .big),
+
+/Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:48:74: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+[0;36m46 |[0;0m         "weimaraner": Parts(species: .dog, body: .slim, ears: .lop, tail: .cat, mouth: .smile),
+[0;36m47 |[0;0m         "dalmatian": Parts(species: .dog, body: .slim, ears: .puppy, tail: .cat, mouth: .smile),
+[0;36m48 |[0;0m         "doberman": Parts(species: .dog, body: .slim, ears: .fox, tail: .none, mouth: .smile),
+   [0;36m|[0;0m                                                                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   [0;36m|[0;0m                                                                         |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+   [0;36m|[0;0m                                                                         `- [1;39mnote: [1;39muse 'PetTail.none' instead[0;0m
+[0;36m49 |[0;0m         "greyhound": Parts(species: .dog, body: .slim, ears: .puppy, tail: .cat, mouth: .tiny),
+[0;36m50 |[0;0m         "kitten": Parts(species: .cat, eyes: .big),
+[64 / 100]
+[65 / 100]
+[66 / 100]
+[67 / 100]
+[68 / 100]
+[69 / 100]
+[70 / 100] PetCore
+[71 / 100]
+[73 / 100] PetCore
+[74 / 100]
+[76 / 105]
+[79 / 105]
+[80 / 112]
+[82 / 112]
+[83 / 112]
+[85 / 112]
+[87 / 112] PetCoreTests-product
+[88 / 112]
+[89 / 112] PetCoreTests-product
+[90 / 112] PetCoreTests-product
+[90 / 112]
+[91 / 112]
+[92 / 112] PetCoreTests-product
+[98 / 117] PetCoreTests-product
+[99 / 117] PetCoreTests-product
+[100 / 117]
+[104 / 117] PetCoreUI
+[108 / 120] PetCoreUI
+[108 / 120] PetPreviews-product
+[111 / 140]
+[113 / 140]
+[115 / 140] PetCoreUI
+[116 / 139] PetCoreUI
+[118 / 138] PetCoreUI-product
+[119 / 138] PetCoreUI-product
+[121 / 138]
+[124 / 142] PetCoreUITests-product
+[125 / 142]
+[126 / 142] PetCoreUITests-product
+[130 / 143] PetCoreUITests-product
+[132 / 143] PetCoreTests-product
+[133 / 144] PetCoreUITests-product
+[135 / 147]
+[136 / 147] PetCoreUITests-product
+[138 / 147] PetCoreUITests-product
+[138 / 145]
+[142 / 145] PetPreviews-product
+[143 / 145] PetPreviews-product
+[145 / 147] PetPreviews-product
+Build complete! (50.76 sec)
+Test Suite 'All tests' started at 2026-12-21 01:05:35.951.
+Test Suite 'All tests' passed at 2026-12-21 01:05:35.953.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'All tests' started at 2026-12-21 01:05:36.058.
+Test Suite 'All tests' passed at 2026-12-21 01:05:36.059.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Pulse fonts" started.
+◇ Suite "Sprite images" started.
+◇ Suite "Island model" started.
+◇ Test digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test palettePixelsBecomePremultipliedRGBA() started.
+◇ Test identicalFramesShareOneImage() started.
+◇ Test livelyClipsPlayFast(slow:) started.
+◇ Test case passing 2 arguments inverted → false, period → 5 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 2 arguments inverted → false, period → 10 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 2 arguments inverted → false, period → 2 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 2 arguments inverted → true, period → 2 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 2 arguments inverted → true, period → 5 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 2 arguments inverted → true, period → 10 to digitsPulseOncePerPeriod(inverted:period:) started.
+◇ Test case passing 1 argument slow → false to livelyClipsPlayFast(slow:) started.
+◇ Test case passing 1 argument slow → true to livelyClipsPlayFast(slow:) started.
+✔ Test digitsPulseOncePerPeriod(inverted:period:) with 6 test cases passed after 0.009 seconds.
+✔ Test identicalFramesShareOneImage() passed after 0.009 seconds.
+✔ Test palettePixelsBecomePremultipliedRGBA() passed after 0.010 seconds.
+✔ Suite "Pulse fonts" passed after 0.010 seconds.
+✔ Suite "Sprite images" passed after 0.010 seconds.
+✔ Test livelyClipsPlayFast(slow:) with 2 test cases passed after 0.019 seconds.
+✔ Suite "Island model" passed after 0.020 seconds.
+✔ Test run with 4 tests in 3 suites passed after 0.020 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Pet library" started.
+◇ Suite "Rig goldens" started.
+◇ Suite "Built-in art" started.
+◇ Suite "Chibi pixelizer" started.
+◇ Suite "Pets from a photo" started.
+◇ Suite "Provisioning profile" started.
+◇ Suite "Pet day places and motion" started.
+◇ Suite "Island stroll" started.
+◇ Suite "SpriteCodec" started.
+◇ Suite "Pixel pet touch up" started.
+◇ Suite "TimerMask schedule" started.
+◇ Suite "Photo quality" started.
+◇ Suite "Live Activity policy" started.
+◇ Suite "Pet day" started.
+◇ Suite "Breed look" started.
+◇ Suite "House dogs" started.
+◇ Test entriesListBuiltInThenCustom() started.
+◇ Test roundTripsThroughJSON() started.
+◇ Test namesAreCappedInBytesToo() started.
+◇ Test palettesAndFramesMatchPrototype() started.
+◇ Test slowArtworkKeepsTheMoves() started.
+◇ Test toleratesMissingKeys() started.
+◇ Test styledCropKeepsThePixels() started.
+◇ Test starterArtworkIsAnimatable() started.
+◇ Test stylesMatchPrototype(style:) started.
+◇ Test recipesAreSmall() started.
+◇ Test variantsDiffer() started.
+◇ Test "The library keeps a photo pet and draws it from its pixels" started.
+◇ Test extraPosesTravelWithThePet() started.
+◇ Test cleanDrawing(options:) started.
+◇ Test slowClipsKeepTheMoves() started.
+◇ Test blueEyesStayBlue() started.
+◇ Test headGrows() started.
+◇ Test "Look-alike: a ginger tabby gives a striped ginger kitten" started.
+◇ Test "A photo pet is small: it travels inside the Live Activity" started.
+◇ Test "Pixelize: a small drawing with two eyes, all 11 animations" started.
+◇ Test everyClipIsAnimatable(pet:) started.
+◇ Test handDrawnFrameRates(id:) started.
+◇ Test nuvolaCalmClipsAreSlowByDefault() started.
+◇ Test missingAnimationsFallBackToIdle() started.
+◇ Test gridDecoderIgnoresUnknownSymbols() started.
+◇ Test badgesAnimateEverywhere() started.
+◇ Test garbageGivesNoGroups() started.
+◇ Test sheetFramesAreAllDefined(id:) started.
+◇ Test usesOnlyThePetAnimations(calm:) started.
+◇ Test readsAppGroupsFromCMSEnvelope() started.
+◇ Test calmWalkHasNoJumps() started.
+◇ Test sameSeedSameStroll() started.
+◇ Test estimatedIslandMatchesTheMeasuredOnes() started.
+◇ Test staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test doesEverythingAllAround(calm:) started.
+◇ Test walksMostOfTheTime(calm:) started.
+◇ Test goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test motion() started.
+◇ Test mapCategories() started.
+◇ Test placesAndMotionInTheEngine() started.
+◇ Test roundTripKeepsEveryFrame() started.
+◇ Test fittingPackStaysUnderBudget() started.
+◇ Test learnsFromSleep() started.
+◇ Test rejectsCorruptData() started.
+◇ Test rejectsTooManyColors() started.
+◇ Test editsShowAndTravel() started.
+◇ Test matchesMarkedPlaces() started.
+◇ Test exactlyOneLayerVisible(cycle:) started.
+◇ Test islandShowsOneFramePerHalfSecond(cycle:) started.
+◇ Test fastClipSizes() started.
+◇ Test rleRoundTripsLongRuns() started.
+◇ Test fastShowsOneFramePerQuarter(cycle:) started.
+◇ Test fontNamesMatchGenerator() started.
+◇ Test periodsDivideTen() started.
+◇ Test noQuietHours() started.
+◇ Test fastDegradesToWholeSeconds() started.
+◇ Test warnings() started.
+◇ Test successorStartsAtExpiryDuringTheDay() started.
+◇ Test successorWaitsForTheMorning() started.
+◇ Test quietHoursWrapMidnight() started.
+◇ Test learnsTheRoutine() started.
+◇ Test priorities() started.
+◇ Test scheduledChanges() started.
+◇ Test propsDraw(activity:) started.
+◇ Test weekendRoutine() started.
+◇ Test weekdayRoutine() started.
+◇ Test festivities() started.
+◇ Test wearDraws(wear:) started.
+◇ Test weather() started.
+◇ Test diaryKeepsSevenDays() started.
+◇ Test breedsPickTheirParts() started.
+◇ Test joinTheLibraryOnce() started.
+◇ Test effectsStayInTheFrame(id:) started.
+◇ Test drawingAndAnimations(id:) started.
+◇ Test case passing 1 argument style → .pixelKawaii to stylesMatchPrototype(style:) started.
+◇ Test libraryUsesTheHandDrawnSheet(id:) started.
+◇ Test leosSparksAreWhole() started.
+◇ Test case passing 1 argument style → .softPastel to stylesMatchPrototype(style:) started.
+◇ Test case passing 1 argument style → .claySticker to stylesMatchPrototype(style:) started.
+◇ Test case passing 1 argument options → 10 colours, head 1.3, side 26 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument options → 8 colours, head 1.42, side 25 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument options → 11 colours, head 1.2, side 26 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument options → 9 colours, head 1.3879219702803607, side 26 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument options → 10 colours, head 1.3278561829715372, side 25 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument options → 8 colours, head 1.438636016443072, side 26 to cleanDrawing(options:) started.
+◇ Test case passing 1 argument blackCat → false to "Pixelize: a small drawing with two eyes, all 11 animations" started.
+◇ Test case passing 1 argument blackCat → true to "Pixelize: a small drawing with two eyes, all 11 animations" started.
+◇ Test case passing 1 argument id → "nuvola" to handDrawnFrameRates(id:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "nuvola", name: "Nuvola", species: PetCore.PetSpecies.cat, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 91, g: 63, b: 102, a: 255), PetCore.RGBA(r: 255, g: 248, b: 243, a: 255), PetCore.RGBA(r: 241, g: 220, b: 232, a: 255), PetCore.RGBA(r: 217, g: 188, b: 208, a: 255), PetCore.RGBA(r: 255, g: 184, b: 205, a: 255), PetCore.RGBA(r: 255, g: 141, b: 180, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 156, g: 123, b: 226, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 255, g: 211, b: 180, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument id → "custom-achille" to handDrawnFrameRates(id:) started.
+◇ Test case passing 1 argument id → "custom-leo" to handDrawnFrameRates(id:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "miele", name: "Miele", species: PetCore.PetSpecies.cat, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 88, g: 66, b: 80, a: 255), PetCore.RGBA(r: 255, g: 210, b: 154, a: 255), PetCore.RGBA(r: 227, g: 186, b: 141, a: 255), PetCore.RGBA(r: 246, g: 169, b: 106, a: 255), PetCore.RGBA(r: 219, g: 151, b: 101, a: 255), PetCore.RGBA(r: 255, g: 184, b: 176, a: 255), PetCore.RGBA(r: 255, g: 138, b: 161, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 213, g: 174, b: 102, a: 255), PetCore.RGBA(r: 159, g: 216, b: 200, a: 255), PetCore.RGBA(r: 141, g: 178, b: 170, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "batuffolo", name: "Batuffolo", species: PetCore.PetSpecies.bunny, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 88, g: 75, b: 99, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 227, g: 225, b: 229, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 227, g: 225, b: 229, a: 255), PetCore.RGBA(r: 255, g: 194, b: 214, a: 255), PetCore.RGBA(r: 255, g: 143, b: 180, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 213, g: 177, b: 107, a: 255), PetCore.RGBA(r: 169, g: 200, b: 255, a: 255), PetCore.RGBA(r: 148, g: 168, b: 216, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "nocciola", name: "Nocciola", species: PetCore.PetSpecies.hamster, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 86, g: 65, b: 77, a: 255), PetCore.RGBA(r: 247, g: 201, b: 139, a: 255), PetCore.RGBA(r: 220, g: 178, b: 128, a: 255), PetCore.RGBA(r: 255, g: 244, b: 226, a: 255), PetCore.RGBA(r: 226, g: 214, b: 201, a: 255), PetCore.RGBA(r: 255, g: 179, b: 167, a: 255), PetCore.RGBA(r: 255, g: 135, b: 157, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 212, g: 174, b: 101, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 172, g: 142, b: 205, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument id → "nuvola" to sheetFramesAreAllDefined(id:) started.
+◇ Test case passing 1 argument id → "custom-achille" to sheetFramesAreAllDefined(id:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "biscotto", name: "Biscotto", species: PetCore.PetSpecies.dog, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 88, g: 72, b: 92, a: 255), PetCore.RGBA(r: 255, g: 241, b: 220, a: 255), PetCore.RGBA(r: 227, g: 212, b: 198, a: 255), PetCore.RGBA(r: 201, g: 144, b: 103, a: 255), PetCore.RGBA(r: 182, g: 132, b: 101, a: 255), PetCore.RGBA(r: 255, g: 184, b: 205, a: 255), PetCore.RGBA(r: 255, g: 138, b: 176, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 213, g: 176, b: 105, a: 255), PetCore.RGBA(r: 127, g: 196, b: 255, a: 255), PetCore.RGBA(r: 117, g: 165, b: 214, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument id → "custom-leo" to sheetFramesAreAllDefined(id:) started.
+◇ Test case passing 1 argument calm → false to usesOnlyThePetAnimations(calm:) started.
+◇ Test case passing 1 argument calm → true to usesOnlyThePetAnimations(calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "cannella", name: "Cannella", species: PetCore.PetSpecies.redPanda, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 83, g: 51, b: 65, a: 255), PetCore.RGBA(r: 233, g: 130, b: 76, a: 255), PetCore.RGBA(r: 208, g: 116, b: 74, a: 255), PetCore.RGBA(r: 255, g: 246, b: 236, a: 255), PetCore.RGBA(r: 226, g: 213, b: 207, a: 255), PetCore.RGBA(r: 255, g: 184, b: 176, a: 255), PetCore.RGBA(r: 255, g: 138, b: 161, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 212, g: 171, b: 98, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 171, g: 138, b: 202, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "pallino", name: "Pallino", species: PetCore.PetSpecies.penguin, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 54, g: 45, b: 77, a: 255), PetCore.RGBA(r: 74, g: 92, b: 140, a: 255), PetCore.RGBA(r: 70, g: 84, b: 129, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 221, g: 220, b: 225, a: 255), PetCore.RGBA(r: 255, g: 184, b: 205, a: 255), PetCore.RGBA(r: 255, g: 138, b: 176, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 182, b: 72, a: 255), PetCore.RGBA(r: 204, g: 147, b: 73, a: 255), PetCore.RGBA(r: 255, g: 141, b: 168, a: 255), PetCore.RGBA(r: 204, g: 117, b: 145, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "cacao", name: "Cacao", species: PetCore.PetSpecies.bear, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 74, g: 52, b: 69, a: 255), PetCore.RGBA(r: 185, g: 131, b: 97, a: 255), PetCore.RGBA(r: 166, g: 117, b: 92, a: 255), PetCore.RGBA(r: 241, g: 211, b: 181, a: 255), PetCore.RGBA(r: 213, g: 184, b: 162, a: 255), PetCore.RGBA(r: 233, g: 160, b: 138, a: 255), PetCore.RGBA(r: 244, g: 126, b: 142, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 209, g: 171, b: 99, a: 255), PetCore.RGBA(r: 166, g: 227, b: 200, a: 255), PetCore.RGBA(r: 143, g: 183, b: 167, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 2 arguments seed → 1, calm → false to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "pistacchio", name: "Pistacchio", species: PetCore.PetSpecies.frog, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 70, g: 69, b: 77, a: 255), PetCore.RGBA(r: 158, g: 220, b: 138, a: 255), PetCore.RGBA(r: 143, g: 194, b: 127, a: 255), PetCore.RGBA(r: 239, g: 248, b: 201, a: 255), PetCore.RGBA(r: 210, g: 218, b: 180, a: 255), PetCore.RGBA(r: 255, g: 184, b: 205, a: 255), PetCore.RGBA(r: 255, g: 138, b: 176, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 208, g: 175, b: 101, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 168, g: 143, b: 205, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 1 argument calm → false to doesEverythingAllAround(calm:) started.
+◇ Test case passing 1 argument calm → true to doesEverythingAllAround(calm:) started.
+◇ Test case passing 2 arguments seed → 1, calm → true to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "stellina", name: "Stellina", species: PetCore.PetSpecies.unicorn, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 88, g: 75, b: 99, a: 255), PetCore.RGBA(r: 255, g: 251, b: 255, a: 255), PetCore.RGBA(r: 227, g: 221, b: 229, a: 255), PetCore.RGBA(r: 247, g: 168, b: 216, a: 255), PetCore.RGBA(r: 220, g: 152, b: 196, a: 255), PetCore.RGBA(r: 255, g: 198, b: 224, a: 255), PetCore.RGBA(r: 255, g: 145, b: 185, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 216, b: 110, a: 255), PetCore.RGBA(r: 213, g: 180, b: 107, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 172, g: 144, b: 210, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 2 arguments seed → 2, calm → false to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 1 argument calm → false to walksMostOfTheTime(calm:) started.
+◇ Test case passing 2 arguments seed → 2, calm → true to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 1 argument calm → true to walksMostOfTheTime(calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "scintilla", name: "Scintilla", species: PetCore.PetSpecies.dragon, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 71, g: 70, b: 90, a: 255), PetCore.RGBA(r: 168, g: 230, b: 207, a: 255), PetCore.RGBA(r: 151, g: 203, b: 187, a: 255), PetCore.RGBA(r: 255, g: 242, b: 194, a: 255), PetCore.RGBA(r: 224, g: 213, b: 176, a: 255), PetCore.RGBA(r: 255, g: 184, b: 205, a: 255), PetCore.RGBA(r: 255, g: 138, b: 176, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 198, g: 168, b: 242, a: 255), PetCore.RGBA(r: 166, g: 143, b: 204, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 168, g: 143, b: 208, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 2 arguments seed → 3, calm → false to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 3, calm → true to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "bubu", name: "Bubù", species: PetCore.PetSpecies.ghost, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 86, g: 73, b: 99, a: 255), PetCore.RGBA(r: 246, g: 243, b: 255, a: 255), PetCore.RGBA(r: 219, g: 214, b: 229, a: 255), PetCore.RGBA(r: 246, g: 243, b: 255, a: 255), PetCore.RGBA(r: 219, g: 214, b: 229, a: 255), PetCore.RGBA(r: 255, g: 194, b: 214, a: 255), PetCore.RGBA(r: 255, g: 143, b: 180, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 212, g: 176, b: 107, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 172, g: 144, b: 210, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 2 arguments seed → 42, calm → false to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 1, calm → false to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 42, calm → true to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 1, calm → true to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 1 argument pet → PetDefinition(id: "mochi", name: "Mochi", species: PetCore.PetSpecies.mochi, style: PetCore.PetRenderStyle.pixelKawaii, palette: [PetCore.RGBA(r: 0, g: 0, b: 0, a: 0), PetCore.RGBA(r: 88, g: 70, b: 95, a: 255), PetCore.RGBA(r: 255, g: 227, b: 236, a: 255), PetCore.RGBA(r: 227, g: 200, b: 212, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 227, g: 224, b: 228, a: 255), PetCore.RGBA(r: 255, g: 176, b: 200, a: 255), PetCore.RGBA(r: 255, g: 134, b: 173, a: 255), PetCore.RGBA(r: 58, g: 42, b: 76, a: 255), PetCore.RGBA(r: 255, g: 255, b: 255, a: 255), PetCore.RGBA(r: 234, g: 111, b: 146, a: 255), PetCore.RGBA(r: 255, g: 211, b: 110, a: 255), PetCore.RGBA(r: 213, g: 175, b: 106, a: 255), PetCore.RGBA(r: 201, g: 168, b: 248, a: 255), PetCore.RGBA(r: 172, g: 143, b: 209, a: 255), PetCore.RGBA(r: 255, g: 111, b: 160, a: 255), PetCore.RGBA(r: 255, g: 226, b: 138, a: 255), PetCore.RGBA(r: 169, g: 216, b: 255, a: 255), PetCore.RGBA(r: 255, g: 181, b: 112, a: 255), PetCore.RGBA(r: 224, g: 123, b: 90, a: 255)], animations: [PetCore.PetAnimationKind.idle, PetCore.PetAnimationKind.blink, PetCore.PetAnimationKind.sleep, PetCore.PetAnimationKind.eat, PetCore.PetAnimationKind.run, PetCore.PetAnimationKind.happy, PetCore.PetAnimationKind.love, PetCore.PetAnimationKind.tired, PetCore.PetAnimationKind.dance, PetCore.PetAnimationKind.wave, PetCore.PetAnimationKind.stretch], author: "Isolina", version: 1) to everyClipIsAnimatable(pet:) started.
+◇ Test case passing 2 arguments seed → 2026, calm → false to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 2, calm → false to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 2026, calm → true to staysOutOfTheIslandAndOnScreen(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 2, calm → true to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 3, calm → false to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 3, calm → true to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 42, calm → false to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 42, calm → true to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 2026, calm → false to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 2 arguments seed → 2026, calm → true to goesAllAroundWithin30Seconds(seed:calm:) started.
+◇ Test case passing 1 argument cycle → 2 to exactlyOneLayerVisible(cycle:) started.
+◇ Test case passing 1 argument cycle → 5 to exactlyOneLayerVisible(cycle:) started.
+◇ Test case passing 1 argument cycle → 10 to exactlyOneLayerVisible(cycle:) started.
+◇ Test case passing 1 argument cycle → 2 to islandShowsOneFramePerHalfSecond(cycle:) started.
+◇ Test case passing 1 argument cycle → 5 to islandShowsOneFramePerHalfSecond(cycle:) started.
+◇ Test case passing 1 argument cycle → 10 to islandShowsOneFramePerHalfSecond(cycle:) started.
+◇ Test case passing 1 argument cycle → 2 to fastShowsOneFramePerQuarter(cycle:) started.
+◇ Test case passing 1 argument cycle → 5 to fastShowsOneFramePerQuarter(cycle:) started.
+◇ Test case passing 1 argument cycle → 10 to fastShowsOneFramePerQuarter(cycle:) started.
+◇ Test case passing 1 argument activity → .idle to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .sleeping to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .wakingUp to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .breakfast to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .working to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .studying to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .reading to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .walking to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .running to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .workout to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .cycling to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .swimming to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .sunbathing to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .shopping to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .lunch to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .snack to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .nap to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .cooking to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .dinner to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .aperitif to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .relaxing to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .driving to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .train to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .plane to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .party to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .yoga to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .gaming to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .charging to propsDraw(activity:) started.
+◇ Test case passing 1 argument wear → .umbrella to wearDraws(wear:) started.
+◇ Test case passing 1 argument activity → .lowBattery to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .powerSaving to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .dancing to propsDraw(activity:) started.
+◇ Test case passing 1 argument wear → .sunglasses to wearDraws(wear:) started.
+◇ Test case passing 1 argument activity → .gardening to propsDraw(activity:) started.
+◇ Test case passing 1 argument activity → .picnic to propsDraw(activity:) started.
+◇ Test case passing 1 argument wear → .winterHat to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .snow to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .santaHat to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .partyHat to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .carnivalMask to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .hearts to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .bunnyEars to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .witchHat to wearDraws(wear:) started.
+◇ Test case passing 1 argument wear → .birthdayCrown to wearDraws(wear:) started.
+✔ Test namesAreCappedInBytesToo() passed after 34.011 seconds.
+✔ Test roundTripsThroughJSON() passed after 34.036 seconds.
+✔ Test entriesListBuiltInThenCustom() passed after 34.037 seconds.
+✔ Test toleratesMissingKeys() passed after 34.037 seconds.
+✔ Test styledCropKeepsThePixels() passed after 34.037 seconds.
+✔ Test slowArtworkKeepsTheMoves() passed after 34.037 seconds.
+◇ Test case passing 1 argument id → "custom-achille" to effectsStayInTheFrame(id:) started.
+◇ Test case passing 1 argument id → "custom-leo" to effectsStayInTheFrame(id:) started.
+✔ Test recipesAreSmall() passed after 34.052 seconds.
+✔ Test variantsDiffer() passed after 34.052 seconds.
+✔ Test "The library keeps a photo pet and draws it from its pixels" passed after 34.052 seconds.
+◇ Test case passing 1 argument id → "custom-achille" to drawingAndAnimations(id:) started.
+◇ Test case passing 1 argument id → "custom-leo" to drawingAndAnimations(id:) started.
+✔ Test stylesMatchPrototype(style:) with 3 test cases passed after 34.074 seconds.
+◇ Test case passing 1 argument id → "custom-achille" to libraryUsesTheHandDrawnSheet(id:) started.
+◇ Test case passing 1 argument id → "custom-leo" to libraryUsesTheHandDrawnSheet(id:) started.
+✔ Test starterArtworkIsAnimatable() passed after 34.080 seconds.
+✔ Test extraPosesTravelWithThePet() passed after 34.080 seconds.
+✔ Test palettesAndFramesMatchPrototype() passed after 34.080 seconds.
+✔ Test slowClipsKeepTheMoves() passed after 34.080 seconds.
+✔ Test cleanDrawing(options:) with 6 test cases passed after 34.080 seconds.
+✔ Test headGrows() passed after 34.080 seconds.
+✔ Test blueEyesStayBlue() passed after 34.080 seconds.
+✔ Test "Look-alike: a ginger tabby gives a striped ginger kitten" passed after 34.080 seconds.
+✔ Test "A photo pet is small: it travels inside the Live Activity" passed after 34.080 seconds.
+✔ Test "Pixelize: a small drawing with two eyes, all 11 animations" with 2 test cases passed after 34.080 seconds.
+✔ Test handDrawnFrameRates(id:) with 3 test cases passed after 34.080 seconds.
+✔ Test everyClipIsAnimatable(pet:) with 13 test cases passed after 34.080 seconds.
+✔ Test nuvolaCalmClipsAreSlowByDefault() passed after 34.080 seconds.
+✔ Test missingAnimationsFallBackToIdle() passed after 34.080 seconds.
+✔ Test gridDecoderIgnoresUnknownSymbols() passed after 34.080 seconds.
+✔ Test badgesAnimateEverywhere() passed after 34.080 seconds.
+✔ Test garbageGivesNoGroups() passed after 34.080 seconds.
+✔ Test sheetFramesAreAllDefined(id:) with 3 test cases passed after 34.080 seconds.
+✔ Test usesOnlyThePetAnimations(calm:) with 2 test cases passed after 34.080 seconds.
+✔ Test readsAppGroupsFromCMSEnvelope() passed after 34.080 seconds.
+✔ Test calmWalkHasNoJumps() passed after 34.080 seconds.
+✔ Test estimatedIslandMatchesTheMeasuredOnes() passed after 34.080 seconds.
+✔ Test sameSeedSameStroll() passed after 34.080 seconds.
+✔ Test staysOutOfTheIslandAndOnScreen(seed:calm:) with 10 test cases passed after 34.080 seconds.
+✔ Test doesEverythingAllAround(calm:) with 2 test cases passed after 34.080 seconds.
+✔ Test walksMostOfTheTime(calm:) with 2 test cases passed after 34.080 seconds.
+✔ Test goesAllAroundWithin30Seconds(seed:calm:) with 10 test cases passed after 34.080 seconds.
+✔ Test motion() passed after 34.080 seconds.
+✔ Test mapCategories() passed after 34.080 seconds.
+✔ Test placesAndMotionInTheEngine() passed after 34.080 seconds.
+✔ Test roundTripKeepsEveryFrame() passed after 34.080 seconds.
+✔ Test fittingPackStaysUnderBudget() passed after 34.080 seconds.
+✔ Test learnsFromSleep() passed after 34.080 seconds.
+✔ Test rejectsCorruptData() passed after 34.080 seconds.
+✔ Test rejectsTooManyColors() passed after 34.080 seconds.
+✔ Test editsShowAndTravel() passed after 34.080 seconds.
+✔ Test matchesMarkedPlaces() passed after 34.080 seconds.
+✔ Test exactlyOneLayerVisible(cycle:) with 3 test cases passed after 34.080 seconds.
+✔ Test islandShowsOneFramePerHalfSecond(cycle:) with 3 test cases passed after 34.080 seconds.
+✔ Test fastClipSizes() passed after 34.080 seconds.
+✔ Test rleRoundTripsLongRuns() passed after 34.080 seconds.
+✔ Test fastShowsOneFramePerQuarter(cycle:) with 3 test cases passed after 34.080 seconds.
+✔ Test fontNamesMatchGenerator() passed after 34.080 seconds.
+✔ Test periodsDivideTen() passed after 34.080 seconds.
+✔ Test noQuietHours() passed after 34.080 seconds.
+✔ Test fastDegradesToWholeSeconds() passed after 34.080 seconds.
+✔ Test successorStartsAtExpiryDuringTheDay() passed after 34.080 seconds.
+✔ Test successorWaitsForTheMorning() passed after 34.080 seconds.
+✔ Test quietHoursWrapMidnight() passed after 34.080 seconds.
+✔ Test learnsTheRoutine() passed after 34.080 seconds.
+✔ Test priorities() passed after 34.080 seconds.
+✔ Test scheduledChanges() passed after 34.080 seconds.
+✔ Test propsDraw(activity:) with 33 test cases passed after 34.080 seconds.
+✔ Test warnings() passed after 34.080 seconds.
+✔ Test weekendRoutine() passed after 34.080 seconds.
+✔ Test weekdayRoutine() passed after 34.080 seconds.
+✔ Test festivities() passed after 34.080 seconds.
+✔ Test weather() passed after 34.080 seconds.
+✔ Test wearDraws(wear:) with 11 test cases passed after 34.080 seconds.
+✔ Test diaryKeepsSevenDays() passed after 34.080 seconds.
+✔ Test joinTheLibraryOnce() passed after 33.904 seconds.
+✔ Test effectsStayInTheFrame(id:) with 2 test cases passed after 32.075 seconds.
+✔ Test drawingAndAnimations(id:) with 2 test cases passed after 31.230 seconds.
+✔ Test libraryUsesTheHandDrawnSheet(id:) with 2 test cases passed after 30.351 seconds.
+✔ Suite "Pet library" passed after 34.084 seconds.
+✔ Suite "Rig goldens" passed after 34.084 seconds.
+✔ Suite "Chibi pixelizer" passed after 34.084 seconds.
+✔ Suite "Pets from a photo" passed after 34.084 seconds.
+✔ Suite "Built-in art" passed after 34.084 seconds.
+✔ Suite "Provisioning profile" passed after 34.084 seconds.
+✔ Suite "Island stroll" passed after 34.084 seconds.
+✔ Suite "Pet day places and motion" passed after 34.084 seconds.
+✔ Suite "SpriteCodec" passed after 34.084 seconds.
+✔ Suite "Pixel pet touch up" passed after 34.084 seconds.
+✔ Suite "TimerMask schedule" passed after 34.084 seconds.
+✔ Suite "Live Activity policy" passed after 34.084 seconds.
+✔ Suite "Pet day" passed after 34.084 seconds.
+✔ Suite "Photo quality" passed after 34.084 seconds.
+✔ Test leosSparksAreWhole() passed after 30.362 seconds.
+✔ Suite "House dogs" passed after 34.094 seconds.
+✔ Test breedsPickTheirParts() passed after 34.249 seconds.
+✔ Suite "Breed look" passed after 34.253 seconds.
+✔ Test run with 76 tests in 16 suites passed after 34.253 seconds.
