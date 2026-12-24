@@ -1,4 +1,5 @@
 import UIKit
+import PetCoreUI
 import SwiftUI
 
 /// How to make the pet dance with the app closed: iOS tells no app when
