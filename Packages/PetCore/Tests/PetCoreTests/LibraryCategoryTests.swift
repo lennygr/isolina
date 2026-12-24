@@ -26,4 +26,14 @@ struct LibraryCategoryTests {
         #expect(LibraryCategory.of(entry) == [.created, .dogsCats])
         #expect(LibraryCategory.of(HouseDogs.achille.recipe.species) == .dogsCats)
     }
+
+    /// The one-sheet lookup (widget memory) knows every gallery pet.
+    @Test func gallerySheetLookupMatchesCatalog() {
+        for pet in BuiltInArt.galleryCatalog {
+            let one = BuiltInPets.gallerySheet(id: pet.id)
+            #expect(one?.sheet.palette == pet.sheet.palette, "\(pet.id)")
+            #expect(one?.sheet.frames == pet.sheet.frames, "\(pet.id)")
+        }
+        #expect(BuiltInPets.gallerySheet(id: "scintilla") == nil)
+    }
 }

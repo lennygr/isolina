@@ -55,7 +55,28 @@ public enum BuiltInPets {
         case nuvola.id: (BuiltInArt.nuvola, .nuvola)
         case "custom-achille": (BuiltInArt.achille, BuiltInArt.achilleRoles)
         case "custom-leo": (BuiltInArt.leo, BuiltInArt.leoRoles)
-        default: BuiltInArt.galleryCatalog.first { $0.id == id }.map { ($0.sheet, $0.roles) }
+        default: gallerySheet(id: id)
+        }
+    }
+
+    /// One gallery sheet only: `galleryCatalog` would build all twelve, and
+    /// they would stay in the widget's memory.
+    static func gallerySheet(id: String) -> (sheet: PixelArtSheet, roles: StyleRoles)? {
+        guard id.hasPrefix("gallery-") else { return nil }
+        return switch id {
+        case "gallery-bao": (BuiltInArt.galleryBao, BuiltInArt.galleryBaoRoles)
+        case "gallery-kiko": (BuiltInArt.galleryKiko, BuiltInArt.galleryKikoRoles)
+        case "gallery-luna": (BuiltInArt.galleryLuna, BuiltInArt.galleryLunaRoles)
+        case "gallery-capi": (BuiltInArt.galleryCapi, BuiltInArt.galleryCapiRoles)
+        case "gallery-koko": (BuiltInArt.galleryKoko, BuiltInArt.galleryKokoRoles)
+        case "gallery-lilo": (BuiltInArt.galleryLilo, BuiltInArt.galleryLiloRoles)
+        case "gallery-gelly": (BuiltInArt.galleryGelly, BuiltInArt.galleryGellyRoles)
+        case "gallery-fiammy": (BuiltInArt.galleryFiammy, BuiltInArt.galleryFiammyRoles)
+        case "gallery-kitsu": (BuiltInArt.galleryKitsu, BuiltInArt.galleryKitsuRoles)
+        case "gallery-boba": (BuiltInArt.galleryBoba, BuiltInArt.galleryBobaRoles)
+        case "gallery-riso": (BuiltInArt.galleryRiso, BuiltInArt.galleryRisoRoles)
+        case "gallery-cupi": (BuiltInArt.galleryCupi, BuiltInArt.galleryCupiRoles)
+        default: nil
         }
     }
 

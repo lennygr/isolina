@@ -49,9 +49,15 @@ struct WidgetSnapshot: Codable, Hashable, Sendable {
         return Self.builtIn(id: id) ?? active
     }
 
+    /// A built-in pet without building every drawing (`BuiltInPets.all` would
+    /// keep the twelve gallery sheets in the widget's memory).
     static func builtIn(id: String) -> PetPayload? {
-        guard let pet = BuiltInPets.all.first(where: { $0.id == id }) else { return nil }
-        return PetPayload(id: pet.id, name: pet.name, style: .pixelKawaii, recipe: StarterPets.recipe(id: pet.id))
+        if id == BuiltInPets.nuvola.id { return PetPayload(id: id, name: BuiltInPets.nuvola.name, style: .pixelKawaii) }
+        if let recipe = StarterPets.recipe(id: id) {
+            return PetPayload(id: id, name: recipe.name, style: .pixelKawaii, recipe: recipe)
+        }
+        guard id.hasPrefix("gallery-"), BuiltInPets.handDrawn(id: id) != nil else { return nil }
+        return PetPayload(id: id, name: id.dropFirst("gallery-".count).capitalized, style: .pixelKawaii)
     }
 
     /// Without the app's file (no App Group): Nuvola, idle.
