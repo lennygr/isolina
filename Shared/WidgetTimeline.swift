@@ -94,7 +94,7 @@ enum WidgetPlan {
     /// The pet's day from `start` for `hours`: the app's decision while it
     /// holds (at most an hour for a signal), then the routine alone, one step
     /// per change (checked every 15 minutes), at most `limit` steps.
-    static func steps(_ s: WidgetSnapshot, from start: Date, hours: Double = 24, limit: Int = 12) -> [WidgetStep] {
+    static func steps(_ s: WidgetSnapshot, from start: Date, hours: Double = 24, limit: Int = 6) -> [WidgetStep] {
         guard let options = s.options, let routine = s.routine else {
             return [s.now.map { var n = $0; n.at = start; return n } ?? WidgetStep(at: start, idle)]
         }
