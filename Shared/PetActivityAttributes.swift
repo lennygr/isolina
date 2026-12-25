@@ -46,6 +46,10 @@ struct PetActivityAttributes: ActivityAttributes, Sendable {
         /// it wears for the weather and the festivities.
         var activity: DayActivity? = nil
         var wear: [DayWear]? = nil
+        /// The routine's times (`WidgetRoutine`, about 40 bytes): the Home and
+        /// Lock Screen widgets work out the next changes from them without
+        /// the App Group. Nil: "The pet's day" is off.
+        var routine: [Int]? = nil
     }
 
     var petID: String

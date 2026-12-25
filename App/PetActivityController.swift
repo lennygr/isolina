@@ -423,6 +423,8 @@ final class PetActivityController {
                 state.activity = d.mood == nil ? d.activity : nil
             }
             state.wear = d.wear.isEmpty ? nil : d.wear
+            let day = DayController.shared
+            state.routine = WidgetRoutine.pack(day.routine, on: day.options.routine)
         }
         // The extra poses ("Improve the poses") only while the state stays
         // well under the 4 KB of a Live Activity: else the island makes them.

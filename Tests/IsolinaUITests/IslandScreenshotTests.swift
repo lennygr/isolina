@@ -283,6 +283,32 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// Without the App Group: the widgets show the pet in the island (Live
+    /// Activity), photo, model and built-in pets alike, with its activity.
+    @MainActor
+    func testWidgetsFromIsland() throws {
+        for id in ["custom-achille", "custom-micio", "custom-modello", "scintilla"] {
+            let app = XCUIApplication()
+            app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                          "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                          "-uiTestSamplePets", "YES", "-uiTestWidgetIsland", "YES",
+                                          "-settings.petID", id]
+            app.launch()
+            let memory = app.staticTexts["widget.memory"].firstMatch
+            guard memory.waitForExistence(timeout: 25) else {
+                XCTFail("no island for the widgets: \(id)")
+                app.terminate()
+                continue
+            }
+            pause(1.5)
+            let line = memory.label
+            print("widget island \(id): \(line)")
+            XCTAssertTrue(line.contains("source=island pet=\(id) "), "widget not on the island's pet: \(line)")
+            shot("48-widgets-island-\(id)")
+            app.terminate()
+        }
+    }
+
     /// Settings › Backup and import: the backup screen with the places' privacy note.
     @MainActor
     func testBackup() throws {

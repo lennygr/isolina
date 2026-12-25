@@ -41,15 +41,31 @@ public enum BuiltInPets {
         "gallery-cupi": .mochi,
     ]
 
-    public static var all: [PetDefinition] { [nuvola] + starters + gallery }
+    /// Achille and Leo: drawn by hand like Nuvola. Their ids keep the
+    /// "custom-" of when they were pets in the library (favourites, styles,
+    /// the active pet and backups saved then still find them).
+    public static let houseDogs: [PetDefinition] = [
+        ("custom-achille", "Achille", BuiltInArt.achille), ("custom-leo", "Leo", BuiltInArt.leo),
+    ].map { id, name, sheet in
+        PetDefinition(id: id, name: name, species: .dog, style: .pixelKawaii, palette: sheet.palette,
+                      animations: PetArtwork(sheet: sheet).availableAnimations, author: "Isolina", version: 1)
+    }
+
+    public static let houseDogIDs: Set<String> = ["custom-achille", "custom-leo"]
+
+    /// Their names, without building their drawings (the widget).
+    public static func houseDogName(id: String) -> String? {
+        ["custom-achille": "Achille", "custom-leo": "Leo"][id]
+    }
+
+    public static var all: [PetDefinition] { [nuvola] + houseDogs + starters + gallery }
 
     public static func definition(id: String) -> PetDefinition? {
         all.first { $0.id == id }
     }
 
     /// The pets drawn by hand, one pose per animation: their sheet and style roles.
-    /// Achille and Leo live in the library as pets from a photo (`HouseDogs`):
-    /// their `PixelPet` is only the fallback and what the Live Activity carries.
+    /// Achille and Leo too (`HouseDogs` keeps their photo-style drawing for the tests).
     public static func handDrawn(id: String) -> (sheet: PixelArtSheet, roles: StyleRoles)? {
         switch id {
         case nuvola.id: (BuiltInArt.nuvola, .nuvola)

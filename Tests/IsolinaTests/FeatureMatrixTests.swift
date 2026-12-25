@@ -38,9 +38,9 @@ struct FeatureMatrixTests {
         photo.recipe.name = "Foto"
         pets.append(Pet(kind: "photo", payload: payload(id: photo.id, recipe: photo.recipe, pixel: photo.pixel),
                         custom: photo))
-        for dog in HouseDogs.all {
-            pets.append(Pet(kind: "hand-drawn", payload: payload(id: dog.id, recipe: dog.recipe, pixel: dog.pixel),
-                            custom: dog))
+        // Achille and Leo: built in, drawn by hand like Nuvola.
+        for dog in BuiltInPets.houseDogs {
+            pets.append(Pet(kind: "hand-drawn", payload: PetPayload(id: dog.id, name: dog.name, style: .pixelKawaii)))
         }
         // Pets from a species model ("Model + photo colours"): spots, stripes, a fish.
         let looks: [(String, PetSpecies, PhotoModelPet.Spots)] = [("dog_medium_floppy", .dog, .both),

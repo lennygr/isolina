@@ -24,7 +24,7 @@ struct PetWidgetEntry: TimelineEntry {
     }
 
     var reason: String? {
-        cuddled || step.reason == .idle ? nil : DayTexts.reason(step.reason)
+        cuddled || step.reason == .idle || step.quiet == true ? nil : DayTexts.reason(step.reason)
     }
 
     /// The same mask engine and drawings as the island (the pet's clip only).

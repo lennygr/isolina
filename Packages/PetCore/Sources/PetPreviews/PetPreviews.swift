@@ -23,10 +23,10 @@ enum PetPreviewsTool {
 
     /// Achille and Leo, as the app and (`island`) the Live Activity draw them.
     static var houseDogs: [(id: String, name: String, art: PetArtwork, island: PetArtwork)] {
-        HouseDogs.all.compactMap { dog in
+        BuiltInPets.houseDogs.compactMap { dog in
             guard let art = BuiltInPets.artwork(id: dog.id), let island = BuiltInPets.artwork(id: dog.id, slow: true)
             else { return nil }
-            return (dog.id, dog.recipe.name, art, island)
+            return (dog.id, dog.name, art, island)
         }
     }
 
@@ -139,7 +139,7 @@ enum PetPreviewsTool {
         let builtIn: [(id: String, name: String, art: PetArtwork)] = BuiltInPets.all.compactMap { pet in
             BuiltInPets.artwork(id: pet.id).map { (pet.id, pet.name, $0) }
         }
-        let everyPet = builtIn + houseDogs.map { (id: $0.id, name: $0.name, art: $0.art) }
+        let everyPet = builtIn
         for style in PetRenderStyle.allCases {
             let sheet = VStack(alignment: .leading, spacing: 4) {
                 ForEach(everyPet.indices, id: \.self) { i in

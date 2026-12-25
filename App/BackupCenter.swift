@@ -114,7 +114,7 @@ final class BackupCenter {
     var shouldRemind: Bool {
         let d = UserDefaults.standard
         guard !d.bool(forKey: AppSettings.Key.uiTestAutoStart),
-              PetLibraryStore.shared.library.custom.contains(where: { !["custom-achille", "custom-leo"].contains($0.id) })
+              !PetLibraryStore.shared.library.custom.isEmpty
         else { return false }
         let month: TimeInterval = 30 * 86_400
         if let snoozed = d.object(forKey: Key.snoozed) as? Date, snoozed > .now { return false }
@@ -140,7 +140,9 @@ final class BackupCenter {
         do {
             if url.pathExtension.lowercased() == "isolinabackup" {
                 let backup = try PetBackupCodec.decodeBackup(data)
-                pending = Pending(pets: backup.library.custom, styles: backup.library.styles,
+                // Achille and Leo of an old backup are built in: not shown as pets to import.
+                pending = Pending(pets: backup.library.custom.filter { !BuiltInPets.houseDogIDs.contains($0.id) },
+                                  styles: backup.library.styles,
                                   favorites: backup.library.favorites, backup: backup)
             } else {
                 let pack = try PetBackupCodec.decodePack(data)

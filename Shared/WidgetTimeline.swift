@@ -53,6 +53,7 @@ struct WidgetSnapshot: Codable, Hashable, Sendable {
     /// keep the twelve gallery sheets in the widget's memory).
     static func builtIn(id: String) -> PetPayload? {
         if id == BuiltInPets.nuvola.id { return PetPayload(id: id, name: BuiltInPets.nuvola.name, style: .pixelKawaii) }
+        if let name = BuiltInPets.houseDogName(id: id) { return PetPayload(id: id, name: name, style: .pixelKawaii) }
         if let recipe = StarterPets.recipe(id: id) {
             return PetPayload(id: id, name: recipe.name, style: .pixelKawaii, recipe: recipe)
         }
@@ -67,6 +68,36 @@ struct WidgetSnapshot: Codable, Hashable, Sendable {
     }
 }
 
+// In an extension: the memberwise initialiser stays.
+extension WidgetSnapshot {
+    /// Without the App Group: what the island shows (pet, pose, activity,
+    /// clothes) and the routine's times it carries; the routine's next
+    /// changes are worked out here, like with the app's file.
+    init(island attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState,
+         staleDate: Date?, at now: Date = .now) {
+        let pet = state.pet ?? Self.builtIn(id: attributes.petID)
+            ?? PetPayload(id: attributes.petID, name: attributes.petName, style: .pixelKawaii)
+        self.init(active: pet)
+        mode = state.mode
+        let mood: PetAnimationKind? = state.activity == nil && state.animation != .idle ? state.animation : nil
+        var step = WidgetStep(at: now, DayDecision(activity: state.activity ?? .idle,
+                                                   reason: state.activity == nil ? .idle : .routine,
+                                                   until: nil, wear: state.wear ?? [], mood: mood))
+        // The island does not say why: no reason under the pet.
+        step.quiet = true
+        self.now = step
+        // The island's state holds until it goes stale, at most an hour.
+        nowUntil = min(staleDate ?? .distantFuture, now.addingTimeInterval(3600))
+        if let packed = state.routine, let unpacked = WidgetRoutine.unpack(packed) {
+            routine = unpacked.routine
+            var o = DayOptions()
+            o.routine = unpacked.on
+            options = o
+        }
+        written = now
+    }
+}
+
 /// One moment of the pet's day as the widget shows it.
 struct WidgetStep: Codable, Hashable, Sendable {
     var at: Date
@@ -74,6 +105,8 @@ struct WidgetStep: Codable, Hashable, Sendable {
     var reason: DayReason
     var mood: PetAnimationKind?
     var wear: [DayWear]
+    /// From the island: the reason is not known, none is shown.
+    var quiet: Bool? = nil
 
     init(at: Date, _ d: DayDecision) {
         self.at = at
@@ -87,6 +120,21 @@ struct WidgetStep: Codable, Hashable, Sendable {
 
     func sameAs(_ other: WidgetStep) -> Bool {
         activity == other.activity && reason == other.reason && mood == other.mood && wear == other.wear
+    }
+}
+
+/// The routine's times in a few numbers, for the Live Activity's state:
+/// weekday wake, bed, lunch, weekend wake, bed, lunch, party nights, on.
+enum WidgetRoutine {
+    static func pack(_ r: DayRoutine, on: Bool) -> [Int] {
+        [r.weekday.wake, r.weekday.bed, r.weekday.lunch, r.weekend.wake, r.weekend.bed, r.weekend.lunch,
+         r.partyNights ? 1 : 0, on ? 1 : 0]
+    }
+
+    static func unpack(_ v: [Int]) -> (routine: DayRoutine, on: Bool)? {
+        guard v.count == 8, v[0..<6].allSatisfy({ (0..<1440).contains($0) }) else { return nil }
+        return (DayRoutine(weekday: .init(wake: v[0], bed: v[1], lunch: v[2]),
+                           weekend: .init(wake: v[3], bed: v[4], lunch: v[5]), partyNights: v[6] == 1), v[7] == 1)
     }
 }
 
@@ -105,8 +153,9 @@ enum WidgetPlan {
         while t < end, steps.count < limit {
             let step: WidgetStep
             if let now = s.now, t < holds {
-                step = WidgetStep(at: t, DayDecision(activity: now.activity, reason: now.reason, until: nil,
-                                                     wear: now.wear, mood: now.mood))
+                var held = now
+                held.at = t
+                step = held
             } else {
                 let input = PetDayEngine.Input(now: t, options: options, routine: routine, weather: s.weather,
                                                birthdays: s.birthdays)

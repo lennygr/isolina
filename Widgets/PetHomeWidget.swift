@@ -36,6 +36,6 @@ struct PetWidgetProvider: AppIntentTimelineProvider {
     }
 
     private func entries(_ configuration: PetWidgetIntent) -> [PetWidgetEntry] {
-        PetWidgetEntry.timeline(WidgetSnapshot.load() ?? .fallback, petID: configuration.pet?.id)
+        PetWidgetEntry.timeline(IslandFeed.current(), petID: configuration.pet?.id)
     }
 }

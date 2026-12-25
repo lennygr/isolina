@@ -59,4 +59,47 @@ struct WidgetMatrixTests {
         // No app file (no App Group): one idle moment.
         #expect(WidgetPlan.steps(.fallback, from: now).count == 1)
     }
+
+    /// Without the App Group the widget reads the island: every kind of pet
+    /// (photo, Pet Maker, model, built in) with its pose, activity and
+    /// clothes, then the routine's changes worked out in the widget.
+    @Test(arguments: FeatureMatrixTests.pets)
+    func timelineFromTheIsland(pet: FeatureMatrixTests.Pet) throws {
+        let now = Date(timeIntervalSince1970: 1_780_000_000)
+        let attributes = PetActivityAttributes(petID: "nuvola", petName: "Nuvola", petVersion: 1, startedAt: now,
+                                               channel: .auto, art: nil, showsDiagnostics: false)
+        let state = PetActivityAttributes.ContentState(animation: .dance, mode: .timer, epoch: now, pet: pet.payload,
+                                                       activity: .dancing, wear: [.sunglasses],
+                                                       routine: WidgetRoutine.pack(.standard, on: true))
+        let s = WidgetSnapshot(island: attributes, state: state, staleDate: nil, at: now)
+        let steps = WidgetPlan.steps(s, from: now)
+        let first = try #require(steps.first)
+        #expect(s.pet(id: nil) == pet.payload, "\(pet): not the island's pet")
+        #expect(first.activity == .dancing && first.wear == [.sunglasses])
+        #expect(first.quiet == true, "\(pet): a reason the island did not give")
+        #expect(steps.count > 1, "\(pet): the routine does not change")
+        #expect(steps[1].at <= now.addingTimeInterval(3600))
+        let drawn = PetActivityAttributes.ContentState(animation: first.animation, mode: s.mode, epoch: now,
+                                                       pet: s.pet(id: nil), activity: first.activity, wear: first.wear)
+        let art = PetArtResolver.resolve(attributes, state: drawn).artwork
+        #expect(art.clips[.dance] != nil, "\(pet): dance missing in the widget")
+        // A built-in pet chosen in the widget goes over the island's.
+        #expect(s.pet(id: "custom-leo").id == "custom-leo")
+    }
+
+    /// The routine in the island's state: a few numbers, read back the same.
+    @Test func routineRoundTrip() throws {
+        let routine = DayRoutine(weekday: .init(wake: 400, bed: 1380, lunch: 770),
+                                 weekend: .init(wake: 600, bed: 1430, lunch: 800), partyNights: false)
+        let back = try #require(WidgetRoutine.unpack(WidgetRoutine.pack(routine, on: false)))
+        #expect(back.routine == routine && !back.on)
+        #expect(WidgetRoutine.unpack([1, 2]) == nil)
+        // The day off: the island's pose only, no routine.
+        let attributes = PetActivityAttributes(petID: "custom-achille", petName: "Achille", petVersion: 1,
+                                               startedAt: .now, channel: .auto, art: nil, showsDiagnostics: false)
+        let state = PetActivityAttributes.ContentState(animation: .happy, mode: .timer, epoch: .now)
+        let s = WidgetSnapshot(island: attributes, state: state, staleDate: nil)
+        #expect(s.active.id == "custom-achille" && s.active.name == "Achille")
+        #expect(WidgetPlan.steps(s, from: .now).map(\.animation) == [.happy])
+    }
 }

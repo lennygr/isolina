@@ -14,7 +14,9 @@ struct RootView: View {
     @State private var tab = 0
 
     var body: some View {
-        if UserDefaults.standard.bool(forKey: "uiTestWidgetGallery") {
+        if UserDefaults.standard.bool(forKey: "uiTestWidgetIsland") {
+            IslandWidgetGalleryView()
+        } else if UserDefaults.standard.bool(forKey: "uiTestWidgetGallery") {
             WidgetGalleryView()
         } else {
             tabs

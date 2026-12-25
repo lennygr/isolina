@@ -55,8 +55,9 @@ final class PetLibraryStore {
                 lastError = error.localizedDescription
             }
         }
-        // Achille and Leo join once (not over a library that could not be read).
-        if lastError == nil, library.addOnce(HouseDogs.all) { save() }
+        // Achille and Leo are built in now: out of the created pets (same ids, so
+        // favourite, style and active pet stay).
+        if lastError == nil, library.dropBuiltIns() { save() }
     }
 
     var entries: [PetLibrary.Entry] { library.entries }

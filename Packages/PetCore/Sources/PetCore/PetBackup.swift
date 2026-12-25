@@ -143,6 +143,13 @@ extension PetLibrary {
         var ids: [String: String] = [:]
         for var pet in pets {
             let old = pet.id
+            // Achille and Leo (old backups): already in the app; their mark and style only.
+            if BuiltInPets.houseDogIDs.contains(old) {
+                if let style = styles[old] { setStyle(style, for: old) }
+                if favorites.contains(old) { self.favorites.insert(old) }
+                ids[old] = old
+                continue
+            }
             if duplicates == .keepBoth, custom.contains(where: { $0.id == pet.id }) {
                 pet.id = "custom-\(UUID().uuidString.prefix(8).lowercased())"
             }
@@ -159,8 +166,9 @@ extension PetLibrary {
     @discardableResult
     public mutating func restore(_ backup: PetLibrary, duplicates: DuplicateChoice) -> [String: String] {
         let ids = importPets(backup.custom, styles: backup.styles, favorites: backup.favorites, duplicates: duplicates)
-        for id in backup.favorites where !id.hasPrefix("custom-") { favorites.insert(id) }
-        for (id, style) in backup.styles where !id.hasPrefix("custom-") { styles[id] = style }
+        let builtIn = { (id: String) in !id.hasPrefix("custom-") || BuiltInPets.houseDogIDs.contains(id) }
+        for id in backup.favorites where builtIn(id) { favorites.insert(id) }
+        for (id, style) in backup.styles where builtIn(id) { styles[id] = style }
         added.formUnion(backup.added)
         return ids
     }

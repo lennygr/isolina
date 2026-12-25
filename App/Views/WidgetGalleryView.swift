@@ -11,9 +11,10 @@ struct WidgetGalleryView: View {
     private let entries: [PetWidgetEntry]
     private let memory: String
 
-    init() {
+    /// `snapshot`: the island's (no App Group); nil, the app's file.
+    init(snapshot island: WidgetSnapshot? = nil) {
         let before = Self.footprintMB()
-        var snapshot = WidgetFeed.snapshot()
+        var snapshot = island ?? WidgetFeed.snapshot()
         snapshot.written = .now
         let entries = PetWidgetEntry.timeline(snapshot, petID: nil)
         // What one timeline costs: the model of every entry, as WidgetKit draws them ahead.
@@ -26,6 +27,7 @@ struct WidgetGalleryView: View {
         memory = String(format: "widget-memory entries=%d imagesMB=%.2f deltaMB=%.1f footprintMB=%.1f payloadKB=%.1f",
                         entries.count, Double(images) / 1_048_576, after - before, after,
                         Double((try? JSONEncoder().encode(snapshot))?.count ?? 0) / 1024)
+            + " source=\(island == nil ? "file" : "island") pet=\(snapshot.active.id) activity=\(entries[0].step.activity.rawValue)"
         print(memory)
     }
 
@@ -87,5 +89,23 @@ struct WidgetGalleryView: View {
             }
         }
         return result == KERN_SUCCESS ? Double(info.phys_footprint) / 1_048_576 : 0
+    }
+}
+
+/// UI tests: the widgets as they are without the App Group, from the pet in
+/// the island (waits for the Live Activity to start).
+struct IslandWidgetGalleryView: View {
+    @State private var snapshot: WidgetSnapshot?
+
+    var body: some View {
+        Group {
+            if let snapshot { WidgetGalleryView(snapshot: snapshot) } else { ProgressView() }
+        }
+        .task {
+            for _ in 0..<40 where snapshot == nil {
+                try? await Task.sleep(for: .milliseconds(500))
+                snapshot = IslandFeed.live(now: .now)
+            }
+        }
     }
 }
