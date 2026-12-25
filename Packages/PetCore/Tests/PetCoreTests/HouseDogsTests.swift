@@ -81,8 +81,8 @@ struct HouseDogsTests {
         old.setStyle(.claySticker, for: "custom-leo")
         old.added = BuiltInPets.houseDogIDs
         var library = try PetLibrary.decoded(from: old.encoded())
-        #expect(library.dropBuiltIns())
-        #expect(!library.dropBuiltIns())
+        let dropped = library.dropBuiltIns(), again = library.dropBuiltIns()
+        #expect(dropped && !again)
         #expect(library.custom.isEmpty)
         for id in BuiltInPets.houseDogIDs {
             let entries = library.entries.filter { $0.id == id }

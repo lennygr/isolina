@@ -72,8 +72,11 @@ struct ActivityPayloadTests {
         let decoded = try JSONDecoder().decode(PetActivityAttributes.ContentState.self,
                                                from: JSONEncoder().encode(state))
         #expect(decoded.pet == pet)
-        // The widget draws the photo pet, not the look-alike recipe.
-        let resolved = PetArtResolver.resolve(attributes, state: decoded)
+        // The widget draws the photo pet, not the look-alike recipe (undressed, to compare).
+        var plain = decoded
+        plain.activity = nil
+        plain.wear = nil
+        let resolved = PetArtResolver.resolve(attributes, state: plain)
         #expect(resolved.artwork.frameSize == PixelPetRig.frameSize)
         #expect(resolved.artwork.clip(.idle) == PixelPetRig.artwork(pixel).clip(.idle))
     }

@@ -102,9 +102,11 @@ struct IslandWidgetGalleryView: View {
             if let snapshot { WidgetGalleryView(snapshot: snapshot) } else { ProgressView() }
         }
         .task {
+            // The island of the pet chosen at launch (an earlier one may still be there).
+            let id = AppSettings.current.petID
             for _ in 0..<40 where snapshot == nil {
                 try? await Task.sleep(for: .milliseconds(500))
-                snapshot = IslandFeed.live(now: .now)
+                if let live = IslandFeed.live(now: .now), live.active.id == id { snapshot = live }
             }
         }
     }
