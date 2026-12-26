@@ -305,8 +305,8 @@ final class IslandScreenshotTests: XCTestCase {
             print("widget island \(id): \(line)")
             XCTAssertTrue(line.contains("source=island pet=\(id) "), "widget not on the island's pet: \(line)")
             // "Active pet" with the source shown in the widget's settings.
-            XCTAssertTrue(app.staticTexts["widget.source"].firstMatch.label.hasPrefix("island"),
-                          "no source in the widget: \(id)")
+            let source = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'island · activity'"))
+            XCTAssertTrue(source.firstMatch.exists, "no source in the widget: \(id)")
             shot("48-widgets-island-\(id)")
             app.terminate()
         }

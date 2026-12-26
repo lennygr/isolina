@@ -26,6 +26,8 @@ enum IslandFeed {
 
     private static let lock = NSLock()
     nonisolated(unsafe) private static var lastSeen: Int?
+    /// With the App Group the app's file already feeds the widget: nothing to keep.
+    private static let hasAppGroup = AppGroup.container(writable: false) != nil
 
     /// Called each time the extension draws the island. It is the Home
     /// widget's own process, so this works without an App Group even where
@@ -33,7 +35,7 @@ enum IslandFeed {
     /// widget is drawn again (only when the pet, its activity or wear changed).
     static func seen(_ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
                      now: Date = .now) {
-        guard attributes.geometryProbe != true, attributes.fpsProbe != true else { return }
+        guard !hasAppGroup, attributes.geometryProbe != true, attributes.fpsProbe != true else { return }
         var mark = Hasher()
         mark.combine(attributes.petID)
         mark.combine(state.pet)
