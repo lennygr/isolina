@@ -23,6 +23,7 @@ enum WidgetPerf {
 
     static func model(id: String, _ attributes: PetActivityAttributes, _ state: PetActivityAttributes.ContentState,
                       isStale: Bool, slot: String) -> PetIslandModel {
+        IslandFeed.seen(attributes, state)
         let key = Key(id: id, state: state, isStale: isStale)
         // Which pet: CI checks that every pet of the memory budget was drawn.
         let pet = state.pet?.id ?? attributes.petID
@@ -67,11 +68,12 @@ enum WidgetPerf {
     }
 
     /// Home and Lock Screen widgets: the timeline built, with the memory (CI budget).
-    static func homeWidget(entries: Int, pet: String) {
+    static func homeWidget(entries: Int, pet: String, source: String = "", activities: Int = 0) {
         let memory = footprint()
         log.notice("""
             homewidget entries=\(entries) footprintMB=\(memory.now, format: .fixed(precision: 1)) \
-            peakMB=\(memory.peak, format: .fixed(precision: 1)) pet=\(pet, privacy: .public)
+            peakMB=\(memory.peak, format: .fixed(precision: 1)) pet=\(pet, privacy: .public) \
+            source=\(source, privacy: .public) activities=\(activities)
             """)
         logAfter()
     }

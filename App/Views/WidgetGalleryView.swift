@@ -11,12 +11,16 @@ struct WidgetGalleryView: View {
     private let entries: [PetWidgetEntry]
     private let memory: String
 
-    /// `snapshot`: the island's (no App Group); nil, the app's file.
+    /// `snapshot`: the island's (no App Group), with the widget set to
+    /// "Active pet" and its source shown; nil, the app's file.
     init(snapshot island: WidgetSnapshot? = nil) {
         let before = Self.footprintMB()
         var snapshot = island ?? WidgetFeed.snapshot()
         snapshot.written = .now
-        let entries = PetWidgetEntry.timeline(snapshot, petID: nil)
+        var entries = PetWidgetEntry.timeline(snapshot, petID: island == nil ? nil : PetWidgetEntity.activeID)
+        if island != nil {
+            for i in entries.indices { entries[i].source = "island · activity 1" }
+        }
         // What one timeline costs: the model of every entry, as WidgetKit draws them ahead.
         let models = entries.map { $0.model() }
         let images = models.reduce(0) { sum, m in
@@ -43,6 +47,15 @@ struct WidgetGalleryView: View {
                     lock(entry, .accessoryCircular, width: 72, height: 72)
                 }
                 tile(entry, .systemMedium, width: 364, height: 170)
+                // Home Screen with tinted icons: the rest follows the tint, the pet keeps its colours
+                // (the system's tint itself is only drawn on the phone).
+                PetHomeWidgetView(entry: entry, forcedFamily: .systemMedium)
+                    .padding(16)
+                    .frame(width: 364, height: 170)
+                    .background(Color(red: 0.45, green: 0.2, blue: 0.1), in: RoundedRectangle(cornerRadius: 22))
+                    .environment(\.widgetRenderingMode, .accented)
+                    .environment(\.colorScheme, .dark)
+                    .accessibilityIdentifier("widget.systemMedium.accented")
                 tile(entry, .systemLarge, width: 364, height: 382)
                 lock(entry, .accessoryRectangular, width: 172, height: 76)
                 lock(entry, .accessoryInline, width: 300, height: 24)

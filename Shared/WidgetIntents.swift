@@ -42,6 +42,11 @@ struct PetWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Pet")
     var pet: PetWidgetEntity?
 
+    /// Diagnostics: shows where the pet came from (file, island, cache, scelto,
+    /// fallback) and how many Live Activities the widget sees.
+    @Parameter(title: "Show the source (Diagnostics)", default: false)
+    var showSource: Bool
+
     init() {}
 }
 

@@ -2,6 +2,9 @@ import CoreGraphics
 import Foundation
 import PetCore
 import SwiftUI
+#if canImport(WidgetKit)
+import WidgetKit
+#endif
 
 /// Turns palette-indexed sprites into CGImages (RGBA8, premultiplied).
 public enum SpriteImage {
@@ -105,6 +108,19 @@ extension SpriteImage {
     }
 }
 
+extension Image {
+    /// Home Screen with tinted or clear icons: the pet keeps its colours
+    /// (by default the system draws images as a white silhouette there).
+    @ViewBuilder
+    func fullColorInWidgets() -> some View {
+        #if canImport(WidgetKit)
+        widgetAccentedRenderingMode(.fullColor)
+        #else
+        self
+        #endif
+    }
+}
+
 /// A crisp, nearest-neighbour scaled pixel image (smoothed when the image
 /// asks for it: the soft render styles).
 public struct PixelImageView: View {
@@ -121,6 +137,7 @@ public struct PixelImageView: View {
             Image(decorative: image, scale: 1)
                 .resizable()
                 .interpolation(image.shouldInterpolate ? .high : .none)
+                .fullColorInWidgets()
                 .frame(width: size.width, height: size.height)
         } else {
             Color.clear.frame(width: size.width, height: size.height)

@@ -121,6 +121,16 @@
         }
       }
     },
+    "Show the source (Diagnostics)": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la fonte (Diagnostica)"
+          }
+        }
+      }
+    },
     "Active pet": {
       "localizations": {
         "it": {
