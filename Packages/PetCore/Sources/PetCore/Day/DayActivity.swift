@@ -63,8 +63,9 @@ public enum DayActivity: String, Codable, CaseIterable, Hashable, Sendable {
         }
     }
 
-    /// The activities "What is Nuvola doing?" offers by hand (not the phone reactions).
+    /// The activities "What is Nuvola doing?" offers by hand: all but the
+    /// automatic phone reactions (charging, low battery, Low Power Mode).
     public static let pickable: [DayActivity] = allCases.filter {
-        ![.charging, .lowBattery, .powerSaving, .dancing].contains($0)
+        ![.charging, .lowBattery, .powerSaving].contains($0)
     }
 }

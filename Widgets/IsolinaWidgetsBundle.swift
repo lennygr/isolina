@@ -12,5 +12,6 @@ struct IsolinaWidgetsBundle: WidgetBundle {
 
     var body: some Widget {
         PetLiveActivity()
+        PetHomeWidget()
     }
 }

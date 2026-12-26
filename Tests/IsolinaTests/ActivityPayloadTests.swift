@@ -61,7 +61,10 @@ struct ActivityPayloadTests {
         recipe.name = ""
         let name = PetLibrary.cleanName(String(repeating: "👩‍👩‍👧‍👦", count: 30))
         let pet = PetPayload(id: "custom-ffffffff", name: name, style: .claySticker, recipe: recipe, pixel: pixel)
-        let state = PetActivityAttributes.ContentState(animation: .stretch, mode: .still, epoch: .now, pet: pet)
+        // With the day's activity, clothes and routine the widgets read without the App Group.
+        let state = PetActivityAttributes.ContentState(animation: .stretch, mode: .still, epoch: .now, pet: pet,
+                                                       activity: .sleeping, wear: Array(DayWear.allCases.prefix(3)),
+                                                       routine: WidgetRoutine.pack(.standard, on: true))
         let attributesSize = try JSONEncoder().encode(attributes).count
         let stateSize = try JSONEncoder().encode(state).count
         print("attributes \(attributesSize) B + photo pet state \(stateSize) B")
@@ -69,25 +72,26 @@ struct ActivityPayloadTests {
         let decoded = try JSONDecoder().decode(PetActivityAttributes.ContentState.self,
                                                from: JSONEncoder().encode(state))
         #expect(decoded.pet == pet)
-        // The widget draws the photo pet, not the look-alike recipe.
-        let resolved = PetArtResolver.resolve(attributes, state: decoded)
+        // The widget draws the photo pet, not the look-alike recipe (undressed, to compare).
+        var plain = decoded
+        plain.activity = nil
+        plain.wear = nil
+        let resolved = PetArtResolver.resolve(attributes, state: plain)
         #expect(resolved.artwork.frameSize == PixelPetRig.frameSize)
         #expect(resolved.artwork.clip(.idle) == PixelPetRig.artwork(pixel).clip(.idle))
     }
 
-    /// Achille and Leo travel like every pet from a photo: under 4 KB with
-    /// Nuvola's pack in the attributes, and the widget draws their drawing.
-    @Test(arguments: HouseDogs.all)
-    func houseDogsFitInFourKilobytes(dog: PetLibrary.CustomPet) throws {
+    /// Achille and Leo are built in: only their id and name travel, under 4 KB
+    /// with Nuvola's pack in the attributes, and the widget draws their sheet.
+    @Test(arguments: BuiltInPets.houseDogs.map(\.id))
+    func houseDogsFitInFourKilobytes(id: String) throws {
         let attributes = try worstCaseAttributes()
-        let pixel = try #require(dog.pixel)
-        var recipe = dog.recipe
-        recipe.name = ""
-        let pet = PetPayload(id: dog.id, name: dog.recipe.name, style: .claySticker, recipe: recipe, pixel: pixel)
+        let dog = try #require(BuiltInPets.definition(id: id))
+        let pet = PetPayload(id: dog.id, name: dog.name, style: .claySticker)
         let state = PetActivityAttributes.ContentState(animation: .happy, mode: .timer, epoch: .now, pet: pet)
         let attributesSize = try JSONEncoder().encode(attributes).count
         let stateSize = try JSONEncoder().encode(state).count
-        print("attributes \(attributesSize) B + \(dog.recipe.name) state \(stateSize) B")
+        print("attributes \(attributesSize) B + \(dog.name) state \(stateSize) B")
         #expect(attributesSize + stateSize <= 4096, "\(attributesSize) + \(stateSize) bytes")
         let resolved = PetArtResolver.resolve(attributes, state: state)
         // Their hand-drawn sheet, whatever the art channel (the pixel drawing is the fallback).

@@ -12,6 +12,8 @@ struct LibraryView: View {
     @State private var styleFilter: PetRenderStyle?
     @State private var speciesFilter: PetSpecies?
     @State private var favoritesOnly = false
+    @State private var category: LibraryCategory?
+    @State private var query = ""
     @State private var selected: PetLibrary.Entry?
     @State private var making: PetLibrary.CustomPet?
     @State private var fromPhoto = false
@@ -22,7 +24,25 @@ struct LibraryView: View {
             (styleFilter == nil || entry.style == styleFilter)
                 && (speciesFilter == nil || entry.species == speciesFilter)
                 && (!favoritesOnly || entry.isFavorite)
+                && (category == nil || LibraryCategory.of(entry).contains(category!))
+                && matches(entry)
         }
+    }
+
+    /// Search: the name or the species, without accents or capitals.
+    private func matches(_ entry: PetLibrary.Entry) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return true }
+        let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+        return entry.name.range(of: q, options: options) != nil
+            || PetNames.species(entry.species).range(of: q, options: options) != nil
+            || (BuiltInPets.gallerySpeciesName(id: entry.id)?.range(of: q, options: options) != nil)
+    }
+
+    /// Without filters: one section per category, in order.
+    private var sectioned: Bool {
+        category == nil && styleFilter == nil && speciesFilter == nil && !favoritesOnly
+            && query.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     private var speciesPresent: [PetSpecies] {
@@ -36,8 +56,24 @@ struct LibraryView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     createSection
                     filters
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 12)], spacing: 12) {
-                        ForEach(filtered) { card($0) }
+                    if sectioned {
+                        ForEach(LibraryCategory.allCases, id: \.self) { c in
+                            let pets = filtered.filter { LibraryCategory.of($0).first == c }
+                            if !pets.isEmpty {
+                                Text(verbatim: PetNames.category(c))
+                                    .font(.title3.weight(.heavy))
+                                    .foregroundStyle(Theme.plum)
+                                    .padding(.top, 6)
+                                    .accessibilityAddTraits(.isHeader)
+                                LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 12)], spacing: 12) {
+                                    ForEach(pets) { card($0) }
+                                }
+                            }
+                        }
+                    } else {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 12)], spacing: 12) {
+                            ForEach(filtered) { card($0) }
+                        }
                     }
                     if filtered.isEmpty {
                         Text("No pets here yet.")
@@ -54,6 +90,7 @@ struct LibraryView: View {
             .courtyardScrolling()
             .background(CandyBackground())
             .navigationTitle(Text("Library"))
+            .searchable(text: $query, prompt: Text("Search pets"))
             .sheet(item: $selected) { entry in
                 PetDetailView(entryID: entry.id)
                     .environment(store)
@@ -123,10 +160,17 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: 8) {
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
-                    chip(Text("All"), on: styleFilter == nil && speciesFilter == nil && !favoritesOnly) {
+                    chip(Text("All"), on: styleFilter == nil && speciesFilter == nil && !favoritesOnly && category == nil) {
                         styleFilter = nil
                         speciesFilter = nil
                         favoritesOnly = false
+                        category = nil
+                    }
+                    ForEach(LibraryCategory.allCases, id: \.self) { c in
+                        chip(Text(verbatim: PetNames.category(c)), on: category == c) {
+                            category = category == c ? nil : c
+                        }
+                        .accessibilityIdentifier("library.category.\(c.rawValue)")
                     }
                     chip(Label("Favourites", systemImage: "heart.fill"), on: favoritesOnly) { favoritesOnly.toggle() }
                     ForEach(PetRenderStyle.allCases, id: \.self) { style in

@@ -214,6 +214,159 @@ final class IslandScreenshotTests: XCTestCase {
         }
     }
 
+    /// The big pet on the Home with "the pet's day" on (as on the phone), for
+    /// every kind of pet (rig, Nuvola, photo, model, Pet Maker, house dogs,
+    /// gallery), then again as with Reduce Motion: it always moves.
+    @MainActor
+    func testHomePetAnimatesWithDay() throws {
+        let pets = ["nuvola", "scintilla", "mochi", "custom-micio", "custom-modello", "custom-handmade",
+                    "custom-achille", "custom-leo", "gallery-bao", "gallery-kiko", "gallery-luna", "gallery-capi",
+                    "gallery-koko", "gallery-lilo", "gallery-gelly", "gallery-fiammy", "gallery-kitsu",
+                    "gallery-boba", "gallery-riso", "gallery-cupi"]
+        for calm in [false, true] {
+            for id in calm ? ["nuvola", "scintilla", "custom-micio", "custom-modello", "custom-achille", "gallery-gelly"] : pets {
+                let app = XCUIApplication()
+                app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                              "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                              "-uiTestSamplePets", "YES", "-settings.petID", id,
+                                              "-uiTestReduceMotion", calm ? "YES" : "NO"]
+                app.launch()
+                pause(2)
+                dismissSystemAlerts()
+                let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+                guard stage.waitForExistence(timeout: 5) else {
+                    XCTFail("no big pet for \(id)")
+                    continue
+                }
+                var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+                for _ in 0..<4 {
+                    pause(calm ? 1.0 : 0.6)
+                    frames.insert(stage.screenshot().pngRepresentation)
+                }
+                shot("46-home-day-\(id)\(calm ? "-calm" : "")")
+                XCTAssertGreaterThan(frames.count, 1, "the big pet stands still: \(id)\(calm ? ", Reduce Motion" : "")")
+                app.terminate()
+            }
+        }
+    }
+
+    /// Home Screen, Lock Screen and StandBy widgets of every kind of pet, drawn
+    /// by the widget's own views in the app (the simulator cannot add widgets),
+    /// with the memory of one timeline's drawings (budget: 20 MB).
+    @MainActor
+    func testWidgets() throws {
+        for id in ["nuvola", "scintilla", "custom-micio", "custom-modello", "custom-achille", "gallery-bao",
+                   "gallery-gelly", "gallery-boba"] {
+            let app = XCUIApplication()
+            app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                          "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                          "-uiTestSamplePets", "YES", "-uiTestWidgetGallery", "YES",
+                                          "-settings.petID", id]
+            app.launch()
+            let memory = app.staticTexts["widget.memory"].firstMatch
+            guard memory.waitForExistence(timeout: 10) else {
+                XCTFail("no widget gallery for \(id)")
+                continue
+            }
+            pause(1.5)
+            let line = memory.label
+            print("widget \(id): \(line)")
+            shot("48-widgets-\(id)")
+            let parts = Dictionary(uniqueKeysWithValues: line.split(separator: " ").compactMap { part -> (String, Double)? in
+                let kv = part.split(separator: "=")
+                guard kv.count == 2, let v = Double(kv[1]) else { return nil }
+                return (String(kv[0]), v)
+            })
+            XCTAssertLessThan(parts["imagesMB"] ?? 99, 20, "widget images over budget: \(id) \(line)")
+            XCTAssertLessThan(parts["deltaMB"] ?? 99, 20, "widget memory over budget: \(id) \(line)")
+            app.terminate()
+        }
+    }
+
+    /// Without the App Group: the widgets show the pet in the island (Live
+    /// Activity), photo, model and built-in pets alike, with its activity.
+    @MainActor
+    func testWidgetsFromIsland() throws {
+        for id in ["custom-achille", "custom-micio", "custom-modello", "scintilla"] {
+            let app = XCUIApplication()
+            app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO",
+                                          "-uiTestAutoStart", "YES", "-uiTestDayActive", "YES",
+                                          "-uiTestSamplePets", "YES", "-uiTestWidgetIsland", "YES",
+                                          "-settings.petID", id]
+            app.launch()
+            let memory = app.staticTexts["widget.memory"].firstMatch
+            guard memory.waitForExistence(timeout: 25) else {
+                XCTFail("no island for the widgets: \(id)")
+                app.terminate()
+                continue
+            }
+            pause(1.5)
+            let line = memory.label
+            print("widget island \(id): \(line)")
+            XCTAssertTrue(line.contains("source=island pet=\(id) "), "widget not on the island's pet: \(line)")
+            shot("48-widgets-island-\(id)")
+            app.terminate()
+        }
+    }
+
+    /// Settings › Backup and import: the backup screen with the places' privacy note.
+    @MainActor
+    func testBackup() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO", "-uiTestAutoStart", "YES",
+                                      "-uiTestSamplePets", "YES"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        let link = app.buttons["backup.settings"].firstMatch
+        var tries = 0
+        while !(link.exists && link.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        XCTAssertTrue(link.exists, "no Backup in Settings")
+        link.tap()
+        pause(1)
+        let places = app.switches["backup.places"].firstMatch
+        if places.waitForExistence(timeout: 3) { places.tap() }
+        pause(1)
+        shot("49-backup")
+        XCTAssertTrue(app.buttons["backup.share"].firstMatch.waitForExistence(timeout: 3), "no backup to share")
+    }
+
+    /// "What is it doing?": Automatic, a mood and an activity (dancing), each
+    /// with the big pet moving. ("Dance" is among the activities: `DayActivity.pickable`.)
+    @MainActor
+    func testDayChoices() throws {
+        let app = XCUIApplication()
+        app.launchArguments = base + ["-settings.walk", "NO", "-settings.autoRestart", "NO", "-uiTestAutoStart", "YES",
+                                      "-uiTestDayActive", "YES", "-settings.petID", "gallery-bao"]
+        app.launch()
+        pause(2)
+        dismissSystemAlerts()
+        let stage = app.descendants(matching: .any)["home.stage"].firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout: 5))
+        for id in ["day.mood.sleep", "day.activity.sleeping", "day.automatic"] {
+            let button = app.buttons[id].firstMatch
+            var tries = 0
+            while !(button.exists && button.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+            guard button.exists else {
+                XCTFail("no \(id)")
+                continue
+            }
+            button.tap()
+            pause(1)
+            shot("47-day-\(id)")
+            app.swipeDown()
+            app.swipeDown()
+            pause(1)
+            var frames: Set<Data> = [stage.screenshot().pngRepresentation]
+            for _ in 0..<4 {
+                pause(0.6)
+                frames.insert(stage.screenshot().pngRepresentation)
+            }
+            XCTAssertGreaterThan(frames.count, 1, "the big pet stands still after \(id)")
+        }
+    }
+
     /// Pet from a photo: a synthetic cut-out cat (`uiTestPhotoPet`) instead of
     /// a photo, pixelated and as a look-alike; then it becomes the pet and the
     /// island shows it.

@@ -121,6 +121,26 @@
         }
       }
     },
+    "Active pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet attivo"
+          }
+        }
+      }
+    },
+    "Activities": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attività"
+          }
+        }
+      }
+    },
     "Activity": {
       "localizations": {
         "it": {
@@ -147,6 +167,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aggiungi un luogo"
+          }
+        }
+      }
+    },
+    "Add the action Isolina › Dance to the music, then Done.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l'azione Isolina › Balla, poi Fine."
+          }
+        }
+      }
+    },
+    "Add the action Isolina › Pet on automatic, then Done.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi l'azione Isolina › Pet in automatico, poi Fine."
           }
         }
       }
@@ -221,12 +261,52 @@
         }
       }
     },
+    "Already here": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già presente"
+          }
+        }
+      }
+    },
+    "Already in the library": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già nella libreria"
+          }
+        }
+      }
+    },
+    "Also restore": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina anche"
+          }
+        }
+      }
+    },
     "Always": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Sempre"
+          }
+        }
+      }
+    },
+    "Always included: every pet you made, favourites, styles and the active pet.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre inclusi: tutti i pet che hai creato, i preferiti, gli stili e il pet attivo."
           }
         }
       }
@@ -247,6 +327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Angelo"
+          }
+        }
+      }
+    },
+    "Animal": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animale"
           }
         }
       }
@@ -411,6 +501,46 @@
         }
       }
     },
+    "Back to automatic": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna automatico"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        }
+      }
+    },
+    "Backup and import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup e importa"
+          }
+        }
+      }
+    },
+    "Backup of %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup del %@"
+          }
+        }
+      }
+    },
     "Beak": {
       "localizations": {
         "it": {
@@ -551,6 +681,16 @@
         }
       }
     },
+    "Build": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corporatura"
+          }
+        }
+      }
+    },
     "Bunny": {
       "localizations": {
         "it": {
@@ -567,6 +707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bar"
+          }
+        }
+      }
+    },
+    "Can't import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile importare"
           }
         }
       }
@@ -681,6 +831,16 @@
         }
       }
     },
+    "Choose App, then pick Spotify, Music or YouTube Music (as many as you like).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli App, poi seleziona Spotify, Musica o YouTube Music (anche più di una)."
+          }
+        }
+      }
+    },
     "Choose a photo": {
       "localizations": {
         "it": {
@@ -697,6 +857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scegli una foto del tuo animale"
+          }
+        }
+      }
+    },
+    "Choose the pet the widget shows.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il pet che mostra il widget."
           }
         }
       }
@@ -881,12 +1051,32 @@
         }
       }
     },
+    "Cuddle the pet": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coccola il pet"
+          }
+        }
+      }
+    },
     "Cuddles": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Coccole"
+          }
+        }
+      }
+    },
+    "Cuddly animals": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animali teneri"
           }
         }
       }
@@ -917,6 +1107,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ballo"
+          }
+        }
+      }
+    },
+    "Dance to the music": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balla"
+          }
+        }
+      }
+    },
+    "Dance with your music": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balla con la tua musica"
           }
         }
       }
@@ -997,6 +1207,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostica"
+          }
+        }
+      }
+    },
+    "Diary": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario"
+          }
+        }
+      }
+    },
+    "Dogs and cats": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cani e gatti"
           }
         }
       }
@@ -1211,6 +1441,16 @@
         }
       }
     },
+    "Export": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta"
+          }
+        }
+      }
+    },
     "Eyes": {
       "localizations": {
         "it": {
@@ -1281,6 +1521,16 @@
         }
       }
     },
+    "Fantasy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fantasy"
+          }
+        }
+      }
+    },
     "Favourite": {
       "localizations": {
         "it": {
@@ -1337,6 +1587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fitness"
+          }
+        }
+      }
+    },
+    "Floppy": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendenti"
           }
         }
       }
@@ -1467,6 +1727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Di lato"
+          }
+        }
+      }
+    },
+    "Full backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup completo"
           }
         }
       }
@@ -1741,6 +2011,26 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa"
+          }
+        }
+      }
+    },
+    "Import from Files": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa da File"
+          }
+        }
+      }
+    },
     "Improve the poses": {
       "localizations": {
         "it": {
@@ -1941,6 +2231,26 @@
         }
       }
     },
+    "Kawaii food": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cibo kawaii"
+          }
+        }
+      }
+    },
+    "Keep both": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienili entrambi"
+          }
+        }
+      }
+    },
     "Keep the original photo": {
       "localizations": {
         "it": {
@@ -1991,12 +2301,32 @@
         }
       }
     },
+    "Large": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        }
+      }
+    },
     "Large dog": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Cane grande"
+          }
+        }
+      }
+    },
+    "Last backup: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo backup: %@"
           }
         }
       }
@@ -2027,6 +2357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imparati dalle ultime 4 settimane (all'inizio, orari standard)."
+          }
+        }
+      }
+    },
+    "Learned routine": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routine imparata"
           }
         }
       }
@@ -2191,6 +2531,16 @@
         }
       }
     },
+    "Long-eared": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunghe"
+          }
+        }
+      }
+    },
     "Look-alike": {
       "localizations": {
         "it": {
@@ -2267,6 +2617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sdraiato"
+          }
+        }
+      }
+    },
+    "Made by me": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creati da me"
           }
         }
       }
@@ -2351,6 +2711,16 @@
         }
       }
     },
+    "Medium": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medio"
+          }
+        }
+      }
+    },
     "Medium dog": {
       "localizations": {
         "it": {
@@ -2417,6 +2787,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scimmia"
+          }
+        }
+      }
+    },
+    "Mood": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umore"
           }
         }
       }
@@ -2491,6 +2871,16 @@
         }
       }
     },
+    "My pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I miei pet"
+          }
+        }
+      }
+    },
     "My places": {
       "localizations": {
         "it": {
@@ -2557,6 +2947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isola stretta"
+          }
+        }
+      }
+    },
+    "New Automation › App, the same music apps.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova automazione › App, le stesse app della musica."
           }
         }
       }
@@ -2751,6 +3151,16 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "it": {
@@ -2831,12 +3241,32 @@
         }
       }
     },
+    "Open Shortcuts": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Comandi"
+          }
+        }
+      }
+    },
     "Open in the Pet Maker": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Apri nel Pet Maker"
+          }
+        }
+      }
+    },
+    "Open the Shortcuts app and tap Automation, then New Automation.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri l'app Comandi e tocca Automazione, poi Nuova automazione."
           }
         }
       }
@@ -3021,6 +3451,16 @@
         }
       }
     },
+    "Pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet"
+          }
+        }
+      }
+    },
     "Phone reactions": {
       "localizations": {
         "it": {
@@ -3121,6 +3561,16 @@
         }
       }
     },
+    "Pointed": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A punta"
+          }
+        }
+      }
+    },
     "Precise Location is off: Isolina may not tell your places apart. Turn it on in Settings.": {
       "localizations": {
         "it": {
@@ -3137,6 +3587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anteprima"
+          }
+        }
+      }
+    },
+    "Privacy: \"My places\" holds the addresses you marked (home, work…). Keep the file in a safe place and share it only with yourself.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy: \"I miei luoghi\" contiene gli indirizzi che hai segnato (casa, lavoro…). Tieni il file in un posto sicuro e condividilo solo con te stesso."
           }
         }
       }
@@ -3321,12 +3781,32 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci"
+          }
+        }
+      }
+    },
     "Restaurant": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Ristorante"
+          }
+        }
+      }
+    },
+    "Restore as it was": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina com'era"
           }
         }
       }
@@ -3391,12 +3871,42 @@
         }
       }
     },
+    "Save a backup": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un backup"
+          }
+        }
+      }
+    },
+    "Save a backup of your pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un backup dei tuoi pet"
+          }
+        }
+      }
+    },
     "Save to the library": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Salva nella libreria"
+          }
+        }
+      }
+    },
+    "Save your pets in a file, or bring them from another iPhone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva i tuoi pet in un file, o portali da un altro iPhone."
           }
         }
       }
@@ -3451,12 +3961,42 @@
         }
       }
     },
+    "Search pets": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un pet"
+          }
+        }
+      }
+    },
     "Seaside": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Mare"
+          }
+        }
+      }
+    },
+    "Select Is Closed and Run Immediately.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona È chiusa ed Esegui subito."
+          }
+        }
+      }
+    },
+    "Select Is Opened and Run Immediately, then tap Next.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona È aperta ed Esegui subito, poi tocca Avanti."
           }
         }
       }
@@ -3617,6 +4157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snello"
+          }
+        }
+      }
+    },
+    "Small": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccolo"
           }
         }
       }
@@ -4021,6 +4571,16 @@
         }
       }
     },
+    "The automations run on the iPhone. Nothing about your music leaves it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le automazioni girano sull'iPhone. Niente della tua musica esce dal telefono."
+          }
+        }
+      }
+    },
     "The cartoon could not be turned into pixels: try again or pixelate the photo.": {
       "localizations": {
         "it": {
@@ -4041,12 +4601,32 @@
         }
       }
     },
+    "The diary fills up as the day goes by.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il diario si riempie durante la giornata."
+          }
+        }
+      }
+    },
     "The diary stays on this iPhone and keeps 7 days.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Il diario resta su questo iPhone e conserva 7 giorni."
+          }
+        }
+      }
+    },
+    "The file stays where you put it: Files, iCloud Drive, AirDrop or Messages. Isolina sends nothing anywhere.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file resta dove lo metti tu: File, iCloud Drive, AirDrop o Messaggi. Isolina non invia nulla da nessuna parte."
           }
         }
       }
@@ -4151,12 +4731,52 @@
         }
       }
     },
+    "Then at %@: %@": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle %@: %@"
+          }
+        }
+      }
+    },
     "There was no Live Activity: it had been closed and removed, so the pet had left the island.": {
       "localizations": {
         "it": {
           "stringUnit": {
             "state": "translated",
             "value": "Non c'era nessuna Live Activity: era stata chiusa e rimossa, quindi il pet era uscito dall'isola."
+          }
+        }
+      }
+    },
+    "This file can't be read.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non riesco a leggere questo file."
+          }
+        }
+      }
+    },
+    "This file comes from a newer Isolina: update the app to open it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file viene da un'Isolina più recente: aggiorna l'app per aprirlo."
+          }
+        }
+      }
+    },
+    "This file is not an Isolina pet or it is damaged.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file non è un pet di Isolina, oppure è danneggiato."
           }
         }
       }
@@ -4301,6 +4921,16 @@
         }
       }
     },
+    "Undo": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla modifica"
+          }
+        }
+      }
+    },
     "Unicorn": {
       "localizations": {
         "it": {
@@ -4417,6 +5047,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cosa fa %@?"
+          }
+        }
+      }
+    },
+    "When I close it": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando la chiudo"
+          }
+        }
+      }
+    },
+    "When I open the music app": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando apro l'app della musica"
           }
         }
       }
@@ -4551,6 +5201,16 @@
         }
       }
     },
+    "With the app open, the pet dances by itself while music plays from another app, and goes back to automatic 30 seconds after it stops. With the app closed iOS does not tell apps about music: two automations of the Shortcuts app do it.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con l'app aperta il pet balla da solo mentre un'altra app suona musica, e torna automatico 30 secondi dopo che si ferma. Con l'app chiusa iOS non avvisa le app della musica: ci pensano due automazioni dell'app Comandi."
+          }
+        }
+      }
+    },
     "Work": {
       "localizations": {
         "it": {
@@ -4641,6 +5301,26 @@
         }
       }
     },
+    "Your pet and what it is doing, animated like in the island.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo pet e cosa sta facendo, animato come nell'isola."
+          }
+        }
+      }
+    },
+    "Your pet dances, then goes back to automatic after an hour (or with Back to automatic).": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pet balla, poi torna automatico dopo un'ora (o con Torna automatico)."
+          }
+        }
+      }
+    },
     "Your pet does this for an hour, then goes back to automatic.": {
       "localizations": {
         "it": {
@@ -4687,6 +5367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La giornata del tuo pet"
+          }
+        }
+      }
+    },
+    "Your pets live only on this iPhone: a backup brings them back after a reinstall or on a new phone.": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi pet vivono solo su questo iPhone: un backup li riporta dopo una reinstallazione o su un nuovo telefono."
           }
         }
       }
@@ -4817,6 +5507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "è l'ora giusta"
+          }
+        }
+      }
+    },
+    "music is playing": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "c'è musica"
           }
         }
       }
@@ -5027,6 +5727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "l'hai scelto tu"
+          }
+        }
+      }
+    },
+    "♥ Cuddle": {
+      "localizations": {
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "♥ Coccola"
           }
         }
       }

@@ -12,6 +12,8 @@ public enum DayWear: String, Codable, CaseIterable, Hashable, Sendable {
     case umbrella, sunglasses, winterHat, snow
     // Festivities and seasons.
     case santaHat, partyHat, carnivalMask, hearts, bunnyEars, witchHat, birthdayCrown
+    // The phone: headphones without music, the bowl while it sleeps on the charger.
+    case headphones, bowl
 }
 
 /// Draws props and worn things on any pet's frames (rig, photo, hand-drawn):
@@ -77,9 +79,10 @@ public enum DayDressing {
     }
 
     /// `art` with the activity's object (on its animation) and the worn things (on every clip).
-    public static func dress(_ art: PetArtwork, activity: DayActivity?, wear: [DayWear]) -> PetArtwork {
+    public static func dress(_ art: PetArtwork, activity: DayActivity?, wear: [DayWear],
+                             accessories: [PetAccessory] = []) -> PetArtwork {
         let prop = activity?.prop
-        guard prop != nil || !wear.isEmpty else { return art }
+        guard prop != nil || !wear.isEmpty || !accessories.isEmpty else { return art }
         let first = art.palette.count
         guard first + order.count <= 256 else { return art }
         var index: [Character: UInt8] = [:]
@@ -89,7 +92,8 @@ public enum DayDressing {
         for (kind, clip) in art.clips {
             let withProp = kind == activity?.animation ? prop : nil
             let frames = clip.frames.enumerated().map { step, frame in
-                dressed(frame, prop: withProp, wear: wear, eye: art.roles.eye, index: index, step: step)
+                dressed(frame, prop: withProp, wear: wear, eye: art.roles.eye, index: index, step: step,
+                        accessories: accessories)
             }
             clips[kind] = PetAnimationClip(kind: kind, frames: frames, face: clip.face, fps: clip.fps)
         }
@@ -98,8 +102,13 @@ public enum DayDressing {
         return out
     }
 
+    /// The accessories of a "Model + colours" pet, on every frame.
+    public static func accessorize(_ art: PetArtwork, _ accessories: [PetAccessory]) -> PetArtwork {
+        dress(art, activity: nil, wear: [], accessories: accessories)
+    }
+
     static func dressed(_ frame: PixelSprite, prop: DayProp?, wear: [DayWear], eye: Int,
-                        index: [Character: UInt8], step: Int) -> PixelSprite {
+                        index: [Character: UInt8], step: Int, accessories: [PetAccessory] = []) -> PixelSprite {
         guard let box = frame.opaqueBounds else { return frame }
         var s = frame
         let pet = frame
@@ -128,6 +137,11 @@ public enum DayDressing {
         let eyeLeft = eyes.map(\.x).min() ?? (cx - 5), eyeRight = eyes.map(\.x).max() ?? (cx + 5)
         let w = frame.width, h = frame.height
 
+        func headphones() {
+            for x in (cx - 7)...(cx + 7) { s[x, max(0, top - 1)] = index["k"]! }
+            put(["pp", "pp", "pp"], eyeLeft - 4, eyeTop - 1)
+            put(["pp", "pp", "pp"], eyeRight + 3, eyeTop - 1)
+        }
         if let prop {
             switch prop {
             case .sleepMask:
@@ -136,9 +150,7 @@ public enum DayDressing {
                 }
                 for x in (eyeLeft - 2)...(eyeRight + 2) { s[x, eyeTop - 2] = index["k"]! }
             case .headphones:
-                for x in (cx - 7)...(cx + 7) { s[x, max(0, top - 1)] = index["k"]! }
-                put(["pp", "pp", "pp"], eyeLeft - 4, eyeTop - 1)
-                put(["pp", "pp", "pp"], eyeRight + 3, eyeTop - 1)
+                headphones()
             default:
                 if let p = pattern(prop) {
                     let pw = p.rows.map(\.count).max() ?? 0, ph = p.rows.count
@@ -171,6 +183,28 @@ public enum DayDressing {
                         }
                     }
                 }
+            }
+        }
+        for item in accessories {
+            switch item {
+            case .bow: put(["pp.pp", "pprpp", "pp.pp"], min(cx + 3, w - 5), max(0, top - 1))
+            case .cap: put(["...bbbbb...", "..bbbbbbb..", "lllllllllll"], cx - 5, max(0, top - 2))
+            case .crown: put(["y.y.y", "yyyyy", "yryry"], cx - 2, max(0, top - 2))
+            case .heartGlasses:
+                if !eyes.isEmpty {
+                    for x in (eyeLeft - 1)...(eyeRight + 1) {
+                        s[x, eyeTop - 1] = index["p"]!
+                        s[x, eyeBottom + 1] = index["p"]!
+                    }
+                }
+            case .scarf:
+                let y0 = min(h - 2, eyeBottom + 5)
+                for x in 0..<w where pet[x, y0] != 0 {
+                    s[x, y0] = index["r"]!
+                    if pet[x, y0 + 1] != 0 { s[x, y0 + 1] = index["r"]! }
+                }
+            case .headphones:
+                headphones()
             }
         }
         for item in wear {
@@ -219,6 +253,12 @@ public enum DayDressing {
                 put(["...k...", "..kvk..", "..kkk..", ".kkkkk.", "kkkkkkk"], cx - 3, max(0, top - 4))
             case .birthdayCrown:
                 put(["y.y.y", "yyyyy", "yryby"], cx - 2, max(0, top - 2))
+            case .headphones:
+                headphones()
+            case .bowl:
+                // Beside the pet lying down, on the floor line.
+                put([".nnnn.", "kooook", "kbbbbk", ".kkkk."], max(0, box.x - 5), min(h - 4, box.y + box.height - 4),
+                    behind: true)
             }
         }
         return s

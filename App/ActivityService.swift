@@ -1,4 +1,5 @@
 @preconcurrency import ActivityKit
+import WidgetKit
 import Foundation
 import PetCore
 
@@ -25,7 +26,9 @@ enum ActivityService {
 
     /// Starts a Live Activity now.
     static func request(attributes: PetActivityAttributes, state: PetActivityAttributes.ContentState) throws -> String {
-        try Activity.request(attributes: attributes, content: content(state), pushType: nil).id
+        let id = try Activity.request(attributes: attributes, content: content(state), pushType: nil).id
+        WidgetCenter.shared.reloadAllTimelines()
+        return id
     }
 
     /// The newest activity is the most relevant: if, with the app closed,
@@ -54,6 +57,8 @@ enum ActivityService {
         for activity in Activity<PetActivityAttributes>.activities where activity.id == id {
             await activity.update(content(state))
         }
+        // The Home and Lock Screen widgets read the island when there is no App Group.
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Ends the activities with `ids` (all of them when nil), pending ones included.

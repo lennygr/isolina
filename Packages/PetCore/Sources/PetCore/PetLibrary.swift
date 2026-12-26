@@ -101,8 +101,19 @@ public struct PetLibrary: Codable, Hashable, Sendable {
         return BuiltInPets.artwork(id: id)
     }
 
+    /// Achille and Leo were pets in the library: now built in, under the same
+    /// ids (favourite, style and active pet stay). True if the library changed.
+    @discardableResult
+    public mutating func dropBuiltIns() -> Bool {
+        let before = custom.count
+        custom.removeAll { BuiltInPets.houseDogIDs.contains($0.id) }
+        return custom.count != before
+    }
+
     /// Adds or replaces a custom pet; the name is trimmed and shortened.
     public mutating func save(_ pet: CustomPet) {
+        // Built-in pets (an old backup's Achille and Leo) are never created pets.
+        guard !BuiltInPets.houseDogIDs.contains(pet.id) else { return }
         var pet = pet
         pet.recipe.name = Self.cleanName(pet.recipe.name)
         if let i = custom.firstIndex(where: { $0.id == pet.id }) {

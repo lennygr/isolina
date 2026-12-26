@@ -14,11 +14,14 @@ struct PetDetailView: View {
     @State private var animation: PetAnimationKind = .happy
     @State private var epoch = Date()
     @State private var editing: PetLibrary.CustomPet?
+    @State private var photoEditing: PetLibrary.CustomPet?
     @State private var confirmDelete = false
     @State private var renaming = false
     @State private var newName = ""
     /// Pets from a photo: the original, if it was kept.
     @State private var keptPhoto: CGImage?
+    /// Created pets: the `.petpack` to share.
+    @State private var packFile: URL?
 
     var body: some View {
         NavigationStack {
@@ -65,6 +68,12 @@ struct PetDetailView: View {
         }
         .sheet(item: $editing) {
             PetMakerView(pet: $0)
+                .hidesCourtyard()
+                .environment(store)
+                .environment(controller)
+        }
+        .sheet(item: $photoEditing) {
+            PhotoPetEditView(pet: $0)
                 .hidesCourtyard()
                 .environment(store)
                 .environment(controller)
@@ -174,15 +183,15 @@ struct PetDetailView: View {
 
     private func customButtons(_ entry: PetLibrary.Entry) -> some View {
         HStack(spacing: 12) {
-            if entry.pixel != nil {
-                // A pet from a photo: its drawing comes from the photo, only the name changes.
+            if entry.pixel != nil || entry.model != nil {
+                // A pet from a photo ("Faithful to the photo", "Model + colours"): its own editor.
                 Button {
-                    newName = entry.name
-                    renaming = true
+                    if let pet = store.library.custom.first(where: { $0.id == entry.id }) { photoEditing = pet }
                 } label: {
-                    Label("Rename", systemImage: "pencil")
+                    Label("Edit", systemImage: "paintbrush.pointed.fill")
                         .frame(maxWidth: .infinity)
                 }
+                .accessibilityIdentifier("detail.edit")
             } else {
                 Button {
                     if let pet = store.library.custom.first(where: { $0.id == entry.id }) { editing = pet }
@@ -190,6 +199,13 @@ struct PetDetailView: View {
                     Label("Edit", systemImage: "paintbrush.pointed.fill")
                         .frame(maxWidth: .infinity)
                 }
+            }
+            if let packFile {
+                ShareLink(item: packFile) {
+                    Label("Export", systemImage: "square.and.arrow.up")
+                        .frame(maxWidth: .infinity)
+                }
+                .accessibilityIdentifier("detail.export")
             }
             Button(role: .destructive) {
                 confirmDelete = true
@@ -200,6 +216,7 @@ struct PetDetailView: View {
         }
         .buttonStyle(.bordered)
         .font(.subheadline.weight(.bold))
+        .task(id: entry) { packFile = BackupCenter.shared.packFile(petID: entry.id) }
     }
 
     private func islandModel(_ entry: PetLibrary.Entry, art: PetArtwork) -> PetIslandModel {

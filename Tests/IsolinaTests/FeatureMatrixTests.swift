@@ -8,8 +8,8 @@ import Testing
 /// A failure names the pet, the animation, the style and the presentation.
 @Suite("Feature matrix")
 struct FeatureMatrixTests {
-    /// One pet of every kind: Nuvola, the 12 recipe pets, a Pet Maker pet,
-    /// a pet from a photo, Achille and Leo.
+    /// One pet of every kind: Nuvola, the 12 gallery pets, the 12 recipe pets,
+    /// a Pet Maker pet, a pet from a photo, Achille and Leo, model pets (one with accessories).
     struct Pet: Sendable, CustomTestStringConvertible {
         var kind: String
         var payload: PetPayload
@@ -19,6 +19,10 @@ struct FeatureMatrixTests {
 
     static let pets: [Pet] = {
         var pets = [Pet(kind: "hand-drawn", payload: PetPayload(id: "nuvola", name: "Nuvola", style: .pixelKawaii))]
+        // The gallery: drawn by hand like Nuvola.
+        for pet in BuiltInPets.gallery {
+            pets.append(Pet(kind: "gallery", payload: PetPayload(id: pet.id, name: pet.name, style: .pixelKawaii)))
+        }
         for starter in StarterPets.recipes {
             pets.append(Pet(kind: "recipe", payload: payload(id: starter.id, recipe: starter.recipe)))
         }
@@ -34,9 +38,9 @@ struct FeatureMatrixTests {
         photo.recipe.name = "Foto"
         pets.append(Pet(kind: "photo", payload: payload(id: photo.id, recipe: photo.recipe, pixel: photo.pixel),
                         custom: photo))
-        for dog in HouseDogs.all {
-            pets.append(Pet(kind: "hand-drawn", payload: payload(id: dog.id, recipe: dog.recipe, pixel: dog.pixel),
-                            custom: dog))
+        // Achille and Leo: built in, drawn by hand like Nuvola.
+        for dog in BuiltInPets.houseDogs {
+            pets.append(Pet(kind: "hand-drawn", payload: PetPayload(id: dog.id, name: dog.name, style: .pixelKawaii)))
         }
         // Pets from a species model ("Model + photo colours"): spots, stripes, a fish.
         let looks: [(String, PetSpecies, PhotoModelPet.Spots)] = [("dog_medium_floppy", .dog, .both),
@@ -45,6 +49,7 @@ struct FeatureMatrixTests {
             var model = PhotoModels.defaults(id)
             model.spots = spots
             model.fur = 0xC98A4B
+            if i == 0 { model.accessories = [.crown, .scarf] }
             let pet = PetLibrary.CustomPet(id: "custom-model0\(i)", recipe: PetRecipe(name: "Modello", species: species),
                                            model: model)
             pets.append(Pet(kind: "model", payload: payload(id: pet.id, recipe: pet.recipe, model: model), custom: pet))

@@ -55,8 +55,9 @@ final class PetLibraryStore {
                 lastError = error.localizedDescription
             }
         }
-        // Achille and Leo join once (not over a library that could not be read).
-        if lastError == nil, library.addOnce(HouseDogs.all) { save() }
+        // Achille and Leo are built in now: out of the created pets (same ids, so
+        // favourite, style and active pet stay).
+        if lastError == nil, library.dropBuiltIns() { save() }
     }
 
     var entries: [PetLibrary.Entry] { library.entries }
@@ -111,7 +112,8 @@ final class PetLibraryStore {
         let key = CacheKey(id: entry.id, recipe: entry.recipe, pixel: entry.pixel, model: entry.model, style: entry.style, kind: kind)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = artwork(entry)
-        let clip = art.clip(kind)
+        // Never one pose only in the app (`livened` adds a blink).
+        let clip = art.clip(kind).livened(art.roles)
         let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
                                            roles: art.roles)
         if imageCache.count > 200 {
@@ -148,7 +150,8 @@ final class PetLibraryStore {
                            activity: activity, wear: wear)
         if let body = imageCache[key], let face = faceCache[key] { return (body, face) }
         let art = DayDressing.dress(artwork(entry), activity: activity, wear: wear)
-        let clip = art.clip(kind)
+        // Never one pose only in the app (`livened` adds a blink).
+        let clip = art.clip(kind).livened(art.roles)
         let drawn = SpriteImage.clipImages(clip.frames, face: clip.face, palette: art.palette, style: entry.style,
                                            roles: art.roles)
         if imageCache.count > 200 {

@@ -155,7 +155,8 @@ struct IslandWalkOverlay: View {
         let kinds = Set(art.availableAnimations)
         let ring = IslandStroll(island: island, size: side, kinds: kinds, seed: seed, calm: calm)
         let yard = CourtyardStroll(island: island, size: side, kinds: kinds, seed: seed, calm: calm,
-                                   area: area(island, in: size), rest: dayActivity?.animation)
+                                   area: area(island, in: size),
+                                   rest: dayActivity == nil ? nil : day.decision.animation)
         let paused = scenePhase != .active
         return TimelineView(.animation(minimumInterval: calm ? 1.0 / 12 : 1.0 / 30, paused: paused)) { context in
             let t = context.date.timeIntervalSince(start)

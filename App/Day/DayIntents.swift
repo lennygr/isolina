@@ -76,3 +76,17 @@ struct PetDayAutomaticIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+/// "Dance": the pet dances for an hour (Shortcuts automation "When I open
+/// Spotify / Music / YouTube Music", since iOS does not tell apps about music).
+struct DancePetIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Dance to the music"
+    static let description: IntentDescription? = IntentDescription("Your pet dances, then goes back to automatic after an hour (or with Back to automatic).")
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        DayController.shared.choose(.dancing)
+        await PetActivityController.shared.dayChanged()
+        return .result()
+    }
+}

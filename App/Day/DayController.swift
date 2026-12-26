@@ -16,7 +16,11 @@ final class DayController {
     static let refreshTaskID = "com.leonardo.isolina.day"
 
     /// Off in UI tests (CI): they choose the animation themselves.
-    static var isActive: Bool { !UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart) }
+    /// UI tests turn it off (`uiTestAutoStart`) unless they ask for it (`uiTestDayActive`).
+    static var isActive: Bool {
+        !UserDefaults.standard.bool(forKey: AppSettings.Key.uiTestAutoStart)
+            || UserDefaults.standard.bool(forKey: "uiTestDayActive")
+    }
 
     struct Saved: Codable {
         var options = DayOptions()
@@ -137,6 +141,18 @@ final class DayController {
         save()
     }
 
+    /// A backup's parts (nil: kept as they are).
+    func restore(options: DayOptions?, routine: DayLearner?, places: [DayPlace]?, diary: DayDiary?) {
+        if let routine { saved.learner = routine }
+        if let diary { saved.diary = diary }
+        if let places { saved.places = places }
+        if let options { saved.options = options }
+        save()
+        guard options != nil || places != nil || routine != nil else { return }
+        if Self.isActive { startSensors() }
+        refresh()
+    }
+
     /// Health woke the app: a new workout.
     func healthChanged() async {
         await health.update()
@@ -146,13 +162,38 @@ final class DayController {
     /// App open: live motion. In the background iOS stops it anyway.
     @ObservationIgnored private var foreground = false
 
+    /// While the app is open: music every 5 s, the decision every 30 s (the clock).
+    @ObservationIgnored private var liveTask: Task<Void, Never>?
+    /// When other music was last heard: it counts for 30 s more.
+    @ObservationIgnored private var musicHeard: Date?
+
     func appBecameActive() {
         foreground = true
         startSensors()
         refresh()
+        liveTask?.cancel()
+        liveTask = Task { @MainActor [weak self] in
+            var tick = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(5))
+                guard let self, !Task.isCancelled else { return }
+                tick += 1
+                let music = self.musicPlaying()
+                if music != self.signals.music || tick % 6 == 0 { self.refresh() }
+            }
+        }
+    }
+
+    /// Other apps' music, without ever interrupting it (ambient, mixed).
+    private func musicPlaying() -> Bool {
+        let now = Date()
+        if AVAudioSession.sharedInstance().isOtherAudioPlaying { musicHeard = now }
+        return musicHeard.map { now.timeIntervalSince($0) < 30 } ?? false
     }
 
     func appWentToBackground() {
+        liveTask?.cancel()
+        liveTask = nil
         foreground = false
         motion.stop()
         scheduleBackgroundRefresh()
@@ -163,6 +204,14 @@ final class DayController {
     /// Chosen by hand in "What is Nuvola doing?": for 1 hour (nil: automatic).
     func choose(_ activity: DayActivity?) {
         saved.manual = activity.map { PetDayEngine.Manual(activity: $0, until: Date().addingTimeInterval(PetDayEngine.Manual.duration)) }
+        save()
+        refresh(force: true)
+    }
+
+    /// "Mood": one of the 11 animations by hand, for an hour.
+    func choose(mood: PetAnimationKind) {
+        saved.manual = PetDayEngine.Manual(activity: .idle, until: Date().addingTimeInterval(PetDayEngine.Manual.duration),
+                                           mood: mood)
         save()
         refresh(force: true)
     }
@@ -196,6 +245,7 @@ final class DayController {
         decision = next
         saved.diary.record(next, at: now)
         save()
+        WidgetFeed.publish()
         guard Self.isActive else { return }
         Task { await PetActivityController.shared.dayChanged() }
     }
@@ -245,10 +295,13 @@ final class DayController {
         guard !observing else { return }
         observing = true
         UIDevice.current.isBatteryMonitoringEnabled = true
+        // Ambient always mixes: it never interrupts the music it listens for.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
         let center = NotificationCenter.default
         let names: [Notification.Name] = [UIDevice.batteryStateDidChangeNotification,
                                           UIDevice.batteryLevelDidChangeNotification,
-                                          .NSProcessInfoPowerStateDidChange, AVAudioSession.routeChangeNotification]
+                                          .NSProcessInfoPowerStateDidChange, AVAudioSession.routeChangeNotification,
+                                          AVAudioSession.silenceSecondaryAudioHintNotification]
         for name in names {
             center.addObserver(forName: name, object: nil, queue: .main) { _ in
                 Task { @MainActor in DayController.shared.refresh() }
@@ -267,6 +320,7 @@ final class DayController {
         s.powerSaving = ProcessInfo.processInfo.isLowPowerModeEnabled
         s.headphones = outputs.contains { [AVAudioSession.Port.headphones, .bluetoothA2DP].contains($0) }
         s.carPlay = outputs.contains(.carAudio)
+        s.music = musicPlaying()
         s.place = saved.options.places ? whereNow.place : nil
         s.placeActivity = saved.options.places ? whereNow.placeActivity : nil
         s.motion = saved.options.motion ? motion.current : nil

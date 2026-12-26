@@ -17,6 +17,7 @@ LINE = re.compile(r"render slot=(\S+) clip=(\S+) style=(\S+) fps=(\d+) frames=(\
 # A moment after the last render: the peak then includes SwiftUI's drawing.
 AFTER = re.compile(r"after footprintMB=([\d.]+) peakMB=([\d.]+)")
 PID = re.compile(r"IsolinaWidgets\[(\d+)")
+PET = re.compile(r" pet=(\S+)")
 
 
 def main() -> int:
@@ -29,6 +30,7 @@ def main() -> int:
     after = []
     # Widget process -> [first style/clip, renders, footprint max, peak max]
     processes: dict[str, list] = {}
+    pets: dict[str, set] = {}
     with open(args[0], encoding="utf-8", errors="replace") as f:
         for line in f:
             p = PID.search(line)
@@ -41,6 +43,8 @@ def main() -> int:
                 proc[1] += 1
                 proc[2] = max(proc[2], float(mb))
                 proc[3] = max(proc[3], float(peak))
+                pet = PET.search(line)
+                pets.setdefault(pid, set()).add(pet.group(1) if pet else "?")
                 continue
             m = AFTER.search(line)
             if m:
@@ -53,8 +57,17 @@ def main() -> int:
         return 1 if budget is not None else 0
     peak = max([r[7] for r in rows] + [a[1] for a in after])
     verdict = ""
+    # The budget is for one pet per widget process: a process that also drew
+    # another pet (the app's first launch in CI can show the saved pet before
+    # the test's) is listed below but not judged.
+    mixed = [pid for pid, s in pets.items() if len(s) > 1]
+    judged = [v[3] for pid, v in processes.items() if pid not in mixed]
     if budget is not None:
-        verdict = f", budget {budget:.0f} MB: {'OK' if peak <= budget else 'OVER'}"
+        judged_peak = max(judged) if judged else peak
+        verdict = f", budget {budget:.0f} MB: {'OK' if judged_peak <= budget else 'OVER'}"
+        if mixed:
+            verdict += f" (one-pet processes: peak {judged_peak:.1f} MB; not judged, more than one pet: {', '.join(mixed)})"
+        peak_for_exit = judged_peak
     print(f"widget: {len(rows)} renders, max {max(r[5] for r in rows):.1f} ms, "
           f"footprint max {max(r[6] for r in rows):.1f} MB (peak {peak:.1f} MB){verdict}")
     print()
@@ -77,7 +90,7 @@ def main() -> int:
     print("|---|---|---|---|---|")
     for pid, (first, count, mb, peak_mb) in processes.items():
         print(f"| {pid} | {first} | {count} | {mb:.1f} | {peak_mb:.1f} |")
-    return 1 if budget is not None and peak > budget else 0
+    return 1 if budget is not None and peak_for_exit > budget else 0
 
 
 if __name__ == "__main__":

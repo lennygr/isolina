@@ -21,9 +21,12 @@ public struct PhotoModelPet: Codable, Hashable, Sendable {
     public var patch: UInt32
     public var eyes: UInt32
     public var spots: Spots
+    /// Worn on every pose (bow, cap, crown...).
+    public var accessories: [PetAccessory]?
 
     public init(model: String, fur: UInt32, belly: UInt32, accent: UInt32, patch: UInt32,
-                eyes: UInt32 = 0x2A1E24, spots: Spots = .none) {
+                eyes: UInt32 = 0x2A1E24, spots: Spots = .none, accessories: [PetAccessory]? = nil) {
+        self.accessories = accessories
         self.model = model
         self.fur = fur
         self.belly = belly
@@ -34,7 +37,7 @@ public struct PhotoModelPet: Codable, Hashable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case model = "m", fur = "f", belly = "b", accent = "a", patch = "p", eyes = "e", spots = "s"
+        case model = "m", fur = "f", belly = "b", accent = "a", patch = "p", eyes = "e", spots = "s", accessories = "x"
     }
 }
 
@@ -139,8 +142,11 @@ public enum PhotoModels {
 
     public static func artwork(_ pet: PhotoModelPet, fast: Bool = true, calmFast: Bool = false, slow: Bool = false,
                                kinds: Set<PetAnimationKind>? = nil) -> PetArtwork? {
-        sheet(pet).map { PetArtwork(handDrawn: $0, roles: roles, fast: fast, calmFast: calmFast, slow: slow,
-                                    kinds: kinds) }
+        sheet(pet).map {
+            let art = PetArtwork(handDrawn: $0, roles: roles, fast: fast, calmFast: calmFast, slow: slow, kinds: kinds)
+            guard let worn = pet.accessories, !worn.isEmpty else { return art }
+            return DayDressing.accessorize(art, worn)
+        }
     }
 
     /// Stripes: two rows of patch colour every six on the fur, counted from the

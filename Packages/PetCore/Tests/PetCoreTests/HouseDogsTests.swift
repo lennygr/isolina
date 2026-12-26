@@ -63,33 +63,40 @@ struct HouseDogsTests {
     /// In the library they are drawn from their hand-drawn sheet, not from the photo drawing.
     @Test(arguments: ["custom-achille", "custom-leo"])
     func libraryUsesTheHandDrawnSheet(id: String) throws {
-        var library = PetLibrary()
-        library.addOnce(HouseDogs.all)
+        let library = PetLibrary()
         let art = try #require(library.artwork(id: id))
         let hand = try #require(BuiltInPets.handDrawn(id: id))
         #expect(art == PetArtwork(handDrawn: hand.sheet, roles: hand.roles))
         #expect(art.roles == hand.roles && art.availableAnimations == PetAnimationKind.allCases)
     }
 
-    /// They join the library once: never twice, never back once deleted.
-    @Test func joinTheLibraryOnce() throws {
-        var library = PetLibrary()
-        let first = library.addOnce(HouseDogs.all), second = library.addOnce(HouseDogs.all)
-        #expect(first && !second)
-        #expect(Set(library.custom.map(\.id)) == ["custom-achille", "custom-leo"])
-        library.delete(id: "custom-leo")
-        var reread = try PetLibrary.decoded(from: library.encoded())
-        let back = reread.addOnce(HouseDogs.all)
-        #expect(!back)
-        #expect(reread.custom.map(\.id) == ["custom-achille"])
-        // A pet already there with the same id stays as it is.
-        var mine = PetLibrary()
-        var achille = HouseDogs.achille
-        achille.recipe.name = "Achi"
-        mine.save(achille)
-        let added = mine.addOnce(HouseDogs.all)
-        #expect(added)
-        #expect(mine.custom.filter { $0.id == "custom-achille" }.map(\.recipe.name) == ["Achi"])
-        #expect(mine.entries.contains { $0.id == "custom-leo" && $0.pixel != nil })
+    /// Built in like Nuvola: in every library, never a created pet. A library
+    /// saved when they were created pets loses them from that list only:
+    /// favourite, style and active pet (same ids) stay, and they appear once.
+    @Test func builtInAndMigrated() throws {
+        #expect(BuiltInPets.all.filter { BuiltInPets.houseDogIDs.contains($0.id) }.map(\.name) == ["Achille", "Leo"])
+        var old = PetLibrary()
+        old.custom = HouseDogs.all
+        old.favorites = ["custom-achille"]
+        old.setStyle(.claySticker, for: "custom-leo")
+        old.added = BuiltInPets.houseDogIDs
+        var library = try PetLibrary.decoded(from: old.encoded())
+        let dropped = library.dropBuiltIns(), again = library.dropBuiltIns()
+        #expect(dropped && !again)
+        #expect(library.custom.isEmpty)
+        for id in BuiltInPets.houseDogIDs {
+            let entries = library.entries.filter { $0.id == id }
+            #expect(entries.count == 1, "\(id) shown \(entries.count) times")
+            #expect(entries.first?.isCustom == false)
+        }
+        #expect(library.entry(id: "custom-achille")?.isFavorite == true)
+        #expect(library.entry(id: "custom-leo")?.style == .claySticker)
+        // Never saved back as created pets (an old backup, an import).
+        library.save(HouseDogs.leo)
+        library.importPets([HouseDogs.achille], styles: ["custom-achille": .softPastel], favorites: ["custom-achille"],
+                           duplicates: .keepBoth)
+        #expect(library.custom.isEmpty)
+        #expect(library.style(of: "custom-achille") == .softPastel)
+        #expect(LibraryCategory.of(library.entry(id: "custom-leo")!) == [.mine])
     }
 }

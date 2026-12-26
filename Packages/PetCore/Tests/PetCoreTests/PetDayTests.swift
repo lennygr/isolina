@@ -66,13 +66,26 @@ struct PetDayTests {
         }
         #expect(d(all, manual: manual).activity == .yoga)
         #expect(d(all, manual: manual).until == manual.until)
+        // A mood by hand: its animation, no activity object, for an hour.
+        let mood = PetDayEngine.Manual(activity: .idle, until: noon.addingTimeInterval(3600), mood: .dance)
+        #expect(d(all, manual: mood).animation == .dance && d(all, manual: mood).reason == .manual)
+        #expect(d(all, manual: mood).activity == .idle && d(all, manual: mood).mood == .dance)
+        #expect(d(all, manual: manual).mood == nil && d(all, manual: manual).animation == .stretch)
         // The manual choice is over after 1 hour.
         let expired = PetDayEngine.Manual(activity: .yoga, until: noon.addingTimeInterval(-1))
-        #expect(d(all, manual: expired).activity == .charging)
-        #expect(d(all).reason == .charging)
+        // Sleep Focus while charging: it sleeps, with its bowl beside it.
+        #expect(d(all, manual: expired).activity == .sleeping)
+        #expect(d(all).reason == .focus(.sleep) && d(all).wear.contains(.bowl))
+        var day = all
+        day.focus = nil
+        #expect(d(day).activity == .charging && d(day).reason == .charging && !d(day).wear.contains(.bowl))
         var s = all
         s.charging = false
-        #expect(d(s).activity == .dancing)
+        // Headphones alone: worn, no dancing; music: dancing.
+        #expect(d(s).activity == .running && d(s).wear.contains(.headphones))
+        s.music = true
+        #expect(d(s).activity == .dancing && d(s).reason == .music && !d(s).wear.contains(.headphones))
+        s.music = false
         s.headphones = false
         #expect(d(s).activity == .running && d(s).reason == .workout(.running))
         s.workout = nil
@@ -89,6 +102,15 @@ struct PetDayTests {
         // Switched off: ignored.
         o.reactions = false
         #expect(d(DaySignals(charging: true)).activity == .working)
+    }
+
+    /// At night, by the routine (no Focus), charging: asleep with the bowl.
+    @Test func sleepsOnTheCharger() {
+        let night = Self.date(14, 1, 0)
+        let d = Self.decide(night) { $0.signals = DaySignals(charging: true); $0.options.festivities = false }
+        #expect(d.activity == .sleeping && d.reason == .routine && d.wear.contains(.bowl))
+        let noon = Self.decide(Self.date(14, 13, 0)) { $0.signals = DaySignals(charging: true) }
+        #expect(noon.activity == .charging)
     }
 
     @Test func learnsTheRoutine() {

@@ -242,6 +242,7 @@ final class PetActivityController {
     /// The active pet changed (or its style): the island switches at once,
     /// with an update instead of a new activity.
     func petChanged() async {
+        WidgetFeed.publish()
         refresh()
         guard let current else { return }
         let state = makeState(animation: current.animation, epoch: Date())
@@ -291,6 +292,14 @@ final class PetActivityController {
            let pixel = PhotoPixelizer.pixelate(sampleCat(), species: .cat), let look = PhotoLook.analyze(sampleCat()) {
             let recipe = PhotoLook.recipe(species: .cat, analysis: look, name: "Micio")
             store.update { $0.save(PetLibrary.CustomPet(id: photoSampleID, recipe: recipe, pixel: pixel)) }
+        }
+        // "Model + colours": the dog model in the sample's colours.
+        if !store.library.custom.contains(where: { $0.id == "custom-modello" }), let look = PhotoLook.analyze(sampleCat()) {
+            let recipe = PhotoLook.recipe(species: .dog, analysis: look, name: "Modellino")
+            store.update {
+                $0.save(PetLibrary.CustomPet(id: "custom-modello", recipe: recipe,
+                                             model: PhotoModels.pet(animal: .mediumDog, analysis: look)))
+            }
         }
         if !store.library.custom.contains(where: { $0.id == "custom-handmade" }) {
             var recipe = PetMakerView.starterRecipe()
@@ -409,10 +418,13 @@ final class PetActivityController {
         if DayController.isActive {
             let d = day ?? DayController.shared.decision
             if d.reason != .idle {
-                state.animation = d.activity.animation
-                state.activity = d.activity
+                state.animation = d.animation
+                // A mood chosen by hand: its own pose and caption, no object.
+                state.activity = d.mood == nil ? d.activity : nil
             }
             state.wear = d.wear.isEmpty ? nil : d.wear
+            let day = DayController.shared
+            state.routine = WidgetRoutine.pack(day.routine, on: day.options.routine)
         }
         // The extra poses ("Improve the poses") only while the state stays
         // well under the 4 KB of a Live Activity: else the island makes them.

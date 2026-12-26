@@ -34,5 +34,11 @@ struct IsolinaShortcuts: AppShortcutsProvider {
         AppShortcut(intent: BringPetHomeIntent(),
                     phrases: ["Bring my \(.applicationName) pet home"],
                     shortTitle: "Bring home", systemImageName: "house.fill")
+        AppShortcut(intent: DancePetIntent(),
+                    phrases: ["Make my \(.applicationName) pet dance"],
+                    shortTitle: "Dance to the music", systemImageName: "music.note")
+        AppShortcut(intent: PetDayAutomaticIntent(),
+                    phrases: ["Put my \(.applicationName) pet back on automatic"],
+                    shortTitle: "Back to automatic", systemImageName: "wand.and.stars")
     }
 }
