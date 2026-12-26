@@ -1,0 +1,21 @@
+   4 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:48:74: warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   4 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:30:80: warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   4 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:25:76: warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   4    |                                                                         |`- warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   4    |                                                                           |`- warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   4    |                                                                               |`- warning: assuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?
+   3 /Users/runner/work/isolina/isolina/App/Views/PhotoPetView.swift:269:40: warning: main actor-isolated property 'subjects' can not be referenced from a nonisolated autoclosure
+   3 /Users/runner/work/isolina/isolina/App/Views/PhotoPetView.swift:269:24: warning: main actor-isolated property 'photo' can not be referenced from a nonisolated context
+   3     |                        `- warning: main actor-isolated property 'photo' can not be referenced from a nonisolated context
+   3     |                                        `- warning: main actor-isolated property 'subjects' can not be referenced from a nonisolated autoclosure
+   2 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:48:74: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   2 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:30:80: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   2 /Users/runner/work/isolina/isolina/Packages/PetCore/Sources/PetCore/Photo/BreedLook.swift:25:76: [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   2    [0;36m|[0;0m                                                                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   2    [0;36m|[0;0m                                                                           |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   2    [0;36m|[0;0m                                                                               |`- [1;33mwarning: [1;39massuming you mean 'Optional<PetTail>.none'; did you mean 'PetTail.none' instead?[0;0m
+   1 warning: All interface orientations must be supported unless the app requires full screen. (in target 'Isolina' from project 'Isolina')
+   1 2026-12-26 14:50:37.074 appintentsmetadataprocessor[50609:136447] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-26 14:48:13.646 appintentsmetadataprocessor[44256:121360] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-26 14:28:41.132 appintentsmetadataprocessor[19786:54641] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+   1 2026-12-26 14:28:32.952 appintentsmetadataprocessor[19343:53690] warning: Metadata extraction skipped, no AppIntents.framework dependency found

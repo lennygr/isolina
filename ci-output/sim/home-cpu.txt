@@ -1,0 +1,10 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-26 14:52:25.048 Df Isolina[53425:2349c] [com.leonardo.isolina:cpu] cpu 112.7%
+2026-12-26 14:52:30.112 Df Isolina[53425:234aa] [com.leonardo.isolina:cpu] cpu 49.1%
+2026-12-26 14:52:35.223 Df Isolina[53425:23498] [com.leonardo.isolina:cpu] cpu 34.9%
+2026-12-26 14:52:40.224 Df Isolina[53425:234aa] [com.leonardo.isolina:cpu] cpu 33.9%
+2026-12-26 14:52:45.470 Df Isolina[53425:234a3] [com.leonardo.isolina:cpu] cpu 11.1%
+2026-12-26 14:52:50.544 Df Isolina[53425:23490] [com.leonardo.isolina:cpu] cpu 13.6%
+2026-12-26 14:52:55.740 Df Isolina[53425:234aa] [com.leonardo.isolina:cpu] cpu 14.8%
+2026-12-26 14:53:00.776 Df Isolina[53425:23490] [com.leonardo.isolina:cpu] cpu 11.7%
