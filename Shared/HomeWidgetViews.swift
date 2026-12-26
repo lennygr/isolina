@@ -14,6 +14,8 @@ struct PetWidgetEntry: TimelineEntry {
     /// Today's diary (Large).
     var diary: [DayDiary.Entry] = []
     var cuddled = false
+    /// Diagnostics, when chosen in the widget's settings: where the pet came from.
+    var source: String? = nil
 
     var animation: PetAnimationKind { cuddled ? .love : step.animation }
 
@@ -87,6 +89,14 @@ struct PetHomeWidgetView: View {
             case .systemMedium: medium(model)
             case .systemLarge, .systemExtraLarge: large(model)
             default: small(model)
+            }
+        }
+        .overlay(alignment: .bottomLeading) {
+            if let source = entry.source, !shown.isAccessory {
+                Text(verbatim: source)
+                    .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("widget.source")
             }
         }
         .containerBackground(for: .widget) {

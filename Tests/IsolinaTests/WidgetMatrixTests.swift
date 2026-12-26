@@ -85,6 +85,12 @@ struct WidgetMatrixTests {
         #expect(art.clips[.dance] != nil, "\(pet): dance missing in the widget")
         // A built-in pet chosen in the widget goes over the island's.
         #expect(s.pet(id: "custom-leo").id == "custom-leo")
+        // "Active pet" without an App Group: the island's state as the extension
+        // keeps it (widget.island, its own storage) reads back the same.
+        let kept = try JSONDecoder().decode(WidgetSnapshot.self, from: JSONEncoder().encode(s))
+        let again = try #require(WidgetPlan.steps(kept, from: now).first)
+        #expect(kept.pet(id: nil) == pet.payload, "\(pet): the kept island lost its pet")
+        #expect(again.activity == .dancing && again.wear == [.sunglasses] && again.quiet == true)
     }
 
     /// The routine in the island's state: a few numbers, read back the same.
